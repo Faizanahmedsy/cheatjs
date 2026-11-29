@@ -1,4 +1,4 @@
-import { pageMeta } from "@/lib/seo";
+import { JsonLd, lessonLd, pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Article } from "@/components/aws-v2/Article";
@@ -26,5 +26,10 @@ export default async function AWSV2Page({ params }: { params: Promise<{ slug: st
   const { slug } = await params;
   const page = findPageBySlug(slug);
   if (!page || page.slug === "home") notFound();
-  return <Article page={page} />;
+  return (
+    <>
+      <JsonLd data={lessonLd({ name: page.title, description: page.blurb || page.subtitle || page.title, path: `/aws-saa-v2/${page.slug}`, section: "AWS", sectionPath: "/aws-saa-v2" })} />
+      <Article page={page} />
+    </>
+  );
 }

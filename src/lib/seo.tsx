@@ -53,3 +53,30 @@ export const WEBSITE_LD = {
 export function JsonLd({ data }: { data: object | object[] }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
 }
+
+/** BreadcrumbList + LearningResource structured data for one lesson page. */
+export function lessonLd({ name, description, path, section, sectionPath }: { name: string; description: string; path: string; section: string; sectionPath: string }) {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: SITE_NAME, item: absolute("/") },
+        { "@type": "ListItem", position: 2, name: section, item: absolute(sectionPath) },
+        { "@type": "ListItem", position: 3, name, item: absolute(path) },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "LearningResource",
+      name,
+      description,
+      url: absolute(path),
+      inLanguage: "en-IN",
+      isAccessibleForFree: true,
+      learningResourceType: "Interactive lesson",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      author: { "@id": "https://ustadbillu.vercel.app/#organization" },
+    },
+  ];
+}

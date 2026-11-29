@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AwsLesson } from "@/components/deep-dive/AwsDive";
 import { AWS_LESSONS } from "@/lib/deep-dive/aws";
-import { pageMeta } from "@/lib/seo";
+import { JsonLd, lessonLd, pageMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
   return AWS_LESSONS.map((l) => ({ slug: l.slug }));
@@ -16,6 +16,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  if (!AWS_LESSONS.some((l) => l.slug === slug)) notFound();
-  return <AwsLesson slug={slug} />;
+  const l = AWS_LESSONS.find((x) => x.slug === slug);
+  if (!l) notFound();
+  return (
+    <>
+      <JsonLd data={lessonLd({ name: l.title, description: l.problem, path: `/aws-lab/${slug}`, section: "AWS Lab", sectionPath: "/aws-lab" })} />
+      <AwsLesson slug={slug} />
+    </>
+  );
 }
