@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMeta({
   description:
     "Free visual lessons from Ustad Billu: watch 174 DSA questions run line by line (Pre-DSA to Level 3), break AWS services in the AWS Lab, see how Gen AI works, and revise JavaScript cheatsheets.",
   path: "/",
-  keywords: ["DSA visualizer", "learn DSA in Hinglish", "AWS SAA-C03", "Gen AI explained", "JavaScript cheatsheet"],
+  keywords: ["DSA visualizer", "learn DSA in Hindi", "AWS SAA-C03", "Gen AI explained", "JavaScript cheatsheet"],
 });
 
 const FAQ_LD = {

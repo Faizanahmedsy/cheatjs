@@ -19,7 +19,7 @@ export function pageMeta({ title, description, path, keywords = [] }: { title: s
   return {
     title: fullTitle,
     description,
-    keywords: [...keywords, "Ustad Billu", "Billu Class", "Ustad Billu ki Class", "Hinglish", "learn coding", "interview preparation"],
+    keywords: [...keywords, "Ustad Billu", "Billu Class", "Ustad Billu ki Class", "learn coding", "interview preparation"],
     alternates: { canonical: url },
     openGraph: { type: "website", url, title: fullTitle, description, siteName: SITE_NAME, locale: "en_IN", images: [OG_IMAGE] },
     twitter: { card: "summary_large_image", title: fullTitle, description, images: [OG_IMAGE.url] },
@@ -33,7 +33,7 @@ export const ORGANIZATION_LD = {
   name: "Ustad Billu",
   url: "https://ustadbillu.vercel.app",
   logo: `${SITE_URL}/icon.png`,
-  description: "Ustad Billu is a faceless tech education channel where a teacher cat explains DSA, interview preparation, generative AI and AWS in simple Hinglish.",
+  description: "Ustad Billu is a faceless tech education channel where a teacher cat explains DSA, interview preparation, generative AI and AWS in simple Hindi.",
   sameAs: [BILLU.youtube, BILLU.instagram],
   founder: { "@type": "Person", name: "Faizan", url: "https://faizansaiyed.vercel.app" },
 };

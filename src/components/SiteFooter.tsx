@@ -12,7 +12,7 @@ export function SiteFooter() {
           <div>
             <p className="font-headline text-base font-bold text-slate-100">{SITE_NAME}</p>
             <p className="mt-1">
-              Free visual lessons from <span className="text-orange-300">Ustad Billu</span>, the cat who explains tech in easy Hinglish.
+              Free visual lessons from <span className="text-orange-300">Ustad Billu</span>, the cat who explains tech in simple Hindi.
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               <a href={BILLU.youtube} target="_blank" rel="noopener noreferrer" className="rounded-full bg-gradient-to-r from-orange-500 to-rose-500 px-3 py-1 text-xs font-semibold text-white hover:brightness-110">

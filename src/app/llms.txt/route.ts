@@ -11,7 +11,7 @@ export function GET() {
   const counts = LEVELS.map((l) => `${l.label}: ${ALL_PROBLEMS.filter((p) => levelOf(p) === l.id).length} questions. ${l.blurb}`);
   const body = `# Billu Class
 
-> Free visual lessons from Ustad Billu (a teacher cat who explains tech in easy Hinglish) for DSA, Gen AI, AWS and JavaScript. Formerly called Cheat JS. Address: ${absolute("/")}
+> Free visual lessons from Ustad Billu (a teacher cat who explains tech in simple Hindi) for DSA, Gen AI, AWS and JavaScript. Formerly called Cheat JS. Address: ${absolute("/")}
 
 ## Subjects
 ${SUBJECTS.map((s) => `- [${s.label}](${absolute(s.tabs[0].href)}): ${s.blurb} Pages: ${s.tabs.map((t) => `[${t.label}](${absolute(t.href.split("?")[0])})`).join(", ")}`).join("\n")}

@@ -22,6 +22,6 @@ export const HOME_FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Who is Ustad Billu?",
-    a: "Ustad Billu is a teacher cat who explains tech in easy Hinglish on YouTube and Instagram: DSA, interview preparation, generative AI and AWS. The class website and the videos teach the same topics.",
+    a: "Ustad Billu is a teacher cat who explains tech in simple Hindi on YouTube and Instagram: DSA, interview preparation, generative AI and AWS. The class website and the videos teach the same topics.",
   },
 ];
