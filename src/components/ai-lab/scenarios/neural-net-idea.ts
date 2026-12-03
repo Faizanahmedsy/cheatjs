@@ -8,7 +8,7 @@ import { beginnerTopic } from "./_beginner";
 
 const CLUES = [
   { label: "cloudy", value: 1 },
-  { label: "forecast says rain", value: 1 },
+  { label: "forecast", value: 1 },
   { label: "windy", value: 0 },
 ];
 const W = [0.5, 0.9, 0.1]; // how much each clue is trusted
@@ -83,7 +83,7 @@ const scenario = beginnerTopic({
           columns: ["clue", "today?", "input"],
           rows: [
             ["cloudy", "yes", 1],
-            ["forecast says rain", "yes", 1],
+            ["forecast (says rain)", "yes", 1],
             ["windy", "no", 0],
           ],
         },

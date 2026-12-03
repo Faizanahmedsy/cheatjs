@@ -588,6 +588,15 @@ html[data-reading-focus="1"] .chrome-h { height: calc(100dvh - 2.75rem) !importa
 .ai-lab .lab-toy .toy-node { stroke: var(--toy-ink); }
 .ai-lab .lab-toy .toy-depth { fill: var(--toy-depth); }
 .ai-lab .lab-toy .toy-branch { stroke: var(--toy-branch); }
+.ai-lab .lab-toy .toy-plot-bg { fill: var(--toy-row); }
+.ai-lab .lab-toy .toy-grid { stroke: var(--toy-ink); stroke-opacity: 0.12; stroke-width: 1.5; }
+.ai-lab .lab-toy .toy-tick { fill: var(--lab-muted); font-size: 13px; font-weight: 700; }
+.ai-lab .lab-toy .toy-axis { fill: var(--lab-text); font-size: 14px; font-weight: 800; }
+.ai-lab .lab-toy .toy-dot-label { fill: var(--lab-text); font-size: 13px; font-weight: 800; paint-order: stroke; stroke: var(--toy-paper); stroke-width: 4px; }
+.ai-lab .lab-toy .toy-fence { stroke: #b8432a; }
+/* SVG stages (neuron, network, training scenes): chunkier outlines and a solid shadow under round pieces */
+.ai-lab .lab-toy svg circle[stroke-width], .ai-lab .lab-toy svg rect[stroke-width] { stroke-width: 3px; }
+.ai-lab .lab-toy svg circle:not(.toy-depth):not([r="5"]) { filter: drop-shadow(0 3px 0 var(--toy-depth)); }
 .ai-lab .lab-toy .toy-wrap > figure { background: var(--toy-paper); border: 3px solid var(--toy-ink); border-radius: 18px; box-shadow: 0 6px 0 var(--toy-depth); padding: 1rem; }
 /* cards stage: zones are toy trays, cards are chunky blocks */
 .ai-lab .lab-toy [data-toy="zone"] { border-width: 3px !important; border-radius: 18px; box-shadow: 0 6px 0 var(--toy-depth); background: var(--toy-paper) !important; }

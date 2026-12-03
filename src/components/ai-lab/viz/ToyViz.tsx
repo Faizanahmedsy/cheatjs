@@ -7,7 +7,7 @@
  * Kinds without a toy version fall back to the normal VizView inside a toy frame.
  */
 import { motion } from "framer-motion";
-import type { BarsViz, StackViz, TableViz, TokensViz, Tone, Viz } from "../engine/types";
+import type { BarsViz, PlotViz, ScatterViz, StackViz, TableViz, TokensViz, Tone, Viz } from "../engine/types";
 import { toneVar } from "../engine/tones";
 import { VizView } from "./VizView";
 
@@ -217,6 +217,133 @@ function Network({ v, animate, speed }: { v: Extract<Viz, { kind: "nn" }>; anima
   );
 }
 
+
+/* ---------- line and dot charts on squared paper ---------- */
+const CW = 600;
+const CH = 330;
+const PADL = 58;
+const PADR = 20;
+const PADT = 16;
+const PADB = 48;
+const scale = ([a, b]: [number, number], [c, d]: [number, number]) => (v: number) => c + ((v - a) / (b - a || 1)) * (d - c);
+const tick = (n: number) => (Math.abs(n) >= 1000 ? `${Math.round(n / 100) / 10}k` : Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100));
+
+function Paper({ x, y, xLabel, yLabel, children }: { x: [number, number]; y: [number, number]; xLabel?: string; yLabel?: string; children: React.ReactNode }) {
+  const sx = scale(x, [PADL, CW - PADR]);
+  const sy = scale(y, [CH - PADB, PADT]);
+  const xs = [0, 0.25, 0.5, 0.75, 1].map((f) => x[0] + f * (x[1] - x[0]));
+  const ys = [0, 0.25, 0.5, 0.75, 1].map((f) => y[0] + f * (y[1] - y[0]));
+  return (
+    <svg viewBox={`0 0 ${CW} ${CH}`} className="h-auto w-full">
+      <rect x={PADL} y={PADT} width={CW - PADL - PADR} height={CH - PADT - PADB} rx={10} className="toy-plot-bg" />
+      {xs.map((v, i) => (
+        <g key={`x${i}`}>
+          <line x1={sx(v)} x2={sx(v)} y1={PADT} y2={CH - PADB} className="toy-grid" />
+          <text x={sx(v)} y={CH - PADB + 20} textAnchor="middle" className="toy-tick">{tick(v)}</text>
+        </g>
+      ))}
+      {ys.map((v, i) => (
+        <g key={`y${i}`}>
+          <line x1={PADL} x2={CW - PADR} y1={sy(v)} y2={sy(v)} className="toy-grid" />
+          <text x={PADL - 8} y={sy(v) + 5} textAnchor="end" className="toy-tick">{tick(v)}</text>
+        </g>
+      ))}
+      <rect x={PADL} y={PADT} width={CW - PADL - PADR} height={CH - PADT - PADB} rx={10} fill="none" strokeWidth={3} className="toy-node" />
+      {xLabel && <text x={(PADL + CW - PADR) / 2} y={CH - 6} textAnchor="middle" className="toy-axis">{xLabel}</text>}
+      {yLabel && <text x={14} y={(PADT + CH - PADB) / 2} textAnchor="middle" transform={`rotate(-90 14 ${(PADT + CH - PADB) / 2})`} className="toy-axis">{yLabel}</text>}
+      {children}
+    </svg>
+  );
+}
+
+function Dot({ x, y, tone, r = 9, delay, animate, label }: { x: number; y: number; tone: Tone; r?: number; delay: number; animate: boolean; label?: string }) {
+  return (
+    <motion.g initial={animate ? { opacity: 0, scale: 0 } : false} animate={{ opacity: 1, scale: 1 }} transition={{ type: "spring", stiffness: 300, damping: 18, delay }} style={{ transformOrigin: `${x}px ${y}px` }}>
+      <circle cx={x} cy={y + 3} r={r} className="toy-depth" />
+      <circle cx={x} cy={y} r={r} strokeWidth={2.5} className="toy-node" style={{ fill: toneVar(tone) }} />
+      {label && <text x={x} y={y - r - 6} textAnchor="middle" className="toy-dot-label">{label}</text>}
+    </motion.g>
+  );
+}
+
+function Plot({ v, animate, speed }: { v: PlotViz; animate: boolean; speed: number }) {
+  const sx = scale(v.x, [PADL, CW - PADR]);
+  const sy = scale(v.y, [CH - PADB, PADT]);
+  const clampY = (y: number) => Math.max(PADT, Math.min(CH - PADB, sy(y)));
+  return (
+    <ToyCard title={v.title} caption={v.caption}>
+      <Paper x={v.x} y={v.y} xLabel={v.xLabel} yLabel={v.yLabel}>
+        {v.series.map((s, si) =>
+          s.dots ? (
+            s.points.map(([x, y], i) => <Dot key={`${si}-${i}`} x={sx(x)} y={clampY(y)} tone={s.tone ?? "blue"} r={6} delay={animate ? (0.2 + i * 0.03) / speed : 0} animate={animate} />)
+          ) : (
+            <motion.polyline
+              key={si}
+              points={s.points.map(([x, y]) => `${sx(x)},${clampY(y)}`).join(" ")}
+              fill="none"
+              strokeWidth={5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeDasharray={s.dashed ? "10 8" : undefined}
+              style={{ stroke: toneVar(s.tone ?? "blue") }}
+              initial={animate ? { pathLength: 0 } : false}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: animate ? 1.2 / speed : 0, delay: animate ? (0.2 + si * 0.4) / speed : 0 }}
+            />
+          ),
+        )}
+        {v.connectMarkers && v.markers && (
+          <polyline points={v.markers.map((m) => `${sx(m.x)},${clampY(m.y)}`).join(" ")} fill="none" strokeWidth={2.5} strokeDasharray="6 5" className="toy-branch" />
+        )}
+        {v.markers?.map((m, i) => (
+          <Dot key={`m${i}`} x={sx(m.x)} y={clampY(m.y)} tone={m.tone ?? "amber"} delay={animate ? (0.8 + i * 0.25) / speed : 0} animate={animate} label={m.label} />
+        ))}
+      </Paper>
+      {v.series.length > 1 && (
+        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+          {v.series.map((s) => (
+            <span key={s.label} className="flex items-center gap-1.5 text-[13px] font-semibold text-lab-text">
+              <span className="toy-dot h-3.5 w-3.5 rounded-full" style={{ background: toneVar(s.tone ?? "blue") }} />
+              {s.label}
+            </span>
+          ))}
+        </div>
+      )}
+    </ToyCard>
+  );
+}
+
+function Scatter({ v, animate, speed }: { v: ScatterViz; animate: boolean; speed: number }) {
+  const sx = scale(v.x, [PADL, CW - PADR]);
+  const sy = scale(v.y, [CH - PADB, PADT]);
+  return (
+    <ToyCard title={v.title} caption={v.caption}>
+      <Paper x={v.x} y={v.y}>
+        {v.boundary && (
+          <motion.polyline
+            points={v.boundary.map(([x, y]) => `${sx(x)},${sy(y)}`).join(" ")}
+            fill="none"
+            strokeWidth={4}
+            strokeDasharray="12 8"
+            strokeLinecap="round"
+            className="toy-fence"
+            initial={animate ? { pathLength: 0 } : false}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: animate ? 0.8 / speed : 0, delay: animate ? 0.9 / speed : 0 }}
+          />
+        )}
+        {v.query?.neighbours?.map((n) => (
+          <line key={n} x1={sx(v.query!.x)} y1={sy(v.query!.y)} x2={sx(v.points[n].x)} y2={sy(v.points[n].y)} strokeDasharray="5 5" strokeWidth={2.5} className="toy-branch" />
+        ))}
+        {v.points.map((p, i) => (
+          <Dot key={i} x={sx(p.x)} y={sy(p.y)} tone={p.tone ?? "blue"} delay={animate ? (0.15 + i * 0.05) / speed : 0} animate={animate} />
+        ))}
+        {v.query && <Dot x={sx(v.query.x)} y={sy(v.query.y)} tone="amber" r={12} delay={animate ? 1.2 / speed : 0} animate={animate} label={v.query.label} />}
+      </Paper>
+    </ToyCard>
+  );
+}
+
 export function ToyViz({ viz, animate, speed }: { viz: Viz; animate: boolean; speed: number }) {
   switch (viz.kind) {
     case "bars":
@@ -229,6 +356,10 @@ export function ToyViz({ viz, animate, speed }: { viz: Viz; animate: boolean; sp
       return <Tokens v={viz} animate={animate} speed={speed} />;
     case "nn":
       return <Network v={viz} animate={animate} speed={speed} />;
+    case "plot":
+      return <Plot v={viz} animate={animate} speed={speed} />;
+    case "scatter":
+      return <Scatter v={viz} animate={animate} speed={speed} />;
     default:
       return (
         <div className="toy-wrap">
