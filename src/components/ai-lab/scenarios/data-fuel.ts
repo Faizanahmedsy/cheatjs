@@ -170,7 +170,7 @@ const scenario = beginnerTopic({
       id: "split",
       title: "Keep some data hidden for the final test",
       simple: "Hold some examples back, and use them only at the end to see how good the AI really is.",
-      easy: "A student who sees the exam questions in advance will score full marks without learning anything. So we **hide a portion of the data** and never let the AI learn from it. Most is for **training**. A bit is for **checking while we build**. The rest is the **final test**, used once at the end for an honest score.",
+      easy: "A student who sees the exam questions in advance will score full marks without learning anything. So we **hide a portion of the data** and never let the AI learn from it. Most is for **training**. A bit is for **checking while we build**. The rest is the **final test** (the **test set**), used once at the end for an honest score.",
       explain: "Train / validation / test split (commonly 70/15/15). The test set is touched once to avoid leaking information into model choices.",
       stage: {
         kind: "viz",

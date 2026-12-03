@@ -155,7 +155,7 @@ const scenario: Scenario = {
       id: "problem",
       title: "The model hasn't read your PDF",
       simple: "An AI model only knows what it read in training. It has never seen your company's handbook.",
-      easy: "An AI model only knows what it read during training. It has **never seen your company’s handbook**. Ask a normal chatbot how many leave days new employees get, and it can only guess from the internet. It will sound sure, but the number may be wrong. A confident, made-up answer is called a **hallucination**. RAG fixes this with one simple idea: **look up the answer in your own documents first, then answer**.",
+      easy: "An AI model only knows what it read during training. It has **never seen your company’s handbook**. Ask a normal chatbot how many leave days new employees get, and it can only guess from the internet. It will sound sure, but the number may be wrong. A confident, made-up answer is called a **hallucination**. **RAG** (retrieval-augmented generation) fixes this with one simple idea: **look up the answer in your own documents first, then answer**.",
       explain:
         "Ask a plain chatbot how much leave new employees get and it can only guess from the internet. It sounds sure, but the number may be wrong. A confident made-up answer is called a {{hallucination}}. {{rag|RAG}} (retrieval-augmented generation) fixes this by looking the answer up first.",
       analogy: "A brilliant new colleague on day one: smart, but hasn't read the handbook yet.",

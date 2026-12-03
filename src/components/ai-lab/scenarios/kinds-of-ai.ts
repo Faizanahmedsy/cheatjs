@@ -47,7 +47,7 @@ const scenario = beginnerTopic({
       id: "three-ways",
       title: "Three ways a machine can learn",
       simple: "With an answer key, with no answers at all, or by getting rewards for good moves.",
-      easy: "A machine can learn in three main ways, depending on what feedback it gets. **Supervised**: every example comes with the right answer, like a teacher's answer key. **Unsupervised**: no answers, the machine finds patterns on its own. **Reinforcement**: no answer key, but a **reward** when it does something good, like points in a game.",
+      easy: "A machine can learn in three main ways, depending on what feedback it gets. **Supervised learning**: every example comes with the right answer, like a teacher's answer key. **Unsupervised learning**: no answers, the machine finds patterns on its own. **Reinforcement learning**: no answer key, but a **reward** when it does something good, like points in a game.",
       explain: "The three paradigms differ by the learning signal: labels, none (structure only), or scalar reward from interaction.",
       stage: {
         kind: "cards",
@@ -159,8 +159,8 @@ const scenario = beginnerTopic({
       id: "roadmap",
       title: "Your path through this lab",
       simple: "First the basics, then the numbers behind learning, then how chatbots are built, used and made safe.",
-      easy: "You have finished the starting topics. From here the lab climbs step by step. **Topics 9 to 11** show the actual numbers behind learning and how to score a model. **12 to 15** open up neural networks and the transformer. **16 to 20** show how chatbots are built, prompted and given meaning. **21 to 24** cover search-augmented answers, tuning and agents. **25 to 27** cover testing, running and designing real AI systems.",
-      explain: "Roadmap: 9 learning maths, 10 classic ML, 11 metrics, 12 neural nets, 13 training deep nets, 14 architectures, 15 transformers, 16 LLM building, 17 inference, 18 prompting, 19 conversation, 20 embeddings, 21 RAG, 22 advanced RAG, 23 fine-tuning, 24 agents and MCP, 25 evals and guardrails, 26 MLOps, 27 ML system design.",
+      easy: "You have finished the starting topics. From here the lab climbs step by step. **Topics 9 to 12** turn the dial idea into real numbers, classic models and how to score a model. **13 to 17** open up neural networks, training them, attention, network types and the transformer. **18 to 22** show how chatbots are built, run, prompted and given meaning. **23 to 26** cover RAG, fine-tuning and agents. **27 to 29** cover testing, running and designing real AI systems.",
+      explain: "Roadmap: 9 dial to formula, 10 learning maths, 11 classic ML, 12 metrics, 13 neural nets, 14 training deep nets, 15 attention basics, 16 architectures, 17 transformers, 18 LLM building, 19 inference, 20 prompting, 21 conversation, 22 embeddings, 23 RAG, 24 advanced RAG, 25 fine-tuning, 26 agents and MCP, 27 evals and guardrails, 28 MLOps, 29 ML system design.",
       stage: {
         kind: "viz",
         viz: {
@@ -168,11 +168,11 @@ const scenario = beginnerTopic({
           title: "The road ahead",
           columns: ["Topics", "You will learn"],
           rows: [
-            ["9 – 11", "the real numbers of learning, classic models, how to score a model"],
-            ["12 – 15", "neural networks, training them, and the transformer"],
-            ["16 – 20", "how chatbots are built and run, prompting, memory, embeddings"],
-            ["21 – 24", "RAG, fine-tuning, agents and tools"],
-            ["25 – 27", "testing, safety, running AI in production, system design"],
+            ["9 – 12", "the real numbers of learning, classic models, how to score a model"],
+            ["13 – 17", "neural networks, training them, attention and the transformer"],
+            ["18 – 22", "how chatbots are built and run, prompting, memory, embeddings"],
+            ["23 – 26", "RAG, fine-tuning, agents and tools"],
+            ["27 – 29", "testing, safety, running AI in production, system design"],
           ],
         },
       },

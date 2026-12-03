@@ -1,87 +1,228 @@
 import { beginnerTopic } from "./_beginner";
 
-/* Topic 7 (Start here): neural networks as a team of tiny voters. The neuron's numbers are computed. */
+/*
+ * Topic 7 (Start here): neural networks, ONE new idea per step.
+ * input → weight → one vote → add up → bias → threshold → soft score → neuron → layer → network → learning.
+ * Every number on screen is computed below from the umbrella example.
+ */
 
-const INPUTS = [
+const CLUES = [
   { label: "cloudy", value: 1 },
-  { label: "forecast", value: 1 },
+  { label: "forecast says rain", value: 1 },
   { label: "windy", value: 0 },
 ];
-const WEIGHTS = [0.5, 0.9, 0.1]; // how much each clue matters
-const BIAS = -0.8; // a general reluctance to carry an umbrella
-const SUM = INPUTS.reduce((s, x, i) => s + x.value * WEIGHTS[i], 0) + BIAS;
-const OUT = 1 / (1 + Math.exp(-SUM));
+const W = [0.5, 0.9, 0.1]; // how much each clue is trusted
+const BIAS = -0.8; // "I don't like carrying an umbrella"
 const r2 = (n: number) => Math.round(n * 100) / 100;
+const VOTES = CLUES.map((c, i) => r2(c.value * W[i]));
+const VOTE_SUM = r2(VOTES.reduce((a, b) => a + b, 0));
+const TOTAL = r2(VOTE_SUM + BIAS);
+const SCORE = r2(1 / (1 + Math.exp(-TOTAL)));
+const soft = (z: number) => r2(1 / (1 + Math.exp(-z)));
 
 const scenario = beginnerTopic({
   id: "neural-net-idea",
   title: "Neural networks: the big idea",
-  tagline: "A team of tiny voters, arranged in layers, that learn how much to trust each clue.",
+  tagline: "Build one neuron slowly, one idea at a time, then stack many.",
   imagine:
-    "Imagine deciding whether to carry an umbrella. You weigh a few clues: cloudy sky, a rain forecast, wind. Some clues matter more to you than others. Add up what you feel, and if it is strong enough, you take the umbrella. One tiny decision-maker like that is a neuron. Connect thousands of them in layers and you get a neural network.",
+    "Every morning you decide whether to carry an umbrella. You glance at the sky, check the forecast, feel the wind, and decide. You trust some clues more than others. A neuron does exactly that tiny job. We will build one together, one small idea per step, and then join many of them into a network.",
   recap: [
-    "A **neuron** takes clues, multiplies each by how much it matters (its **weight**), adds them up, and decides whether to “fire”.",
-    "A **neural network** is many neurons in **layers**. Early layers spot simple things, later layers combine them into bigger ideas.",
-    "**Learning** means adjusting all the weights, the same guess-check-adjust loop as before. “Deep” just means many layers.",
+    "**Input** = a clue turned into a number. **Weight** = how much you trust that clue. Input × weight = that clue's **vote**.",
+    "Add the votes, add the **bias** (your built-in mood), squash it into a **0 to 1 score**. That whole thing is **one neuron**.",
+    "Neurons side by side = a **layer**. Layers in a row = a **network**. **Learning** = moving the weights after mistakes.",
   ],
   plain:
-    "A neural network is a large team of very simple decision-makers. Each one weighs its clues, adds them up and passes a signal on. Stack them in layers and the team can recognise faces, understand speech and write text. Training adjusts how much each one trusts each clue.",
+    "A neural network is built from one very simple part, the neuron, copied thousands of times. A neuron takes some clues, trusts each one a different amount, adds up what they say and gives a score. This topic builds one neuron slowly, then shows how many of them make a network.",
   definition:
-    "An artificial {{neuron}} computes a weighted sum of its inputs plus a {{bias}}, then applies an {{activation|activation function}}. A {{neural-network|neural network}} stacks neurons into {{layer|layers}}; {{weight|weights}} are the {{parameter|parameters}} that {{training}} adjusts. {{deep-learning|Deep learning}} means networks with many layers.",
-  analogy: "Deciding on an umbrella by weighing a few clues, then thousands of such deciders in layers.",
+    "An artificial {{neuron}} multiplies each input by a {{weight}}, adds them, adds a {{bias}}, then applies an {{activation|activation function}} to get its output. Neurons in parallel form a {{layer}}; stacked layers form a {{neural-network|neural network}}. {{training|Training}} adjusts the weights and biases to reduce mistakes.",
+  analogy: "Deciding whether to carry an umbrella by weighing a few clues.",
   facts: [
-    ["Neuron", "weigh clues, add up, decide whether to fire"],
-    ["Weight", "how much a clue matters"],
-    ["Layer", "a row of neurons working side by side"],
-    ["Deep", "many layers"],
-    ["Learning", "adjust the weights to cut mistakes"],
+    ["Input", "a clue as a number (yes = 1, no = 0)"],
+    ["Weight", "how much a clue is trusted"],
+    ["Bias", "a built-in lean before any clue"],
+    ["Neuron", "weigh, add, squash into a score"],
+    ["Network", "many neurons in layers"],
   ],
-  whereUsed: "Face unlock, voice assistants, translation, medical imaging, and every large chatbot are neural networks.",
+  whereUsed: "Every modern AI, from face unlock to ChatGPT, is built from huge numbers of these simple neurons.",
   steps: [
     {
-      id: "inputs",
-      title: "A neuron weighs clues",
-      simple: "A neuron looks at a few clues and multiplies each by how much it matters.",
-      easy: `Our umbrella neuron has three clues: **cloudy sky** (yes = 1), **rain in forecast** (yes = 1), **windy** (no = 0). Each clue has a **weight** for how much it matters: forecast ${WEIGHTS[1]}, cloudy ${WEIGHTS[0]}, wind only ${WEIGHTS[2]}. Multiply each clue by its weight and you get that clue's vote.`,
-      explain: "Step 1 of a neuron: element-wise product of inputs and weights.",
-      stage: { kind: "neuron", inputs: INPUTS, weights: WEIGHTS, bias: BIAS, activation: "sigmoid", phase: "inputs", outputLabel: "take umbrella?" },
-      analogy: "Each clue gets a vote, some votes count more.",
+      id: "decision",
+      title: "A decision you make every day",
+      simple: "You look at a few clues and decide: umbrella or no umbrella.",
+      easy: "No numbers yet. Before leaving home you check a few things: **is the sky cloudy?** **Does the forecast say rain?** **Is it windy?** Then you decide: take the umbrella or not. That is all the tiny decision-maker we are about to build does: look at clues, decide. Let's turn this habit into something a computer can do, one piece at a time.",
+      explain: "A neuron maps several inputs to one decision. We will build it piece by piece.",
+      stage: {
+        kind: "cards",
+        zones: [
+          {
+            id: "c",
+            label: "Clues you check",
+            icon: "search",
+            tone: "blue",
+            cards: [
+              { id: "c1", title: "Sky looks cloudy", tone: "blue" },
+              { id: "c2", title: "Forecast says rain", tone: "blue" },
+              { id: "c3", title: "It is windy", tone: "blue" },
+            ],
+          },
+          { id: "d", label: "You decide", icon: "person", tone: "green", cards: [{ id: "d1", title: "Take the umbrella?", sub: "yes or no", tone: "green" }] },
+        ],
+      },
     },
     {
-      id: "sum",
-      title: "Add up the votes",
-      simple: "Add all the votes together, plus a small starting lean.",
-      easy: `Now add the votes: ${INPUTS.map((x, i) => `${x.value} × ${WEIGHTS[i]}`).join(" + ")} = **${r2(INPUTS.reduce((s, x, i) => s + x.value * WEIGHTS[i], 0))}**. Then add a small built-in lean called the **bias** (here ${BIAS}, a general reluctance to carry an umbrella). Total: **${r2(SUM)}**.`,
-      explain: `z = Σ wᵢxᵢ + b = ${r2(SUM)}.`,
-      stage: { kind: "neuron", inputs: INPUTS, weights: WEIGHTS, bias: BIAS, activation: "sigmoid", phase: "sum", outputLabel: "take umbrella?" },
+      id: "input",
+      title: "New word: input",
+      simple: "An input is one clue written as a number. Yes = 1, no = 0.",
+      easy: "A computer can't read “cloudy”. So we write each clue as a number: **yes = 1, no = 0**. Today the sky **is cloudy (1)**, the forecast **does say rain (1)**, and it is **not windy (0)**. Each of these numbers is called an **input**. That's the only new word in this step.",
+      explain: "Inputs (x₁, x₂, x₃) are the numeric features fed to the neuron.",
+      stage: {
+        kind: "viz",
+        viz: {
+          kind: "table",
+          title: "Today's clues as inputs",
+          columns: ["clue", "today?", "input"],
+          rows: [
+            ["cloudy", "yes", 1],
+            ["forecast says rain", "yes", 1],
+            ["windy", "no", 0],
+          ],
+        },
+      },
+      analogy: "Ticking boxes on a form: ticked = 1, empty = 0.",
     },
     {
-      id: "fire",
-      title: "Decide how strongly to fire",
-      simple: "The total is squashed into a score between 0 and 1: how strongly the neuron says yes.",
-      easy: `The total ${r2(SUM)} is passed through a small **squashing step** (called an *activation*) that turns any number into a score between 0 and 1. Here it gives **${r2(OUT)}**: a moderate yes, take the umbrella. Without this step, stacking many neurons would just be one big straight-line sum and could not learn complicated patterns.`,
-      explain: `a = σ(z) = 1 / (1 + e^−z) = ${r2(OUT)}. Non-linear activations are what make deep networks more expressive than a single linear map.`,
-      stage: { kind: "neuron", inputs: INPUTS, weights: WEIGHTS, bias: BIAS, activation: "sigmoid", phase: "activate", outputLabel: "take umbrella?" },
-    },
-    {
-      id: "layers",
-      title: "Connect many neurons in layers",
-      simple: "Put neurons in rows. Each row's answers become the next row's clues.",
-      easy: "One neuron is simple. The power comes from **teams**. Arrange neurons in rows called **layers**. The first row receives the raw clues. Each neuron's answer becomes a clue for every neuron in the next row, and so on, until the last row gives the final answer. This picture has 3 inputs, two middle layers of 4 neurons, and 1 output.",
-      explain: "A fully connected feed-forward network: input layer, hidden layers, output layer. Each connection has its own weight.",
-      stage: { kind: "viz", viz: { kind: "nn", title: "A small neural network", layers: [3, 4, 4, 1], layerNames: ["clues in", "middle 1", "middle 2", "answer"], flow: "forward", caption: "Every line is a weight the network can adjust." } },
-    },
-    {
-      id: "learns",
-      title: "Learning = adjusting the weights",
-      simple: "When it guesses wrong, the network nudges its weights, so the right clues count for more.",
-      easy: "Training uses the same loop you already know. The network guesses, we compare with the right answer, and every weight is nudged a little so that next time the guess is closer. Clues that helped get **more weight**, clues that misled get **less**. After many rounds the network trusts the right clues. (Illustration: how weights might change.)",
-      explain: "Backpropagation computes how each weight affects the loss, and an optimiser (gradient descent) updates every weight. Numbers shown are illustrative.",
+      id: "weight",
+      title: "New word: weight",
+      simple: "A weight says how much you trust a clue. Big weight = this clue matters a lot.",
+      easy: `You don't trust every clue equally. The **forecast** is very reliable, so you trust it a lot (**${W[1]}**). A cloudy sky is a decent hint (**${W[0]}**). Wind barely tells you about rain (**${W[2]}**). This trust number is called a **weight**. Think of it as a volume knob for each clue: turned up, the clue shouts; turned down, it whispers.`,
+      explain: "Each input has its own weight wᵢ. Larger |w| means that input influences the decision more.",
       stage: {
         kind: "viz",
         viz: {
           kind: "bars",
-          title: "Illustration: the umbrella neuron's weights, before and after training",
+          title: "How much you trust each clue (the weights)",
+          items: CLUES.map((c, i) => ({ label: c.label, value: W[i], tone: i === 1 ? "green" : i === 0 ? "cyan" : "slate" })),
+          max: 1,
+          format: "fixed1",
+          caption: "Longer bar = more trust.",
+        },
+      },
+      analogy: "A volume knob on each clue.",
+    },
+    {
+      id: "vote",
+      title: "Input × weight = one vote",
+      simple: "Multiply a clue's input by its weight. That gives the clue's vote.",
+      easy: `Now combine the two. Take the **forecast**: input **1**, weight **${W[1]}**. Multiply: 1 × ${W[1]} = **${VOTES[1]}**. That is the forecast's **vote** for “take the umbrella”. Do the same for each clue. Notice wind: input 0 × weight ${W[2]} = **0**. A clue that isn't happening gets no vote, however much you trust it.`,
+      explain: "Each input contributes xᵢ · wᵢ.",
+      stage: {
+        kind: "viz",
+        viz: {
+          kind: "table",
+          title: "Each clue's vote",
+          columns: ["clue", "input", "×", "weight", "=", "vote"],
+          rows: CLUES.map((c, i) => [c.label, c.value, "×", W[i], "=", VOTES[i]]),
+          highlightRow: 1,
+        },
+      },
+    },
+    {
+      id: "add",
+      title: "Add up the votes",
+      simple: "Add all the votes together to get one number.",
+      easy: `Now add the votes: ${VOTES.join(" + ")} = **${VOTE_SUM}**. One number now sums up everything the clues are saying. Bigger number = the clues lean more strongly towards “take the umbrella”.`,
+      explain: `Weighted sum Σ xᵢwᵢ = ${VOTE_SUM}.`,
+      stage: { kind: "neuron", inputs: CLUES, weights: W, bias: 0, activation: "sigmoid", phase: "sum", outputLabel: "umbrella?" },
+    },
+    {
+      id: "bias",
+      title: "New word: bias",
+      simple: "Bias is your built-in mood before any clue, added to the total.",
+      easy: `Some people **hate carrying umbrellas**, so they need extra convincing. That built-in lean is the **bias**. Ours is **${BIAS}** (a negative number pushes towards “no”). Add it: ${VOTE_SUM} + (${BIAS}) = **${TOTAL}**. Someone who loves umbrellas would have a positive bias instead.`,
+      explain: `z = Σ xᵢwᵢ + b = ${VOTE_SUM} + (${BIAS}) = ${TOTAL}.`,
+      stage: { kind: "neuron", inputs: CLUES, weights: W, bias: BIAS, activation: "sigmoid", phase: "sum", outputLabel: "umbrella?" },
+      analogy: "Your mood before you even look outside.",
+    },
+    {
+      id: "threshold",
+      title: "Above the line means yes",
+      simple: "If the total is above zero, say yes. Below zero, say no.",
+      easy: `The simplest way to decide: **above 0 = yes, take it; below 0 = no.** Our total is **${TOTAL}**, which is above 0, so: take the umbrella. Look at a few other mornings below. Same rule, different clues, different answers.`,
+      explain: "A step (threshold) function: output 1 if z > 0 else 0. Early neurons (perceptrons) worked like this.",
+      stage: {
+        kind: "viz",
+        viz: {
+          kind: "table",
+          title: "Different mornings, same rule",
+          columns: ["morning", "cloudy", "forecast", "windy", "total", "decision"],
+          rows: [
+            ["today", 1, 1, 0, TOTAL, TOTAL > 0 ? "take it" : "leave it"],
+            ["clear day", 0, 0, 1, r2(W[2] + BIAS), W[2] + BIAS > 0 ? "take it" : "leave it"],
+            ["only cloudy", 1, 0, 0, r2(W[0] + BIAS), W[0] + BIAS > 0 ? "take it" : "leave it"],
+            ["storm", 1, 1, 1, r2(W[0] + W[1] + W[2] + BIAS), "take it"],
+          ],
+          highlightRow: 0,
+        },
+      },
+    },
+    {
+      id: "soft",
+      title: "New word: activation (a soft score)",
+      simple: "Instead of a hard yes or no, squash the total into a score from 0 to 1.",
+      easy: `A hard yes/no throws away information: a total of 0.01 and 5 both just say “yes”. So we **squash the total into a score between 0 and 1** instead. A big negative total gives nearly 0, zero gives 0.5, a big positive gives nearly 1. This squashing step is called the **activation** (this S-shaped one is named **sigmoid**). Today's ${TOTAL} becomes **${SCORE}**: a fairly confident yes.`,
+      explain: `Sigmoid σ(z) = 1/(1+e^−z). σ(${TOTAL}) = ${SCORE}. Smooth activations also let training nudge weights gradually.`,
+      stage: {
+        kind: "viz",
+        viz: {
+          kind: "table",
+          title: "Total in → soft score out",
+          columns: ["total", "score (0 to 1)", "means"],
+          rows: [
+            [-3, soft(-3), "almost certainly no"],
+            [-1, soft(-1), "probably no"],
+            [0, soft(0), "can't decide"],
+            [TOTAL, SCORE, "today: fairly sure yes"],
+            [3, soft(3), "almost certainly yes"],
+          ],
+          highlightRow: 3,
+        },
+      },
+    },
+    {
+      id: "neuron",
+      title: "Put it together: that's one neuron",
+      simple: "Clues in, weigh them, add, add bias, squash. That whole machine is one neuron.",
+      easy: `Everything so far is one machine called a **neuron**: inputs come in, each is multiplied by its weight, the votes are added with the bias, and the activation squashes it into a score. Inputs ${CLUES.map((c) => c.value).join(", ")} became the score **${SCORE}**. Watch it run in one go.`,
+      explain: "A neuron: y = σ(Σ wᵢxᵢ + b).",
+      stage: { kind: "neuron", inputs: CLUES, weights: W, bias: BIAS, activation: "sigmoid", phase: "activate", outputLabel: "umbrella?" },
+    },
+    {
+      id: "layer",
+      title: "New word: layer",
+      simple: "Put several neurons side by side, each looking at the same clues for a different question.",
+      easy: "One neuron answers one small question. Put **several neurons side by side**, all looking at the same clues, but each with **its own weights**, so each answers a different question: one checks “will it rain?”, another “will it be hot?”, another “is it a storm?”. A row of neurons like this is a **layer**.",
+      explain: "A layer computes many neurons in parallel over the same inputs, each with its own weight vector.",
+      stage: { kind: "viz", viz: { kind: "nn", title: "3 clues feeding one layer of 3 neurons", layers: [3, 3], layerNames: ["clues", "one layer"], flow: "forward", caption: "Every line has its own weight." } },
+    },
+    {
+      id: "network",
+      title: "New word: network (layers in a row)",
+      simple: "The answers of one layer become the clues for the next layer.",
+      easy: "Now chain layers. The **scores from the first layer become the inputs to the next layer**, which combines them into bigger ideas, and so on until the last neuron gives the final answer. Layers in a row = a **neural network**. Many layers = **deep** learning. In a photo network, early layers spot edges, middle layers spot eyes and ears, and the last layer says “cat”.",
+      explain: "Feed-forward network: input layer → hidden layers → output. Depth composes simple features into complex ones.",
+      stage: { kind: "viz", viz: { kind: "nn", title: "A small neural network", layers: [3, 4, 4, 1], layerNames: ["clues", "layer 1", "layer 2", "answer"], flow: "forward", caption: "Each layer's scores feed the next." } },
+    },
+    {
+      id: "learning",
+      title: "Learning = moving the weights",
+      simple: "When the network is wrong, every weight gets nudged a little, like the dial in topic 4.",
+      easy: "Who picks the weights? Nobody, at first: they start random. Then the same loop from topic 4 runs: **guess, check, adjust, repeat**. If the network said “no umbrella” and it rained, clues that should have pushed harder get **more weight**, misleading clues get **less**. After thousands of rounds the weights settle at good values. A big model is just this, with billions of weights.",
+      explain: "Training adjusts all weights and biases via backpropagation + gradient descent to reduce the loss. The bridge topic after ChatGPT shows the numbers.",
+      stage: {
+        kind: "viz",
+        viz: {
+          kind: "bars",
+          title: "Illustration: weights before and after learning",
           items: [
             { label: "cloudy (before)", value: 0.5, tone: "slate" },
             { label: "cloudy (after)", value: 0.3, tone: "cyan" },
@@ -92,44 +233,7 @@ const scenario = beginnerTopic({
           ],
           max: 2,
           format: "fixed1",
-          caption: "Made-up values: the forecast clue earned more trust, wind none.",
-        },
-      },
-    },
-    {
-      id: "deep",
-      title: "Deep means many layers",
-      simple: "Early layers spot small things, later layers combine them into big ideas.",
-      easy: "Make the network **deep** (many layers) and something clever happens. In a photo network, the **first layers spot tiny things** like edges and colours. **Middle layers combine them** into eyes, ears and wheels. **The last layers** decide “that's a cat”. Nobody tells it to do this. It figures out the useful steps by itself during training.",
-      explain: "Hierarchical feature learning: depth composes simple features into abstract ones. This is why deep networks excel on perception tasks.",
-      stage: {
-        kind: "cards",
-        zones: [
-          { id: "l1", label: "Early layers", icon: "box", tone: "slate", cards: [{ id: "a", title: "edges, colours", tone: "slate" }] },
-          { id: "l2", label: "Middle layers", icon: "box", tone: "amber", cards: [{ id: "b", title: "eyes, ears, whiskers", tone: "amber" }] },
-          { id: "l3", label: "Last layers", icon: "check", tone: "green", cards: [{ id: "c", title: "“cat” 94%", tone: "green" }] },
-        ],
-        note: "Simple ideas build into bigger ideas, layer by layer",
-      },
-    },
-    {
-      id: "why-now",
-      title: "Why neural networks took off now",
-      simple: "Three things arrived together: huge data, powerful GPUs, and better training tricks.",
-      easy: "The idea of neural networks is old, from the 1950s. It took off in the 2010s because three things arrived together: **huge amounts of data** from the internet, **GPU chips** that can do millions of small sums at once, and **better training tricks**. Put those together and networks suddenly got good at images, speech and language.",
-      explain: "Deep learning's breakthrough: large labelled datasets (ImageNet), GPU compute, and algorithmic advances (ReLU, better initialisation, dropout, residual connections, attention).",
-      stage: {
-        kind: "viz",
-        viz: {
-          kind: "table",
-          title: "Why now",
-          columns: ["Ingredient", "What changed"],
-          rows: [
-            ["Data", "billions of photos, texts and clicks online"],
-            ["Compute", "GPUs doing millions of small sums at once"],
-            ["Tricks", "better ways to train deep stacks of layers"],
-            ["Result", "AI that sees, listens, reads and writes well"],
-          ],
+          caption: "Made-up values: the forecast earned more trust, wind none.",
         },
       },
     },
@@ -139,47 +243,47 @@ const scenario = beginnerTopic({
       id: "nn-1",
       level: "fresher",
       q: "What is a neural network, in simple terms?",
-      answer: "It is a model made of many simple units called neurons arranged in layers. Each neuron takes a weighted sum of its inputs plus a bias and applies an activation function. Training adjusts the weights so the network's output gets closer to the correct answers.",
-      lookFor: "Weighted sum, activation, layers, learning by adjusting weights.",
+      answer: "A model made of many simple units called neurons arranged in layers. Each neuron multiplies its inputs by weights, adds them with a bias, and applies an activation function. Training adjusts the weights so the output gets closer to the correct answers.",
+      lookFor: "Weighted sum, bias, activation, layers, learning by adjusting weights.",
       wrong: "“It copies the human brain exactly.”",
     },
     {
       id: "nn-2",
       level: "fresher",
-      q: "Why do we need an activation function?",
-      answer: "Without a non-linear activation, any number of stacked layers collapses into a single linear transformation, so the network could only learn straight-line relationships. Activations let it model complex, curved patterns.",
-      lookFor: "Non-linearity and the collapse-to-linear argument.",
-      wrong: "“To make the numbers smaller.”",
+      q: "What is the difference between a weight and a bias?",
+      answer: "A weight scales one particular input, so it sets how much that input matters. The bias is a single number added after the weighted sum, independent of any input, which shifts how easily the neuron fires.",
+      lookFor: "Per-input scaling vs constant offset.",
+      wrong: "“They are the same thing.”",
     },
   ],
   quiz: [
     {
       id: "nn-q1",
+      q: "An input is…",
+      options: ["How much a clue is trusted", "A clue written as a number", "The final answer", "A layer"],
+      correct: 1,
+      explain: "Inputs are the clues as numbers, like cloudy = 1.",
+    },
+    {
+      id: "nn-q2",
       q: "What does a weight tell a neuron?",
-      options: ["The size of the dataset", "How much a clue matters", "How many layers exist", "The learning speed"],
+      options: ["The size of the dataset", "How much a clue matters", "How many layers exist", "The final score"],
       correct: 1,
       explain: "A bigger weight means that clue pushes the decision more.",
     },
     {
-      id: "nn-q2",
-      q: "What does “deep” mean in deep learning?",
-      options: ["A lot of data", "Many layers", "A slow model", "A secret method"],
-      correct: 1,
-      explain: "Deep networks have many layers of neurons.",
-    },
-    {
       id: "nn-q3",
-      q: "How does a network learn?",
-      options: ["Someone rewrites its code", "It adjusts its weights to reduce mistakes", "It deletes neurons", "It reads the internet live"],
-      correct: 1,
-      explain: "Same guess, check, adjust loop, applied to all the weights.",
+      q: `Input 1, weight ${W[1]}. What is the vote?`,
+      options: ["0", "1", String(VOTES[1]), "1.9"],
+      correct: 2,
+      explain: `1 × ${W[1]} = ${VOTES[1]}.`,
     },
     {
       id: "nn-q4",
-      q: "In a photo network, which layers spot edges and colours?",
-      options: ["The last layers", "The early layers", "None of them", "Only the output"],
+      q: "A layer is…",
+      options: ["One neuron", "Several neurons side by side", "The training data", "The bias"],
       correct: 1,
-      explain: "Early layers find simple features. Later layers combine them.",
+      explain: "Neurons side by side make a layer; layers in a row make a network.",
     },
   ],
 });

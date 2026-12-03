@@ -198,7 +198,7 @@ const scenario: Scenario = {
       id: "roc",
       title: "ROC and AUC: one score for ranking quality",
       simple: "AUC asks: if you pick one fraud and one honest payment, how often does the fraud get the higher score?",
-      easy: `To compare **models** (not cut-offs), plot every threshold at once. The ROC curve shows fraud caught against honest payments flagged. The **area under it (AUC)** is ${f(AUC, 2)} here: pick a random fraud and a random honest payment, and the model gives the fraud a higher score about ${Math.round(AUC * 100)}% of the time. 0.5 is a coin toss, 1.0 is perfect.`,
+      easy: `To compare **models** (not cut-offs), plot every threshold at once. The **ROC curve** (a chart of every threshold) shows fraud caught against honest payments flagged. The **area under it (AUC)** is ${f(AUC, 2)} here: pick a random fraud and a random honest payment, and the model gives the fraud a higher score about ${Math.round(AUC * 100)}% of the time. 0.5 is a coin toss, 1.0 is perfect.`,
       explain: `{{roc|ROC}} plots TPR (recall) vs FPR = FP/(FP+TN) across thresholds. ROC-AUC = ${f(AUC, 3)} (trapezoid estimate from 5 thresholds). With heavy imbalance, FPR stays tiny even with many false alarms, so prefer the **PR curve and PR-AUC** for rare-event problems.`,
       stage: {
         kind: "viz",

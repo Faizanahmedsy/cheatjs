@@ -189,7 +189,7 @@ const scenario: Scenario = {
       id: "norm",
       title: "Normalisation keeps numbers in a good range",
       simple: "Shift and scale numbers to average 0 and spread 1, so every layer sees tidy inputs.",
-      easy: `If one layer outputs numbers like 60–120 and the next expects small values, training wobbles. **Normalisation** rescales them: subtract the average (${f(MU, 0)}), divide by the spread (${f(SD, 1)}). The values ${RAW.join(", ")} become ${NORM.map((x) => f(x, 2)).join(", ")}. **BatchNorm** does this across the batch (great for images); **LayerNorm** does it across one example's features (used in transformers).`,
+      easy: `If one layer outputs numbers like 60–120 and the next expects small values, training wobbles. **Normalisation** rescales them: subtract the average (${f(MU, 0)}), divide by the spread (${f(SD, 1)}). The values ${RAW.join(", ")} become ${NORM.map((x) => f(x, 2)).join(", ")}. **BatchNorm** does this across the batch (great for images); **LayerNorm** does it across one example's features (used in the chatbot models of topic 17).`,
       explain: `Normalise to mean 0, variance 1, then apply learned scale γ and shift β. {{batchnorm|BatchNorm}} uses batch statistics (needs reasonable batch sizes, different behaviour at inference). {{layernorm|LayerNorm}} (and RMSNorm) normalises each token's features independently, so it works for any batch size and sequence; transformers use it.`,
       stage: {
         kind: "viz",

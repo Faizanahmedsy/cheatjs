@@ -119,7 +119,7 @@ const scenario: Scenario = {
       id: "post",
       title: "Post-training: from text-completer to assistant",
       simple: "Extra training on good examples and human preferences turns the base model into a helpful, safe assistant.",
-      easy: "A base model just continues text. To make an **assistant**, it is trained on many examples of **questions with ideal answers** (instruction tuning), then on **which answer people preferred** (RLHF or DPO), plus safety data so it refuses harmful requests. This stage is much smaller than pre-training but changes behaviour enormously.",
+      easy: "A base model just continues text. To make an **assistant**, it is trained on many examples of **questions with ideal answers** (instruction tuning), then on **which answer people preferred** (called **RLHF**, reinforcement learning from human feedback, or the simpler **DPO**, direct preference optimisation), plus safety data so it refuses harmful requests. This stage is much smaller than pre-training but changes behaviour enormously.",
       explain:
         "Post-training: {{sft|SFT}} on instruction–response data (chat format), then preference optimisation ({{rlhf|RLHF}} with a reward model and PPO, or {{dpo|DPO}}), plus safety and tool-use data. It shapes format, helpfulness and refusals; knowledge mostly comes from pre-training.",
       stage: {
@@ -137,7 +137,7 @@ const scenario: Scenario = {
       id: "reasoning",
       title: "Reasoning models: think before answering",
       simple: "Some models are trained to write long hidden working-out first, which helps on maths and code but takes longer.",
-      easy: "Newer **reasoning models** are trained with reinforcement learning on problems that have **checkable answers** (maths, code tests). They learn to **write out their working** before the final answer, trying, checking and backtracking. They score much higher on hard problems, but they use **many more tokens**, so they are slower and cost more. Use them when the task really needs thinking.",
+      easy: "Newer **reasoning models** are trained with **reinforcement learning** (learning from rewards, topic 6) on problems that have **checkable answers** (maths, code tests). They learn to **write out their working** before the final answer, trying, checking and backtracking. They score much higher on hard problems, but they use **many more tokens**, so they are slower and cost more. Use them when the task really needs thinking.",
       explain:
         "{{reasoning|Reasoning models}} are post-trained with RL on verifiable rewards to produce long chains of thought; quality scales with test-time compute (more thinking tokens). Trade-offs: latency, cost, and overthinking simple tasks. Many APIs expose a thinking budget or effort setting.",
       stage: {
@@ -195,7 +195,7 @@ const scenario: Scenario = {
       id: "multimodal",
       title: "Pictures, sound and diffusion",
       simple: "Multimodal models turn images or audio into tokens the LLM can read. Diffusion models make images by removing noise step by step.",
-      easy: `To **understand** images, a vision encoder cuts the picture into small patches and turns them into tokens the LLM can read alongside text. Speech works the same way with audio. To **generate** images, **diffusion** models start from pure noise and remove a little noise at each of about ${DIFF_STEPS[DIFF_STEPS.length - 1]} steps, guided by your text, until a picture appears.`,
+      easy: `To **understand** images, a vision encoder cuts the picture into small patches and turns them into tokens the **LLM** (large language model, like ChatGPT) can read alongside text. Speech works the same way with audio. To **generate** images, **diffusion models** start from pure noise and remove a little noise at each of about ${DIFF_STEPS[DIFF_STEPS.length - 1]} steps, guided by your text, until a picture appears.`,
       explain: `Vision-language models: a ViT-style encoder + projector map image patches into the LLM's embedding space. {{diffusion|Diffusion}}: train a network to predict the noise added to an image; at generation, start from noise and denoise over ~${DIFF_STEPS[DIFF_STEPS.length - 1]} steps with text conditioning (classifier-free guidance), often in a compressed latent space.`,
       stage: {
         kind: "viz",

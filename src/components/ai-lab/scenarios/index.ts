@@ -86,9 +86,19 @@ export const SCENARIOS: ScenarioMeta[] = [
     load: () => import("./how-chatgpt-works"),
   },
   {
-    id: "how-machines-learn",
+    id: "dial-to-formula",
     group: "core",
     num: 9,
+    title: "From the dial to the formula",
+    short: "Dial to formula",
+    tagline: "w, b, loss and gradient, one at a time.",
+    keywords: "weight bias loss gradient descent learning rate bridge beginner",
+    load: () => import("./dial-to-formula"),
+  },
+  {
+    id: "how-machines-learn",
+    group: "core",
+    num: 10,
     title: "How machines learn",
     short: "ML basics",
     tagline: "Data → predict → measure the miss → adjust. Repeat.",
@@ -98,7 +108,7 @@ export const SCENARIOS: ScenarioMeta[] = [
   {
     id: "classic-ml",
     group: "core",
-    num: 10,
+    num: 11,
     title: "Classic ML models",
     short: "Classic ML",
     tagline: "Lines, trees, forests and clusters.",
@@ -108,7 +118,7 @@ export const SCENARIOS: ScenarioMeta[] = [
   {
     id: "model-metrics",
     group: "core",
-    num: 11,
+    num: 12,
     title: "Model metrics & validation",
     short: "Metrics",
     tagline: "Accuracy lies. Ask which mistakes, and at what cost.",
@@ -118,7 +128,7 @@ export const SCENARIOS: ScenarioMeta[] = [
   {
     id: "neural-networks",
     group: "core",
-    num: 12,
+    num: 13,
     title: "Neural networks",
     short: "Deep learning",
     tagline: "Stacks of tiny weighted sums with bends in between.",
@@ -128,7 +138,7 @@ export const SCENARIOS: ScenarioMeta[] = [
   {
     id: "training-deep-nets",
     group: "core",
-    num: 13,
+    num: 14,
     title: "Training deep nets in practice",
     short: "Training tricks",
     tagline: "Optimisers, schedules, normalisation and dropout.",
@@ -136,9 +146,19 @@ export const SCENARIOS: ScenarioMeta[] = [
     load: () => import("./training-deep-nets"),
   },
   {
+    id: "attention-plain",
+    group: "core",
+    num: 15,
+    title: "Attention in plain words",
+    short: "Attention basics",
+    tagline: "Each word decides which other words to look at.",
+    keywords: "attention softmax heads context bridge beginner",
+    load: () => import("./attention-plain"),
+  },
+  {
     id: "architectures",
     group: "core",
-    num: 14,
+    num: 16,
     title: "CNNs, RNNs & transformer types",
     short: "CNN / RNN / BERT vs GPT",
     tagline: "Why images used CNNs, why RNNs faded, BERT vs GPT vs T5.",
@@ -148,7 +168,7 @@ export const SCENARIOS: ScenarioMeta[] = [
   {
     id: "transformers",
     group: "core",
-    num: 15,
+    num: 17,
     title: "Transformers & attention",
     short: "Attention",
     tagline: "Every token looks at every other token and decides what matters.",
@@ -158,7 +178,7 @@ export const SCENARIOS: ScenarioMeta[] = [
   {
     id: "llm-building",
     group: "core",
-    num: 16,
+    num: 18,
     title: "How LLMs are built",
     short: "Building LLMs",
     tagline: "Pre-train, align, then shrink it to run.",
@@ -168,7 +188,7 @@ export const SCENARIOS: ScenarioMeta[] = [
   {
     id: "llm-inference",
     group: "core",
-    num: 17,
+    num: 19,
     title: "LLM inference & model choice",
     short: "Inference",
     tagline: "Prompt in, one token at a time out — and what that costs.",
@@ -178,7 +198,7 @@ export const SCENARIOS: ScenarioMeta[] = [
   {
     id: "prompting",
     group: "core",
-    num: 18,
+    num: 20,
     title: "Prompting & structured output",
     short: "Prompting",
     tagline: "Role, rules, examples and a schema.",
@@ -188,7 +208,7 @@ export const SCENARIOS: ScenarioMeta[] = [
   {
     id: "conversational-ai",
     group: "core",
-    num: 19,
+    num: 21,
     title: "Conversational AI & streaming",
     short: "Chat + SSE",
     tagline: "Roles, history, tokens streamed to the browser, and tools.",
@@ -198,7 +218,7 @@ export const SCENARIOS: ScenarioMeta[] = [
   {
     id: "embeddings",
     group: "core",
-    num: 20,
+    num: 22,
     title: "Embeddings & vector search",
     short: "Embeddings",
     tagline: "Meaning as coordinates; search as 'what is nearby?'",
@@ -208,7 +228,7 @@ export const SCENARIOS: ScenarioMeta[] = [
   {
     id: "rag",
     group: "core",
-    num: 21,
+    num: 23,
     title: "RAG fundamentals",
     short: "RAG",
     tagline: "Look it up first, then answer from what you found.",
@@ -218,7 +238,7 @@ export const SCENARIOS: ScenarioMeta[] = [
   {
     id: "advanced-rag",
     group: "core",
-    num: 22,
+    num: 24,
     title: "Advanced RAG & retrieval quality",
     short: "Advanced RAG",
     tagline: "Better queries, better ranking, and proof it works.",
@@ -228,7 +248,7 @@ export const SCENARIOS: ScenarioMeta[] = [
   {
     id: "fine-tuning",
     group: "core",
-    num: 23,
+    num: 25,
     title: "Fine-tuning & LoRA",
     short: "Fine-tuning",
     tagline: "Teach a model a habit, not a fact.",
@@ -238,7 +258,7 @@ export const SCENARIOS: ScenarioMeta[] = [
   {
     id: "agents-mcp",
     group: "core",
-    num: 24,
+    num: 26,
     title: "Agents, tools & MCP",
     short: "Agents + MCP",
     tagline: "Think, act, look at the result, repeat, until the job is done.",
@@ -248,7 +268,7 @@ export const SCENARIOS: ScenarioMeta[] = [
   {
     id: "evals-guardrails",
     group: "core",
-    num: 25,
+    num: 27,
     title: "Evals, guardrails & safety",
     short: "Evals",
     tagline: "Prove it works before users find out it doesn't.",
@@ -258,7 +278,7 @@ export const SCENARIOS: ScenarioMeta[] = [
   {
     id: "mlops",
     group: "core",
-    num: 26,
+    num: 28,
     title: "MLOps: shipping & running models",
     short: "MLOps",
     tagline: "Serve it, watch it, retrain it.",
@@ -268,7 +288,7 @@ export const SCENARIOS: ScenarioMeta[] = [
   {
     id: "ml-system-design",
     group: "core",
-    num: 27,
+    num: 29,
     title: "ML system design round",
     short: "ML system design",
     tagline: "A 45-minute framework on a real prompt.",

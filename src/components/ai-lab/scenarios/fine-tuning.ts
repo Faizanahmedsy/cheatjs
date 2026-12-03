@@ -75,7 +75,7 @@ const scenario: Scenario = {
       id: "why",
       title: "Same question, two styles",
       simple: "A general model answers fine, but not in your shop's voice or format.",
-      easy: "Ask a general AI model a support question and the answer is **correct but long, generic and in the wrong format**. Your team wants short, friendly replies that always end with an order number line. You could write those rules into every prompt. Or you could **train the habit into the model** once. That is fine-tuning.",
+      easy: "Ask a general AI model a support question and the answer is **correct but long, generic and in the wrong format**. Your team wants short, friendly replies that always end with an order number line. You could write those rules into every prompt. Or you could **train the habit into the model** once. That is called **fine-tuning**.",
       explain:
         "A general model gives a correct but generic answer. You want a fixed tone and a fixed format every time. Long rules in every prompt cost tokens and still slip. {{fine-tuning|Fine-tuning}} bakes the habit into the model's weights.",
       detail:

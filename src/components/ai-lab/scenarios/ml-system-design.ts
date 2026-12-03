@@ -98,7 +98,7 @@ const scenario: Scenario = {
       id: "metrics",
       title: "2. Pick the metrics",
       simple: "Name one business number to move, a model number to train against, and numbers you must not hurt.",
-      easy: "Say three kinds of metric. **Online (business)**: orders per session, because that's the goal. **Offline (model)**: how well the model ranks things people actually ordered, e.g. NDCG@10. **Guardrails**: things that must not get worse, like page load time, cancellations, and fairness to small restaurants.",
+      easy: "Say three kinds of metric. **Online (business)**: orders per session, because that's the goal. **Offline (model)**: how well the model ranks things people actually ordered, e.g. **NDCG**@10 (a score that rewards putting the right items near the top). **Guardrails**: things that must not get worse, like page load time, cancellations, and fairness to small restaurants.",
       explain:
         "Online: conversion / orders per session (primary), measured by A/B test. Offline: NDCG@k or MAP for the ranker, recall@k for candidate generation, calibrated log loss for predicted order probability. Guardrails: latency, cancellations, diversity and new-restaurant exposure, user complaints.",
       stage: {

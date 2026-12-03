@@ -133,7 +133,7 @@ const scenario = beginnerTopic({
       id: "use-well",
       title: "How to use it well, and where to go next",
       simple: "Be clear, check facts that matter, and give it real documents when accuracy counts.",
-      easy: "To get good answers: **be specific** about what you want, give **examples** or the text to work on, and **check facts** that matter. For work where accuracy counts, systems feed the AI real documents so it answers from them. You are now ready for the main path: **topic 9** shows the numbers behind learning, and later topics cover the transformer (15), prompting (18) and RAG (21).",
+      easy: "To get good answers: **be specific** about what you want, give **examples** or the text to work on, and **check facts** that matter. For work where accuracy counts, systems feed the AI real documents so it answers from them. You are now ready for the main path: **topic 9** turns the learning dial into real numbers, and later topics cover attention (15), the transformer (17), prompting (20) and RAG (23).",
       explain: "Good practice: precise prompts, supplying context, verification, and grounding with retrieval. The next topics build each piece in depth.",
       stage: {
         kind: "viz",

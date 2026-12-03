@@ -140,7 +140,7 @@ const scenario = beginnerTopic({
       id: "sentence",
       title: "Put it together in one sentence",
       simple: "Now one sentence full of these words makes sense.",
-      easy: "Try reading this: “We trained a model on a dataset of labelled emails. After a few epochs the loss dropped. On the test set its accuracy was 94%, so we deployed it for inference.” You now understand every word of that. The rest of the lab uses these words, and the dotted ones give a quick definition when tapped.",
+      easy: "Try reading this: “We trained a model on a dataset of labelled emails. After a few epochs the loss dropped. On the test data its accuracy was 94%, so we deployed it for inference.” You now understand every word of that. The rest of the lab uses these words, and the dotted ones give a quick definition when tapped.",
       explain: "A worked sentence using the vocabulary in order of the ML lifecycle.",
       stage: {
         kind: "chat",

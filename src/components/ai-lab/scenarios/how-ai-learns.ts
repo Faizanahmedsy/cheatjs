@@ -127,7 +127,7 @@ const scenario = beginnerTopic({
       id: "use",
       title: "Training is over, now we use it",
       simple: "The dial is now frozen. We show it a new fruit and it answers instantly.",
-      easy: "Learning has two phases. **Training** is practice: the dial keeps moving. Then comes **using** it (called *inference*): the dial is **frozen** and we simply hand it new fruit to sort. A phone's face unlock works this way. It learned long ago on powerful computers, and now just answers quickly.",
+      easy: "Learning has two phases. **Training** is practice: the dial keeps moving. Then comes **using** it, called **inference**: the dial is **frozen** and we simply hand it new fruit to sort. A phone's face unlock works this way. It learned long ago on powerful computers, and now just answers quickly.",
       explain: "Training updates parameters and is expensive; inference runs the frozen model forward only, and is what users experience.",
       stage: {
         kind: "cards",

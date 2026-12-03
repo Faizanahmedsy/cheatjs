@@ -550,7 +550,7 @@ print(sum(p.numel() for p in net.parameters()))   # ${PARAMS}`,
       id: "blame",
       title: "Share out the blame",
       simple: "Working backwards from the mistake, every neuron and weight gets its share of the blame.",
-      easy: "Now we ask: **who caused this mistake?** We go backwards, from the answer to the start. The last neuron gets the most blame. It passes the blame back along each line, and a line with a bigger weight gets more. Neuron B was switched off, so it did nothing and gets **no blame**. The lines from the pool fact get none either, because pool was 0. This backward trip is called “backpropagation”, but it is only sharing out the blame.",
+      easy: "Now we ask: **who caused this mistake?** We go backwards, from the answer to the start. The last neuron gets the most blame. It passes the blame back along each line, and a line with a bigger weight gets more. Neuron B was switched off, so it did nothing and gets **no blame**. The lines from the pool fact get none either, because pool was 0. This backward trip is called **backpropagation**, but it is only sharing out the blame.",
       explain:
         "This is {{backprop|backpropagation}}. The output neuron gets the most blame. It passes blame back along each line, in proportion to that line's weight. Neuron B was switched off, so it gets **no** blame: it did not affect the guess. The weights from pool get none either, because pool was 0.",
       analogy: "A group project went badly. You trace back who contributed what, and each person's share of the fix matches their share of the result.",

@@ -117,7 +117,7 @@ const scenario = beginnerTopic({
       id: "circles",
       title: "AI, machine learning, deep learning, generative AI",
       simple: "These four terms nest like boxes: AI is the biggest, and generative AI sits inside deep learning.",
-      easy: "People mix these words up, but they are boxes inside boxes. **AI** is the biggest box: any machine doing smart tasks. Inside it is **machine learning**: AI that learns from examples. Inside that is **deep learning**: machine learning using big layered “neural networks”. Inside that is **generative AI**: deep learning that *creates* new things, like ChatGPT writing or an app drawing a picture.",
+      easy: "People mix these words up, but they are boxes inside boxes. **AI** is the biggest box: any machine doing smart tasks. Inside it is **machine learning**: AI that learns from examples. Inside that is **deep learning**: machine learning using very large stacks of tiny maths units (topic 7 builds one). Inside that is **generative AI**: deep learning that *creates* new things, like ChatGPT writing or an app drawing a picture.",
       explain: "Nested sets: AI ⊃ machine learning ⊃ deep learning ⊃ generative AI. Rule-based expert systems are AI but not ML. Decision trees are ML but not deep learning. Image classifiers are deep learning but not generative.",
       stage: {
         kind: "cards",
