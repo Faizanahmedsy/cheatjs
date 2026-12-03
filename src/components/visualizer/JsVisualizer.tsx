@@ -23,6 +23,9 @@ import { FocusPlayer } from "./FocusPlayer";
 import { CrumbLeaf } from "@/components/MobileCrumbs";
 import { LANGS, availableLangs, getTranslation, translationKey, type CodeLang } from "@/lib/visualizer/translations";
 import { ExamplePicker } from "./ExamplePicker";
+import { LabSidebar, type SideGroup } from "@/components/LabSidebar";
+import { groupsForLevel } from "@/lib/visualizer/catalog";
+import { displayNumber, LEVELS } from "@/lib/visualizer/problem-types";
 import { Legend } from "./Legend";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { MobileControls } from "./MobileControls";
@@ -283,8 +286,30 @@ export function JsVisualizer() {
     }
   }, [viewing, safeIndex]);
 
+  const sidebarGroups = useMemo<SideGroup[]>(
+    () =>
+      LEVELS.flatMap((level) =>
+        groupsForLevel(level.id).map(({ group, problems }) => ({
+          id: group,
+          label: level.id === "pre" ? group : `${level.label} · ${group}`,
+          items: problems.map((p) => ({ id: p.id, num: displayNumber(p), title: p.title, done: done.has(p.id) })),
+        })),
+      ),
+    [done],
+  );
+
   return (
     <TooltipProvider delayDuration={200}>
+      <div className="flex min-w-0">
+      <LabSidebar
+        className="lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:w-64 lg:shrink-0"
+        title="Questions"
+        searchLabel="Find a question"
+        groups={sidebarGroups}
+        activeId={problem?.id ?? null}
+        onPick={(id) => choose({ kind: "problem", id })}
+      />
+      <div className="min-w-0 flex-1">
       <div className={viewing ? "mx-auto w-full max-w-[1500px] px-4 pb-24 pt-6 sm:px-6 lg:py-8" : "mx-auto w-full max-w-[1500px] px-4 py-6 sm:px-6 lg:py-8"}>
         {entry && <CrumbLeaf label={entry.label} />}
         <header className="mb-4 space-y-3">
@@ -537,6 +562,8 @@ export function JsVisualizer() {
         {viewing && (
           <MobileControls index={safeIndex} total={total} playing={playing} onChange={navigate} onTogglePlay={() => setPlaying((p) => !p)} />
         )}
+      </div>
+      </div>
       </div>
       {focusOn && viewing && (
         <FocusPlayer

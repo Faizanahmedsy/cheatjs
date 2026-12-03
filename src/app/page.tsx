@@ -71,8 +71,8 @@ export default function Home() {
               <p className="text-sm text-slate-500">{subject.blurb}</p>
             </Link>
             <div className="flex flex-wrap gap-3 text-sm">
-              {subject.tabs.map((tab) => (
-                <Link key={tab.href} href={tab.href} className="rounded-full bg-slate-800/80 px-3 py-1 text-slate-300 hover:text-cyan-300">
+              {subject.tabs.map((tab, i) => (
+                <Link key={tab.href} href={tab.href} className={i === 0 ? "rounded-full bg-cyan-500/15 px-3 py-1 font-medium text-cyan-300 hover:bg-cyan-500/25" : "rounded-full bg-slate-800/80 px-3 py-1 text-slate-300 hover:text-cyan-300"}>
                   {tab.label}
                 </Link>
               ))}

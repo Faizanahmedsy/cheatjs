@@ -48,7 +48,7 @@ export const SUBJECTS: Subject[] = [
     blurb: "Pre-DSA warm-ups, then Levels 1–3. Watch 174 questions run line by line.",
     accent: "from-emerald-400/20 border-emerald-400/40 text-emerald-200",
     tabs: [
-      { kind: "see", label: "Visualizer", href: "/visualizer" },
+      { kind: "see", label: "Visual Lab", href: "/visualizer" },
       { kind: "see", label: "Deep Dive", href: "/deep-dive", match: ["/deep-dive/"] },
       { kind: "read", label: "Notes", href: "/dsa" },
     ],
@@ -61,8 +61,8 @@ export const SUBJECTS: Subject[] = [
     blurb: "How LLMs, RAG and agents work, in plain words and pictures.",
     accent: "from-violet-400/20 border-violet-400/40 text-violet-200",
     tabs: [
-      { kind: "read", label: "Notes", href: "/gen-ai", match: ["/gen-ai/"] },
       { kind: "see", label: "Visual Lab", href: "/ai-engineering/visual-lab" },
+      { kind: "read", label: "Notes", href: "/gen-ai", match: ["/gen-ai/"] },
       { kind: "practice", label: "Flashcards", href: "/flashcards?track=gen-ai" },
     ],
     video: { label: "Billu on YouTube", href: BILLU.youtube },
@@ -74,8 +74,8 @@ export const SUBJECTS: Subject[] = [
     blurb: "SAA exam notes plus 49 services you can break and watch recover.",
     accent: "from-amber-400/20 border-amber-400/40 text-amber-200",
     tabs: [
+      { kind: "see", label: "Visual Lab", href: "/aws-lab", match: ["/aws-lab/"] },
       { kind: "read", label: "SAA notes", href: "/aws-saa-v2", match: ["/aws-saa-v2/"] },
-      { kind: "see", label: "AWS Lab", href: "/aws-lab", match: ["/aws-lab/"] },
       { kind: "practice", label: "Flashcards", href: "/flashcards?track=aws" },
     ],
     video: { label: "Billu on YouTube", href: BILLU.youtube },

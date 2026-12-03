@@ -188,6 +188,25 @@
   --t-rose: #c0304a;
   --t-slate: #71717a;
 }
+/* The shared Visual Lab sidebar uses the lab tokens, also outside the Gen AI lab. */
+.lab-side {
+  --lab-panel: #141416;
+  --lab-raised: #1c1c1f;
+  --lab-border: #232326;
+  --lab-text: #f4f4f5;
+  --lab-muted: #a1a1aa;
+  --lab-accent: #f5793f;
+}
+html[data-mode="light"] .lab-side {
+  --lab-panel: #ffffff;
+  --lab-raised: #f4f4f5;
+  --lab-border: #e4e4e7;
+  --lab-text: #18181b;
+  --lab-muted: #71717a;
+  --lab-accent: #c2532f;
+}
+.lab-side button,
+.lab-side a { border-radius: 9999px; }
 @keyframes lab-dash {
   to {
     stroke-dashoffset: -22;
