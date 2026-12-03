@@ -615,3 +615,12 @@ html[data-reading-focus="1"] .chrome-h { height: calc(100dvh - 2.75rem) !importa
 
 /* Listen: the block being read aloud */
 .listen-now { outline: 3px solid #e5603a; outline-offset: 6px; border-radius: 8px; background: rgba(229, 96, 58, 0.10); transition: background 0.3s, outline-color 0.3s; scroll-margin: 30vh; }
+/* labels floating over the 3D views */
+.toy-3d-tag { white-space: nowrap; border-radius: 8px; padding: 2px 8px; font-family: "Baloo 2", system-ui, sans-serif; font-size: 13px; font-weight: 800; background: #e8a33d; color: #1b2a22; border: 2px solid #1b2a22; box-shadow: 0 3px 0 #1b2a22; }
+.toy-3d-tag-good { background: #6fcf9a; }
+.toy-3d-word { white-space: nowrap; border-radius: 7px; padding: 0 6px; font-family: "Baloo 2", system-ui, sans-serif; font-size: 12px; font-weight: 800; background: #fffaf0; color: #1b2a22; border: 2px solid; }
+/* Flow tab (isometric scene): ink outlines on every object, like toy blocks */
+.ai-lab .lab-toy .toy-iso polygon, .ai-lab .lab-toy .toy-iso ellipse { stroke: var(--toy-ink) !important; stroke-width: 2px !important; }
+.ai-lab .lab-toy .toy-iso text { font-family: "Baloo 2", system-ui, sans-serif !important; font-weight: 800; }
+.ai-lab .lab-toy { --toy-lane-text: #ffffff; }
+.ai-lab[data-theme="dark"] .lab-toy { --toy-lane-text: #10190f; }

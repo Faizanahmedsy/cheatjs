@@ -13,9 +13,9 @@ import { gaussian, seeded } from "../engine/math";
 import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 
 const CLUSTERS = [
-  { name: "animals", color: "#34d399", centre: [-2.2, 0.6, -0.8], words: ["cat", "dog", "kitten", "puppy", "lion", "tiger"] },
-  { name: "vehicles", color: "#60a5fa", centre: [2.2, 0.2, -0.6], words: ["car", "truck", "bus", "bike", "train", "van"] },
-  { name: "food", color: "#fbbf24", centre: [0.1, -0.6, 2.2], words: ["pizza", "pasta", "bread", "rice", "soup", "salad"] },
+  { name: "animals", color: "#2e8b57", centre: [-2.2, 0.6, -0.8], words: ["cat", "dog", "kitten", "puppy", "lion", "tiger"] },
+  { name: "vehicles", color: "#3f6fd8", centre: [2.2, 0.2, -0.6], words: ["car", "truck", "bus", "bike", "train", "van"] },
+  { name: "food", color: "#e8a33d", centre: [0.1, -0.6, 2.2], words: ["pizza", "pasta", "bread", "rice", "soup", "salad"] },
 ] as const;
 
 export function embeddingPoints() {
@@ -49,11 +49,15 @@ function Cloud({ still }: { still: boolean }) {
       {points.map((p) => (
         <group key={p.word} position={p.pos}>
           <mesh>
-            <sphereGeometry args={[0.11, 16, 16]} />
-            <meshStandardMaterial color={p.color} emissive={p.color} emissiveIntensity={0.35} />
+            <sphereGeometry args={[0.17, 20, 20]} />
+            <meshStandardMaterial color={p.color} roughness={0.6} />
+          </mesh>
+          <mesh scale={1.2}>
+            <sphereGeometry args={[0.17, 20, 20]} />
+            <meshBasicMaterial color="#1b2a22" side={THREE.BackSide} />
           </mesh>
           <Html center position={[0, 0.28, 0]} style={{ pointerEvents: "none" }}>
-            <span className="whitespace-nowrap font-labmono text-[10px]" style={{ color: p.color }}>
+            <span className="toy-3d-word" style={{ borderColor: p.color }}>
               {p.word}
             </span>
           </Html>
@@ -61,18 +65,18 @@ function Cloud({ still }: { still: boolean }) {
       ))}
       <mesh position={query}>
         <octahedronGeometry args={[0.18]} />
-        <meshStandardMaterial color="#f472b6" emissive="#f472b6" emissiveIntensity={0.6} />
+        <meshStandardMaterial color="#b8432a" roughness={0.5} />
       </mesh>
       <Html center position={[query.x, query.y + 0.38, query.z]} style={{ pointerEvents: "none" }}>
-        <span className="whitespace-nowrap rounded bg-black/60 px-1 font-labmono text-[10px] text-pink-300">query: “a small cat”</span>
+        <span className="toy-3d-tag">query: “a small cat”</span>
       </Html>
       {nearest.map((n) => (
-        <Line key={n.word} points={[query, n.pos]} color="#f472b6" lineWidth={1.2} dashed dashSize={0.12} gapSize={0.08} />
+        <Line key={n.word} points={[query, n.pos]} color="#b8432a" lineWidth={2.5} dashed dashSize={0.12} gapSize={0.08} />
       ))}
       {/* axes, so it reads as a space */}
-      <Line points={[[-3.5, -1.8, 0], [3.5, -1.8, 0]]} color="#475569" lineWidth={1} />
-      <Line points={[[0, -1.8, -3.5], [0, -1.8, 3.5]]} color="#475569" lineWidth={1} />
-      <Line points={[[0, -1.8, 0], [0, 2.6, 0]]} color="#475569" lineWidth={1} />
+      <Line points={[[-3.5, -1.8, 0], [3.5, -1.8, 0]]} color="#8a5a3b" lineWidth={2.5} />
+      <Line points={[[0, -1.8, -3.5], [0, -1.8, 3.5]]} color="#8a5a3b" lineWidth={2.5} />
+      <Line points={[[0, -1.8, 0], [0, 2.6, 0]]} color="#8a5a3b" lineWidth={2.5} />
     </group>
   );
 }

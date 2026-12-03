@@ -41,14 +41,16 @@ function Surface() {
     g.rotateX(-Math.PI / 2);
     const pos = g.attributes.position;
     const colors: number[] = [];
-    const lo = new THREE.Color("#1d4ed8");
-    const hi = new THREE.Color("#f59e0b");
+    const lo = new THREE.Color("#2e8b57");
+    const mid = new THREE.Color("#e8a33d");
+    const hi = new THREE.Color("#b8432a");
     for (let i = 0; i < pos.count; i++) {
       const a = pos.getX(i);
       const b = pos.getZ(i);
       const y = loss(a, b);
       pos.setY(i, y);
-      const c = lo.clone().lerp(hi, Math.min(1, y / 3));
+      const f = Math.min(1, y / 3);
+      const c = f < 0.5 ? lo.clone().lerp(mid, f * 2) : mid.clone().lerp(hi, (f - 0.5) * 2);
       colors.push(c.r, c.g, c.b);
     }
     g.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
@@ -58,10 +60,10 @@ function Surface() {
   return (
     <group>
       <mesh geometry={geom}>
-        <meshStandardMaterial vertexColors side={THREE.DoubleSide} transparent opacity={0.88} roughness={0.7} />
+        <meshStandardMaterial vertexColors side={THREE.DoubleSide} flatShading roughness={0.85} />
       </mesh>
       <mesh geometry={geom}>
-        <meshBasicMaterial wireframe color="#93c5fd" transparent opacity={0.12} />
+        <meshBasicMaterial wireframe color="#1b2a22" transparent opacity={0.18} />
       </mesh>
     </group>
   );
@@ -89,10 +91,14 @@ function Ball({ path, still }: { path: THREE.Vector3[]; still: boolean }) {
   const shown = still ? path : path.slice(0, Math.max(2, trail + 1));
   return (
     <group>
-      <Line points={shown} color="#fbbf24" lineWidth={2} />
+      <Line points={shown} color="#1b2a22" lineWidth={4} />
       <mesh ref={ref} position={path[0]}>
-        <sphereGeometry args={[0.16, 24, 24]} />
-        <meshStandardMaterial color="#fde68a" emissive="#f59e0b" emissiveIntensity={0.6} />
+        <sphereGeometry args={[0.22, 24, 24]} />
+        <meshStandardMaterial color="#fff4d6" emissive="#e8a33d" emissiveIntensity={0.25} />
+        <mesh scale={1.18}>
+          <sphereGeometry args={[0.22, 24, 24]} />
+          <meshBasicMaterial color="#1b2a22" side={THREE.BackSide} />
+        </mesh>
       </mesh>
     </group>
   );
@@ -120,10 +126,10 @@ export default function ThreeLoss() {
       <Surface />
       <Ball path={path} still={still} />
       <Html position={[start.x, start.y + 0.5, start.z]} center>
-        <span className="whitespace-nowrap rounded bg-black/60 px-1.5 py-0.5 font-labmono text-[10px] text-amber-200">start (random weights)</span>
+        <span className="toy-3d-tag">start (random weights)</span>
       </Html>
       <Html position={[end.x, end.y - 0.55, end.z]} center>
-        <span className="whitespace-nowrap rounded bg-black/60 px-1.5 py-0.5 font-labmono text-[10px] text-emerald-200">minimum</span>
+        <span className="toy-3d-tag toy-3d-tag-good">bottom of the valley</span>
       </Html>
       <OrbitControls enableZoom={false} enablePan={false} autoRotate={!still} autoRotateSpeed={0.6} />
     </Canvas>

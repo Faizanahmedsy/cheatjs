@@ -7,6 +7,9 @@ import type { ReactNode } from "react";
 import type { ObjectKind, Tone } from "./types";
 import { toneFill, toneVar } from "./tones";
 
+/** Toy Town: fuller, block-like fills than the thin glass look (same tone colours). */
+const tf = (tone: Parameters<typeof toneFill>[0], pct: number) => toneFill(tone, Math.min(85, Math.round(pct * 2.4)));
+
 export const ISO_X = 28;
 export const ISO_Y = 16;
 export const ISO_Z = 32;
@@ -29,11 +32,11 @@ export function IsoBox({ w, d, h, z = 0, ox = 0, oy = 0, tone, strong }: BoxProp
   return (
     <g strokeLinejoin="round" style={{ stroke }} strokeWidth={sw}>
       {/* +y face (front-left) */}
-      <polygon points={pts([P(x0, y1, z), P(x1, y1, z), P(x1, y1, z1), P(x0, y1, z1)])} style={{ fill: toneFill(tone, 12) }} />
+      <polygon points={pts([P(x0, y1, z), P(x1, y1, z), P(x1, y1, z1), P(x0, y1, z1)])} style={{ fill: tf(tone, 12) }} />
       {/* +x face (front-right) */}
-      <polygon points={pts([P(x1, y0, z), P(x1, y1, z), P(x1, y1, z1), P(x1, y0, z1)])} style={{ fill: toneFill(tone, 7) }} />
+      <polygon points={pts([P(x1, y0, z), P(x1, y1, z), P(x1, y1, z1), P(x1, y0, z1)])} style={{ fill: tf(tone, 7) }} />
       {/* top */}
-      <polygon points={pts([P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)])} style={{ fill: toneFill(tone, strong ? 30 : 20) }} />
+      <polygon points={pts([P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)])} style={{ fill: tf(tone, strong ? 30 : 20) }} />
     </g>
   );
 }
@@ -49,7 +52,7 @@ export function IsoEllipse({ r, z = 0, ox = 0, oy = 0, tone, fill = 0, dashed }:
       ry={r * ISO_Y * Math.SQRT2}
       strokeWidth={1.1}
       strokeDasharray={dashed ? "3 3" : undefined}
-      style={{ stroke: toneVar(tone), fill: fill ? toneFill(tone, fill) : "none" }}
+      style={{ stroke: toneVar(tone), fill: fill ? tf(tone, fill) : "none" }}
     />
   );
 }
@@ -61,12 +64,12 @@ function Cylinder({ r, h, tone, strong, rings = 2 }: { r: number; h: number; ton
   const stroke = toneVar(tone);
   return (
     <g strokeWidth={strong ? 1.5 : 1.1} style={{ stroke }}>
-      <path d={`M ${-rx},${-H} L ${-rx},0 A ${rx} ${ry} 0 0 0 ${rx},0 L ${rx},${-H} A ${rx} ${ry} 0 0 1 ${-rx},${-H} Z`} style={{ fill: toneFill(tone, 10) }} />
+      <path d={`M ${-rx},${-H} L ${-rx},0 A ${rx} ${ry} 0 0 0 ${rx},0 L ${rx},${-H} A ${rx} ${ry} 0 0 1 ${-rx},${-H} Z`} style={{ fill: tf(tone, 10) }} />
       {Array.from({ length: rings }, (_, i) => {
         const y = (-H * (i + 1)) / (rings + 1);
         return <path key={i} d={`M ${-rx},${y} A ${rx} ${ry} 0 0 0 ${rx},${y}`} fill="none" strokeOpacity={0.6} />;
       })}
-      <ellipse cx={0} cy={-H} rx={rx} ry={ry} style={{ fill: toneFill(tone, strong ? 30 : 20) }} />
+      <ellipse cx={0} cy={-H} rx={rx} ry={ry} style={{ fill: tf(tone, strong ? 30 : 20) }} />
     </g>
   );
 }
@@ -91,7 +94,7 @@ function TopText({ text, z, tone, size = 9 }: { text: string; z: number; tone: T
 
 /** An upright rectangle facing front-left (lying in the x/z plane at y). */
 function PlaneX({ x0, x1, y, z0, z1, tone, fill = 14 }: { x0: number; x1: number; y: number; z0: number; z1: number; tone: Tone; fill?: number }) {
-  return <polygon points={pts([P(x0, y, z0), P(x1, y, z0), P(x1, y, z1), P(x0, y, z1)])} strokeWidth={1.1} style={{ stroke: toneVar(tone), fill: toneFill(tone, fill) }} />;
+  return <polygon points={pts([P(x0, y, z0), P(x1, y, z0), P(x1, y, z1), P(x0, y, z1)])} strokeWidth={1.1} style={{ stroke: toneVar(tone), fill: tf(tone, fill) }} />;
 }
 
 function Line({ a, b, tone, op = 0.8, w = 1 }: { a: [number, number]; b: [number, number]; tone: Tone; op?: number; w?: number }) {
@@ -179,7 +182,7 @@ export function IsoShape({ kind, tone, strong }: { kind: ObjectKind; tone: Tone;
           <polygon
             points={pts([P(-0.45, 0, 0.05), P(0.45, 0, 0.05), P(0.45, 0, 1.15), P(0.2, 0, 1.4), P(-0.45, 0, 1.4)])}
             strokeWidth={1.1}
-            style={{ stroke: s, fill: toneFill(tone, strong ? 22 : 14) }}
+            style={{ stroke: s, fill: tf(tone, strong ? 22 : 14) }}
           />
           {[1.1, 0.9, 0.7, 0.5].map((z) => (
             <Line key={z} a={P(-0.3, 0, z)} b={P(0.3, 0, z)} tone={tone} op={0.6} />
@@ -259,7 +262,7 @@ export function IsoShape({ kind, tone, strong }: { kind: ObjectKind; tone: Tone;
       return (
         <g>
           <IsoEllipse r={0.4} tone={tone} dashed />
-          <path d="M -26,-62 h 52 a 6 6 0 0 1 6 6 v 24 a 6 6 0 0 1 -6 6 h -30 l -10 10 v -10 h -12 a 6 6 0 0 1 -6 -6 v -24 a 6 6 0 0 1 6 -6 z" strokeWidth={strong ? 1.5 : 1.1} style={{ stroke: s, fill: toneFill(tone, strong ? 24 : 14) }} />
+          <path d="M -26,-62 h 52 a 6 6 0 0 1 6 6 v 24 a 6 6 0 0 1 -6 6 h -30 l -10 10 v -10 h -12 a 6 6 0 0 1 -6 -6 v -24 a 6 6 0 0 1 6 -6 z" strokeWidth={strong ? 1.5 : 1.1} style={{ stroke: s, fill: tf(tone, strong ? 24 : 14) }} />
           {[-10, 0, 10].map((x) => (
             <circle key={x} cx={x} cy={-44} r={2.2} style={{ fill: s }} />
           ))}
@@ -269,8 +272,8 @@ export function IsoShape({ kind, tone, strong }: { kind: ObjectKind; tone: Tone;
       return (
         <g>
           <IsoEllipse r={0.42} tone={tone} fill={8} />
-          <path d="M -15,-4 C -15,-24 15,-24 15,-4 Z" strokeWidth={strong ? 1.5 : 1.1} style={{ stroke: s, fill: toneFill(tone, strong ? 26 : 16) }} />
-          <circle cx={0} cy={-32} r={8} strokeWidth={strong ? 1.5 : 1.1} style={{ stroke: s, fill: toneFill(tone, strong ? 26 : 16) }} />
+          <path d="M -15,-4 C -15,-24 15,-24 15,-4 Z" strokeWidth={strong ? 1.5 : 1.1} style={{ stroke: s, fill: tf(tone, strong ? 26 : 16) }} />
+          <circle cx={0} cy={-32} r={8} strokeWidth={strong ? 1.5 : 1.1} style={{ stroke: s, fill: tf(tone, strong ? 26 : 16) }} />
         </g>
       );
     case "cloud":
@@ -280,7 +283,7 @@ export function IsoShape({ kind, tone, strong }: { kind: ObjectKind; tone: Tone;
           <path
             d="M -24,-30 a 10 10 0 0 1 4,-19 a 14 14 0 0 1 26,-5 a 11 11 0 0 1 19,9 a 8 8 0 0 1 -1,15 z"
             strokeWidth={strong ? 1.5 : 1.1}
-            style={{ stroke: s, fill: toneFill(tone, strong ? 24 : 14) }}
+            style={{ stroke: s, fill: tf(tone, strong ? 24 : 14) }}
           />
         </g>
       );
@@ -316,7 +319,7 @@ export function IsoShape({ kind, tone, strong }: { kind: ObjectKind; tone: Tone;
       return (
         <g>
           <IsoBox w={1} d={0.6} h={0.2} tone={tone} strong={strong} />
-          <path d={`M ${cx - r},${cy} A ${r} ${r} 0 0 1 ${cx + r},${cy} Z`} strokeWidth={strong ? 1.5 : 1.1} style={{ stroke: s, fill: toneFill(tone, strong ? 24 : 14) }} />
+          <path d={`M ${cx - r},${cy} A ${r} ${r} 0 0 1 ${cx + r},${cy} Z`} strokeWidth={strong ? 1.5 : 1.1} style={{ stroke: s, fill: tf(tone, strong ? 24 : 14) }} />
           <line x1={cx} y1={cy} x2={cx + r * 0.6} y2={cy - r * 0.62} strokeWidth={1.8} strokeLinecap="round" style={{ stroke: s }} />
           <circle cx={cx} cy={cy} r={2.2} style={{ fill: s }} />
         </g>
@@ -361,7 +364,7 @@ export function IsoShape({ kind, tone, strong }: { kind: ObjectKind; tone: Tone;
       return (
         <g>
           <IsoEllipse r={0.4} tone={tone} dashed />
-          <circle cx={-3} cy={-40} r={13} strokeWidth={strong ? 2 : 1.5} style={{ stroke: s, fill: toneFill(tone, strong ? 22 : 12) }} />
+          <circle cx={-3} cy={-40} r={13} strokeWidth={strong ? 2 : 1.5} style={{ stroke: s, fill: tf(tone, strong ? 22 : 12) }} />
           <line x1={6} y1={-31} x2={16} y2={-20} strokeWidth={3} strokeLinecap="round" style={{ stroke: s }} />
         </g>
       );

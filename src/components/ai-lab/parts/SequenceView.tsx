@@ -8,9 +8,9 @@ type Row =
   | { kind: "msg"; step: number; from: number; to: number; label: string; tone: string; first: boolean }
   | { kind: "note"; step: number; lanes: number[]; label: string; first: boolean };
 
-const LANE = 132;
-const ROW = 34;
-const HEAD = 44;
+const LANE = 150;
+const ROW = 40;
+const HEAD = 54;
 
 /** The same scenario as a sequence diagram: one lifeline per object, one arrow per packet. */
 export function SequenceView({ scenario, stepIndex, onStep }: { scenario: Scenario; stepIndex: number; onStep: (i: number) => void }) {
@@ -62,10 +62,11 @@ export function SequenceView({ scenario, stepIndex, onStep }: { scenario: Scenar
         </defs>
         {lanes.map((l, i) => (
           <g key={l.id}>
-            <line x1={laneX(i)} x2={laneX(i)} y1={HEAD - 10} y2={height - 8} strokeDasharray="3 4" style={{ stroke: "var(--lab-border)" }} />
-            <rect x={laneX(i) - 56} y={4} width={112} height={26} rx={4} style={{ fill: toneFill(l.tone ?? "blue", 14), stroke: toneVar(l.tone ?? "blue") }} />
-            <text x={laneX(i)} y={21} textAnchor="middle" fontSize={9.5} fontWeight={600} style={{ fill: "var(--lab-text)", fontFamily: "var(--lab-mono)" }}>
-              {(l.label.length > 17 ? `${l.label.slice(0, 16)}…` : l.label).toUpperCase()}
+            <line x1={laneX(i)} x2={laneX(i)} y1={HEAD - 10} y2={height - 8} strokeDasharray="6 6" strokeWidth={2} style={{ stroke: "var(--toy-branch)" }} />
+            <rect x={laneX(i) - 64} y={9} width={128} height={30} rx={10} style={{ fill: "var(--toy-depth)" }} />
+            <rect x={laneX(i) - 64} y={5} width={128} height={30} rx={10} strokeWidth={2.5} style={{ fill: toneVar(l.tone ?? "blue"), stroke: "var(--toy-ink)" }} />
+            <text x={laneX(i)} y={25} textAnchor="middle" fontSize={12.5} fontWeight={800} style={{ fill: "var(--toy-lane-text)" }}>
+              {l.label.length > 17 ? `${l.label.slice(0, 16)}…` : l.label}
             </text>
           </g>
         ))}
@@ -75,24 +76,24 @@ export function SequenceView({ scenario, stepIndex, onStep }: { scenario: Scenar
           const opacity = state === "future" ? 0.3 : state === "past" ? 0.7 : 1;
           return (
             <g key={i} opacity={opacity} className="cursor-pointer" onClick={() => onStep(r.step)}>
-              {state === "now" && <rect x={0} y={y - ROW / 2} width={width} height={ROW} style={{ fill: toneFill("blue", 8) }} />}
+              {state === "now" && <rect x={0} y={y - ROW / 2} width={width} height={ROW} style={{ fill: toneFill("amber", 18) }} />}
               {r.first && (
-                <text x={8} y={y + 3} fontSize={9} fontWeight={700} style={{ fill: state === "now" ? "var(--lab-accent)" : "var(--lab-muted)", fontFamily: "var(--lab-mono)" }}>
+                <text x={8} y={y + 3} fontSize={12} fontWeight={800} style={{ fill: state === "now" ? "var(--lab-accent)" : "var(--lab-muted)" }}>
                   {String(r.step + 1).padStart(2, "0")}
                 </text>
               )}
               {r.kind === "msg" ? (
                 r.from === r.to ? (
                   <g>
-                    <path d={`M ${laneX(r.from)} ${y - 6} h 26 v 12 h -24`} fill="none" strokeWidth={1.3} markerEnd={`url(#seq-arrow-${r.tone})`} style={{ stroke: toneVar(r.tone as never) }} />
-                    <text x={laneX(r.from) + 32} y={y + 3} fontSize={9} style={{ fill: "var(--lab-text)", fontFamily: "var(--lab-mono)" }}>
+                    <path d={`M ${laneX(r.from)} ${y - 6} h 26 v 12 h -24`} fill="none" strokeWidth={2.6} markerEnd={`url(#seq-arrow-${r.tone})`} style={{ stroke: toneVar(r.tone as never) }} />
+                    <text x={laneX(r.from) + 32} y={y + 3} fontSize={12} style={{ fill: "var(--lab-text)" }}>
                       {r.label}
                     </text>
                   </g>
                 ) : (
                   <g>
-                    <line x1={laneX(r.from)} x2={laneX(r.to) + (r.to > r.from ? -3 : 3)} y1={y + 4} y2={y + 4} strokeWidth={1.3} markerEnd={`url(#seq-arrow-${r.tone})`} style={{ stroke: toneVar(r.tone as never) }} />
-                    <text x={(laneX(r.from) + laneX(r.to)) / 2} y={y - 2} textAnchor="middle" fontSize={9} style={{ fill: "var(--lab-text)", fontFamily: "var(--lab-mono)" }}>
+                    <line x1={laneX(r.from)} x2={laneX(r.to) + (r.to > r.from ? -3 : 3)} y1={y + 4} y2={y + 4} strokeWidth={2.6} markerEnd={`url(#seq-arrow-${r.tone})`} style={{ stroke: toneVar(r.tone as never) }} />
+                    <text x={(laneX(r.from) + laneX(r.to)) / 2} y={y - 2} textAnchor="middle" fontSize={12} style={{ fill: "var(--lab-text)" }}>
                       {r.label.length > 34 ? `${r.label.slice(0, 33)}…` : r.label}
                     </text>
                   </g>
@@ -105,8 +106,8 @@ export function SequenceView({ scenario, stepIndex, onStep }: { scenario: Scenar
                   const w = laneX(hi) - laneX(lo) + 100;
                   return (
                     <g>
-                      <rect x={x} y={y - 10} width={w} height={20} rx={3} strokeDasharray="3 2" style={{ fill: toneFill("violet", 12), stroke: toneVar("violet") }} />
-                      <text x={x + w / 2} y={y + 3} textAnchor="middle" fontSize={9} style={{ fill: "var(--lab-text)", fontFamily: "var(--lab-mono)" }}>
+                      <rect x={x} y={y - 12} width={w} height={24} rx={8} strokeWidth={2} style={{ fill: "var(--toy-paper)", stroke: "var(--toy-ink)" }} />
+                      <text x={x + w / 2} y={y + 3} textAnchor="middle" fontSize={12} style={{ fill: "var(--lab-text)" }}>
                         {r.label.length > 44 ? `${r.label.slice(0, 43)}…` : r.label}
                       </text>
                     </g>

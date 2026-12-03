@@ -154,7 +154,7 @@ function IsoSceneImpl({ scenario, step, runKey, animate, speed }: Props) {
     <svg
       viewBox={`${bounds.minX} ${bounds.minY} ${bounds.w} ${bounds.h}`}
       preserveAspectRatio="xMidYMid meet"
-      className="h-full w-full select-none"
+      className="toy-iso h-full w-full select-none"
       role="img"
       aria-label={`${scenario.title} scene${step ? `, step: ${step.title}` : ""}`}
     >
@@ -206,7 +206,7 @@ function IsoSceneImpl({ scenario, step, runKey, animate, speed }: Props) {
           <motion.g
             key={o.id}
             initial={false}
-            animate={{ opacity: dimOthers && !on ? 0.42 : 1, y: on && animate ? -4 : 0 }}
+            animate={{ opacity: dimOthers && !on ? 0.62 : 1, y: on && animate ? -6 : 0 }}
             transition={{ duration: animate ? 0.35 : 0 }}
           >
             <g transform={`translate(${x} ${y})`}>
