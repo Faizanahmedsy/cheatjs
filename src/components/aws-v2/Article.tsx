@@ -51,7 +51,7 @@ export async function Article({
       {/* Centre column: scrolls on its own on desktop, with the big fast-scroll handle on its right edge */}
       <div className="relative min-w-0 lg:h-full lg:min-h-0 lg:overflow-hidden">
       <div data-reader-scroll className="no-native-scrollbar min-w-0 px-4 pb-24 pt-8 sm:px-8 lg:h-full lg:overflow-y-auto xl:pr-12">
-      <article className="reader-article mx-auto w-full min-w-0 max-w-3xl">
+      <article data-listen-root className="reader-article mx-auto w-full min-w-0 max-w-3xl">
         <CrumbLeaf label={page.title} />
         <header className="mb-8">
           <p data-chrome className="text-sm font-medium text-slate-500">{page.subtitle}</p>

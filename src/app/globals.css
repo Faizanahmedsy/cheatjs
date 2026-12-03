@@ -603,3 +603,6 @@ html[data-reading-focus="1"] .chrome-h { height: calc(100dvh - 2.75rem) !importa
 .ai-lab .lab-toy .toy-billu { position: absolute; right: 10px; bottom: 6px; width: 58px; height: 58px; pointer-events: none; z-index: 5; animation: toy-bob 2.6s ease-in-out infinite; border-radius: 50%; object-fit: cover; border: 3px solid var(--toy-ink); box-shadow: 0 4px 0 var(--toy-depth); }
 @media (max-width: 640px) { .ai-lab .lab-toy .toy-billu { width: 42px; height: 42px; } }
 
+
+/* Listen: the block being read aloud */
+.listen-now { outline: 3px solid #e5603a; outline-offset: 6px; border-radius: 8px; background: rgba(229, 96, 58, 0.10); transition: background 0.3s, outline-color 0.3s; scroll-margin: 30vh; }

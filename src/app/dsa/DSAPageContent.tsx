@@ -2,8 +2,10 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CodeBlock } from "@/components/ui/code-block";
-import { allDSATopics } from "@/lib/dsa";
+import { allDSATopics, dsaGroups } from "@/lib/dsa";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import BacktrackingVisualization from "@/components/BacktrackingVisualization";
 import PermutationsVisualization from "@/components/PermutationsVisualization";
 import { PreDsaChecklist } from "@/components/PreDsaChecklist";
@@ -13,6 +15,8 @@ export default function DSAPageContent() {
   const topic = searchParams.get("topic") || "pre-dsa-overview";
 
   const currentTopic = allDSATopics.find((t) => t.id === topic);
+  const order = dsaGroups.flatMap((g) => g.topics);
+  const nextTopic = order[order.findIndex((t) => t.id === topic) + 1];
 
   if (!currentTopic) {
     return (
@@ -31,7 +35,7 @@ export default function DSAPageContent() {
 
   return (
     <div className="bg-slate-900 text-slate-50 font-sans p-4 sm:p-8 pb-20 lg:pb-8">
-      <div className="max-w-4xl mx-auto">
+      <div data-listen-root className="max-w-4xl mx-auto">
         <div className="text-center mb-8 md:mb-12">
           <h1 className="font-headline text-3xl md:text-4xl lg:text-5xl font-bold text-slate-100">
             {currentTopic.content.title}
@@ -90,6 +94,20 @@ export default function DSAPageContent() {
               Content for this topic is coming soon!
             </p>
           </div>
+        )}
+
+        {nextTopic && (
+          <Link
+            data-listen-next
+            href={nextTopic.href}
+            className="mt-10 flex items-center justify-between gap-3 rounded-xl border border-cyan-400/40 bg-cyan-400/5 p-4 hover:border-cyan-300 hover:bg-cyan-400/10"
+          >
+            <span>
+              <span className="block text-xs font-medium uppercase tracking-wider text-cyan-300">Next topic</span>
+              <span className="block font-semibold text-slate-50">{nextTopic.label}</span>
+            </span>
+            <ArrowRight className="h-5 w-5 text-cyan-300" />
+          </Link>
         )}
       </div>
     </div>

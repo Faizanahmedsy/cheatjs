@@ -2,7 +2,9 @@
 
 import { setReadingFocus, useReadingFocus } from "@/lib/reading-focus";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowUp, Minus, Plus, RotateCcw, Settings2, Volume2, X, Square } from "lucide-react";
+import { ArrowUp, Minus, Plus, RotateCcw, Settings2, X } from "lucide-react";
+import { Suspense } from "react";
+import { ListenBar } from "@/components/ListenBar";
 import { cn } from "@/lib/utils";
 
 type Settings = {
@@ -104,9 +106,7 @@ export function ReaderShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const [progress, setProgress] = useState(0);
   const [showTop, setShowTop] = useState(false);
-  const [speaking, setSpeaking] = useState(false);
   const loaded = useRef(false);
-  const queue = useRef<string[]>([]);
 
   useEffect(() => {
     try {
@@ -156,35 +156,6 @@ export function ReaderShell({ children }: { children: React.ReactNode }) {
     else window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const stopSpeech = useCallback(() => {
-    queue.current = [];
-    if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
-    setSpeaking(false);
-  }, []);
-
-  const speakNext = useCallback(() => {
-    const next = queue.current.shift();
-    if (!next) return setSpeaking(false);
-    const u = new SpeechSynthesisUtterance(next);
-    u.rate = s.speechRate;
-    u.onend = speakNext;
-    u.onerror = () => setSpeaking(false);
-    window.speechSynthesis.speak(u);
-  }, [s.speechRate]);
-
-  const readAloud = () => {
-    if (!("speechSynthesis" in window)) return;
-    if (speaking) return stopSpeech();
-    const nodes = document.querySelectorAll<HTMLElement>(".reader-article h1, .reader-article h2, .reader-article h3, .reader-article p, .reader-article li");
-    queue.current = Array.from(nodes)
-      .map((n) => n.innerText.trim())
-      .filter((t) => t.length > 1);
-    setSpeaking(true);
-    window.speechSynthesis.cancel();
-    speakNext();
-  };
-
-  useEffect(() => () => stopSpeech(), [stopSpeech]);
 
   const widthMap = { narrow: "36rem", medium: "48rem", wide: "64rem", full: "100%" } as const;
   const fontMap = {
@@ -213,6 +184,9 @@ export function ReaderShell({ children }: { children: React.ReactNode }) {
       data-focus={s.focus ? "1" : "0"}
       style={style}
     >
+      <Suspense fallback={null}>
+        <ListenBar />
+      </Suspense>
       {s.progress ? (
         <div className={cn("pointer-events-none fixed left-0 right-0 z-[61] h-1 bg-transparent", readingFocus ? "top-0" : "top-14")}>
           <div className="h-full bg-cyan-400 transition-[width] duration-150" style={{ width: `${progress}%` }} />
@@ -320,14 +294,7 @@ export function ReaderShell({ children }: { children: React.ReactNode }) {
             </div>
           </Row>
 
-          <Row label={`Read aloud (speed ${s.speechRate.toFixed(1)}x)`}>
-            <div className="flex items-center gap-2">
-              <button type="button" onClick={readAloud} className="flex items-center gap-1.5 rounded-md border border-slate-600 bg-slate-800 px-3 py-2 text-xs font-medium">
-                {speaking ? <><Square className="h-3.5 w-3.5" /> Stop</> : <><Volume2 className="h-3.5 w-3.5" /> Read page</>}
-              </button>
-              <input type="range" min={0.6} max={2} step={0.1} value={s.speechRate} onChange={(e) => update("speechRate", Number(e.target.value))} className="flex-1 accent-cyan-400" aria-label="Speech speed" />
-            </div>
-          </Row>
+
         </div>
       ) : null}
     </div>

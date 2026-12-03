@@ -9,6 +9,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { CrumbLeaf } from "@/components/MobileCrumbs";
 import { Menu } from "lucide-react";
+import { ListenBar } from "@/components/ListenBar";
 import { useState, useCallback } from "react";
 
 export default function DSALayoutClient({
@@ -56,6 +57,7 @@ export default function DSALayoutClient({
 
   return (
     <div className="chrome-h flex h-[calc(100vh-3.5rem-var(--mbar))]">
+      <ListenBar />
       {currentLabel && <CrumbLeaf label={currentLabel} onOpen={openTopics} />}
       {/* Mobile Sidebar Toggle */}
       <Sheet open={isOpen} onOpenChange={setIsOpen}>

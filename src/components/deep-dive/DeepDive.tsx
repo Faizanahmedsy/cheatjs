@@ -1,6 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Headphones, Square } from "lucide-react";
+import { canSpeak, cleanForSpeech, speak, stopSpeaking } from "@/components/ai-lab/engine/narrator";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { Lesson } from "@/lib/deep-dive/types";
@@ -22,6 +25,48 @@ export function LessonShell({ lessons, slug, base, home }: { lessons: Lesson[]; 
   const codeRef = useRef<HTMLDivElement>(null);
 
   const go = (i: number) => setIndex(Math.max(0, Math.min(total - 1, i)));
+  const router = useRouter();
+  const [listening, setListening] = useState(false);
+  const [voiceOk, setVoiceOk] = useState(false);
+
+  // Arrived from the previous lesson while listening: keep going.
+  useEffect(() => {
+    setVoiceOk(canSpeak());
+    try {
+      if (sessionStorage.getItem("deepdive-listen") === "1") {
+        sessionStorage.removeItem("deepdive-listen");
+        setListening(true);
+      }
+    } catch {
+      /* ignore */
+    }
+    return () => stopSpeaking();
+  }, []);
+
+  // Voice: read the step, wait for the picture to settle, then go on (into the next lesson at the end).
+  useEffect(() => {
+    if (!listening) return;
+    let timer = 0;
+    const st = lesson.steps[index];
+    const say = cleanForSpeech(`Step ${index + 1} of ${total}. ${st.title}. ${st.text} ${st.note ?? ""}`);
+    const stop = speak(say, 1, () => {
+      timer = window.setTimeout(() => {
+        if (index < total - 1) setIndex(index + 1);
+        else if (next) {
+          try {
+            sessionStorage.setItem("deepdive-listen", "1");
+          } catch {
+            /* ignore */
+          }
+          router.push(`${base}/${next.slug}`);
+        } else setListening(false);
+      }, 900);
+    });
+    return () => {
+      stop();
+      window.clearTimeout(timer);
+    };
+  }, [listening, index, lesson, total, next, base, router]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -84,9 +129,28 @@ export function LessonShell({ lessons, slug, base, home }: { lessons: Lesson[]; 
 
         <aside className="flex min-w-0 flex-col gap-4">
           <section className="rounded-3xl bg-slate-900/70 p-5">
-            <p className="text-[11px] uppercase tracking-wider text-slate-500">
-              Step {index + 1} / {total}
-            </p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-[11px] uppercase tracking-wider text-slate-500">
+                Step {index + 1} / {total}
+              </p>
+              {voiceOk && (
+                <button
+                  onClick={() => {
+                    if (listening) stopSpeaking();
+                    setListening((l) => !l);
+                  }}
+                  aria-pressed={listening}
+                  title={listening ? "Stop the voice" : "Read every step aloud and move on by itself"}
+                  className={cn(
+                    "flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold",
+                    listening ? "border border-[#e5603a] text-[#ff8a65]" : "bg-[#e5603a] text-white hover:bg-[#c2532f]",
+                  )}
+                >
+                  {listening ? <Square className="h-3.5 w-3.5" /> : <Headphones className="h-3.5 w-3.5" />}
+                  {listening ? "Stop voice" : "Listen"}
+                </button>
+              )}
+            </div>
             <AnimatePresence mode="wait">
               <motion.div key={index} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }}>
                 <h2 className="mt-1 text-lg font-semibold">{step.title}</h2>
