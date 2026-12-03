@@ -574,3 +574,32 @@ html[data-reading-focus="1"] .chrome-h { height: calc(100dvh - 2.75rem) !importa
 }
 .ai-lab .lab-toy svg text { font-weight: 700; }
 .ai-lab .lab-toy svg [stroke-width="1"], .ai-lab .lab-toy svg [stroke-width="1.2"], .ai-lab .lab-toy svg [stroke-width="1.5"] { stroke-width: 2.2; }
+/* ---- Toy Town pieces (Gen AI lab centre visuals), same look as the DSA / AWS Deep Dive ---- */
+.ai-lab .lab-toy { --toy-ink: #1b2a22; --toy-depth: #1b2a22; --toy-paper: #fffaf0; --toy-row: #f6ecd6; --toy-branch: #8a5a3b; }
+.ai-lab[data-theme="dark"] .lab-toy { --toy-ink: #50705d; --toy-depth: #0a120d; --toy-paper: #1f2c25; --toy-row: #26362d; --toy-branch: #7d6a4f; }
+.ai-lab .lab-toy .toy-card { background: var(--toy-paper); border: 3px solid var(--toy-ink); box-shadow: 0 6px 0 var(--toy-depth); }
+.ai-lab .lab-toy .toy-block { border: 2.5px solid var(--toy-ink); box-shadow: 0 4px 0 var(--toy-depth); }
+.ai-lab .lab-toy .toy-dot { border: 2px solid var(--toy-ink); }
+.ai-lab .lab-toy .toy-sign { background: #e8a33d; color: #1b2a22; border: 2px solid var(--toy-ink); box-shadow: 0 2px 0 var(--toy-depth); white-space: nowrap; }
+.ai-lab .lab-toy .toy-row td { background: var(--toy-row); }
+.ai-lab .lab-toy .toy-row-hot td { background: color-mix(in srgb, #e8a33d 38%, var(--toy-paper)); border-top: 2.5px solid var(--toy-ink); border-bottom: 2.5px solid var(--toy-ink); }
+.ai-lab .lab-toy .toy-row-hot td:first-child { border-left: 2.5px solid var(--toy-ink); }
+.ai-lab .lab-toy .toy-row-hot td:last-child { border-right: 2.5px solid var(--toy-ink); }
+.ai-lab .lab-toy .toy-node { stroke: var(--toy-ink); }
+.ai-lab .lab-toy .toy-depth { fill: var(--toy-depth); }
+.ai-lab .lab-toy .toy-branch { stroke: var(--toy-branch); }
+.ai-lab .lab-toy .toy-wrap > figure { background: var(--toy-paper); border: 3px solid var(--toy-ink); border-radius: 18px; box-shadow: 0 6px 0 var(--toy-depth); padding: 1rem; }
+/* cards stage: zones are toy trays, cards are chunky blocks */
+.ai-lab .lab-toy [data-toy="zone"] { border-width: 3px !important; border-radius: 18px; box-shadow: 0 6px 0 var(--toy-depth); background: var(--toy-paper) !important; }
+.ai-lab .lab-toy [data-toy="zone-label"] { font-family: inherit; font-size: 12.5px; letter-spacing: 0.06em; align-items: flex-start; }
+.ai-lab .lab-toy [data-toy="zone-label"] span { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.2; }
+.ai-lab .lab-toy [data-toy="card"] { border-width: 2.5px !important; border-radius: 12px; box-shadow: 0 4px 0 var(--toy-depth); padding: 0.6rem 0.75rem; }
+.ai-lab .lab-toy [data-toy="card"] span, .ai-lab .lab-toy [data-toy="card"] p { font-family: inherit; }
+.ai-lab .lab-toy [data-toy="card-title"] { font-size: 14.5px; font-weight: 800; }
+.ai-lab .lab-toy [data-toy="card"] p { font-size: 12.5px; font-weight: 600; }
+/* chat stage bubbles */
+.ai-lab .lab-toy [data-toy="bubble"] { border: 2.5px solid var(--toy-ink) !important; box-shadow: 0 4px 0 var(--toy-depth); border-radius: 16px; font-size: 14.5px; }
+/* Billu peeks from the corner of every picture */
+.ai-lab .lab-toy .toy-billu { position: absolute; right: 10px; bottom: 6px; width: 58px; height: 58px; pointer-events: none; z-index: 5; animation: toy-bob 2.6s ease-in-out infinite; border-radius: 50%; object-fit: cover; border: 3px solid var(--toy-ink); box-shadow: 0 4px 0 var(--toy-depth); }
+@media (max-width: 640px) { .ai-lab .lab-toy .toy-billu { width: 42px; height: 42px; } }
+

@@ -70,13 +70,13 @@ export default function CardsStage({ stage, animate, speed }: StageProps<CardsSt
             const Icon = z.icon ? ICONS[z.icon] : null;
             const tone = z.tone ?? "slate";
             return (
-              <div key={z.id} className="relative flex min-w-0 flex-col rounded-lg border p-2 sm:p-2.5" style={{ borderColor: toneVar(tone), background: toneFill(tone, 6) }}>
+              <div key={z.id} data-toy="zone" className="relative flex min-w-0 flex-col rounded-lg border p-2 sm:p-2.5" style={{ borderColor: toneVar(tone), background: toneFill(tone, 6) }}>
                 {zi < stage.zones.length - 1 && (
                   <span aria-hidden className="absolute -right-[15px] top-1/2 z-10 hidden -translate-y-1/2 text-[15px] font-bold md:block" style={{ color: "var(--lab-muted)" }}>
                     →
                   </span>
                 )}
-                <p className="mb-2 flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[0.12em]" style={{ color: toneVar(tone) }}>
+                <p data-toy="zone-label" className="mb-2 flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[0.12em]" style={{ color: toneVar(tone) }}>
                   {Icon && <Icon className="h-4 w-4 shrink-0" />}
                   <span className="truncate">{z.label}</span>
                 </p>
@@ -105,6 +105,7 @@ export default function CardsStage({ stage, animate, speed }: StageProps<CardsSt
                         initial={animate && isNew ? { opacity: 0, scale: 0.92 } : false}
                         animate={{ opacity: c.struck ? 0.45 : 1, scale: 1 }}
                         transition={{ duration: dur(0.35), delay: dur(delay), layout: { duration: dur(0.8), ease: [0.3, 0.7, 0.2, 1] } }}
+                        data-toy="card"
                         className="relative rounded-md border px-2 py-1.5"
                         style={{ borderColor: toneVar(ctone), background: toneFill(ctone, 14) }}
                       >
@@ -114,7 +115,7 @@ export default function CardsStage({ stage, animate, speed }: StageProps<CardsSt
                           </span>
                         )}
                         <div className="flex items-start gap-2">
-                          <span className={`min-w-0 flex-1 text-[12px] font-semibold leading-snug text-lab-text ${c.struck ? "line-through" : ""}`}>{c.title}</span>
+                          <span data-toy="card-title" className={`min-w-0 flex-1 text-[12px] font-semibold leading-snug text-lab-text ${c.struck ? "line-through" : ""}`}>{c.title}</span>
                           {c.score && (
                             <span className="shrink-0 rounded px-1 text-[10.5px] font-bold tabular-nums" style={{ color: toneVar(ctone), background: "var(--lab-panel)" }}>
                               {c.score}

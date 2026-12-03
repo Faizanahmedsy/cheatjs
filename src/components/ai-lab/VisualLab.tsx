@@ -7,6 +7,7 @@ import { MotionConfig, useReducedMotion } from "framer-motion";
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import { Eye, GraduationCap, Headphones, Maximize2, Network, PanelLeftClose, PanelLeftOpen, Play, Search, Sparkles, Square, Workflow } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { withBase } from "@/lib/base-path";
 import { setReadingFocus, useReadingFocus } from "@/lib/reading-focus";
 import { DEFAULT_SCENARIO, SCENARIOS } from "./scenarios";
 import type { Scenario } from "./engine/types";
@@ -541,6 +542,8 @@ export function VisualLab() {
                         <IsoScene scenario={scenario} step={step} runKey={runKey} animate={animate} speed={speed} />
                       </div>
                     )}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    {view !== "sequence" && <img src={withBase("/billu.webp")} alt="" aria-hidden className="toy-billu" />}
                     {scenario && stepIndex < 0 && view === "visual" && <StartOverlay s={scenario} onStart={start} onPlay={play} reduced={reduced} />}
                   </div>
                 </section>

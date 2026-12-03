@@ -71,6 +71,7 @@ export default function ChatStage({ stage, animate, speed, runKey }: StageProps<
                 {r.label}
               </p>
               <div
+                data-toy="bubble"
                 className={`rounded-2xl border px-3 py-2 leading-snug text-lab-text ${m.role === "tool" ? "font-labmono text-[12px]" : "font-body text-[14px]"} ${r.align === "end" ? "rounded-br-sm" : r.align === "start" ? "rounded-bl-sm" : "rounded-lg text-[12.5px]"}`}
                 style={{ borderColor: toneVar(r.tone), background: toneFill(r.tone, r.align === "center" ? 8 : 14) }}
               >
