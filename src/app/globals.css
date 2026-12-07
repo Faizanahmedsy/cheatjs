@@ -464,6 +464,13 @@ html[data-reading-focus="1"] .chrome-h { height: calc(100dvh - 2.75rem) !importa
   html[data-reading-focus="1"] .reader-root { height: calc(100dvh - 2.75rem) !important; }
 }
 
+/* Pages with their own exit button (the Visual Lab) get the full height back. */
+html[data-reading-focus="1"][data-own-exit="1"] body { padding-top: 0; }
+html[data-reading-focus="1"][data-own-exit="1"] .chrome-h { height: 100dvh !important; }
+@media (min-width: 1024px) {
+  html[data-reading-focus="1"][data-own-exit="1"] .reader-root { height: 100dvh !important; }
+}
+
 /* Deep Dive: marching dashes on the road being checked. */
 @keyframes dd-march {
   to {
