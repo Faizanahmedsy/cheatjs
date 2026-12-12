@@ -2,15 +2,15 @@ import type {NextConfig} from 'next';
 import {BASE_PATH} from './src/lib/base-path';
 
 const nextConfig: NextConfig = {
-  // Served at ustadbillu.vercel.app/class (the ustadbillu project rewrites /class/* here).
+  // Served at ustadbillu.in/class (the ustadbillu project rewrites /class/* here).
   basePath: BASE_PATH || undefined,
   async redirects() {
     if (!BASE_PATH) return [];
     // Old cheatjs.vercel.app links (no /class) go to the same page on the new address (308, permanent).
     const host = [{ type: 'host' as const, value: 'cheatjs.vercel.app' }];
     return [
-      { source: '/', has: host, destination: `https://ustadbillu.vercel.app${BASE_PATH}`, basePath: false as const, permanent: true },
-      { source: `/:path((?!${BASE_PATH.slice(1)}(?:/|$)).*)`, has: host, destination: `https://ustadbillu.vercel.app${BASE_PATH}/:path`, basePath: false as const, permanent: true },
+      { source: '/', has: host, destination: `https://ustadbillu.in${BASE_PATH}`, basePath: false as const, permanent: true },
+      { source: `/:path((?!${BASE_PATH.slice(1)}(?:/|$)).*)`, has: host, destination: `https://ustadbillu.in${BASE_PATH}/:path`, basePath: false as const, permanent: true },
     ];
   },
   /* config options here */

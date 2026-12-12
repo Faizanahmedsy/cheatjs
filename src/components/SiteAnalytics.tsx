@@ -7,7 +7,7 @@ const GTM_ID = "GTM-PDTN653L";
 /**
  * Visitor counting: Vercel Web Analytics plus Google Tag Manager.
  *
- * The class is served at ustadbillu.vercel.app/class through a rewrite, so the
+ * The class is served at ustadbillu.in/class through a rewrite, so the
  * Vercel paths are pinned to /_vercel/insights on that domain. The data shows up
  * in the Vercel project that owns the domain (ustadbillu), under /class/...
  */

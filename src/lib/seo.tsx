@@ -29,9 +29,9 @@ export function pageMeta({ title, description, path, keywords = [] }: { title: s
 export const ORGANIZATION_LD = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": "https://ustadbillu.vercel.app/#organization",
+  "@id": "https://ustadbillu.in/#organization",
   name: "Ustad Billu",
-  url: "https://ustadbillu.vercel.app",
+  url: "https://ustadbillu.in",
   logo: `${SITE_URL}/icon.png`,
   description: "Ustad Billu is a faceless tech education channel where a teacher cat explains DSA, interview preparation, generative AI and AWS in simple Hindi.",
   sameAs: [BILLU.youtube, BILLU.instagram],
@@ -46,7 +46,7 @@ export const WEBSITE_LD = {
   alternateName: ["Ustad Billu ki Class", "Billu ki Class", "Cheat JS", "CheatJS"],
   url: SITE_URL,
   inLanguage: "en-IN",
-  publisher: { "@id": "https://ustadbillu.vercel.app/#organization" },
+  publisher: { "@id": "https://ustadbillu.in/#organization" },
   description: "Free visual lessons from Ustad Billu: a step-by-step DSA visualizer with 174 questions, an AWS lab, a Gen AI visual lab and JavaScript cheatsheets.",
 };
 
@@ -76,7 +76,7 @@ export function lessonLd({ name, description, path, section, sectionPath }: { na
       isAccessibleForFree: true,
       learningResourceType: "Interactive lesson",
       isPartOf: { "@id": `${SITE_URL}/#website` },
-      author: { "@id": "https://ustadbillu.vercel.app/#organization" },
+      author: { "@id": "https://ustadbillu.in/#organization" },
     },
   ];
 }

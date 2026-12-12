@@ -22,7 +22,7 @@ export function SiteFooter() {
                 Instagram
               </a>
               <a href={BILLU.site} target="_blank" rel="noopener noreferrer" className="rounded-full border border-slate-700 px-3 py-1 text-xs text-slate-200 hover:border-orange-300">
-                ustadbillu.vercel.app
+                ustadbillu.in
               </a>
             </div>
           </div>

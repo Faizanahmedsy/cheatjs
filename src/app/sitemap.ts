@@ -5,7 +5,7 @@ import { AWS_LESSONS } from "@/lib/deep-dive/aws";
 import { absolute } from "@/lib/seo";
 
 /**
- * Served at ustadbillu.vercel.app/class/sitemap.xml. Crawlers find it through the
+ * Served at ustadbillu.in/class/sitemap.xml. Crawlers find it through the
  * "Sitemap:" line in the main site's root robots.txt (ustadbillu-site repo);
  * they never read /class/robots.txt.
  * No lastModified: there is no reliable per-page date, and a fake "now" on every

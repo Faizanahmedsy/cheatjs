@@ -9,7 +9,7 @@ import { BASE_PATH } from "./base-path";
 
 export const BILLU = {
   name: "Ustad Billu",
-  site: "https://ustadbillu.vercel.app",
+  site: "https://ustadbillu.in",
   youtube: "https://www.youtube.com/@ustadbillu.youtube",
   instagram: "https://www.instagram.com/ustad.billu__",
   dsaPlaylist: "https://www.youtube.com/playlist?list=PLclWkBD-dMwM",

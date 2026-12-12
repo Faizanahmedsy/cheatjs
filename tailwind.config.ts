@@ -13,7 +13,7 @@ const SHADES = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '9
 const FLIP: Record<string, string> = { '50': '950', '100': '900', '200': '800', '300': '700', '400': '600', '500': '500', '600': '400', '700': '300', '800': '200', '900': '100', '950': '50' };
 
 /**
- * Ustad Billu's palette (ustadbillu.vercel.app): "slate" becomes a warm scale
+ * Ustad Billu's palette (ustadbillu.in): "slate" becomes a warm scale
  * from Billu's paper (#f7f1e6) down to his ink (#1b2a22), and "cyan", the
  * site's main accent, becomes Billu's terra orange (#e5603a).
  */
