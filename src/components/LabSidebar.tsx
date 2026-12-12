@@ -58,13 +58,13 @@ function Body({ title = "Topics", titleHref, searchLabel = "Find a topic", group
   const heading = (
     <div className="flex items-baseline justify-between px-4 pb-1 pt-3">
       {titleHref ? (
-        <Link href={titleHref} onClick={after} className="text-[10px] font-semibold uppercase tracking-[0.18em] text-lab-muted hover:text-lab-text">
+        <Link href={titleHref} onClick={after} className="text-[11px] font-semibold text-lab-muted hover:text-lab-text">
           {title}
         </Link>
       ) : (
-        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-lab-muted">{title}</p>
+        <p className="text-[11px] font-semibold text-lab-muted">{title}</p>
       )}
-      <span className="text-[10px] tabular-nums text-lab-muted">{total}</span>
+      <span className="text-[11px] tabular-nums text-lab-muted">{total}</span>
     </div>
   );
 
@@ -97,7 +97,7 @@ function Body({ title = "Topics", titleHref, searchLabel = "Find a topic", group
               type="button"
               onClick={() => toggle(g.id)}
               aria-expanded={isOpen}
-              className={cn("flex w-full items-center gap-1.5 rounded-full px-2 pb-1 pt-3 text-left text-[10px] font-semibold uppercase tracking-[0.14em] hover:text-lab-text", g.id === activeGroup ? "text-lab-accent" : "text-lab-muted")}
+              className={cn("flex w-full items-center gap-1.5 rounded-full px-2 pb-1 pt-3 text-left text-[11px] font-semibold hover:text-lab-text", g.id === activeGroup ? "text-lab-accent" : "text-lab-muted")}
             >
               {isOpen ? <ChevronDown className="h-3 w-3 shrink-0" /> : <ChevronRight className="h-3 w-3 shrink-0" />}
               <span className="min-w-0 flex-1">{g.label}</span>

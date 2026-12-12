@@ -207,6 +207,7 @@ html[data-mode="light"] .lab-side {
 }
 .lab-side button,
 .lab-side a { border-radius: 9999px; }
+.lab-side ol button { border-radius: 0; }
 @keyframes lab-dash {
   to {
     stroke-dashoffset: -22;

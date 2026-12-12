@@ -85,7 +85,46 @@ async function readSnapshot(page: V2Page, track: Track): Promise<string> {
   }
 }
 
+/**
+ * The Notion pages carry a private "AI Writer Instructions" section (the prompt used to fill
+ * the notes). It must never reach the public site, the .md copies, search, flashcards or llms.txt.
+ * Cut every heading that starts with a hidden title, down to the next heading of the same or higher level.
+ */
+const HIDDEN_HEADINGS = [/ai writer instructions/i];
+
+export function stripPrivateSections(markdown: string): string {
+  const lines = markdown.split("\n");
+  const out: string[] = [];
+  let hideLevel = 0;
+  let fence = false;
+  for (const line of lines) {
+    if (/^\s*```/.test(line)) fence = !fence;
+    const m = !fence ? /^(#{1,6})\s+(.*)$/.exec(line) : null;
+    if (m) {
+      const level = m[1].length;
+      if (hideLevel && level <= hideLevel) hideLevel = 0;
+      if (!hideLevel && HIDDEN_HEADINGS.some((re) => re.test(m[2]))) {
+        hideLevel = level;
+        continue;
+      }
+    }
+    if (!hideLevel) out.push(line);
+  }
+  return out
+    .join("\n")
+    // lines that point readers at the hidden section
+    .replace(/\s*Pages marked[^\n]*?AI Writer Instructions[^\n]*?section below\./gi, "")
+    .replace(/,?\s*added by AI following the (?:<b>)?AI Writer Instructions(?:<\/b>)?[^.\n]*/gi, "")
+    .replace(/[^.\n]*(?:<b>)?AI Writer Instructions(?:<\/b>)?[^.\n]*\.?/gi, "")
+    .replace(/\n{3,}/g, "\n\n");
+}
+
 export async function loadPage(page: V2Page, track: Track = AWS_TRACK): Promise<LoadedPage> {
+  const loaded = await loadPageRaw(page, track);
+  return { ...loaded, markdown: stripPrivateSections(loaded.markdown) };
+}
+
+async function loadPageRaw(page: V2Page, track: Track = AWS_TRACK): Promise<LoadedPage> {
   const token = getToken();
   if (token) {
     try {

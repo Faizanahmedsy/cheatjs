@@ -1,7 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { GraduationCap, Loader2, MousePointerClick, Pencil, Play, Search, Footprints, Maximize2 } from "lucide-react";
+import { GraduationCap, Headphones, Loader2, MousePointerClick, Pencil, Play, Search, Footprints, Maximize2, Square } from "lucide-react";
+import { cleanForSpeech, speak, stopSpeaking } from "@/components/ai-lab/engine/narrator";
+import { useVoices } from "@/components/ai-lab/engine/useVoices";
+import { storyFor } from "@/lib/visualizer/story";
+import { stepHints } from "@/lib/visualizer/explain-why";
 import { Switch } from "@/components/ui/switch";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { buildCallTree, loopTotals, timelineMarks } from "@/lib/visualizer/analysis";
@@ -213,6 +217,32 @@ export function JsVisualizer() {
     return () => window.clearTimeout(timer);
   }, [playing, index, total, speed, mode, steps, stepFrom, options.smartPlay]);
 
+  // Listen: read each step's "what is happening" card aloud, then move to the next step by itself.
+  const { voiceOk: canListen, voiceList, voiceName, pick: pickVoice } = useVoices();
+  const [listening, setListening] = useState(false);
+  useEffect(() => {
+    if (!listening || mode !== "view" || !steps) return;
+    const lines = code.split("\n");
+    const story = storyFor(steps, safeIndex, lines);
+    const why = stepHints(steps, safeIndex, lines).why;
+    const text = cleanForSpeech([story.title, ...story.details, why ? `Why? ${why}` : ""].filter(Boolean).join(". "));
+    let timer = 0;
+    const stop = speak(text, 1, () => {
+      timer = window.setTimeout(() => {
+        if (safeIndex >= steps.length - 1) setListening(false);
+        else {
+          setPlaying(false);
+          setIndex(stepFrom(safeIndex, 1));
+        }
+      }, 700);
+    });
+    return () => {
+      stop();
+      window.clearTimeout(timer);
+    };
+  }, [listening, safeIndex, steps, mode, code, stepFrom]);
+  useEffect(() => () => stopSpeaking(), []);
+
   // ← / → when focus isn't in a text field.
   useEffect(() => {
     if (mode !== "view") return;
@@ -302,7 +332,7 @@ export function JsVisualizer() {
     <TooltipProvider delayDuration={200}>
       <div className="flex min-w-0">
       <LabSidebar
-        className="lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:w-64 lg:shrink-0"
+        className="lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:w-[250px] lg:shrink-0"
         title="Questions"
         searchLabel="Find a question"
         groups={sidebarGroups}
@@ -344,6 +374,39 @@ export function JsVisualizer() {
               )}
             </div>
             <div className="flex items-center gap-1 sm:ml-auto">
+              {canListen && mode === "view" && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (listening) stopSpeaking();
+                      else setPlaying(false);
+                      setListening((l) => !l);
+                    }}
+                    aria-pressed={listening}
+                    title={listening ? "Stop the voice" : "Read every step aloud and move on by itself"}
+                    className={`inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold transition ${listening ? "border border-[#e5603a] text-[#ff8a65]" : "bg-slate-800 text-slate-100 hover:bg-slate-700"}`}
+                  >
+                    {listening ? <Square className="h-4 w-4" aria-hidden="true" /> : <Headphones className="h-4 w-4" aria-hidden="true" />}
+                    {listening ? "Stop voice" : "Listen"}
+                  </button>
+                  {voiceList.length > 1 && (
+                    <select
+                      value={voiceName}
+                      aria-label="Voice"
+                      title="Pick a voice. Names with Enhanced or Premium sound best."
+                      onChange={(e) => pickVoice(e.target.value)}
+                      className="hidden h-10 max-w-[9rem] rounded-full border border-slate-700 bg-slate-900 px-3 text-xs text-slate-400 sm:block"
+                    >
+                      {voiceList.map((n) => (
+                        <option key={n} value={n}>
+                          {n}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                </>
+              )}
               <button
                 type="button"
                 onClick={() => setFocusOn(true)}

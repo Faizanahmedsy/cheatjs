@@ -1,10 +1,10 @@
-import { DeepDiveNav } from "@/components/deep-dive/DeepDiveNav";
+import { LessonFrame } from "@/components/LabFrame";
+import { LESSONS } from "@/lib/deep-dive/lessons";
 
 export default function DeepDiveLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-w-0">
-      <DeepDiveNav />
-      <div className="min-w-0 flex-1">{children}</div>
-    </div>
+    <LessonFrame lessons={LESSONS.map(({ slug, title, group }) => ({ slug, title, group }))} base="/deep-dive" home="Deep Dive">
+      {children}
+    </LessonFrame>
   );
 }
