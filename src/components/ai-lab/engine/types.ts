@@ -348,7 +348,16 @@ export type ChatStage = {
 /** A panel visual drawn big. Two or three side by side compare well (e.g. a line vs a curve). */
 export type VizStage = { kind: "viz"; viz: Viz | Viz[]; note?: string };
 
-export type Stage = NeuronStage | NetworkStage | TokensStage | FitStage | DescentStage | MapStage | CardsStage | ChatStage | VizStage;
+/** A toy-town picture: big emoji blocks joined by arrows. Built with `pic()` in scenarios/_pic.ts. */
+export type PictureStage = {
+  kind: "picture";
+  nodes: { id: string; icon: string; label: string; sub?: string; tone?: Tone; tag?: string; hot?: boolean }[];
+  links: { from: string; to: string; label?: string }[];
+  cols?: number;
+  note?: string;
+};
+
+export type Stage = PictureStage | NeuronStage | NetworkStage | TokensStage | FitStage | DescentStage | MapStage | CardsStage | ChatStage | VizStage;
 
 // ---------- steps ----------
 

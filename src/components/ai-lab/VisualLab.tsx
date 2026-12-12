@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { MotionConfig, useReducedMotion } from "framer-motion";
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
-import { Eye, GraduationCap, Headphones, Maximize2, Network, PanelLeftClose, PanelLeftOpen, Play, Search, Sparkles, Square, Workflow } from "lucide-react";
+import { Eye, GraduationCap, Maximize2, Network, PanelLeftClose, PanelLeftOpen, Play, Search, Sparkles, Volume2, VolumeX, Workflow } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { withBase } from "@/lib/base-path";
 import { setReadingFocus, useReadingFocus } from "@/lib/reading-focus";
@@ -28,6 +28,8 @@ function readTheme(): LabTheme {
   return document.documentElement.dataset.mode === "light" ? "light" : "dark";
 }
 
+import { PICTURES } from "./scenarios/_pictures";
+
 /** Loaded scenario modules, kept for the session so switching back is instant. */
 const cache = new Map<string, Scenario>();
 
@@ -37,8 +39,11 @@ export async function loadScenario(id: string): Promise<Scenario | null> {
   const meta = SCENARIOS.find((s) => s.id === id);
   if (!meta) return null;
   const mod = await meta.load();
-  cache.set(id, mod.default);
-  return mod.default;
+  const sc = mod.default;
+  const pics = PICTURES[id];
+  const out = pics ? { ...sc, steps: sc.steps.map((st) => (pics[st.id] ? { ...st, stage: pics[st.id] } : st)) } : sc;
+  cache.set(id, out);
+  return out;
 }
 
 type CentreView = "visual" | "scene" | "sequence";
@@ -161,8 +166,9 @@ export function VisualLab() {
       }
       return !o;
     });
-  // The voice only exists in Simple mode.
-  const voiceActive = voice && voiceOk && mode === "simple";
+  // One Play button: it plays the pictures and reads each step aloud, then moves on. The header button only mutes the voice.
+  const [muted, setMuted] = useState(false);
+  const voiceActive = voice && voiceOk && !muted;
   const chooseMode = (m: LabMode) => {
     setMode(m);
     saveMode(m);
@@ -284,8 +290,7 @@ export function VisualLab() {
 
   // Voiceover: read the step aloud. While playing, the next step starts once the voice and the picture have both finished.
   useEffect(() => {
-    if (!voiceActive || !scenario || scenario.id !== topicId) return;
-    if (finished.current && !playing) return;
+    if (!voiceActive || !playing || !scenario || scenario.id !== topicId) return;
     let timer = 0;
     const startedAt = Date.now();
     const minMs = stepIndex < 0 ? 0 : Math.max(stepDurationMs(step ?? undefined), showStage ? stageDurationMs(step?.stage) : 0) / speed;
@@ -306,28 +311,17 @@ export function VisualLab() {
     };
   }, [voiceActive, playing, scenario, topicId, stepIndex, run, speed, step, showStage, goTo]);
 
-  const listen = () => {
-    if (voice) {
-      setVoice(false);
-      stopSpeaking();
-      setPlaying(false);
-    } else {
-      setVoice(true);
-      if (!reduced && scenario) {
-        if (stepIndex >= scenario.steps.length - 1) goTo(0);
-        setPlaying(true);
-        setTab((t) => (t === "overview" ? "step" : t));
-      }
-    }
-  };
-
   const play = useCallback(() => {
     if (reduced || !scenario) return;
     if (stepIndex >= scenario.steps.length - 1) goTo(0);
+    if (voiceOk && !muted) setVoice(true);
     setPlaying(true);
     setTab((t) => (t === "overview" ? "step" : t));
-  }, [goTo, reduced, scenario, stepIndex]);
-  const pause = useCallback(() => setPlaying(false), []);
+  }, [goTo, reduced, scenario, stepIndex, voiceOk, muted]);
+  const pause = useCallback(() => {
+    setPlaying(false);
+    stopSpeaking();
+  }, []);
   const next = useCallback(() => {
     setPlaying(false);
     goTo(stepIndex + 1);
@@ -460,21 +454,24 @@ export function VisualLab() {
                       </button>
                     ))}
                   </div>
-                  {mode === "simple" && voiceOk && (
+                  {voiceOk && (
                     <button
-                      onClick={listen}
-                      aria-pressed={voiceActive}
-                      title={voiceActive ? "Stop the voice" : "Read every step aloud and move on by itself"}
+                      onClick={() => {
+                        if (!muted) stopSpeaking();
+                        setMuted(!muted);
+                      }}
+                      aria-pressed={!muted}
+                      title={muted ? "Voice is off. Turn it on: Play will read each step aloud." : "Voice is on: Play reads each step aloud and moves on. Click to mute."}
                       className={cn(
                         "flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider",
-                        voiceActive ? "border-lab-accent bg-lab-raised text-lab-accent" : "border-lab-border text-lab-muted hover:text-lab-text",
+                        muted ? "border-lab-border text-lab-muted hover:text-lab-text" : "border-lab-accent bg-lab-raised text-lab-accent",
                       )}
                     >
-                      {voiceActive ? <Square className="h-3.5 w-3.5" /> : <Headphones className="h-3.5 w-3.5" />}
-                      <span>{voiceActive ? "Stop voice" : "Listen"}</span>
+                      {muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+                      <span>{muted ? "Voice off" : "Voice on"}</span>
                     </button>
                   )}
-                  {mode === "simple" && voiceOk && voiceList.length > 1 && (
+                  {voiceOk && voiceList.length > 1 && (
                     <select
                       value={voiceName}
                       aria-label="Voice"

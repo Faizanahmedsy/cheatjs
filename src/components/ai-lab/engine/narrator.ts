@@ -149,7 +149,7 @@ export function speak(text: string, rate: number, onDone: () => void): () => voi
     const u = new SpeechSynthesisUtterance(parts[i++]);
     u.lang = voice?.lang ?? "en-US";
     if (voice) u.voice = voice;
-    u.rate = Math.min(1.6, Math.max(0.7, rate * 0.95));
+    u.rate = Math.min(1.6, Math.max(0.7, rate * 0.9));
     u.onend = next;
     u.onerror = (e) => {
       if (e.error === "canceled" || e.error === "interrupted") return;

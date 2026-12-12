@@ -17,6 +17,7 @@ const DescentStage = dynamic(() => import("./DescentStage"), { ssr: false, loadi
 const MapStage = dynamic(() => import("./MapStage"), { ssr: false, loading: Loading });
 const CardsStage = dynamic(() => import("./CardsStage"), { ssr: false, loading: Loading });
 const ChatStage = dynamic(() => import("./ChatStage"), { ssr: false, loading: Loading });
+const PictureStage = dynamic(() => import("./PictureStage"), { ssr: false, loading: Loading });
 const VizStage = dynamic(() => import("./VizStage"), { ssr: false, loading: Loading });
 
 /** SVG stages are drawn on a 900-wide canvas; below this width they scroll sideways instead of shrinking text to nothing. */
@@ -27,6 +28,9 @@ export function stageDurationMs(stage: Stage | undefined): number {
   if (!stage) return 0;
   let s = 0;
   switch (stage.kind) {
+    case "picture":
+      s = 3600 + stage.links.length * 700;
+      break;
     case "fit":
       s = stage.mode === "train" ? (stage.lines?.length ?? 0) * TRAIN_FRAME_S + 1 : 0;
       break;
@@ -83,6 +87,8 @@ export function StageView({ stage, animate, speed, runKey, scenarioId }: Props) 
       return <CardsStage key={`cards-${scenarioId}`} stage={stage} {...common} />;
     case "chat":
       return <ChatStage key={runKey} stage={stage} {...common} />;
+    case "picture":
+      return <PictureStage key={runKey} stage={stage} {...common} />;
     case "viz":
       return <VizStage key={runKey} stage={stage} {...common} />;
   }
