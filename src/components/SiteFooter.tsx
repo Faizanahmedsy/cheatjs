@@ -63,7 +63,7 @@ export function SiteFooter() {
       </div>
       <p className="mx-auto mt-8 max-w-6xl text-center text-xs text-slate-600">
         Made by{" "}
-        <a href="https://faizansaiyed.vercel.app" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-cyan-300">
+        <a href="https://faizansaiyed.in" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-cyan-300">
           Faizan
         </a>{" "}
         · {SITE_NAME} (formerly Cheat JS) · © {new Date().getFullYear()}

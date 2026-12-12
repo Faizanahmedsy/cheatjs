@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   alternates: undefined,
   metadataBase: new URL(SITE_ORIGIN),
   applicationName: "Billu Class",
-  authors: [{ name: "Faizan", url: "https://faizansaiyed.vercel.app" }],
+  authors: [{ name: "Faizan", url: "https://faizansaiyed.in" }],
   creator: "Ustad Billu",
   manifest: `${BASE_PATH}/manifest.webmanifest`,
   appleWebApp: { capable: true, title: "Billu Class", statusBarStyle: "black-translucent" },

@@ -35,7 +35,7 @@ export const ORGANIZATION_LD = {
   logo: `${SITE_URL}/icon.png`,
   description: "Ustad Billu is a faceless tech education channel where a teacher cat explains DSA, interview preparation, generative AI and AWS in simple Hindi.",
   sameAs: [BILLU.youtube, BILLU.instagram],
-  founder: { "@type": "Person", name: "Faizan", url: "https://faizansaiyed.vercel.app" },
+  founder: { "@type": "Person", name: "Faizan", url: "https://faizansaiyed.in" },
 };
 
 export const WEBSITE_LD = {
