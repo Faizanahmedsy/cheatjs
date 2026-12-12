@@ -1,5 +1,5 @@
 <callout icon="⭐" color="blue_bg">
-<b>Single source of truth.</b> Everything for the SAA-C03 exam lives on this page and its subpages. If it is not here, it is not part of the plan. Pages marked 🚧 <b>Coming soon</b> will be filled one by one by an AI that follows the <b>AI Writer Instructions</b> section below.
+<b>Single source of truth.</b> Everything for the SAA-C03 exam lives on this page and its subpages. If it is not here, it is not part of the plan.
 </callout>
 
 <table-of-contents />
@@ -134,66 +134,3 @@ The exam has <b>4 domains</b> (chapters). Each domain has <b>task statements</b>
 
 - Simple words: data travelling costs money — choose the cheapest route.
 - Topics: NAT gateway (one shared vs one per AZ) · Direct Connect vs VPN vs internet · data transfer costs (AZ-to-AZ, Region-to-Region, internet) · VPC endpoints · Transit Gateway vs VPC peering · CDN caching · bandwidth sizing · throttling.
-
-## 🤖 AI Writer Instructions (READ THIS FIRST if you are an AI)
-
-<callout icon="🤖" color="purple_bg">
-You are writing study notes for Faizan, who is about to take the <b>AWS Certified Solutions Architect – Associate (SAA-C03)</b> exam very soon. These notes must be so simple that a <b>10th-grade student with zero cloud knowledge</b> could read them and pass. Your job: replace each 🚧 <b>Coming soon</b> block in the domain subpages with finished notes, following the rules and template below exactly.
-</callout>
-
-### Rules for wording
-
-1. <b>Reading level:</b> Grade 10. Short sentences (under 20 words). One idea per sentence. Simple everyday words.
-2. <b>No unexplained jargon.</b> The first time any technical word or acronym appears, explain it in brackets in plain words. Example: "AZ (Availability Zone — one separate data center building in a city)".
-3. <b>Analogies from daily Indian life</b> are preferred: society gates, kirana shops, trains, tiffin service, bank token queues, godowns, Diwali rush, cricket. Keep analogies accurate — never let an analogy teach something false.
-4. <b>Simple, but not shallow.</b> The full explanation must cover everything the exam can ask about the topic — features, limits that matter, when to use it and when not to.
-5. <b>Always think like the exam.</b> Every topic must end with how the exam asks about it: the keywords in a question that point to this answer, and the traps.
-6. <b>Comparisons in tables.</b> Whenever two or more services look similar (SQS vs SNS, ALB vs NLB, EFS vs EBS vs S3), add a comparison table.
-7. <b>Only exam-relevant numbers</b> (e.g., Lambda max 15 minutes, S3 11 nines durability, Aurora 15 replicas). Don't dump trivia.
-8. <b>Be accurate and current.</b> Check facts against official AWS documentation and the current SAA-C03 exam guide. If AWS renamed a service, use the new name and mention the old one once.
-9. <b>Format for skimming:</b> headings, bullets, bold keywords, callouts. No long paragraphs (max 4 lines).
-10. <b>Do not delete</b> other content. Replace only the 🚧 Coming soon callout you are filling. Then tick that topic in the Progress tracker on the main page.
-
-### Template — use this for EVERY topic
-
-```javascript
-### <Topic name>
-
-🧒 LIKE I'M 5 (the analogy)
-2–4 sentences. One everyday analogy that captures the core idea.
-
-📖 EXPLAINED SIMPLY (full detail, layman words)
-- What it is
-- Why it exists / what problem it solves
-- How it works, step by step
-- Key features and options (each explained in plain words)
-- Limits / numbers that the exam cares about
-- When to use it — and when NOT to use it
-
-📚 JARGON BOX
-Word → plain meaning (for every new technical word used above)
-
-⚖️ COMPARE WITH LOOKALIKES
-Table: Service A vs Service B vs Service C → use when / cost / speed / managed?
-
-🎯 EXAM LENS
-- "If the question says ___ → think ___" (3–6 lines)
-- The most likely correct-answer pattern
-
-🪤 TRAPS
-Common wrong answers and why they are wrong.
-
-📝 PRACTICE QUESTION
-One realistic scenario question in SAA-C03 style (4 options).
-Answer + why it is right + why each wrong option is wrong.
-
-🔁 ONE-LINE RECAP
-The whole topic in one sentence.
-```
-
-### Order of work for the AI
-
-1. Fill Domain 1 → Domain 2 → Domain 3 → Domain 4, topic by topic, in the order listed on each domain page.
-2. Cross-link services to the AWS Services Encyclopedia subpage instead of re-explaining a service from zero.
-3. After a domain is done, add a <b>Domain cheat sheet</b> at the bottom of that domain page: 10–15 "keyword → answer" lines.
-4. Keep the tone friendly and encouraging. The goal is one thing: Faizan passes.
