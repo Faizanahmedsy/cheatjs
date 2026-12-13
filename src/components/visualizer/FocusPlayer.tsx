@@ -280,18 +280,18 @@ export function FocusPlayer(props: FocusPlayerProps) {
   const storyCard = (
     <div key={index} className="fx-in rounded-2xl border border-slate-700/60 bg-slate-800/70 p-4 md:p-5">
       <div className="flex items-start gap-3">
-        <span className="text-3xl leading-none md:text-4xl" aria-hidden="true">
+        <span className="text-2xl leading-none xl:text-4xl" aria-hidden="true">
           {isCheck ? "🤔" : TONE_EMOJI[story.tone]}
         </span>
         <div className="min-w-0 flex-1">
           <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
             {finished ? "All done" : isCheck ? "The computer checks" : "What just happened"}
           </p>
-          <p className="mt-1 text-xl font-semibold leading-snug text-slate-50 md:text-2xl">{story.title}</p>
+          <p className="mt-1 text-lg font-semibold leading-snug text-slate-50 xl:text-2xl">{story.title}</p>
         </div>
       </div>
       {sum && (
-        <div className="mt-3 rounded-xl bg-slate-900/70 px-4 py-3 font-code text-lg leading-relaxed md:text-xl">
+        <div className="mt-3 rounded-xl bg-slate-900/70 px-4 py-3 font-code text-[15px] leading-relaxed xl:text-xl">
           <div>
             <span className="text-sky-200">{sum.name}</span> <span className="text-slate-500">=</span> <span className="text-slate-300">{sum.expr}</span>
           </div>
@@ -312,16 +312,16 @@ export function FocusPlayer(props: FocusPlayerProps) {
           ))}
         </ul>
       )}
-      {hints.why && !finished && <p className="mt-3 text-base leading-relaxed text-slate-300 md:text-lg">{hints.why}</p>}
+      {hints.why && !finished && <p className="mt-3 text-[15px] leading-relaxed text-slate-300 xl:text-lg">{hints.why}</p>}
       {story.tone === "error" && <p className="mt-3 text-base text-rose-300">{story.details[0]}</p>}
       {hints.next && !finished && (
-        <p className="mt-3 flex items-start gap-2 border-t border-slate-700/60 pt-3 text-sm text-slate-400 md:text-base">
+        <p className="mt-3 flex items-start gap-2 border-t border-slate-700/60 pt-3 text-sm text-slate-400 xl:text-base">
           <span className="font-semibold text-red-300">Next →</span>
           <span className="font-code text-slate-300">{hints.next}</span>
         </p>
       )}
       {finished && output && (
-        <p className="mt-3 text-lg text-slate-200">
+        <p className="mt-3 text-base text-slate-200 xl:text-lg">
           Answer: <span className="rounded-lg bg-emerald-400/15 px-2 py-0.5 font-code font-bold text-emerald-200">{output.split("\n").pop()}</span>
         </p>
       )}
@@ -364,7 +364,7 @@ export function FocusPlayer(props: FocusPlayerProps) {
                   <span
                     key={isChanged ? `${v.name}-${index}` : v.name}
                     className={cn(
-                      "inline-flex min-h-14 min-w-16 items-center justify-center rounded-2xl border-2 px-3 font-code text-2xl font-bold",
+                      "inline-flex min-h-12 min-w-14 items-center justify-center rounded-2xl border-2 px-3 font-code text-xl xl:min-h-14 xl:min-w-16 xl:text-2xl font-bold",
                       isChanged ? "fx-pop border-amber-300 bg-amber-300/15 text-amber-50" : color ? cn(color.border, "bg-slate-900 text-slate-50") : "border-slate-600 bg-slate-900 text-slate-50",
                     )}
                   >
@@ -395,7 +395,7 @@ export function FocusPlayer(props: FocusPlayerProps) {
       })}
 
       {frame.returnValue && (
-        <div className="fx-in rounded-2xl border-2 border-emerald-400/60 bg-emerald-400/10 p-4 text-lg text-emerald-100">
+        <div className="fx-in rounded-2xl border-2 border-emerald-400/60 bg-emerald-400/10 p-3 text-base text-emerald-100 xl:p-4 xl:text-lg">
           🎁 {frame.name}() gives back <span className="font-code font-bold">{previewValue(frame.returnValue, step, names)}</span>
         </div>
       )}
