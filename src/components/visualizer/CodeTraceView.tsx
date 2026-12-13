@@ -56,8 +56,8 @@ export function CodeTraceView({ code, nextLine, doneLine, isError, large = false
       ref={containerRef}
       className={cn(
         "relative overflow-auto rounded-lg border border-slate-700/60 bg-slate-950 py-3 font-code",
-        fill ? "h-full" : "h-[22rem] lg:h-[calc(100vh-var(--viz-top,10rem)-2.5rem)] lg:min-h-[22rem]",
-        large ? "text-[17px] leading-8" : "text-[15px] leading-7",
+        fill ? "h-full" : "h-[22rem] lg:h-[calc(100dvh-var(--viz-top,10rem)-6rem)] lg:min-h-[22rem]",
+        large ? "text-[14px] leading-6 xl:text-[17px] xl:leading-8" : "text-[13.5px] leading-6 xl:text-[15px] xl:leading-7",
       )}
       aria-label="Code being visualized"
       role="region"
@@ -94,7 +94,7 @@ export function CodeTraceView({ code, nextLine, doneLine, isError, large = false
               {isDone && <span className="sr-only"> (just ran)</span>}
             </span>
             {isDone && line === doneFirst && notes.length > 0 && (
-              <span className="flex basis-full flex-wrap items-center gap-2 pb-1 pl-20 font-code text-[0.8em]" aria-label="What this line changed">
+              <span className="flex basis-full flex-wrap items-center gap-2 pb-1 pl-12 xl:pl-20 font-code text-[0.8em]" aria-label="What this line changed">
                 {notes.map((note) => (
                   <span key={note.name} className="inline-flex items-center gap-1 rounded-md bg-amber-300/15 px-2 py-0.5 text-amber-100 ring-1 ring-amber-300/40">
                     <span className="font-semibold">{note.name}</span>

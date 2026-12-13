@@ -450,7 +450,7 @@ export function VisualLab() {
                         title={v === "visual" ? "The big picture for each step" : v === "scene" ? "The whole system as a flow diagram" : "Every message in order"}
                         className={cn("flex items-center gap-1.5 px-2.5 py-1.5 uppercase tracking-wider", view === v ? "bg-lab-raised text-lab-accent" : "text-lab-muted hover:text-lab-text")}
                       >
-                        <Icon className="h-3.5 w-3.5" /> <span className="hidden sm:inline">{label}</span>
+                        <Icon className="h-3.5 w-3.5" /> <span className="hidden xl:inline">{label}</span>
                       </button>
                     ))}
                   </div>
@@ -468,7 +468,7 @@ export function VisualLab() {
                       )}
                     >
                       {muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
-                      <span>{muted ? "Voice off" : "Voice on"}</span>
+                      <span className="hidden xl:inline">{muted ? "Voice off" : "Voice on"}</span>
                     </button>
                   )}
                   {voiceOk && voiceList.length > 1 && (
@@ -481,7 +481,7 @@ export function VisualLab() {
                         saveVoiceName(e.target.value);
                         sampleVoice();
                       }}
-                      className="max-w-[9.5rem] rounded-md border border-lab-border bg-lab-panel px-2 py-1.5 text-[11px] text-lab-muted"
+                      className="max-w-[6.5rem] rounded-md xl:max-w-[9.5rem] border border-lab-border bg-lab-panel px-2 py-1.5 text-[11px] text-lab-muted"
                     >
                       {voiceList.map((n) => (
                         <option key={n} value={n}>
@@ -497,7 +497,7 @@ export function VisualLab() {
                     className="flex items-center gap-1.5 rounded-md border border-lab-border px-2.5 py-1.5 text-[11px] text-lab-muted hover:text-lab-text"
                   >
                     <Maximize2 className="h-3.5 w-3.5" />
-                    <span className="hidden sm:inline uppercase tracking-wider">{focus ? "Unfocus" : "Focus"}</span>
+                    <span className="hidden xl:inline uppercase tracking-wider">{focus ? "Unfocus" : "Focus"}</span>
                   </button>
                   <button
                     onClick={() => setPaletteOpen(true)}
@@ -505,14 +505,14 @@ export function VisualLab() {
                     aria-label="Search topics, steps, questions and terms"
                   >
                     <Search className="h-3.5 w-3.5" />
-                    <span className="hidden sm:inline">Search</span>
-                    <kbd className="hidden rounded border border-lab-border px-1 text-[10px] sm:inline">Ctrl K</kbd>
+                    <span className="hidden xl:inline">Search</span>
+                    <kbd className="hidden rounded border border-lab-border px-1 text-[10px] 2xl:inline">Ctrl K</kbd>
                   </button>
                 </div>
               </header>
 
               {/* Phones: topics → visual → explanation → trace. Desktop: topics | visual over trace | explanation. */}
-              <div className={cn("grid min-h-0 flex-1 grid-cols-1 [grid-template-areas:'list'_'scene'_'panel'_'trace'] lg:grid-rows-[minmax(0,1fr)_auto] lg:[grid-template-areas:'list_scene_panel'_'list_trace_panel']", listOpen && !focus ? "lg:grid-cols-[250px_minmax(0,1fr)_minmax(340px,390px)]" : "lg:grid-cols-[0px_minmax(0,1fr)_minmax(340px,390px)]")}>
+              <div className={cn("grid min-h-0 flex-1 grid-cols-1 [grid-template-areas:'list'_'scene'_'panel'_'trace'] lg:grid-rows-[minmax(0,1fr)_auto] lg:[grid-template-areas:'list_scene_panel'_'list_trace_panel']", listOpen && !focus ? "lg:grid-cols-[230px_minmax(0,1fr)_minmax(320px,360px)] xl:grid-cols-[250px_minmax(0,1fr)_minmax(340px,390px)]" : "lg:grid-cols-[0px_minmax(0,1fr)_minmax(320px,360px)] xl:grid-cols-[0px_minmax(0,1fr)_minmax(340px,390px)]")}>
                 <TopicList className={cn("[grid-area:list]", focus ? "hidden" : !listOpen && "lg:hidden")} activeId={topicId} scenario={scenario} stepIndex={stepIndex} onTopic={(id) => selectTopic(id)} onStep={(i) => selectTopic(topicId, i)} />
 
                 <section className="flex min-h-0 min-w-0 flex-col border-lab-border bg-lab-scene [grid-area:scene] lg:border-x">

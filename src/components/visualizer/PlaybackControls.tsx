@@ -28,7 +28,7 @@ function NavButton({ label, onClick, disabled, children, wide, primary }: { labe
       aria-label={label}
       title={label}
       className={cn(
-        "inline-flex h-10 items-center justify-center gap-1 rounded-full bg-slate-800 px-4 text-sm text-slate-200 transition-colors hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 disabled:cursor-not-allowed disabled:opacity-40",
+        "inline-flex h-10 items-center justify-center gap-1 rounded-full bg-slate-800 px-3 lg:px-4 text-sm text-slate-200 transition-colors hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 disabled:cursor-not-allowed disabled:opacity-40",
         wide && "min-w-[6.5rem]",
         primary && "h-11 min-w-[9rem] bg-cyan-500 px-6 text-base font-semibold text-white shadow-lg shadow-cyan-900/30 hover:bg-cyan-600",
       )}
@@ -52,8 +52,8 @@ export function PlaybackControls({ index, total, onChange, playing, onTogglePlay
   const atStart = index <= 0;
   const atEnd = index >= last;
   return (
-    <div className="space-y-3 xl:flex xl:items-center xl:gap-4 xl:space-y-0">
-      <div className="flex flex-wrap items-center gap-2 xl:flex-nowrap">
+    <div className="space-y-3 lg:flex lg:items-center lg:gap-4 lg:space-y-0">
+      <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap">
         <NavButton label="Back one step" onClick={() => onChange(index - 1)} disabled={atStart}>
           Back
         </NavButton>
@@ -91,7 +91,7 @@ export function PlaybackControls({ index, total, onChange, playing, onTogglePlay
         </Popover>
       </div>
 
-      <div className="xl:min-w-[14rem] xl:flex-1">
+      <div className="lg:min-w-[14rem] lg:flex-1">
         <input
           type="range"
           min={0}

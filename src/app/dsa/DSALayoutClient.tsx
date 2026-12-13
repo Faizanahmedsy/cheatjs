@@ -56,7 +56,7 @@ export default function DSALayoutClient({
   );
 
   return (
-    <div className="chrome-h flex h-[calc(100vh-3.5rem-var(--mbar))]">
+    <div className="chrome-h flex h-[calc(100dvh-3.5rem-var(--mbar))]">
       <ListenBar />
       {currentLabel && <CrumbLeaf label={currentLabel} onOpen={openTopics} />}
       {/* Mobile Sidebar Toggle */}

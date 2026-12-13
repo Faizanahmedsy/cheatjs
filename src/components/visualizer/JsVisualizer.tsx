@@ -332,7 +332,7 @@ export function JsVisualizer() {
     <TooltipProvider delayDuration={200}>
       <div className="flex min-w-0">
       <LabSidebar
-        className="lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:w-[250px] lg:shrink-0"
+        className="lg:sticky lg:top-14 lg:h-[calc(100dvh-3.5rem)] lg:w-[250px] lg:shrink-0"
         title="Questions"
         searchLabel="Find a question"
         groups={sidebarGroups}

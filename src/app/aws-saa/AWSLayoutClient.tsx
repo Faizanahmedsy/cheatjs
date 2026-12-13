@@ -57,7 +57,7 @@ export default function AWSLayoutClient({
   );
 
   return (
-    <div className="chrome-h flex h-[calc(100vh-3.5rem-var(--mbar))]">
+    <div className="chrome-h flex h-[calc(100dvh-3.5rem-var(--mbar))]">
       {currentLabel && <CrumbLeaf label={currentLabel} onOpen={openTopics} />}
       {/* Mobile Sidebar Toggle */}
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
