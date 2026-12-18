@@ -4,9 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { useStudy } from "@/lib/study";
-import { AWS_TRACK, GENAI_TRACK, hrefFor, type Track } from "@/lib/aws-v2/pages";
+import { AWS_TRACK, GENAI_TRACK, SYSTEM_DESIGN_TRACK, hrefFor, type Track } from "@/lib/aws-v2/pages";
 
-const TRACKS: Record<Track["id"], Track> = { aws: AWS_TRACK, "gen-ai": GENAI_TRACK };
+const TRACKS: Record<Track["id"], Track> = { aws: AWS_TRACK, "gen-ai": GENAI_TRACK, "system-design": SYSTEM_DESIGN_TRACK };
 
 export function V2Nav({ trackId = "aws" }: { trackId?: Track["id"] }) {
   const track = TRACKS[trackId];
@@ -38,7 +38,7 @@ export function V2Nav({ trackId = "aws" }: { trackId?: Track["id"] }) {
             {mark(p.slug) || !track.plain ? (
               <span className="mr-1">{mark(p.slug)}{track.plain ? null : p.icon}</span>
             ) : null}
-            {p.group === "Domains" || p.group === "Parts" ? `${track.unitName} ${p.slug.slice(-1)}` : p.title.replace("AWS ", "")}
+            {p.group === "Domains" || p.group === "Parts" ? `${track.unitName} ${p.slug.slice(-1)}` : p.group === "Modules" ? `${track.unitName} ${p.slug.replace("module-", "")}` : p.title.replace("AWS ", "")}
           </Link>
         ))}
       </nav>

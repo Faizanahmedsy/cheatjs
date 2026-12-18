@@ -81,6 +81,15 @@ export const SUBJECTS: Subject[] = [
     video: { label: "Billu on YouTube", href: BILLU.youtube },
   },
   {
+    id: "system-design",
+    label: "System Design",
+    emoji: "",
+    blurb: "Backend from first principles: servers, databases, scaling, deploys, interview answers.",
+    accent: "from-rose-400/20 border-rose-400/40 text-rose-200",
+    tabs: [{ kind: "read", label: "Lessons", href: "/system-design", match: ["/system-design/"] }],
+    video: { label: "Billu on YouTube", href: BILLU.youtube },
+  },
+  {
     id: "javascript",
     label: "JavaScript",
     emoji: "",

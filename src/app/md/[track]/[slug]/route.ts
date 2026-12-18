@@ -1,4 +1,4 @@
-import { AWS_TRACK, GENAI_TRACK, findPageBySlug, hrefFor } from "@/lib/aws-v2/pages";
+import { findPageBySlug, hrefFor, trackById } from "@/lib/aws-v2/pages";
 import { notionToMarkdown } from "@/lib/aws-v2/convert";
 import { loadPage } from "@/lib/aws-v2/notion";
 import { absolute } from "@/lib/seo";
@@ -11,7 +11,7 @@ export const revalidate = 300;
  */
 export async function GET(_req: Request, { params }: { params: Promise<{ track: string; slug: string }> }) {
   const { track: trackId, slug } = await params;
-  const track = trackId === "gen-ai" ? GENAI_TRACK : trackId === "aws" ? AWS_TRACK : null;
+  const track = trackById(trackId) ?? null;
   const page = track ? findPageBySlug(slug, track) : undefined;
   if (!track || !page) return new Response("Not found", { status: 404 });
   const loaded = await loadPage(page, track);

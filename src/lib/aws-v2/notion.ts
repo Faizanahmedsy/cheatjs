@@ -125,7 +125,7 @@ export async function loadPage(page: V2Page, track: Track = AWS_TRACK): Promise<
 }
 
 async function loadPageRaw(page: V2Page, track: Track = AWS_TRACK): Promise<LoadedPage> {
-  const token = getToken();
+  const token = page.notionId ? getToken() : undefined;
   if (token) {
     try {
       const [markdown, editedAt] = await Promise.all([

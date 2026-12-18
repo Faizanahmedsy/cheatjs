@@ -3,7 +3,7 @@ import { cheatsheets, type Snippet } from "@/lib/cheatsheets";
 import { buildCards, cleanTopic, plain } from "@/lib/flashcards";
 import { extractToc, notionToMarkdown } from "@/lib/aws-v2/convert";
 import { loadPage } from "@/lib/aws-v2/notion";
-import { AWS_TRACK, GENAI_TRACK, hrefFor } from "@/lib/aws-v2/pages";
+import { ALL_TRACKS, hrefFor } from "@/lib/aws-v2/pages";
 
 export const revalidate = 3600;
 export const dynamic = "force-static";
@@ -34,7 +34,7 @@ export async function GET() {
   }
 
   // Notion study pages
-  for (const track of [AWS_TRACK, GENAI_TRACK]) {
+  for (const track of ALL_TRACKS) {
     for (const page of track.pages) {
       const href = hrefFor(page.slug, track);
       entries.push({ t: page.title, s: track.shortLabel, h: href, k: "Study", x: page.blurb });

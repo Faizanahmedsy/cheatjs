@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "home",
+    "notionId": "",
+    "title": "Backend and System Design",
+    "subtitle": "From first principles, for frontend developers",
+    "icon": "",
+    "blurb": "How the whole system works behind your React app: servers, databases, scaling, deploys, and how to answer design questions in interviews.",
+    "group": "Start here",
+    "snapshotEditedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "slug": "module-0",
+    "notionId": "",
+    "title": "Module 0: What a server really is",
+    "subtitle": "Computers, processes, ports and addresses",
+    "icon": "",
+    "blurb": "A server is just a computer. Learn what runs on it, how a request finds the right program, and what \"the server is down\" really means.",
+    "group": "Modules",
+    "weight": "25 min",
+    "snapshotEditedAt": "2026-12-19T00:00:00.000Z"
+  }
+]

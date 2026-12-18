@@ -1,26 +1,28 @@
 import awsPagesJson from "../../../content/aws-v2/pages.json";
 import genAiPagesJson from "../../../content/gen-ai/pages.json";
+import systemDesignPagesJson from "../../../content/system-design/pages.json";
 
 export type V2Page = {
   slug: string;
+  /** Notion page behind it. Empty for pages written straight into the repo (content/<dir>/<slug>.md). */
   notionId: string;
   title: string;
   subtitle: string;
   icon: string;
   blurb: string;
-  group: "Start here" | "Domains" | "Parts" | "Reference";
+  group: "Start here" | "Domains" | "Parts" | "Modules" | "Reference";
   weight?: string;
   snapshotEditedAt: string;
 };
 
 export type Track = {
-  id: "aws" | "gen-ai";
+  id: "aws" | "gen-ai" | "system-design";
   base: string;
   dir: string;
   label: string;
   shortLabel: string;
   groups: readonly V2Page["group"][];
-  unitName: "Domain" | "Part";
+  unitName: "Domain" | "Part" | "Module";
   backHref: string;
   backLabel: string;
   /** The hands-on lab for this subject, linked at the top of the notes menu. */
@@ -58,6 +60,28 @@ export const GENAI_TRACK: Track = {
   plain: true,
   pages: genAiPagesJson as V2Page[],
 };
+
+export const SYSTEM_DESIGN_TRACK: Track = {
+  id: "system-design",
+  base: "/system-design",
+  dir: "system-design",
+  label: "Backend and System Design",
+  shortLabel: "System Design",
+  groups: ["Start here", "Modules"],
+  unitName: "Module",
+  backHref: "/",
+  lab: { label: "See the AWS Lab", href: "/aws-lab" },
+  backLabel: "← Billu Class home",
+  plain: true,
+  pages: systemDesignPagesJson as V2Page[],
+};
+
+/** Every notes track, in the order menus, search and the sitemap list them. */
+export const ALL_TRACKS: Track[] = [AWS_TRACK, GENAI_TRACK, SYSTEM_DESIGN_TRACK];
+
+export function trackById(id: string): Track | undefined {
+  return ALL_TRACKS.find((t) => t.id === id);
+}
 
 export const V2_PAGES = AWS_TRACK.pages;
 export const V2_BASE = AWS_TRACK.base;

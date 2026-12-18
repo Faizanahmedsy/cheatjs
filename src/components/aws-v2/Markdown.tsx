@@ -5,6 +5,7 @@ import rehypeRaw from "rehype-raw";
 import rehypeSlug from "rehype-slug";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { LessonVisual } from "@/components/system-design/LessonVisual";
 
 const LABELS: Record<string, string> = {
   "🧒": "",
@@ -181,6 +182,11 @@ const components: Components = {
     <td {...props} className="border-b border-slate-800 px-3 py-2 align-top text-slate-300" />
   ),
   div: ({ node, className, children, ...props }) => {
+    // <div class="billu-visual" data-name="server-anatomy"></div> in a lesson = a step-through picture
+    if (typeof className === "string" && className.includes("billu-visual")) {
+      const p = (node?.properties ?? {}) as Record<string, unknown>;
+      return <LessonVisual name={String(p.dataName ?? "")} />;
+    }
     if (typeof className === "string" && className.includes("nb-callout")) {
       const p = (node?.properties ?? {}) as Record<string, unknown>;
       const icon = String(p.dataIcon ?? "💡");
