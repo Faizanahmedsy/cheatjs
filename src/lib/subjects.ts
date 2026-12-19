@@ -63,7 +63,6 @@ export const SUBJECTS: Subject[] = [
     accent: "from-violet-400/20 border-violet-400/40 text-violet-200",
     tabs: [
       { kind: "see", label: "Visual Lab", href: "/ai-engineering/visual-lab" },
-      { kind: "see", label: "Visual explainers", href: "/explainers", match: ["/explainers", "/visual/"] },
       { kind: "read", label: "Notes", href: "/gen-ai", match: ["/gen-ai/"] },
       { kind: "practice", label: "Flashcards", href: "/flashcards?track=gen-ai" },
     ],
@@ -88,10 +87,16 @@ export const SUBJECTS: Subject[] = [
     emoji: "",
     blurb: "Backend from first principles: servers, databases, scaling, deploys, interview answers.",
     accent: "from-rose-400/20 border-rose-400/40 text-rose-200",
-    tabs: [
-      { kind: "see", label: "Visual explainers", href: "/explainers", match: ["/explainers", "/visual/"] },
-      { kind: "read", label: "Lessons", href: "/system-design", match: ["/system-design/"] },
-    ],
+    tabs: [{ kind: "read", label: "Lessons", href: "/system-design", match: ["/system-design/"] }],
+    video: { label: "Billu on YouTube", href: BILLU.youtube },
+  },
+  {
+    id: "explainers",
+    label: "Explainers",
+    emoji: "",
+    blurb: "Scroll-driven picture stories: backend and system design, and AI and ML from zero. Simple first, then technical, then the interview line.",
+    accent: "from-orange-400/20 border-orange-400/40 text-orange-200",
+    tabs: [{ kind: "see", label: "All explainers", href: "/explainers", match: ["/explainers", "/visual/"] }],
     video: { label: "Billu on YouTube", href: BILLU.youtube },
   },
   {
