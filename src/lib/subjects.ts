@@ -114,7 +114,10 @@ export const SUBJECTS: Subject[] = [
     emoji: "",
     blurb: "Frontend cheatsheets: JS, React, Next.js and more.",
     accent: "from-cyan-400/20 border-cyan-400/40 text-cyan-200",
-    tabs: [{ kind: "learn", label: "Cheatsheets", href: "/javascript" }],
+    tabs: [
+      { kind: "learn", label: "Cheatsheets", href: "/javascript" },
+      { kind: "practice", label: "Interview Quiz", href: "/interview-quiz" },
+    ],
     video: { label: "Billu on Instagram", href: BILLU.instagram },
   },
 ];

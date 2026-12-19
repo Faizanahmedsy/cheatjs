@@ -12,7 +12,7 @@ import { absolute } from "@/lib/seo";
  * build teaches search engines to ignore the field.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const main = ["/", "/visualizer", "/dsa", "/gen-ai", "/system-design", "/dsa-course", "/ai-engineering/visual-lab", "/aws-saa-v2", "/aws-lab", "/deep-dive", "/javascript", "/flashcards"];
+  const main = ["/", "/visualizer", "/dsa", "/gen-ai", "/system-design", "/dsa-course", "/ai-engineering/visual-lab", "/aws-saa-v2", "/aws-lab", "/deep-dive", "/javascript", "/interview-quiz", "/flashcards"];
   const articles = [
     ...AWS_TRACK.pages.filter((p) => p.slug !== "home").map((p) => `/aws-saa-v2/${p.slug}`),
     ...GENAI_TRACK.pages.filter((p) => p.slug !== "home").map((p) => `/gen-ai/${p.slug}`),
