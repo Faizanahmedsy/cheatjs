@@ -115,6 +115,13 @@ export const VISUAL_EXPLAINERS: VisualExplainer[] = [
     chapter: "Chapters 11 to 15 of 22",
   },
   {
+    slug: "aiml-d-language",
+    title: "AI and ML Bird's Eye, Part D: Language models",
+    blurb: "Text to numbers, the transformer, how LLMs are trained, how they generate, and LLMs in products with RAG and agents.",
+    series: "AI and ML",
+    chapter: "Chapters 16 to 20 of 22",
+  },
+  {
     slug: "aiml-e-shipping",
     title: "AI and ML Bird's Eye, Part E: Shipping and interviews",
     blurb: "MLOps: serving, monitoring and drift, then the interview capstone with the full map and rapid-fire questions.",

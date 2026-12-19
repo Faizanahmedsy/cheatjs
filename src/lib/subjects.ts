@@ -14,6 +14,8 @@ export const BILLU = {
   instagram: "https://www.instagram.com/ustad.billu__",
   dsaPlaylist: "https://www.youtube.com/playlist?list=PLclWkBD-dMwM",
   mascot: `${BASE_PATH}/billu.webp`,
+  /** Same mascot with a transparent background, for floating on any page. */
+  mascotCut: `${BASE_PATH}/billu-cut.png`,
 } as const;
 
 export const SITE_NAME = "Billu Class";
