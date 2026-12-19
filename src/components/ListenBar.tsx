@@ -178,7 +178,7 @@ export function ListenBar({ className }: { className?: string }) {
     <div
       data-listen-skip
       className={cn(
-        "fixed bottom-4 left-1/2 z-[70] flex -translate-x-1/2 items-center gap-1 rounded-full border border-slate-600/70 bg-slate-900/95 p-1 text-slate-100 shadow-xl backdrop-blur lg:bottom-6",
+        "fixed bottom-[5.25rem] left-1/2 z-[70] flex -translate-x-1/2 items-center gap-1 rounded-full border border-slate-600/70 bg-slate-900/95 p-1 text-slate-100 shadow-xl backdrop-blur md:bottom-6",
         className,
       )}
     >
