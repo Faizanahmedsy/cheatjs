@@ -42,6 +42,15 @@ window.BILLU_CHAPTERS = {
         example: "designing a URL shortener in 45 minutes" }
     ]
   },
+  aiml: {
+    series: "AI and ML: Bird's Eye",
+    list: [
+      { n: 1, title: "What machine learning is", topics: "rules versus learning, feature and label, model, training, supervised learning, classification versus regression, where deep learning sits", example: "Billu's chai stall guessing tomorrow's cups from temperature" },
+      { n: 2, title: "Everything becomes numbers", topics: "scalars, vectors, matrices, tensors, dot product, how photos, categories and sentences become numbers", example: "chai stall data as lists and grids" },
+      { n: 3, title: "Slope and gradient", topics: "function, slope, derivative, partial derivative, gradient, chain rule, checking it in code", example: "how the chai guess changes when one knob is turned" },
+      { n: 4, title: "The probability you need", topics: "chances from 0 to 1, average, spread and the bell curve, conditional probability and Bayes, likelihood and logs, softmax, entropy and surprise", example: "rainy days, Billu's last 100 orders and 10 reviews (5 fake, 5 real)" }
+    ]
+  },
   ai: {
     series: "AI and ML",
     list: [

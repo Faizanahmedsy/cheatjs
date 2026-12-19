@@ -94,6 +94,13 @@ export const VISUAL_EXPLAINERS: VisualExplainer[] = [
     chapter: "Chapter 12 of 12",
   },
   {
+    slug: "aiml-a-foundations",
+    title: "AI and ML Bird's Eye, Part A: Foundations",
+    blurb: "What ML is, how everything becomes numbers, slope and gradient, and the probability you need. Billu's chai stall story.",
+    series: "AI and ML",
+    chapter: "Chapters 1 to 4 of 22",
+  },
+  {
     slug: "how-ai-learns",
     title: "How AI learns: slope, then gradient descent",
     blurb: "The maths behind training, from a car's speed to a ball rolling down a valley, with every number shown.",
