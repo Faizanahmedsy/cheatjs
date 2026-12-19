@@ -69,6 +69,7 @@ export function ListenBar({ className }: { className?: string }) {
     stopFn.current();
     stopFn.current = () => {};
     stopSpeaking();
+    if (typeof CSS !== "undefined" && "highlights" in CSS) CSS.highlights.delete("billu-word");
   }, []);
 
   const readFrom = useCallback(
@@ -91,7 +92,17 @@ export function ListenBar({ className }: { className?: string }) {
       index.current = i;
       setAt({ i, n: list.length });
       mark(list[i]);
-      stopFn.current = speak(textFor(list[i]), rateRef.current, () => readFrom(i + 1));
+      const A = (window as unknown as { BilluAudio?: { Tracker: new (r: HTMLElement) => { say(w: string): void; clear(): void } } }).BilluAudio;
+      const tr = A && list[i].tagName !== "PRE" && list[i].tagName !== "TABLE" ? new A.Tracker(list[i]) : null;
+      stopFn.current = speak(
+        textFor(list[i]),
+        rateRef.current,
+        () => {
+          tr?.clear();
+          readFrom(i + 1);
+        },
+        tr ? (w) => tr.say(w) : undefined,
+      );
     },
     [halt],
   );

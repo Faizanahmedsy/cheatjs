@@ -19,6 +19,13 @@
     s1.onload = function () { var s2 = document.createElement("script"); s2.src = "/class/visual/billu-terms-ui.js"; document.body.appendChild(s2); };
     document.body.appendChild(s1);
   }
+  // Read-aloud: shared engine first, then the Bird's Eye controller (only on pages that have the scene engine).
+  if (window.BilluVisual) {
+    var ae = document.createElement("script");
+    ae.src = "/class/billu-audio.js";
+    ae.onload = function () { var le = document.createElement("script"); le.src = "/class/visual/billu-listen.js"; document.body.appendChild(le); };
+    document.body.appendChild(ae);
+  }
   var sp = document.createElement("script");
   sp.src = "/class/visual/billu-progress.js"; sp.dataset.key = key;
   document.body.appendChild(sp);

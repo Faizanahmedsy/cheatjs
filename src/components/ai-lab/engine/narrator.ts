@@ -122,7 +122,7 @@ function pickVoice(): SpeechSynthesisVoice | null {
  * Speak `text` sentence by sentence. Returns a stop function.
  * `onDone` fires once, after the last sentence (also when the browser fails to speak, so autoplay never gets stuck).
  */
-export function speak(text: string, rate: number, onDone: () => void): () => void {
+export function speak(text: string, rate: number, onDone: () => void, onWord?: (word: string) => void): () => void {
   if (!canSpeak() || !text) {
     const t = window.setTimeout(onDone, 0);
     return () => window.clearTimeout(t);
@@ -151,6 +151,14 @@ export function speak(text: string, rate: number, onDone: () => void): () => voi
     if (voice) u.voice = voice;
     u.rate = Math.min(1.6, Math.max(0.7, rate * 0.9));
     u.onend = next;
+    if (onWord) {
+      const chunk = parts[i - 1];
+      u.onboundary = (e) => {
+        if (e.name && e.name !== "word") return;
+        const m = /^\S+/.exec(chunk.slice(e.charIndex));
+        if (m) onWord(m[0]);
+      };
+    }
     u.onerror = (e) => {
       if (e.error === "canceled" || e.error === "interrupted") return;
       finish();

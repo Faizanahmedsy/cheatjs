@@ -13,6 +13,7 @@ import { BASE_PATH } from "@/lib/base-path";
 import { JsonLd, ORGANIZATION_LD, SITE_ORIGIN, WEBSITE_LD, pageMeta } from "@/lib/seo";
 import { PwaRegister } from "@/components/PwaRegister";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
+import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -85,6 +86,7 @@ export default function RootLayout({
           </FooterGate>
         </div>
         <JsonLd data={[ORGANIZATION_LD, WEBSITE_LD]} />
+        <Script src={`${BASE_PATH}/billu-audio.js`} strategy="afterInteractive" />
         <BilluPeek />
         <KeyboardShortcuts />
         <ReadingFocusExit />

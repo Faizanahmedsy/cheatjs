@@ -169,6 +169,21 @@ export function VisualLab() {
     });
   // One Play button: it plays the pictures and reads each step aloud, then moves on. The header button only mutes the voice.
   const [muted, setMuted] = useState(false);
+  const [askAudio, setAskAudio] = useState(false);
+  const audioChoice = (v: "on" | "off") => {
+    try {
+      window.localStorage.setItem("billu-audio", v);
+    } catch {
+      /* private mode */
+    }
+  };
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem("billu-audio") === "off") setMuted(true);
+    } catch {
+      /* private mode */
+    }
+  }, []);
   const voiceActive = voice && voiceOk && !muted;
   const chooseMode = (m: LabMode) => {
     setMode(m);
@@ -301,7 +316,11 @@ export function VisualLab() {
     const startedAt = Date.now();
     const minMs = stepIndex < 0 ? 0 : Math.max(stepDurationMs(step ?? undefined), showStage ? stageDurationMs(step?.stage) : 0) / speed;
     const last = scenario.steps.length - 1;
+    const A = (window as unknown as { BilluAudio?: { Tracker: new (r: Element) => { say(w: string): void; clear(): void } } }).BilluAudio;
+    const panel = document.querySelector("[class~='[grid-area:panel]']");
+    const tr = A && panel ? new A.Tracker(panel) : null;
     const stop = speak(stepIndex < 0 && playing ? "" : narrationFor(scenario, stepIndex), speed, () => {
+      tr?.clear();
       if (!playing) return;
       const wait = Math.max(0, minMs - (Date.now() - startedAt)) + 700;
       timer = window.setTimeout(() => {
@@ -310,8 +329,9 @@ export function VisualLab() {
           setPlaying(false);
         } else goTo(stepIndex + 1);
       }, wait);
-    });
+    }, tr ? (w) => tr.say(w) : undefined);
     return () => {
+      tr?.clear();
       stop();
       window.clearTimeout(timer);
     };
@@ -319,6 +339,18 @@ export function VisualLab() {
 
   const play = useCallback(() => {
     if (reduced || !scenario) return;
+    if (voiceOk) {
+      let c = "";
+      try {
+        c = window.localStorage.getItem("billu-audio") ?? "";
+      } catch {
+        /* private mode */
+      }
+      if (c !== "on" && c !== "off") {
+        setAskAudio(true);
+        return;
+      }
+    }
     if (stepIndex >= scenario.steps.length - 1) goTo(0);
     if (voiceOk && !muted) setVoice(true);
     setPlaying(true);
@@ -464,6 +496,7 @@ export function VisualLab() {
                     <button
                       onClick={() => {
                         if (!muted) stopSpeaking();
+                        audioChoice(muted ? "on" : "off");
                         setMuted(!muted);
                       }}
                       aria-pressed={!muted}
@@ -584,6 +617,38 @@ export function VisualLab() {
                   onNextTopic={goNextTopic}
                 />
               </div>
+
+              {askAudio && (
+                <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-label="Play with audio or without">
+                  <div className="w-full max-w-sm rounded-2xl border border-lab-border bg-lab-panel p-5 text-center">
+                    <h3 className="font-display text-lg font-bold text-lab-text">How do you want to learn?</h3>
+                    <p className="mt-1 text-[13px] text-lab-muted">With audio, Billu reads each step aloud, highlights the words, and moves on by itself.</p>
+                    <button
+                      className="mt-4 w-full rounded-lg bg-lab-accent px-4 py-2.5 text-sm font-bold text-lab-bg"
+                      onClick={() => {
+                        audioChoice("on");
+                        setMuted(false);
+                        setAskAudio(false);
+                        window.setTimeout(() => play(), 0);
+                      }}
+                    >
+                      Play with audio
+                    </button>
+                    <button
+                      className="mt-2 w-full rounded-lg border border-lab-border px-4 py-2.5 text-sm font-semibold text-lab-text"
+                      onClick={() => {
+                        audioChoice("off");
+                        setMuted(true);
+                        setAskAudio(false);
+                        window.setTimeout(() => play(), 0);
+                      }}
+                    >
+                      Play without audio
+                    </button>
+                    <p className="mt-3 text-[11px] text-lab-muted">Your choice is remembered. Change it with the Voice button.</p>
+                  </div>
+                </div>
+              )}
 
               {paletteOpen && <CommandPalette theme={theme} onClose={() => setPaletteOpen(false)} onPick={onPalettePick} />}
             </div>
