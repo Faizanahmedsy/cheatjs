@@ -1,10 +1,18 @@
 import type { Scene } from "./StepScene";
+import { SCENES_A } from "./scenes-a";
+import { SCENES_B } from "./scenes-b";
+import { SCENES_C } from "./scenes-c";
+import { SCENES_D } from "./scenes-d";
 
 /**
  * Every System Design lesson picture, by name. A lesson's markdown places one with
  * <div class="billu-visual" data-name="server-anatomy"></div>.
  */
 export const SCENES: Record<string, Scene> = {
+  ...SCENES_A,
+  ...SCENES_B,
+  ...SCENES_C,
+  ...SCENES_D,
   "server-anatomy": {
     title: "What a server really is",
     width: 760,

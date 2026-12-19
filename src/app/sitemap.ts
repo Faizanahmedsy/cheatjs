@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { AWS_TRACK, GENAI_TRACK, SYSTEM_DESIGN_TRACK } from "@/lib/aws-v2/pages";
+import { AWS_TRACK, DSA_COURSE_TRACK, GENAI_TRACK, SYSTEM_DESIGN_TRACK } from "@/lib/aws-v2/pages";
 import { LESSONS } from "@/lib/deep-dive/lessons";
 import { AWS_LESSONS } from "@/lib/deep-dive/aws";
 import { absolute } from "@/lib/seo";
@@ -12,11 +12,12 @@ import { absolute } from "@/lib/seo";
  * build teaches search engines to ignore the field.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const main = ["/", "/visualizer", "/dsa", "/gen-ai", "/system-design", "/ai-engineering/visual-lab", "/aws-saa-v2", "/aws-lab", "/deep-dive", "/javascript", "/flashcards"];
+  const main = ["/", "/visualizer", "/dsa", "/gen-ai", "/system-design", "/dsa-course", "/ai-engineering/visual-lab", "/aws-saa-v2", "/aws-lab", "/deep-dive", "/javascript", "/flashcards"];
   const articles = [
     ...AWS_TRACK.pages.filter((p) => p.slug !== "home").map((p) => `/aws-saa-v2/${p.slug}`),
     ...GENAI_TRACK.pages.filter((p) => p.slug !== "home").map((p) => `/gen-ai/${p.slug}`),
     ...SYSTEM_DESIGN_TRACK.pages.filter((p) => p.slug !== "home").map((p) => `${SYSTEM_DESIGN_TRACK.base}/${p.slug}`),
+    ...DSA_COURSE_TRACK.pages.filter((p) => p.slug !== "home").map((p) => `${DSA_COURSE_TRACK.base}/${p.slug}`),
   ];
   const lessons = [...LESSONS.map((l) => `/deep-dive/${l.slug}`), ...AWS_LESSONS.map((l) => `/aws-lab/${l.slug}`)];
   return [

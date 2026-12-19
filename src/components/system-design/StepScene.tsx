@@ -22,7 +22,12 @@ export type SceneBox = {
   sub?: string;
   /** "frame" = a big container drawn behind its children; "sign" = a small amber label. */
   kind?: "box" | "frame" | "sign";
+  /** Not drawn until a step lists it in `show`. */
+  hiddenAtStart?: boolean;
 };
+
+export type PacketKind = "request" | "response" | "fail";
+export type ScenePacket = { path: string[]; kind?: PacketKind };
 
 export type SceneStep = {
   /** One plain sentence: what is happening in this picture. */
@@ -34,7 +39,19 @@ export type SceneStep = {
   /** Box ids the request travels through, in order. */
   packet?: string[];
   /** Colour of the packet: request going out, or answer coming back. */
-  packetKind?: "request" | "response";
+  packetKind?: PacketKind;
+  /** Several packets at once (a load balancer spreading traffic, fan-out). */
+  packets?: ScenePacket[];
+  /** Boxes that appear in this step (stay until hidden). */
+  show?: string[];
+  /** Boxes that disappear from this step on. */
+  hide?: string[];
+  /** A small badge on a box for this step only: a count, a token number, "HIT". */
+  badges?: Record<string, string>;
+  /** New label or sub-label for a box from this step on (v1 to v2, row values). */
+  labels?: Record<string, { label?: string; sub?: string }>;
+  /** Lines to highlight in this step. */
+  lineFocus?: [string, string][];
 };
 
 export type Scene = {
@@ -77,8 +94,32 @@ function centre(b: SceneBox) {
   return { x: b.x + b.w / 2, y: b.y + b.h / 2 };
 }
 
-export function StepScene({ scene: wide }: { scene: Scene }) {
+/**
+ * A scene without a hand-made phone layout gets one automatically: boxes flow in
+ * two columns in the order they are listed. Scenes with frames need their own layout.
+ */
+function withAutoPhone(scene: Scene): Scene {
+  if (scene.phone || scene.boxes.some((b) => b.kind === "frame")) return scene;
+  const at: Record<string, [number, number, number, number]> = {};
+  let col = 0;
+  let y = 14;
+  for (const b of scene.boxes) {
+    if (b.kind === "sign") {
+      if (col === 1) { col = 0; y += 82; }
+      at[b.id] = [60, y, 280, 34];
+      y += 52;
+      continue;
+    }
+    at[b.id] = [col === 0 ? 14 : 206, y, 180, 64];
+    if (col === 1) { col = 0; y += 82; } else col = 1;
+  }
+  if (col === 1) y += 82;
+  return { ...scene, phone: { width: 400, height: y + 6, at } };
+}
+
+export function StepScene({ scene: raw }: { scene: Scene }) {
   const narrow = useNarrow();
+  const wide = withAutoPhone(raw);
   const scene: Scene =
     narrow && wide.phone
       ? {
@@ -93,10 +134,20 @@ export function StepScene({ scene: wide }: { scene: Scene }) {
       : wide;
   const [at, setAt] = useState(0);
   const step = scene.steps[at];
+  // Visibility and labels build up step by step, so going back replays them correctly.
+  const hidden = new Set(scene.boxes.filter((b) => b.hiddenAtStart).map((b) => b.id));
+  const labelOf: Record<string, { label?: string; sub?: string }> = {};
+  for (let i = 0; i <= at; i++) {
+    const st = scene.steps[i];
+    (st.show ?? []).forEach((id) => hidden.delete(id));
+    (st.hide ?? []).forEach((id) => hidden.add(id));
+    Object.entries(st.labels ?? {}).forEach(([id, v]) => (labelOf[id] = { ...labelOf[id], ...v }));
+  }
   const byId = new Map(scene.boxes.map((b) => [b.id, b]));
+  const lineLit = new Set((step.lineFocus ?? []).map(([a, b]) => `${a}-${b}`));
+  const packets: ScenePacket[] = step.packets ?? (step.packet ? [{ path: step.packet, kind: step.packetKind }] : []);
   const focus = new Set(step.focus ?? []);
   const broken = new Set(step.broken ?? []);
-  const path = (step.packet ?? []).map((id) => byId.get(id)).filter(Boolean).map((b) => centre(b as SceneBox));
   const last = scene.steps.length - 1;
 
   return (
@@ -118,13 +169,16 @@ export function StepScene({ scene: wide }: { scene: Scene }) {
           {(scene.lines ?? []).map(([a, b]) => {
             const A = byId.get(a);
             const B = byId.get(b);
-            if (!A || !B) return null;
+            if (!A || !B || hidden.has(a) || hidden.has(b)) return null;
             const p = centre(A);
             const q = centre(B);
-            return <line key={`${a}-${b}`} x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke={INK} strokeWidth={2.5} strokeDasharray="7 7" className="toy-march" />;
+            const hot = lineLit.has(`${a}-${b}`) || lineLit.has(`${b}-${a}`);
+            return <line key={`${a}-${b}`} x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke={hot ? TERRA : INK} strokeWidth={hot ? 4.5 : 2.5} strokeDasharray={hot ? undefined : "7 7"} className={hot ? undefined : "toy-march"} />;
           })}
 
-          {scene.boxes.map((b) => {
+          {scene.boxes.filter((b) => !hidden.has(b.id)).map((raw) => {
+            const b: SceneBox = { ...raw, ...(labelOf[raw.id] ?? {}) };
+            const badge = step.badges?.[b.id];
             const lit = focus.has(b.id);
             const bad = broken.has(b.id);
             if (b.kind === "frame") {
@@ -153,22 +207,45 @@ export function StepScene({ scene: wide }: { scene: Scene }) {
                 <text x={b.x + b.w / 2} y={b.y + (b.sub ? b.h / 2 - 2 : b.h / 2 + 6)} fontSize={16} fontWeight={700} fill={bad ? "#6E1408" : INK} textAnchor="middle">{b.label}</text>
                 {b.sub ? <text x={b.x + b.w / 2} y={b.y + b.h / 2 + 17} fontSize={12.5} fontWeight={600} fill={bad ? "#6E1408" : "#5C5444"} textAnchor="middle">{b.sub}</text> : null}
                 {bad ? <text x={b.x + b.w - 14} y={b.y + 20} fontSize={18} fontWeight={800} fill="#A32B1B" textAnchor="middle">✕</text> : null}
+                {badge ? (
+                  <g>
+                    {(() => {
+                      const bw = Math.min(Math.max(30, badge.length * 8 + 16), scene.width - 8);
+                      const bx = Math.max(4, Math.min(b.x + b.w - bw + 8, scene.width - bw - 4));
+                      return (
+                        <>
+                          <rect x={bx} y={b.y - 12} width={bw} height={24} rx={12} fill={GREEN} stroke={INK} strokeWidth={2.5} />
+                          <text x={bx + bw / 2} y={b.y + 5} fontSize={13} fontWeight={800} fill="#FFFFFF" textAnchor="middle">{badge}</text>
+                        </>
+                      );
+                    })()}
+                  </g>
+                ) : null}
               </motion.g>
             );
           })}
 
-          {path.length > 1 ? (
-            <motion.circle
-              key={`packet-${at}`}
-              r={11}
-              fill={step.packetKind === "response" ? GREEN : TERRA}
-              stroke={INK}
-              strokeWidth={2.5}
-              initial={{ cx: path[0].x, cy: path[0].y }}
-              animate={{ cx: path.map((p) => p.x), cy: path.map((p) => p.y) }}
-              transition={{ duration: 0.9 * (path.length - 1), ease: "easeInOut", repeat: Infinity, repeatDelay: 0.8 }}
-            />
-          ) : null}
+          {packets.map((pk, k) => {
+            const pts = pk.path.map((id) => byId.get(id)).filter(Boolean).map((b) => centre(b as SceneBox));
+            if (pts.length < 2) return null;
+            const kind = pk.kind ?? "request";
+            const fill = kind === "response" ? GREEN : kind === "fail" ? "#8C8F96" : TERRA;
+            const end = pts[pts.length - 1];
+            return (
+              <g key={`packet-${at}-${k}`}>
+                <motion.circle
+                  r={11}
+                  fill={fill}
+                  stroke={INK}
+                  strokeWidth={2.5}
+                  initial={{ cx: pts[0].x, cy: pts[0].y }}
+                  animate={{ cx: pts.map((p) => p.x), cy: pts.map((p) => p.y) }}
+                  transition={{ duration: 0.9 * (pts.length - 1), ease: "easeInOut", repeat: Infinity, repeatDelay: 0.8, delay: k * 0.25 }}
+                />
+                {kind === "fail" ? <text x={end.x + 16} y={end.y - 10} fontSize={20} fontWeight={800} fill="#A32B1B">✕</text> : null}
+              </g>
+            );
+          })}
         </svg>
       </div>
 

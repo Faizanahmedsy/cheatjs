@@ -1,6 +1,7 @@
 import awsPagesJson from "../../../content/aws-v2/pages.json";
 import genAiPagesJson from "../../../content/gen-ai/pages.json";
 import systemDesignPagesJson from "../../../content/system-design/pages.json";
+import dsaCoursePagesJson from "../../../content/dsa-course/pages.json";
 
 export type V2Page = {
   slug: string;
@@ -10,19 +11,19 @@ export type V2Page = {
   subtitle: string;
   icon: string;
   blurb: string;
-  group: "Start here" | "Domains" | "Parts" | "Modules" | "Reference";
+  group: string;
   weight?: string;
   snapshotEditedAt: string;
 };
 
 export type Track = {
-  id: "aws" | "gen-ai" | "system-design";
+  id: "aws" | "gen-ai" | "system-design" | "dsa-course";
   base: string;
   dir: string;
   label: string;
   shortLabel: string;
-  groups: readonly V2Page["group"][];
-  unitName: "Domain" | "Part" | "Module";
+  groups: readonly string[];
+  unitName: "Domain" | "Part" | "Module" | "Lesson";
   backHref: string;
   backLabel: string;
   /** The hands-on lab for this subject, linked at the top of the notes menu. */
@@ -76,8 +77,32 @@ export const SYSTEM_DESIGN_TRACK: Track = {
   pages: systemDesignPagesJson as V2Page[],
 };
 
+export const DSA_COURSE_TRACK: Track = {
+  id: "dsa-course",
+  base: "/dsa-course",
+  dir: "dsa-course",
+  label: "DSA: the full course",
+  shortLabel: "DSA Course",
+  groups: [
+    "Start here",
+    "Part 1: Foundations",
+    "Part 2: Arrays and hashing",
+    "Part 3: Linear structures",
+    "Part 4: Trees",
+    "Part 5: Graphs",
+    "Part 6: Recursion, backtracking and DP",
+    "Part 7: Advanced and interview",
+  ],
+  unitName: "Lesson",
+  backHref: "/",
+  lab: { label: "Open the Visual Lab", href: "/visualizer" },
+  backLabel: "← Billu Class home",
+  plain: true,
+  pages: dsaCoursePagesJson as V2Page[],
+};
+
 /** Every notes track, in the order menus, search and the sitemap list them. */
-export const ALL_TRACKS: Track[] = [AWS_TRACK, GENAI_TRACK, SYSTEM_DESIGN_TRACK];
+export const ALL_TRACKS: Track[] = [AWS_TRACK, GENAI_TRACK, SYSTEM_DESIGN_TRACK, DSA_COURSE_TRACK];
 
 export function trackById(id: string): Track | undefined {
   return ALL_TRACKS.find((t) => t.id === id);

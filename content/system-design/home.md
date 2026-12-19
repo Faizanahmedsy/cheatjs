@@ -26,40 +26,36 @@ Not every detail of every topic. That would take years and most of it never come
 
 Writing the code or tuning it in production is out of scope. If a topic clicks and you want more, go deeper; this is the order, not a ceiling.
 
+## How to study this
+
+- Read <b>one module a day</b>. Each takes 25 to 35 minutes.
+- After each one, answer the "Explain it back" questions <b>out loud</b>, before opening the hidden answers. If you cannot say it, read that part again.
+- Use the cheat card at the end of each module as your revision sheet. Read all of them the night before an interview.
+- From Module 13 on, practise: pick a design, set a 40 minute timer, and explain it aloud to a wall, a friend or a voice recorder.
+
 ## The full syllabus
 
 | Module | Topic | What you'll finally get |
 | --- | --- | --- |
-| 0 | What a server really is | Processes, ports, IP addresses. A server is just a computer running your code |
-| 1 | How the internet moves a request | DNS, TCP, HTTP, HTTPS: what happens when you type a URL |
-| 2 | One server, one app | What happens inside the backend when a request arrives; why servers should be stateless |
-| 3 | Databases | SQL vs NoSQL, indexes, transactions, why databases get slow |
-| 4 | Scaling | Load balancers, replicas, sharding, vertical vs horizontal |
-| 5 | Caching and CDN | Redis, CloudFront, and the problem of stale data |
-| 6 | Async work | Queues, workers and events: "do it later, not now" |
-| 7 | Files and storage | S3, presigned URLs, multipart upload of a 200 GB file |
-| 8 | Identity | Sessions, JWT, OAuth, RBAC |
-| 9 | Protecting the system | Rate limiting, retries, idempotency, timeouts |
-| 10 | Deploying code | Build, artifact, CI/CD, Docker, CodeDeploy, environments |
-| 11 | AWS as a map | EC2, S3, RDS, Lambda, SQS, IAM, VPC in plain words |
-| 12 | Knowing when it breaks | Logs, metrics, alerts, tracing |
-| 13 | The interview method | A 5-step way to answer any design question, plus 15 classic problems |
+| [0](/system-design/module-0) | What a server really is | Processes, ports, IP addresses. A server is just a computer running your code |
+| [1](/system-design/module-1) | How the internet moves a request | DNS, TCP, HTTP, HTTPS: what happens when you type a URL |
+| [2](/system-design/module-2) | One server, one app | What happens inside the backend; why servers should be stateless |
+| [3](/system-design/module-3) | Databases | SQL vs NoSQL, indexes, transactions, why databases get slow |
+| [4](/system-design/module-4) | Scaling | Load balancers, replicas, sharding, back-of-envelope numbers |
+| [5](/system-design/module-5) | Caching and CDN | Redis, CloudFront, and the problem of stale data |
+| [6](/system-design/module-6) | Async work | Queues, workers and events: "do it later, not now" |
+| [7](/system-design/module-7) | Files and storage | S3, presigned URLs, multipart upload of a 200 GB file |
+| [8](/system-design/module-8) | Identity | Sessions, JWT, OAuth, RBAC |
+| [9](/system-design/module-9) | Protecting the system | Rate limiting, retries, idempotency, circuit breakers |
+| [10](/system-design/module-10) | Deploying code | CI/CD, Docker, CodeDeploy, environments |
+| [11](/system-design/module-11) | AWS as a map | VPC, IAM and the services that matter |
+| [12](/system-design/module-12) | Knowing when it breaks | Logs, metrics, tracing, alerts |
+| [13](/system-design/module-13) | The interview method | Seven steps for any design question, CAP |
+| [13b](/system-design/module-13b) | Seven classic designs | URL shortener, notifications, chat, news feed and more |
+| [13c](/system-design/module-13c) | More designs and frontend design | Typeahead, crawler, payments, streaming, UI system design |
 
-Module 0 is live. The rest arrive one by one, in this order.
+All modules are live. Read them in order the first time, because each one starts where the previous one broke.
 
-## Progress
+## Pair it with DSA
 
-- [ ] Module 0: What a server really is
-- [ ] Module 1: How the internet moves a request
-- [ ] Module 2: One server, one app
-- [ ] Module 3: Databases
-- [ ] Module 4: Scaling
-- [ ] Module 5: Caching and CDN
-- [ ] Module 6: Async work
-- [ ] Module 7: Files and storage
-- [ ] Module 8: Identity
-- [ ] Module 9: Protecting the system
-- [ ] Module 10: Deploying code
-- [ ] Module 11: AWS as a map
-- [ ] Module 12: Knowing when it breaks
-- [ ] Module 13: The interview method
+Coding rounds and design rounds are asked together. The [DSA course](/dsa-course) covers the data structure and algorithm side, and its interview playbook has a combined revision plan.

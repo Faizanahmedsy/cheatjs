@@ -181,6 +181,12 @@ const components: Components = {
   td: ({ node, ...props }) => (
     <td {...props} className="border-b border-slate-800 px-3 py-2 align-top text-slate-300" />
   ),
+  details: ({ node, ...props }) => (
+    <details {...props} className="my-3 rounded-xl border border-slate-700/60 bg-slate-800/30 px-4 py-2.5 [&[open]>summary]:mb-2 [&[open]>summary]:border-b [&[open]>summary]:border-slate-700/50 [&[open]>summary]:pb-2" />
+  ),
+  summary: ({ node, ...props }) => (
+    <summary {...props} className="cursor-pointer select-none text-[0.95rem] font-semibold text-slate-100 marker:text-slate-400" />
+  ),
   div: ({ node, className, children, ...props }) => {
     // <div class="billu-visual" data-name="server-anatomy"></div> in a lesson = a step-through picture
     if (typeof className === "string" && className.includes("billu-visual")) {

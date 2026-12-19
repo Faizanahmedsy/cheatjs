@@ -19,5 +19,170 @@
     "group": "Modules",
     "weight": "25 min",
     "snapshotEditedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "slug": "module-1",
+    "notionId": "",
+    "title": "Module 1: How the internet moves a request",
+    "subtitle": "DNS, TCP, TLS and HTTP: what happens when you type a URL",
+    "icon": "",
+    "blurb": "Follow one request from the address bar to the page: DNS lookup, connection, encryption, status codes and why each can fail.",
+    "group": "Modules",
+    "weight": "25 min",
+    "snapshotEditedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "slug": "module-2",
+    "notionId": "",
+    "title": "Module 2: One server, one app",
+    "subtitle": "What a backend does with a request, and why it must be stateless",
+    "icon": "",
+    "blurb": "Inside the backend: router, middleware, handler, event loop, state, config and why servers must forget you.",
+    "group": "Modules",
+    "weight": "25 min",
+    "snapshotEditedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "slug": "module-3",
+    "notionId": "",
+    "title": "Module 3: Databases",
+    "subtitle": "Tables, indexes, transactions, N+1 and SQL vs NoSQL",
+    "icon": "",
+    "blurb": "Why databases exist, how indexes and transactions work, why queries get slow and how to choose between SQL and NoSQL.",
+    "group": "Modules",
+    "weight": "30 min",
+    "snapshotEditedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "slug": "module-4",
+    "notionId": "",
+    "title": "Module 4: Scaling",
+    "subtitle": "Load balancers, replicas, sharding and estimation",
+    "icon": "",
+    "blurb": "What to do when one server is not enough: load balancing, auto scaling, read replicas, sharding and back-of-envelope numbers.",
+    "group": "Modules",
+    "weight": "30 min",
+    "snapshotEditedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "slug": "module-5",
+    "notionId": "",
+    "title": "Module 5: Caching and CDN",
+    "subtitle": "Hits, misses, Redis, CloudFront and stale data",
+    "icon": "",
+    "blurb": "Keep copies of answers close and fast: browser cache, CDN, Redis, cache patterns, and the problems of stale data and stampedes.",
+    "group": "Modules",
+    "weight": "25 min",
+    "snapshotEditedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "slug": "module-6",
+    "notionId": "",
+    "title": "Module 6: Async work",
+    "subtitle": "Queues, workers, events and retries",
+    "icon": "",
+    "blurb": "Do slow work later: message queues, delivery guarantees, idempotency, dead letter queues, pub/sub and event streams.",
+    "group": "Modules",
+    "weight": "25 min",
+    "snapshotEditedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "slug": "module-7",
+    "notionId": "",
+    "title": "Module 7: Files and storage",
+    "subtitle": "S3, presigned URLs and uploading 200 GB",
+    "icon": "",
+    "blurb": "Where files should live, how browsers upload directly to S3, and the full multipart answer for a 200 GB file.",
+    "group": "Modules",
+    "weight": "30 min",
+    "snapshotEditedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "slug": "module-8",
+    "notionId": "",
+    "title": "Module 8: Identity",
+    "subtitle": "Sessions, JWT, OAuth and RBAC",
+    "icon": "",
+    "blurb": "Who are you and what may you do: password hashing, sessions vs JWT, Login with Google, roles and permissions, and the IDOR bug.",
+    "group": "Modules",
+    "weight": "30 min",
+    "snapshotEditedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "slug": "module-9",
+    "notionId": "",
+    "title": "Module 9: Protecting the system",
+    "subtitle": "Rate limiting, timeouts, retries and circuit breakers",
+    "icon": "",
+    "blurb": "Defend against abuse and failing dependencies: rate limiter algorithms, backoff with jitter, idempotency keys and circuit breakers.",
+    "group": "Modules",
+    "weight": "25 min",
+    "snapshotEditedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "slug": "module-10",
+    "notionId": "",
+    "title": "Module 10: Deploying code",
+    "subtitle": "CI/CD, Docker, deployment strategies and CodeDeploy",
+    "icon": "",
+    "blurb": "How code reaches production safely: pipelines, artifacts, Docker, rolling and blue/green deploys, and how AWS CodeDeploy hooks work.",
+    "group": "Modules",
+    "weight": "30 min",
+    "snapshotEditedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "slug": "module-11",
+    "notionId": "",
+    "title": "Module 11: AWS as a map",
+    "subtitle": "Regions, VPC, IAM and the services that matter",
+    "icon": "",
+    "blurb": "Make AWS jargon readable: regions and zones, VPC and subnets, IAM roles, the main services and three reference architectures.",
+    "group": "Modules",
+    "weight": "30 min",
+    "snapshotEditedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "slug": "module-12",
+    "notionId": "",
+    "title": "Module 12: Knowing when it breaks",
+    "subtitle": "Logs, metrics, traces, alerts and percentiles",
+    "icon": "",
+    "blurb": "Observability in plain words: the three signals, golden signals, why averages lie, tracing, SLOs and blameless postmortems.",
+    "group": "Modules",
+    "weight": "25 min",
+    "snapshotEditedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "slug": "module-13",
+    "notionId": "",
+    "title": "Module 13: The interview method",
+    "subtitle": "Seven steps for any system design question",
+    "icon": "",
+    "blurb": "A repeatable method for system design interviews: requirements, estimates, API, data, design, deep dives, trade-offs, plus CAP.",
+    "group": "Modules",
+    "weight": "30 min",
+    "snapshotEditedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "slug": "module-13b",
+    "notionId": "",
+    "title": "Module 13b: Seven classic designs",
+    "subtitle": "URL shortener, notifications, chat, news feed and more",
+    "icon": "",
+    "blurb": "Worked answers for the classic system design questions, each with numbers, data model, deep dives and trade-offs.",
+    "group": "Modules",
+    "weight": "35 min",
+    "snapshotEditedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "slug": "module-13c",
+    "notionId": "",
+    "title": "Module 13c: More designs and frontend system design",
+    "subtitle": "Typeahead, crawler, payments, streaming and UI design",
+    "icon": "",
+    "blurb": "Eight more designs in short form, plus how to answer frontend system design questions on rendering, state and performance.",
+    "group": "Modules",
+    "weight": "35 min",
+    "snapshotEditedAt": "2026-12-19T00:00:00.000Z"
   }
 ]
