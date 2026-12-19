@@ -1,0 +1,53 @@
+/* Per-chapter data for the top-bar buttons (detailed lesson link and the ChatGPT prompt). */
+window.BILLU_CHAPTERS = {
+  backend: {
+    series: "Backend and System Design",
+    lessonBase: "/class/system-design/",
+    list: [
+      { n: 1, title: "How a request travels", lesson: "module-1",
+        topics: "client and server, DNS lookup, IP and ports, TCP vs UDP, HTTP request and response, status codes, HTTPS and the TLS handshake, REST vs GraphQL vs gRPC, polling vs WebSockets vs SSE",
+        example: "opening ustadbillu.in in a browser" },
+      { n: 2, title: "Inside a backend app", lesson: "module-2",
+        topics: "routing, the middleware chain, controller-service-repository layers, validation, stateless servers, config and secrets, API design, status codes, idempotency, pagination, versioning",
+        example: "a POST /orders request entering a backend app" },
+      { n: 3, title: "Authentication and authorization", lesson: "module-8",
+        topics: "password hashing and salt, sessions and cookies, JWT and refresh tokens, OAuth2 and OIDC, SSO, RBAC vs ABAC, CORS, CSRF, XSS, API keys",
+        example: "a user logging in to the Billu shop" },
+      { n: 4, title: "Relational databases and SQL", lesson: "module-3",
+        topics: "tables and keys, SELECT and GROUP BY, INNER/LEFT/RIGHT/FULL joins, normalization 1NF to 3NF, transactions and ACID, isolation levels, indexes and B-trees, query plans, deadlocks",
+        example: "the Billu shop's customers, orders and products tables" },
+      { n: 5, title: "NoSQL and choosing a database", lesson: "module-3", anchor: "nosql-other-shapes-of-data",
+        topics: "document, key-value, wide-column and graph databases, CAP theorem, eventual consistency, SQL vs NoSQL, ORMs and the N+1 problem, connection pooling, search and vector databases",
+        example: "choosing storage for the Billu shop's data" },
+      { n: 6, title: "Scaling data", lesson: "module-4",
+        topics: "why one database breaks, replication and replica lag, failover, partitioning and sharding, consistent hashing, backups and point-in-time recovery",
+        example: "the Billu shop's database growing past one machine" },
+      { n: 7, title: "Caching", lesson: "module-5",
+        topics: "cache layers (browser, CDN, app, database), Redis, cache-aside, read-through, write-through, write-back, eviction (LRU, LFU, TTL), invalidation, cache stampede, hit ratio",
+        example: "speeding up the Billu shop's product page" },
+      { n: 8, title: "Queues and async work", lesson: "module-6",
+        topics: "background jobs, message queues vs pub/sub, Kafka (topics, partitions, consumer groups, offsets), delivery guarantees, retries and backoff, dead-letter queues, idempotent consumers, the outbox pattern, backpressure",
+        example: "sending an order confirmation after checkout" },
+      { n: 9, title: "Scaling the service", lesson: "module-4",
+        topics: "vertical vs horizontal scaling, stateless servers, load balancers (L4 vs L7, algorithms), health checks, API gateway, rate limiting (token bucket, sliding window), monolith vs microservices, service discovery, autoscaling",
+        example: "the Billu shop getting 100 times more traffic" },
+      { n: 10, title: "Files, streaming and search", lesson: "module-7",
+        topics: "object storage, presigned URLs, multipart and resumable uploads (the 200 GB problem), CDN for files, video streaming and HLS, full-text search and inverted indexes, autocomplete, fan-out on write vs read",
+        example: "uploading and playing a 200 GB video" },
+      { n: 11, title: "Reliability and shipping", lesson: "module-10",
+        topics: "logs, metrics and traces, health checks, timeouts, retries with jitter, circuit breaker, SLA/SLO/error budget, Docker, Kubernetes basics, CI/CD, blue-green and canary deploys, feature flags, incident basics",
+        example: "shipping a new version of the Billu shop safely" },
+      { n: 12, title: "The system design interview", lesson: "module-13",
+        topics: "the 7-step method, back-of-envelope estimation, and four designs: URL shortener, rate limiter, chat app, news feed, with tradeoffs",
+        example: "designing a URL shortener in 45 minutes" }
+    ]
+  },
+  ai: {
+    series: "AI and ML",
+    list: [
+      { n: 1, title: "How AI learns: slope, then gradient descent",
+        topics: "slope and derivative, loss function, gradient, gradient descent, learning rate (too small, just right, too big), why training works",
+        example: "a ball rolling down a valley, the loss going down step by step" }
+    ]
+  }
+};
