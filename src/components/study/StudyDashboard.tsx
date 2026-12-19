@@ -34,7 +34,7 @@ export function StudyDashboard({
 
   return (
     <section aria-label="Your study progress" className="mb-10 rounded-xl border border-slate-700/60 bg-slate-800/40 p-4">
-      <h2 className="mb-3 font-headline text-lg font-bold text-slate-100">Your progress</h2>
+      <h2 className="mb-3 font-headline text-lg font-bold text-slate-100">{shown.length ? "Your progress" : "Continue and revise"}</h2>
 
       <div className="grid gap-4 md:grid-cols-2">
         {shown.map((t) => {

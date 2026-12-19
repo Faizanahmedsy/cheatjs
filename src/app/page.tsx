@@ -3,6 +3,7 @@ import { ArrowDown01Icon, YoutubeIcon } from "hugeicons-react";
 import { BILLU, SITE_NAME, STEP_LABEL, SUBJECTS } from "@/lib/subjects";
 import { EXPLAINER_SERIES } from "@/lib/visual-explainers";
 import { BASE_PATH } from "@/lib/base-path";
+import { ContinueCard, SeriesProgress } from "@/components/progress/SeriesProgress";
 import type { Metadata } from "next";
 import { HOME_FAQ } from "@/lib/faq";
 import { JsonLd, absolute, pageMeta } from "@/lib/seo";
@@ -52,6 +53,7 @@ export default function Home() {
         <p className="mt-3 max-w-xl text-lg text-slate-400">
           Free lessons by <span className="text-cyan-400">Ustad Billu</span>. See the big picture first, then learn it, practise it and revise it.
         </p>
+        <ContinueCard />
       </section>
 
       <section aria-labelledby="start-here" className="mt-10">
@@ -65,6 +67,7 @@ export default function Home() {
               <div>
                 <h3 className="text-xl font-semibold text-slate-50">{s.title.replace(": Bird's Eye", "")}</h3>
                 <p className="mt-1 text-sm text-slate-300">{s.intro}</p>
+                <SeriesProgress series={s.slug === "ai-ml" ? "aiml" : "backend"} total={s.chapters} className="mt-2 block" />
               </div>
               <div className="flex flex-wrap items-center gap-3">
                 <a href={`${BASE_PATH}/visual/${s.start}`} className="rounded-full bg-orange-400 px-5 py-2 text-sm font-semibold text-slate-900 hover:bg-orange-300">

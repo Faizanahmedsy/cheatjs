@@ -19,6 +19,9 @@
     s1.onload = function () { var s2 = document.createElement("script"); s2.src = "/class/visual/billu-terms-ui.js"; document.body.appendChild(s2); };
     document.body.appendChild(s1);
   }
+  var sp = document.createElement("script");
+  sp.src = "/class/visual/billu-progress.js"; sp.dataset.key = key;
+  document.body.appendChild(sp);
   var data = (window.BILLU_CHAPTERS || {})[key];
   var first = parseInt(String(d.n || "1"), 10) || 1;
   var multi = /-/.test(String(d.n || ""));

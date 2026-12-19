@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { Bookmark, BookmarkCheck, CheckCircle2, Circle } from "lucide-react";
-import { useStudy } from "@/lib/study";
+import { markDoneKey, useStudy } from "@/lib/study";
 import { cn } from "@/lib/utils";
 
 function scroller(): HTMLElement | null {
@@ -48,6 +48,7 @@ export function PageActions({
       const max = el ? el.scrollHeight - el.clientHeight : document.documentElement.scrollHeight - window.innerHeight;
       const pct = max > 0 ? Math.round((top / max) * 100) : 0;
       setLast({ href, title, pct, t: Date.now(), track });
+      if (pct >= 95) markDoneKey(id);
     };
     const onScroll = (e: Event) => {
       const t = e.target;
@@ -61,7 +62,7 @@ export function PageActions({
       document.removeEventListener("scroll", onScroll, true);
       if (timer.current) clearTimeout(timer.current);
     };
-  }, [href, title, track, setLast]);
+  }, [href, title, track, setLast, id]);
 
   const btn = "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors";
   return (

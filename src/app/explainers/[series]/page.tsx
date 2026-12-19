@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EXPLAINER_SERIES } from "@/lib/visual-explainers";
 import { BASE_PATH } from "@/lib/base-path";
+import { SeriesProgress } from "@/components/progress/SeriesProgress";
 import { ExplainerGrid } from "@/components/explainers/ExplainerGrid";
 
 export function generateStaticParams() {
@@ -23,6 +24,7 @@ export default async function SeriesPage({ params }: { params: Promise<{ series:
     <main className="mx-auto max-w-4xl px-4 py-8">
       <h1 className="text-3xl font-bold">{s.title}</h1>
       <p className="mt-2 text-sm opacity-80">{s.intro}</p>
+      <SeriesProgress series={s.slug === "ai-ml" ? "aiml" : "backend"} total={s.chapters} className="mt-2 block" />
       <a href={`${BASE_PATH}/visual/${s.start}`} className="mt-4 inline-block rounded-full bg-orange-400 px-5 py-2.5 text-sm font-semibold text-slate-900 hover:bg-orange-300">
         Start chapter 1
       </a>

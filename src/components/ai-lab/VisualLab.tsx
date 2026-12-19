@@ -29,6 +29,7 @@ function readTheme(): LabTheme {
 }
 
 import { PICTURES } from "./scenarios/_pictures";
+import { markDoneKey } from "@/lib/study";
 
 /** Loaded scenario modules, kept for the session so switching back is instant. */
 const cache = new Map<string, Scenario>();
@@ -230,6 +231,11 @@ export function VisualLab() {
       /* ignore */
     }
   }, [scenario, topicId]);
+
+  // Reaching the last step of a topic counts it as done.
+  useEffect(() => {
+    if (scenario && scenario.id === topicId && stepIndex >= 0 && stepIndex >= scenario.steps.length - 1) markDoneKey(`lab:${topicId}`);
+  }, [scenario, topicId, stepIndex]);
 
   useEffect(() => {
     finished.current = false;

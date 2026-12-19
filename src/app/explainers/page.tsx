@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EXPLAINER_SERIES } from "@/lib/visual-explainers";
 import { BASE_PATH } from "@/lib/base-path";
+import { SeriesProgress } from "@/components/progress/SeriesProgress";
 import { ExplainerGrid } from "@/components/explainers/ExplainerGrid";
 
 export const metadata: Metadata = {
@@ -22,6 +23,7 @@ export default function ExplainersPage() {
             <div>
               <h2 className="text-lg font-semibold">{s.title}</h2>
               <p className="text-sm opacity-70">{s.intro}</p>
+              <SeriesProgress series={s.slug === "ai-ml" ? "aiml" : "backend"} total={s.chapters} />
             </div>
             <a href={`${BASE_PATH}/visual/${s.start}`} className="rounded-full bg-orange-400 px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-orange-300">
               Start chapter 1

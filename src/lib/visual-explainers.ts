@@ -156,3 +156,11 @@ export const EXPLAINER_SERIES = [
     chapters: 12,
   },
 ];
+
+/** Which series key and chapter numbers a card covers, read from its "Chapters 5 to 10 of 22" text. */
+export function explainerRange(v: VisualExplainer): { series: "aiml" | "backend"; from: number; to: number } | null {
+  const m = /Chapters?\s+(\d+)(?:\s+(?:to|and)\s+(\d+))?/.exec(v.chapter);
+  if (!m) return null;
+  const from = Number(m[1]);
+  return { series: v.series === "AI and ML" ? "aiml" : "backend", from, to: m[2] ? Number(m[2]) : from };
+}

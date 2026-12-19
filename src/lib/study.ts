@@ -7,6 +7,8 @@ export type Study = {
   done: Record<string, number>;
   marks: Record<string, { title: string; href: string; t: number }>;
   last?: { href: string; title: string; pct: number; t: number; track: string };
+  /** Last place reached in a Bird's Eye visual (written by public/visual/billu-progress.js). */
+  bird?: { href: string; title: string; t: number };
   cards: Record<string, CardState>;
 };
 
@@ -58,6 +60,44 @@ function subscribe(cb: () => void) {
 
 export function mutateStudy(fn: (s: Study) => Study) {
   write(fn(read()));
+}
+
+/** Mark one item done (never un-marks). Keys look like "be:aiml:5", "lab:what-is-ai", "aws:ec2". */
+export function markDoneKey(key: string) {
+  if (read().done[key]) return;
+  mutateStudy((s) => ({ ...s, done: { ...s.done, [key]: Date.now() } }));
+}
+
+/** Old stores that still hold progress of their own; reset clears them too. */
+export const LEGACY_PROGRESS_KEYS = ["viz-done-problems", "cheatjs:pre-dsa-checklist:v1", "ai-lab-last-topic"];
+
+/** Forget progress for every done-key that starts with one of the prefixes. */
+export function resetPrefixes(prefixes: string[], legacy: string[] = []) {
+  mutateStudy((s) => {
+    const done = Object.fromEntries(Object.entries(s.done).filter(([k]) => !prefixes.some((p) => k.startsWith(p))));
+    return { ...s, done };
+  });
+  for (const k of legacy) {
+    try {
+      localStorage.removeItem(k);
+    } catch {
+      /* ignore */
+    }
+  }
+  window.dispatchEvent(new Event("viz-progress"));
+}
+
+/** Forget everything: done marks, bookmarks, resume points, flashcards and the old stores. */
+export function resetAllProgress() {
+  write(EMPTY);
+  for (const k of LEGACY_PROGRESS_KEYS) {
+    try {
+      localStorage.removeItem(k);
+    } catch {
+      /* ignore */
+    }
+  }
+  window.dispatchEvent(new Event("viz-progress"));
 }
 
 export function useStudy() {
