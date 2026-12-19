@@ -63,6 +63,7 @@ export const SUBJECTS: Subject[] = [
     accent: "from-violet-400/20 border-violet-400/40 text-violet-200",
     tabs: [
       { kind: "see", label: "Visual Lab", href: "/ai-engineering/visual-lab" },
+      { kind: "see", label: "Visual explainers", href: "/visual/how-ai-learns", match: ["/visual/"] },
       { kind: "read", label: "Notes", href: "/gen-ai", match: ["/gen-ai/"] },
       { kind: "practice", label: "Flashcards", href: "/flashcards?track=gen-ai" },
     ],

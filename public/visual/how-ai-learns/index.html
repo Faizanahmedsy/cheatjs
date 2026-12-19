@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How AI learns: slope, then gradient descent</title>
+<meta name="claude:search" content="A scroll-driven visual explainer that teaches slope, the derivative, the gradient and gradient descent with pictures before formulas. A little car and a ball move across one drawn paper world while numbers count up, then the formulas are decoded symbol by symbol and a cheat card sums it up. Warm paper look with chunky friendly shapes and a peeking white cat. Also a maths explainer, scrollytelling lesson, machine learning basics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');setTimeout(function(){var h=document.documentElement;if(!h.classList.contains('ok'))h.classList.add('fail')},5000);</script>
+<style>
+:root{color-scheme:light;--paper:#FFF6E5;--card:#FFFBF2;--ink:#1B2A22;--depth:#C9B48D;--focus:#FFC98F;--focusD:#C77F3F;--amber:#E8A33D;--terra:#B8432A;--green:#1E6B45;--red:#F2B5AB}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button{font-family:'Baloo 2',system-ui,sans-serif}
+button{color:var(--ink)}
+button:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+
+/* plain text version (shown if the animation library cannot load) */
+#plain{max-width:44em;margin:0 auto;padding:28px 18px 60px;text-align:center}
+#plain h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 6px}
+#plain .lede{margin:0 0 26px;color:#4a5a50}
+#plain section{background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--depth);padding:16px 18px;margin:0 0 20px}
+#plain h2{font-size:24px;line-height:1.1;margin:0 0 6px}
+#plain .n{font:700 14px 'Baloo 2';color:var(--terra)}
+#plain p{margin:6px 0}
+#plain ul{list-style:none;padding:0;margin:8px 0}
+#plain li{padding:4px 0;border-top:2px dashed rgba(27,42,34,.15)}
+html.js:not(.ok):not(.fail) #plain{visibility:hidden}
+html.ok #plain{display:none}
+#stage,#scroller{display:none}
+html.ok #stage{display:grid}
+html.ok #scroller{display:block}
+
+#scroller{height:calc(14 * 120vh + 100vh)}
+#stage{position:fixed;inset:0;grid-template-rows:auto auto minmax(0,1fr) auto auto;grid-template-columns:minmax(0,1fr);container-type:size;overflow:hidden;
+  background:var(--paper) radial-gradient(circle,rgba(27,42,34,.12) 1.3px,transparent 1.7px) 0 0/24px 24px}
+
+#top,#heads,#art,#caps,#bot,#panel{grid-column:1}
+#top{grid-row:1;height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;position:relative;font-family:'Baloo 2',sans-serif;font-weight:700}
+#top .ttl{flex:1 1 auto;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top .meta{flex:none;display:flex;gap:10px;align-items:center;font-size:16px;white-space:nowrap}
+#chap{color:var(--terra);white-space:nowrap}
+#cnt{background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:0 10px;line-height:26px}
+#prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(27,42,34,.12)}
+#prog i{display:block;height:100%;width:0;background:var(--ink)}
+@container (max-width:899px){.full{display:none}}
+@container (min-width:900px){.short{display:none}}
+
+#heads{grid-row:2;position:relative;width:min(92cqw,1100px);margin:clamp(6px,1.8cqh,26px) auto 0;text-align:center}
+.hd{position:absolute;left:0;right:0;top:0;margin:0;font:700 clamp(22px,4.6cqmin,60px)/1.1 'Baloo 2',sans-serif;opacity:0}
+#art{grid-row:3;position:relative}
+#sv{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:hidden}
+#caps{grid-row:4;position:relative;width:min(92cqw,860px);margin:4px auto clamp(8px,1.6cqh,24px);text-align:center}
+.cp{position:absolute;left:0;right:0;top:0;margin:0;font-size:clamp(16px,2.7cqmin,34px);line-height:1.4;opacity:0}
+
+#bot{grid-row:5;height:60px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 10px}
+#ticks{display:flex;align-items:center}
+.tk{width:clamp(15px,3cqw,30px);height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.tk i{display:block;width:5px;height:16px;border-radius:3px;background:var(--depth);transition:height .2s}
+.tk.done i{background:var(--ink)}
+.tk.on i{background:var(--terra);height:26px;width:7px}
+.gap{width:clamp(6px,1.6cqw,16px)}
+#ctl{display:flex;gap:4px;background:var(--card);border:3px solid var(--ink);border-radius:999px;padding:2px;box-shadow:0 4px 0 var(--depth);flex:none}
+#ctl button{height:44px;min-width:44px;border:0;border-radius:999px;background:transparent;font-weight:700;font-size:16px;padding:0 12px;cursor:pointer;display:flex;align-items:center;gap:6px}
+#play{background:var(--focus)!important}
+#play svg{width:16px;height:16px}
+@container (max-width:420px){#ctl button{padding:0 8px}.pl{display:none}}
+
+#panel{grid-row:3/5;display:flex;padding:6px 14px 10px;overflow:auto;visibility:hidden;opacity:0;z-index:2}
+#panelIn{margin:auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:14px;width:100%}
+.sheet{background:var(--card);border:4px solid var(--ink);border-radius:22px;box-shadow:0 7px 0 var(--depth);padding:10px 16px 12px;width:min(100%,540px)}
+.sheet h3{margin:0 0 4px;font-size:clamp(20px,3.2cqmin,36px);line-height:1.1;text-align:center}
+.row{display:grid;grid-template-columns:minmax(0,8.2em) minmax(0,1fr);gap:2px 12px;padding:5px 0;border-top:2px dashed rgba(27,42,34,.18);font-size:clamp(16px,2.05cqmin,24px);line-height:1.3;text-align:left}
+.row b{font-family:'Baloo 2',sans-serif;font-weight:700;color:var(--terra)}
+.qa{border-top:2px dashed rgba(27,42,34,.18)}
+.qa button{width:100%;min-height:44px;border:0;background:none;text-align:left;font-size:clamp(16px,2.05cqmin,24px);font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}
+.qa button::after{content:'+';font-size:1.3em;color:var(--terra)}
+.qa.open button::after{content:'–'}
+.qa p{display:none;margin:0 0 8px;font-size:clamp(16px,1.9cqmin,22px);line-height:1.35;text-align:left}
+.qa.open p{display:block}
+
+#billuWrap{position:absolute;right:0;top:40%;width:clamp(64px,11cqmin,140px);transform:translateX(110%);pointer-events:none;z-index:3}
+#billuWrap svg{display:block;width:100%;height:auto;overflow:visible}
+
+/* svg text */
+.t{font:700 42px 'Baloo 2',sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--paper);stroke-width:10px;stroke-linejoin:round}
+.tc{stroke:var(--card)}
+.big{font-size:52px}.k54{font-size:54px}.xl{font-size:64px}.st{text-anchor:start}.en{text-anchor:end}
+.cg{fill:var(--green)}.ct{fill:var(--terra)}.ca{fill:var(--focusD)}.cd{fill:#7a6a4b}
+
+/* record and preview sizing */
+html.rec body{overflow:hidden}
+html.rec #scroller{display:none}
+html.rec #stage,html.pv #stage{inset:auto;top:0;left:0;width:var(--rw);height:var(--rh)}
+html.pv #stage{outline:2px dashed var(--terra)}
+html.rec #top,html.rec #bot{display:none}
+</style>
+</head>
+<body>
+
+<article id="plain">
+  <h1>How AI learns: slope, then gradient descent</h1>
+  <p class="lede">A picture-first lesson. Idea first, then the real technical version, then the formula.</p>
+  <section><div class="n">Chapter A · 1</div><h2>Feeling how steep the ground is</h2><p class="cap">Before a machine can learn, it needs one skill: feeling how steep the ground is.</p><p class="more">A little car climbs a hill road.</p></section>
+  <section><div class="n">Chapter A · 2</div><h2>Slope on a straight ramp</h2><p class="cap">Rise is how far up. Run is how far across. This ramp goes 2 up for every 4 across.</p><p class="more">A staircase under the ramp: 2 up, 4 across. slope = rise / run = 2 / 4 = 0.5</p></section>
+  <section><div class="n">Chapter A · 3</div><h2>Uphill, flat, downhill</h2><p class="cap">Uphill has a positive slope. Flat ground has zero slope. Downhill has a negative slope.</p><p class="more">Uphill: +0.5. Flat: 0. Downhill: −0.5. The arrow on the car tilts with the ramp.</p></section>
+  <section><div class="n">Chapter A · 4</div><h2>A curved hill: y = x²</h2><p class="cap">On a curve, the steepness keeps changing. The needle on the car tilts a little differently at every point.</p><p class="more">The car rolls along the graph of y = x², and its tilt changes at every point.</p></section>
+  <section><div class="n">Chapter A · 5</div><h2>Zoom in until it's straight</h2><p class="cap">Zoom in far enough and any smooth curve looks straight. So it has a slope right there.</p><p class="more">A magnifying glass zooms into the curve at x = 3 until it looks like a straight line.</p></section>
+  <section><div class="n">Chapter A · 6</div><h2>Two dots become one: the derivative</h2><p class="cap">Draw a line through two dots, h apart. Shrink h, and the line turns into the tangent. Its slope is the derivative.</p><p class="more">Dots at x = 3 and x = 3 + h. h = 1: (16 − 9) / 1 = 7. h = 0.1: (9.61 − 9) / 0.1 = 6.1. h = 0.01: (9.0601 − 9) / 0.01 = 6.01. Final: 6. The derivative at x = 3 is 6.</p></section>
+  <section><div class="n">Chapter A · 7</div><h2>The slope at every point</h2><p class="cap">Find the slope at every x and you get a second graph. For y = x², the slope at x is always 2x.</p><p class="more">Under the hill, the slope values draw the straight line 2x. At x = 3 the slope is 6.</p></section>
+  <section><div class="n">Chapter A · 8</div><h2>Two dials: the gradient</h2><p class="cap">With two dials, the ground has a slope along each one. The gradient is the uphill arrow. It points where the ground rises fastest.</p><p class="more">A bowl with two dials, w1 and w2. The slope along w1 and the slope along w2 add up into one arrow: the gradient.</p></section>
+  <section><div class="n">Chapter B · 9</div><h2>Training means finding the bottom</h2><p class="cap">A model has one dial, w. Each setting gives some error. Training means finding the dial setting with the least error.</p><p class="more">Error L(w) = (w − 3)² + 1. The lowest error is 1, at w = 3.</p></section>
+  <section><div class="n">Chapter B · 10</div><h2>Blindfolded on the valley</h2><p class="cap">The ball can only feel the slope under it. At w = 0 the slope is −6, so downhill is right. Steps shrink as the slope flattens.</p><p class="more">new w = w − learning rate × slope, with learning rate 0.1 and slope 2(w − 3). w: 0, then 0.6, then 1.08, then 1.464, and on towards 3.</p></section>
+  <section><div class="n">Chapter B · 11</div><h2>The learning rate is the step size</h2><p class="cap">Same valley, three step sizes. 0.01 crawls, 0.3 settles fast, and 1.1 jumps further out every time.</p><p class="more">Rate 0.01: first step to 0.06, too slow. Rate 0.3: settles near 3 quickly, just right. Rate 1.1: 0, then 6.6, then −1.32, and beyond. Too big: it explodes.</p></section>
+  <section><div class="n">Chapter B · 12</div><h2>How real training walks</h2><p class="cap">Full batch uses all the data for each step. Stochastic uses one example: zig-zag, but cheap. Mini-batch sits in between.</p><p class="more">With momentum, a ball rolls over a small bump instead of getting stuck in a local dip. A neural network does exactly this with millions of dials, and backpropagation is the trick that computes all their slopes at once (next lesson).</p></section>
+  <section><div class="n">Chapter B · 13</div><h2>Formula decoder</h2><p class="cap">Now the formulas. Each symbol lights up and points at the part of the picture it stands for.</p><p class="more">w ← w − η × dL/dw: w is the ball's position, η (eta) is the step size dial, dL/dw is the slope under the ball, and the minus sign means go downhill. L = (1/n) × Σ (y − ŷ)²: y is the real answer, ŷ is the guess, squaring makes every miss positive and punishes big misses more, and 1/n averages them.</p></section>
+  <section><div class="n">Chapter B · 14</div><h2>Cheat card: save this</h2><p class="cap"></p>
+    <ul>
+      <li><b>slope</b>: rise over run</li><li><b>derivative</b>: slope at one point</li><li><b>gradient</b>: uphill arrow over many dials</li><li><b>gradient descent</b>: step against the gradient</li><li><b>learning rate</b>: step size</li><li><b>SGD / mini-batch</b>: estimate the slope from part of the data</li>
+    </ul>
+    <p><b>Interview corner</b></p>
+    <ul>
+      <li><b>What does the learning rate do?</b> It sets how big each step is. Too small and training crawls; too big and it jumps past the bottom.</li>
+      <li><b>Why can training diverge?</b> If the learning rate is too big, each step lands further from the bottom than the last, so the error grows instead of shrinking.</li>
+      <li><b>Batch vs stochastic gradient descent?</b> Batch uses all the data for every step: smooth but costly. Stochastic uses one example per step: noisy but cheap.</li>
+      <li><b>What is a local minimum?</b> A dip that is lower than the ground around it, but not the lowest point. Training can get stuck there; momentum helps roll past small ones.</li>
+    </ul>
+  </section>
+</article>
+
+<div id="scroller" aria-hidden="true"></div>
+
+<div id="stage" role="region" aria-label="Animated explainer">
+  <header id="top">
+    <div class="ttl"><span class="full">How AI learns: slope, then gradient descent</span><span class="short">How AI learns</span></div>
+    <div class="meta"><span id="chap"></span><span id="cnt">01 / 14</span></div>
+    <div id="prog"><i></i></div>
+  </header>
+  <div id="heads" aria-live="polite"></div>
+  <div id="art"><svg id="sv" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <g id="cam"><g id="world"></g></g>
+    <g id="ui"></g>
+  </svg></div>
+  <div id="caps"></div>
+  <div id="panel"></div>
+  <div id="billuWrap" aria-hidden="true"><svg viewBox="0 0 200 200">
+    <g id="billu">
+      <ellipse cx="100" cy="196" rx="74" ry="36" fill="#fff" stroke="#1B2A22" stroke-width="6"/>
+      <g id="bEarL"><path d="M44,78 L50,16 L94,52 Z" fill="#fff" stroke="#1B2A22" stroke-width="6" stroke-linejoin="round"/><path d="M55,64 L58,34 L80,53 Z" fill="#F2B5AB"/></g>
+      <g id="bEarR"><path d="M108,52 L152,16 L158,78 Z" fill="#fff" stroke="#1B2A22" stroke-width="6" stroke-linejoin="round"/><path d="M122,53 L144,34 L147,64 Z" fill="#F2B5AB"/></g>
+      <ellipse cx="100" cy="106" rx="70" ry="58" fill="#fff" stroke="#1B2A22" stroke-width="6"/>
+      <g id="bEyes"><ellipse cx="76" cy="104" rx="7.5" ry="9.5" fill="#1B2A22"/><ellipse cx="124" cy="104" rx="7.5" ry="9.5" fill="#1B2A22"/><circle cx="78.5" cy="100" r="2.6" fill="#fff"/><circle cx="126.5" cy="100" r="2.6" fill="#fff"/></g>
+      <ellipse cx="58" cy="128" rx="11" ry="7" fill="#F2B5AB"/><ellipse cx="142" cy="128" rx="11" ry="7" fill="#F2B5AB"/>
+      <ellipse cx="66" cy="166" rx="17" ry="12" fill="#fff" stroke="#1B2A22" stroke-width="5"/><ellipse cx="134" cy="166" rx="17" ry="12" fill="#fff" stroke="#1B2A22" stroke-width="5"/>
+    </g>
+  </svg></div>
+  <footer id="bot">
+    <div id="ticks" role="group" aria-label="Scenes"></div>
+    <div id="ctl"><button id="play" type="button" aria-label="Play"></button><button id="spd" type="button" aria-label="Playback speed">1x</button></div>
+  </footer>
+</div>
+
+<script src="/class/visual/vendor/gsap/gsap.min.js"></script>
+<script src="/class/visual/vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="/class/visual/vendor/gsap/MorphSVGPlugin.min.js"></script>
+<script src="/class/visual/vendor/gsap/DrawSVGPlugin.min.js"></script>
+<script src="/class/visual/vendor/gsap/MotionPathPlugin.min.js"></script>
+<script>
+(() => {
+'use strict';
+const ROOT = document.documentElement;
+const libs = window.gsap && window.ScrollTrigger && window.MorphSVGPlugin && window.DrawSVGPlugin && window.MotionPathPlugin;
+if (!libs) { ROOT.classList.add('fail'); return; }
+try { ROOT.classList.add('ok'); init(); }
+catch (err) { console.error(err); ROOT.classList.remove('ok'); ROOT.classList.add('fail'); }
+
+function init() {
+gsap.registerPlugin(ScrollTrigger, MorphSVGPlugin, DrawSVGPlugin, MotionPathPlugin);
+
+/* ---------- settings ---------- */
+const Q = new URLSearchParams(location.search);
+const REC = Q.get('mode') === 'record';
+const PW = +Q.get('w') || 0, PH = +Q.get('h') || 0;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (REC) {
+  const [rw, rh] = Q.get('ratio') === '16x9' ? [1920, 1080] : [1080, 1920];
+  ROOT.classList.add('rec'); ROOT.style.setProperty('--rw', rw + 'px'); ROOT.style.setProperty('--rh', rh + 'px');
+} else if (PW && PH) {
+  ROOT.classList.add('pv'); ROOT.style.setProperty('--rw', PW + 'px'); ROOT.style.setProperty('--rh', PH + 'px');
+}
+
+const C = {paper:'#FFF6E5',card:'#FFFBF2',ink:'#1B2A22',depth:'#C9B48D',focus:'#FFC98F',focusD:'#C77F3F',amber:'#E8A33D',terra:'#B8432A',green:'#1E6B45',red:'#F2B5AB'};
+const D = [8, 10, 9, 8, 9, 13, 10, 11, 9, 14, 12, 16, 16, 8];
+const N = D.length, OUT = 0.6;
+const ST = []; { let s = 0; for (const d of D) { ST.push(s); s += d; } }
+const TOT = ST[N - 1] + D[N - 1];
+const A = (i, t) => ST[i] + t;
+const endOf = i => i === N - 1 ? TOT : ST[i] + D[i] - OUT;
+
+const fmt = (v, dp) => { let s = String(+(+v).toFixed(dp)); if (s === '-0') s = '0'; return s.replace('-', '−'); };
+const $ = s => document.querySelector(s);
+const rad = d => d * Math.PI / 180;
+
+/* ---------- maths of each zone ---------- */
+const bx = x => 2500 + 100 * x, by = y => 700 - 30 * y;          // zone B: hill y = x^2
+const dx = w => 6200 + 100 * w, dy = L => 900 - 36 * L;          // zone D: valley
+const Lf = w => (w - 3) ** 2 + 1;
+const ex = (k, w) => 8040 + 330 * k + 26 * (w + 2), ey = L => 820 - 13 * L;  // zone E panels
+const hb = u => 1.6 * (u - 0.7) ** 2 - 0.22 * Math.exp(-(((u - 0.27) / 0.07) ** 2));
+const HB0 = hb(0);
+const fx = u => 10080 + 840 * u, fy = u => 2360 - 640 * hb(u) / HB0;  // zone F2 bumpy land
+
+const P2 = (fn, a, b, n) => { let s = ''; for (let i = 0; i <= n; i++) { const t = a + (b - a) * i / n, p = fn(t); s += (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1); } return s; };
+const head = (x1, y1, x2, y2, s = 26) => { const a = Math.atan2(y2 - y1, x2 - x1), b = 0.5; return [[x2, y2], [x2 - s * Math.cos(a - b), y2 - s * Math.sin(a - b)], [x2 - s * Math.cos(a + b), y2 - s * Math.sin(a + b)]].map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' '); };
+const cut = (x1, y1, x2, y2, s) => { const L = Math.hypot(x2 - x1, y2 - y1) || 1; return [x2 - (x2 - x1) / L * s, y2 - (y2 - y1) / L * s]; };
+const cardSVG = (id, x, y, w, h, inner) => `<g id="${id}" opacity="0"><rect x="${x + 6}" y="${y + 8}" width="${w}" height="${h}" rx="24" fill="${C.depth}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="24" fill="${C.card}" stroke="${C.ink}" stroke-width="4"/>${inner}</g>`;
+const arrowSVG = (id, x1, y1, x2, y2, col, sw = 7, s = 28) => { const e = cut(x1, y1, x2, y2, s * 0.7); return `<g id="${id}" opacity="0"><line id="${id}L" x1="${x1}" y1="${y1}" x2="${e[0].toFixed(1)}" y2="${e[1].toFixed(1)}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round"/><polygon id="${id}H" points="${head(x1, y1, x2, y2, s)}" fill="${col}" stroke="${col}" stroke-width="3" stroke-linejoin="round" opacity="0"/></g>`; };
+const T = (x, y, txt, cls = '', id = '', op = 0) => `<text ${id ? `id="${id}"` : ''} class="t ${cls}" x="${x}" y="${y}" opacity="${op}">${txt}</text>`;
+
+/* ---------- paths ---------- */
+const ROAD1 = 'M80,820 C300,820 420,700 520,560 C620,420 760,300 920,300';
+const RAMP_UP = 'M200,750 C400,650 600,550 800,450';
+const RAMP_FLAT = 'M200,600 C400,600 600,600 800,600';
+const RAMP_DOWN = 'M200,450 C400,550 600,650 800,750';
+const CAR = 'M-62,-20 L-62,-46 Q-62,-56 -52,-56 L-34,-56 L-20,-80 Q-16,-86 -8,-86 L28,-86 Q36,-86 40,-80 L54,-58 Q62,-56 62,-46 L62,-20 Z';
+const BALL = 'M0,-26 C14.36,-26 26,-14.36 26,0 C26,14.36 14.36,26 0,26 C-14.36,26 -26,14.36 -26,0 C-26,-14.36 -14.36,-26 0,-26 Z';
+const HILL = P2(x => [bx(x), by(x * x)], -4, 4, 160);
+const PARA = P2(x => [bx(x), by(x * x)], -3, 3, 150);
+const bowlPts = (rx, top, bot) => { const pts = []; for (let i = 20; i >= 0; i--) { const t = i / 20; pts.push([4500 - rx * t, bot - (bot - top) * t * t]); } for (let i = 1; i <= 20; i++) { const t = i / 20; pts.push([4500 + rx * t, bot - (bot - top) * t * t]); } return pts; };
+const ptsD = pts => pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('');
+const U_D = ptsD(bowlPts(170, 300, 760)), BOWL_D = ptsD(bowlPts(360, 420, 700));
+const PX = 4673.6, PY = 439.1;   // point on the bowl (ring t = 0.75, back right)
+
+/* scene 10 steps, scene 11 values */
+const W10 = [0, 0.6, 1.08, 1.464, 1.7712, 2.01696, 2.213568, 2.3708544, 2.49668352, 2.597346816];
+const F10 = ['', '', '', '', 'step 4: w = 1.771', 'step 5: w = 2.017', 'step 6: w = 2.214', 'step 7: w = 2.371', 'step 8: w = 2.497', 'step 9: w = 2.597'];
+const W11 = [
+  [0, 0.06, 0.1188, 0.176424, 0.23289552, 0.2882376096],
+  [0, 1.8, 2.52, 2.808, 2.9232, 2.96928],
+  [0, 6.6, -1.32, 8.184, -3.2208, 10.46496]];
+
+/* scene 12 paths (world coords, zone F at x+10000) */
+const bez = (p0, p1, p2, p3, n) => { const o = []; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; o.push([u*u*u*p0[0] + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t*t*t*p3[0], u*u*u*p0[1] + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t*t*t*p3[1]]); } return o; };
+const offs = (pts, ox, oy) => pts.map(p => [p[0] + ox, p[1] + oy]);
+const GD_P = ptsD(offs(bez([150, 300], [210, 420], [330, 470], [500, 470], 40), 10000, 0));
+const SGD_P = ptsD(offs([[150,300],[215,262],[232,352],[300,300],[318,398],[382,345],[388,438],[448,400],[452,470],[500,445],[500,470]], 10000, 0));
+const MB_P = ptsD(offs([[150,300],[200,330],[230,372],[290,385],[330,420],[390,428],[430,455],[470,455],[500,470]], 10000, 0));
+const BUMP = P2(u => [fx(u), fy(u)], 0, 1, 160);
+const DIPU = 0.285;
+
+/* ---------- build the world ---------- */
+const W = [];
+// zone A: road, ramp, staircase
+W.push(`<g id="s2">
+  <path id="stairs" d="M200,750 H350 V675 H500 V600 H650 V525 H800 V450" fill="none" stroke="${C.amber}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity="0"/>
+  <line id="runLeg" x1="200" y1="750" x2="800" y2="750" stroke="${C.terra}" stroke-width="7" stroke-linecap="round" opacity="0"/>
+  <g id="runTk" opacity="0" stroke="${C.terra}" stroke-width="5" stroke-linecap="round"><line x1="350" y1="737" x2="350" y2="763"/><line x1="500" y1="737" x2="500" y2="763"/><line x1="650" y1="737" x2="650" y2="763"/></g>
+  <line id="riseLeg" x1="800" y1="750" x2="800" y2="450" stroke="${C.green}" stroke-width="7" stroke-linecap="round" opacity="0"/>
+  <line id="riseTk" x1="787" y1="600" x2="813" y2="600" stroke="${C.green}" stroke-width="5" stroke-linecap="round" opacity="0"/>
+  <text id="runL" class="t ct" x="500" y="822" opacity="0">run = <tspan id="runN">0</tspan></text>
+  <text id="riseL" class="t cg en" x="782" y="702" opacity="0">rise = <tspan id="riseN">0</tspan></text>
+</g>`);
+W.push(`<path id="road" d="${ROAD1}" fill="none" stroke="${C.ink}" stroke-width="16" stroke-linecap="round" opacity="0"/>`);
+W.push(cardSVG('f2', 110, 110, 780, 210,
+  T(500, 186, 'slope = rise / run', 'tc big', '', 1) +
+  T(330, 268, '=', 'tc big', 'f2e1') + T(460, 268, '/', 'tc big', 'f2sl') + T(600, 268, '=', 'tc big', 'f2e2') +
+  `<text id="f2r" class="t tc big" x="710" y="268" opacity="0">0</text>`));
+W.push(`<text id="fly2" class="t tc big cg" x="772" y="702" opacity="0">2</text><text id="fly4" class="t tc big ct" x="557" y="822" opacity="0">4</text>`);
+// scene 3 label card
+W.push(cardSVG('c3', 300, 110, 400, 190,
+  T(500, 190, 'uphill', 'tc big cg', 'u3') + T(500, 190, 'flat', 'tc big', 'f3') + T(500, 190, 'downhill', 'tc big ct', 'd3') +
+  `<text class="t tc" x="500" y="262">slope = <tspan id="s3v">+0.5</tspan></text>`));
+
+// zone B: hill graph
+W.push(`<g id="axB" opacity="0" stroke="${C.ink}" stroke-width="4" stroke-linecap="round">
+  <line id="axBx" x1="2100" y1="700" x2="2900" y2="700"/><line id="axBy" x1="2500" y1="720" x2="2500" y2="180"/>
+  <line x1="2200" y1="690" x2="2200" y2="710"/><line x1="2800" y1="690" x2="2800" y2="710"/></g>`);
+W.push(`<g id="axBt" opacity="0">${T(2200, 758, '−3', 'k54', '', 1)}${T(2800, 758, '3', 'k54', '', 1)}${T(2930, 718, 'x', 'st k54', '', 1)}</g>`);
+W.push(`<path id="hill" d="${HILL}" fill="none" stroke="${C.ink}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>`);
+W.push(T(2500, 170, 'the hill: y = x²', 'xl', 'hillLbl'));
+// scene 4 needle reference (world)
+W.push(`<g id="nRef" opacity="0"><path id="wedge" d="" fill="${C.focus}" stroke="${C.focusD}" stroke-width="3"/><line id="vref" stroke="${C.ink}" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round"/></g>`);
+// scene 6
+W.push(`<line id="sec" stroke="${C.terra}" stroke-width="7" stroke-linecap="round" opacity="0"/>`);
+W.push(`<g id="hBr" opacity="0"><line id="hBrL" stroke="${C.ink}" stroke-width="4"/><line id="hBrA" stroke="${C.ink}" stroke-width="4"/><line id="hBrB" stroke="${C.ink}" stroke-width="4"/><text id="hBrT" class="t" y="545">h</text></g>`);
+W.push(`<circle id="dotB" r="16" fill="${C.amber}" stroke="${C.ink}" stroke-width="4" opacity="0"/>`);
+W.push(cardSVG('c6', 2050, 740, 900, 255,
+  `<text class="t tc" x="2500" y="802">slope of the line: <tspan id="c6v">7</tspan></text>` +
+  T(2500, 860, 'h = 1:  (16 − 9) / 1 = 7', 'tc', 'r6a') + T(2500, 910, 'h = 0.1:  (9.61 − 9) / 0.1 = 6.1', 'tc', 'r6b') +
+  T(2500, 960, 'h = 0.01: (9.0601 − 9) / 0.01 = 6.01', 'tc', 'r6c')));
+W.push(T(2500, 150, 'the derivative at x = 3 is 6', 'big cg', 'd6'));
+// scene 7: slope graph
+W.push(`<g id="ax7" opacity="0" stroke="${C.ink}" stroke-width="4" stroke-linecap="round"><line id="ax7x" x1="2100" y1="1080" x2="2900" y2="1080"/><line id="ax7y" x1="2500" y1="880" x2="2500" y2="1280"/></g>`);
+W.push(T(2270, 950, 'slope = 2x', 'cg k54', 's7L'));
+{ let pr = ''; for (let k = -3; k <= 3; k++) pr += `<g id="pr${k + 3}" opacity="0"><line x1="${bx(k)}" y1="${by(k * k)}" x2="${bx(k)}" y2="${1080 - 44 * k}" stroke="${C.ink}" stroke-width="3" stroke-dasharray="6 8" opacity=".55"/><circle cx="${bx(k)}" cy="${by(k * k)}" r="8" fill="${C.ink}"/><circle cx="${bx(k)}" cy="${1080 - 44 * k}" r="11" fill="${C.green}" stroke="${C.ink}" stroke-width="3"/></g>`; W.push(pr); }
+W.push(`<path id="sl7" d="" fill="none" stroke="${C.green}" stroke-width="7" stroke-linecap="round" opacity="0"/>`);
+W.push(`<g id="mv7" opacity="0"><line id="cn7" stroke="${C.terra}" stroke-width="4" stroke-dasharray="6 8"/><circle id="sd7" r="14" fill="${C.terra}" stroke="${C.ink}" stroke-width="4"/></g>`);
+W.push(`<text id="r7" class="t k54" x="2500" y="816" opacity="0">x = <tspan id="r7x">3</tspan>,  slope = <tspan id="r7s" class="cg">6</tspan></text>`);
+
+// zone C: bowl
+{ const fillD = BOWL_D + 'Z';
+  let rings = '';
+  [[.75], [.5], [.25]].forEach(([t], j) => rings += `<ellipse id="rg${j}" cx="4500" cy="${(420 + 280 * (1 - t * t)).toFixed(1)}" rx="${360 * t}" ry="${180 * t}" fill="none" stroke="${C.ink}" stroke-width="3" opacity="0"/>`);
+  W.push(`<g id="bowlF" opacity="0"><path d="${fillD}" fill="${C.focus}" opacity=".55"/><ellipse cx="4500" cy="420" rx="360" ry="180" fill="${C.focus}" opacity=".55"/></g>
+  <ellipse id="rim" cx="4500" cy="420" rx="360" ry="180" fill="none" stroke="${C.ink}" stroke-width="5" opacity="0"/>${rings}
+  <path id="uC" d="${U_D}" fill="none" stroke="${C.ink}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity="0"/>`); }
+W.push(arrowSVG('a1', PX, PY, PX + 141, PY, C.ink, 7, 26));
+W.push(`<g id="a2g">${arrowSVG('a2', PX, PY, PX, PY - 84, C.ink, 7, 26)}</g>`);
+W.push(arrowSVG('ag', PX, PY, PX + 141, PY - 84, C.terra, 10, 34));
+W.push(T(4744, 502, 'w1 slope', '', 'l1') + T(4650, 374, 'w2 slope', 'en', 'l2') + T(4800, 305, 'the gradient', 'ct big', 'lg'));
+[[4330, 'w1', 'k1'], [4670, 'w2', 'k2']].forEach(([x, n, id]) => W.push(`<g id="${id}" opacity="0"><circle cx="${x}" cy="860" r="52" fill="${C.card}" stroke="${C.ink}" stroke-width="5"/><g id="${id}p"><line x1="${x}" y1="860" x2="${x}" y2="822" stroke="${C.terra}" stroke-width="8" stroke-linecap="round"/></g><circle cx="${x}" cy="860" r="8" fill="${C.ink}"/>${T(x, 958, n, '', '', 1)}</g>`));
+
+// zone D: valley
+W.push(`<g id="axD" opacity="0"><line id="axDx" x1="6100" y1="900" x2="6900" y2="900" stroke="${C.ink}" stroke-width="4" stroke-linecap="round"/>
+  <g stroke="${C.ink}" stroke-width="4">${[0, 3, 6].map(w => `<line x1="${dx(w)}" y1="890" x2="${dx(w)}" y2="910"/>`).join('')}</g>
+  ${[0, 3, 6].map(w => T(dx(w), 952, w, '', '', 1)).join('')}${T(6935, 914, 'w', 'st', '', 1)}${T(6090, 352, 'error', 'st', '', 1)}</g>`);
+W.push(`<path id="valley" d="" fill="none" stroke="${C.ink}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`);
+W.push(cardSVG('c9', 6240, 70, 520, 190,
+  `<circle cx="6340" cy="165" r="56" fill="${C.card}" stroke="${C.ink}" stroke-width="5"/><g id="k9p"><line x1="6340" y1="165" x2="6340" y2="122" stroke="${C.terra}" stroke-width="8" stroke-linecap="round"/></g><circle cx="6340" cy="165" r="8" fill="${C.ink}"/>` +
+  `<text class="t tc st" x="6430" y="150">w = <tspan id="w9t">−0.6</tspan></text><text class="t tc st" x="6430" y="214">error = <tspan id="e9t">13.96</tspan></text>`));
+W.push(`<g id="min9" opacity="0"><line id="min9L" x1="6500" y1="628" x2="6500" y2="846" stroke="${C.green}" stroke-width="5" stroke-dasharray="10 10"/>${T(6500, 608, 'lowest error at w = 3', 'cg', '', 1)}</g>`);
+{ let tr = ''; for (let k = 0; k < 9; k++) { const a = W10[k], b = W10[k + 1], x1 = dx(a), y1 = dy(Lf(a)), x2 = dx(b), y2 = dy(Lf(b)), mx = (x1 + x2) / 2, my = Math.min(y1, y2) - 60; tr += `<path id="tr${k}" d="M${x1.toFixed(1)},${(y1 - 30).toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${x2.toFixed(1)},${(y2 - 30).toFixed(1)}" fill="none" stroke="${C.amber}" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" opacity="0"/>`; } W.push(`<g id="trG">${tr}</g>`); }
+W.push(`<g id="tg10" opacity="0"><line id="tan10" stroke="${C.terra}" stroke-width="7" stroke-linecap="round"/><line id="st10" stroke="${C.green}" stroke-width="7" stroke-linecap="round"/><polygon id="st10h" fill="${C.green}"/></g>`);
+W.push(cardSVG('c10', 6080, 40, 840, 292,
+  T(6500, 102, 'learning rate = 0.1', 'tc', '', 1) + T(6500, 162, 'new w = w − 0.1 × slope', 'tc', '', 1) +
+  T(6500, 226, '0 − 0.1 × (−6) = 0.6', 'tc ct', 'r10a') + T(6500, 226, '0.6 − 0.1 × (−4.8) = 1.08', 'tc ct', 'r10b') +
+  T(6500, 226, '1.08 − 0.1 × (−3.84) = 1.464', 'tc ct', 'r10c') + `<text id="r10f" class="t tc ct" x="6500" y="226" opacity="0"></text>` +
+  T(6500, 290, 'slope = 2(0 − 3) = −6', 'tc cg', 'r10s0') + T(6500, 290, 'slope = 2(0.6 − 3) = −4.8', 'tc cg', 'r10s1') +
+  T(6500, 290, 'slope = 2(1.08 − 3) = −3.84', 'tc cg', 'r10s2') + T(6500, 290, 'slope = 2(1.464 − 3) = −3.072', 'tc cg', 'r10s3') +
+  T(6500, 290, 'steps get shorter as it flattens', 'tc cg', 'r10s4')));
+
+// zone E: three learning rates
+W.push(`<defs>${[0, 1, 2].map(k => `<clipPath id="cp${k}"><rect x="${8020 + 330 * k}" y="140" width="300" height="820" rx="24"/></clipPath>`).join('')}</defs>`);
+[['0.01', 'too slow', '', 'ca'], ['0.3', 'just right', '', 'cg'], ['1.1', 'too big:', 'it explodes', 'ct']].forEach(([r, l1, l2, cl], k) => {
+  const x0 = 8020 + 330 * k, cx = x0 + 150;
+  W.push(`<g id="pn${k}" opacity="0"><rect x="${x0 + 6}" y="148" width="300" height="820" rx="24" fill="${C.depth}"/><rect id="pnb${k}" x="${x0}" y="140" width="300" height="820" rx="24" fill="${C.card}" stroke="${C.ink}" stroke-width="4"/>
+    <g clip-path="url(#cp${k})"><path d="${P2(w => [ex(k, w), ey(Lf(w))], -2, 8, 80)}" fill="none" stroke="${C.ink}" stroke-width="6" stroke-linejoin="round"/>
+    <line x1="${ex(k, 3)}" y1="${ey(1) + 18}" x2="${ex(k, 3)}" y2="${ey(1) + 40}" stroke="${C.green}" stroke-width="5" stroke-linecap="round"/>
+    <circle id="b11${k}" r="18" fill="${C.terra}" stroke="${C.ink}" stroke-width="4" opacity="0"/></g>
+    ${T(cx, 206, 'rate ' + r, 'tc', '', 1)}<text class="t tc ct" x="${cx}" y="266">w = <tspan id="w11${k}">0</tspan></text>
+    ${T(cx, l2 ? 880 : 900, l1, 'tc ' + cl, 'lb' + k)}${l2 ? T(cx, 928, l2, 'tc ' + cl, 'lc' + k) : ''}</g>`);
+});
+
+// zone F: contour map
+{ let ct = ''; for (let k = 1; k <= 6; k++) ct += `<ellipse id="ct${k}" cx="10500" cy="470" rx="${60 * k}" ry="${40 * k}" fill="${k === 1 ? C.focus : 'none'}" stroke="${C.ink}" stroke-width="3" opacity="0"/>`; W.push(`<g id="ctG">${ct}</g>`); }
+W.push(`<g id="st12" opacity="0"><circle cx="10150" cy="300" r="12" fill="${C.ink}"/>${T(10150, 262, 'start', '', '', 1)}</g>`);
+[['pGD', GD_P, C.green], ['pSG', SGD_P, C.terra], ['pMB', MB_P, C.focusD]].forEach(([id, d, col]) => W.push(`<path id="${id}" d="${d}" fill="none" stroke="${col}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity="0"/><circle id="${id}d" cx="0" cy="0" r="15" fill="${col}" stroke="${C.ink}" stroke-width="4" opacity="0"/>`));
+W.push(T(10500, 792, 'Full batch: smooth, uses all the data', 'cg', 'lab1') + T(10500, 846, 'Stochastic: zig-zag, but cheap', 'ct', 'lab2') + T(10500, 900, 'Mini-batch: in between', 'ca', 'lab3'));
+// zone F2: bumpy land
+W.push(`<path id="bump" d="${BUMP}" fill="none" stroke="${C.ink}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" opacity="0"/>`);
+W.push(`<circle id="ghost" r="22" fill="${C.depth}" stroke="${C.ink}" stroke-width="4" opacity="0"/><circle id="mom" r="22" fill="${C.terra}" stroke="${C.ink}" stroke-width="4" opacity="0"/>`);
+W.push(T(fx(DIPU), fy(DIPU) + 76, 'local dip', '', 'lDip') + T(10432, 2170, 'stuck', 'cd', 'lStk') +
+  T(10640, 1832, 'with momentum, the ball', 'ct', 'lM1') + T(10640, 1884, 'rolls over the bump', 'ct', 'lM2'));
+// zone F3: neural network
+{ const L = [[250, [200, 330, 460]], [500, [150, 270, 390, 510]], [750, [270, 390]]];
+  let e = '', kn = '', nd = '', id = 0;
+  for (let l = 0; l < 2; l++) for (const y1 of L[l][1]) for (const y2 of L[l + 1][1]) {
+    const x1 = 10000 + L[l][0], x2 = 10000 + L[l + 1][0], Y1 = 3000 + y1, Y2 = 3000 + y2;
+    e += `<line class="ed ed${l}" x1="${x1}" y1="${Y1}" x2="${x2}" y2="${Y2}" stroke="${C.ink}" stroke-width="4" opacity=".6"/>`;
+    kn += `<circle cx="${((x1 + x2) / 2).toFixed(1)}" cy="${((Y1 + Y2) / 2).toFixed(1)}" r="9" fill="${C.amber}" stroke="${C.ink}" stroke-width="3"/>`; id++; }
+  L.forEach(([x, ys]) => ys.forEach(y => nd += `<circle class="nd" cx="${10000 + x}" cy="${3000 + y}" r="30" fill="${C.card}" stroke="${C.ink}" stroke-width="5"/>`));
+  W.push(`<g id="nn" opacity="0">${e}<g id="knobs">${kn}</g>${nd}</g>`);
+  W.push(T(10500, 3650, 'A neural network does exactly this', '', 'nt1') + T(10500, 3702, 'with millions of dials.', '', 'nt2') +
+    T(10500, 3790, 'Backpropagation finds all their slopes', 'ct', 'nt3') + T(10500, 3842, 'at once. That is the next lesson.', 'ct', 'nt4')); }
+
+// zone D extras for scene 13
+W.push(`<g id="k13" opacity="0"><circle cx="6150" cy="790" r="40" fill="${C.card}" stroke="${C.ink}" stroke-width="5"/><g id="k13p"><line x1="6150" y1="790" x2="6150" y2="760" stroke="${C.terra}" stroke-width="7" stroke-linecap="round"/></g><circle cx="6150" cy="790" r="7" fill="${C.ink}"/>${T(6150, 870, 'η = 0.1', '', '', 1)}</g>`);
+{ const pts = []; for (let i = 0; i <= 24; i++) { const w = 1.3 + 1.1 * i / 24; pts.push([dx(w), dy(Lf(w)) - 50]); } const e = pts[pts.length - 1], p = pts[pts.length - 3];
+  W.push(`<g id="dh13" opacity="0"><path id="dh13L" d="${ptsD(pts.slice(0, -2))}" fill="none" stroke="${C.green}" stroke-width="8" stroke-linecap="round"/><polygon id="dh13H" points="${head(p[0], p[1], e[0], e[1], 30)}" fill="${C.green}" opacity="0"/></g>`); }
+W.push(`<g id="wm13" opacity="0"><polygon points="${dx(1.08)},896 ${dx(1.08) - 12},918 ${dx(1.08) + 12},918" fill="${C.terra}"/>${T(dx(1.08), 958, 'w = 1.08', 'ct', '', 1)}</g>`);
+const F13 = [['w', 6150], ['←', 6240], ['w', 6330], ['−', 6410], ['η', 6490], ['·', 6555], ['dL/dw', 6690]];
+const hlRect = (id, x, w) => `<rect id="${id}" x="${x - w / 2}" y="98" width="${w}" height="74" rx="14" fill="${C.focus}" stroke="${C.focusD}" stroke-width="3" opacity="0"/>`;
+W.push(cardSVG('c13', 6060, 40, 880, 290,
+  hlRect('h13w1', 6150, 64) + hlRect('h13w2', 6330, 64) + hlRect('h13e', 6490, 64) + hlRect('h13d', 6690, 178) + hlRect('h13m', 6410, 60) +
+  F13.map(([s, x]) => T(x, 155, s, 'tc xl', '', 1)).join('') +
+  ['w: where the ball is', 'η (eta): the step size dial', 'dL/dw: the slope under the ball', 'minus: go downhill'].map((s, j) => T(6500, 262, s, 'tc ct', 'df13_' + j)).join('')));
+[['ld0', 6330, 190, dx(1.08), 702], ['ld1', 6490, 190, 6150, 744], ['ld2', 6690, 190, 6378, 826], ['ld3', 6410, 190, dx(1.85), dy(Lf(1.85)) - 64]].forEach(([id, x1, y1, x2, y2]) =>
+  W.push(`<line id="${id}" x1="${x1}" y1="${y1}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${C.focusD}" stroke-width="5" stroke-dasharray="4 10" stroke-linecap="round" opacity="0"/>`));
+
+// zone G: the error formula
+{ const xs = [200, 400, 600, 800], ry = [700, 560, 640, 400], gy = x => 690 - (x - 150) * 240 / 700;
+  let g = `<g id="gFrame" opacity="0"><path d="M6120,1880 V2300 H6880" fill="none" stroke="${C.ink}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/></g>
+  <line id="gLine" x1="6150" y1="2190" x2="6850" y2="1950" stroke="${C.amber}" stroke-width="7" stroke-linecap="round" opacity="0"/>`;
+  xs.forEach((x, k) => { const r = 1500 + ry[k], q = 1500 + gy(x), s = Math.abs(r - q);
+    g += `<rect id="sq${k}" x="${6000 + x}" y="${Math.min(r, q).toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}" fill="${C.red}" stroke="${C.terra}" stroke-width="3" opacity="0"/>
+    <line id="ms${k}" x1="${6000 + x}" y1="${r}" x2="${6000 + x}" y2="${q.toFixed(1)}" stroke="${C.terra}" stroke-width="5" stroke-dasharray="6 7" opacity="0"/>`; });
+  xs.forEach((x, k) => g += `<circle class="gq" cx="${6000 + x}" cy="${(1500 + gy(x)).toFixed(1)}" r="13" fill="${C.amber}" stroke="${C.ink}" stroke-width="4" opacity="0"/>`);
+  xs.forEach((x, k) => g += `<circle class="gr" cx="${6000 + x}" cy="${1500 + ry[k]}" r="14" fill="${C.ink}" opacity="0"/>`);
+  g += `<rect id="avg" x="6466.4" y="2340" width="67.2" height="67.2" fill="${C.red}" stroke="${C.terra}" stroke-width="4" opacity="0"/>`;
+  g += T(6500, 2386, 'L', 'ct', 'avgT') + T(6500, 2462, 'average of the squares = L', 'ct', 'avgL');
+  W.push(g); }
+const F13B = [['L', 6110], ['=', 6175], ['(1/n)', 6285], ['·', 6375], ['Σ', 6430], ['(', 6478], ['y', 6512], ['−', 6558], ['ŷ', 6604], [')', 6646]];
+W.push(cardSVG('c13b', 6060, 1540, 880, 290,
+  `<rect id="g13y" x="6488" y="1600" width="50" height="74" rx="14" fill="${C.focus}" stroke="${C.focusD}" stroke-width="3" opacity="0"/>` +
+  `<rect id="g13h" x="6580" y="1600" width="50" height="74" rx="14" fill="${C.focus}" stroke="${C.focusD}" stroke-width="3" opacity="0"/>` +
+  `<rect id="g13s" x="6662" y="1592" width="40" height="52" rx="12" fill="${C.focus}" stroke="${C.focusD}" stroke-width="3" opacity="0"/>` +
+  `<rect id="g13n" x="6205" y="1600" width="252" height="74" rx="14" fill="${C.focus}" stroke="${C.focusD}" stroke-width="3" opacity="0"/>` +
+  F13B.map(([s, x]) => T(x, 1652, s, 'tc xl', '', 1)).join('') + T(6682, 1628, '2', 'tc big', '', 1) +
+  ['y: the real answer', 'ŷ (y-hat): the model\'s guess', '<tspan x="6500" y="1744">squared: every miss turns positive,</tspan><tspan x="6500" y="1796">and big misses count much more</tspan>', 'Σ adds them up, 1/n averages'].map((s, j) => T(6500, 1762, s, 'tc ct', 'dg13_' + j)).join('')));
+
+// hero (the model's current guess)
+W.push(`<g id="hero" opacity="0"><g id="hCar">
+  <g id="hNeedle" opacity="0"><line x1="0" y1="-94" x2="0" y2="-150" stroke="${C.terra}" stroke-width="6" stroke-linecap="round"/><circle cx="0" cy="-156" r="9" fill="${C.terra}" stroke="${C.ink}" stroke-width="3"/></g>
+  <g id="hArr" opacity="0"><line id="hArrL" x1="-52" y1="-118" x2="34" y2="-118" stroke="${C.green}" stroke-width="7" stroke-linecap="round"/><polygon id="hArrH" points="56,-118 30,-132 30,-104" fill="${C.green}"/></g>
+  <path id="hBody" d="${CAR}" fill="${C.amber}" stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"/>
+  <g id="hWh"><path d="M-12,-58 L-3,-77 L25,-77 L36,-58 Z" fill="${C.card}" stroke="${C.ink}" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="-34" cy="-14" r="14" fill="${C.ink}"/><circle cx="34" cy="-14" r="14" fill="${C.ink}"/><circle cx="-34" cy="-14" r="5" fill="${C.card}"/><circle cx="34" cy="-14" r="5" fill="${C.card}"/></g>
+</g></g>`);
+$('#world').innerHTML = W.join('');
+
+// screen-space layer for the magnifier
+$('#ui').innerHTML = `<g id="lensG" opacity="0">
+  <path d="M-3000,-3000 H4000 V4000 H-3000 Z M500,200 A300,300 0 1,0 500,800 A300,300 0 1,0 500,200 Z" fill="${C.paper}" fill-rule="evenodd" opacity=".9"/>
+  <clipPath id="lensClip"><circle cx="500" cy="500" r="294"/></clipPath>
+  <g clip-path="url(#lensClip)"><path id="zCurve" d="" fill="none" stroke="${C.ink}" stroke-width="8" stroke-linecap="round"/>
+  <path id="zTan" d="" fill="none" stroke="${C.green}" stroke-width="7" stroke-dasharray="16 14" opacity="0"/></g>
+  <circle cx="500" cy="500" r="300" fill="none" stroke="${C.ink}" stroke-width="14"/><circle cx="500" cy="500" r="288" fill="none" stroke="${C.card}" stroke-width="5"/>
+  <line x1="716" y1="716" x2="812" y2="812" stroke="${C.ink}" stroke-width="44" stroke-linecap="round"/><line x1="720" y1="720" x2="808" y2="808" stroke="${C.amber}" stroke-width="30" stroke-linecap="round"/>
+</g>${cardSVG('zLbl', 230, 860, 540, 96, T(500, 922, 'Looks straight here!', 'tc cg', '', 1))}`;
+
+/* ---------- text overlays from the plain version ---------- */
+const secs = [...document.querySelectorAll('#plain section')];
+const scenes = secs.map((s, i) => ({ index: i, title: s.querySelector('h2').textContent, caption: s.querySelector('.cap').textContent, start: ST[i], duration: D[i], end: endOf(i) }));
+$('#heads').innerHTML = scenes.map((s, i) => `<h2 class="hd" id="hd${i}">${s.title}</h2>`).join('');
+$('#caps').innerHTML = scenes.map((s, i) => `<p class="cp" id="cp${i}">${s.caption}</p>`).join('');
+const CHEAT = [['slope', 'rise over run'], ['derivative', 'slope at one point'], ['gradient', 'uphill arrow over many dials'], ['gradient descent', 'step against the gradient'], ['learning rate', 'step size'], ['SGD / mini-batch', 'estimate the slope from part of the data']];
+const QA = [...secs[13].querySelectorAll('ul')[1].querySelectorAll('li')].map(li => { const b = li.querySelector('b').textContent; return [b, li.textContent.slice(b.length).trim()]; });
+$('#panel').innerHTML = `<div id="panelIn"><div class="sheet" id="sh1"><h3>The six ideas</h3>${CHEAT.map(([a, b]) => `<div class="row"><b>${a}</b><span>${b}</span></div>`).join('')}</div>
+  <div class="sheet" id="sh2"><h3>Interview corner</h3>${QA.map(([q, a], j) => `<div class="qa${REC ? ' open' : ''}"><button type="button" aria-expanded="${REC}" aria-controls="qa${j}">${q}</button><p id="qa${j}">${a}</p></div>`).join('')}</div></div>`;
+$('#panel').addEventListener('click', e => { const b = e.target.closest('.qa button'); if (!b) return; const q = b.parentElement, o = q.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
+$('#ticks').innerHTML = scenes.map((s, i) => `${i === 8 ? '<span class="gap"></span>' : ''}<button class="tk" type="button" data-i="${i}" aria-label="Scene ${i + 1}: ${s.title}"><i></i></button>`).join('');
+
+/* ---------- state that the timeline drives ---------- */
+const S = { cx: 500, cy: 540, cs: 1, lz: 0, hm: 0, run: 0, rise: 0, s2: 0, s3: 0.5, nd: 0, z: 0, h: 1, secL: 0, x7: 3, p7: 0, w9: -0.6, vEnd: -0.6, w10: 3, f10: 4, wa: 0, wb: 0, wc: 0, ug: 0.03, um: 0.03 };
+const H = { x: 80, y: 820, rotation: 0, s: 1, o: 0 };
+
+/* initial states */
+const drawn = '#road,#stairs,#runLeg,#riseLeg,#hill,#axBx,#axBy,#ax7x,#ax7y,#rim,#rg0,#rg1,#rg2,#uC,#a1L,#a2L,#agL,#axDx,#min9L,#trG path,#ctG ellipse,#pGD,#pSG,#pMB,#bump,#nn line,#dh13L,#ld0,#ld1,#ld2,#ld3,#gLine';
+gsap.set(drawn, { drawSVG: '0%' });
+gsap.set('#billuWrap', { xPercent: 110, rotate: 0 });
+gsap.set('#f2,#c3,#c6,#c9,#c10,#c13,#c13b,#zLbl,#k1,#k2,#k13,#lg,#d6', { scale: 0.85, transformOrigin: '50% 50%' });
+gsap.set('#axD text', { opacity: 0 });
+gsap.set('#lensG', { scale: 0.3, svgOrigin: '500 500' });
+gsap.set('#hCar', { y: -8 });
+gsap.set('.hd,.cp', { y: 14 });
+gsap.set('#hd0,#cp0', { opacity: 1, y: 0 });
+gsap.set('#sq0,#sq1,#sq2,#sq3', { scale: 0, transformOrigin: '0% 0%' });
+gsap.set('.row,.qa,#sh1 h3,#sh2 h3', { opacity: 0, y: 12 });
+document.querySelectorAll('.nd,#knobs circle').forEach(n => gsap.set(n, { scale: 0, transformOrigin: '50% 50%' }));
+
+/* ---------- the master timeline ---------- */
+const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.inOut' }, onUpdate: render });
+const fin = (s, t, d = 0.5, o = 1) => tl.to(s, { opacity: o, duration: d, ease: 'power1.out' }, t);
+const fout = (s, t, d = 0.4) => tl.to(s, { opacity: 0, duration: d, ease: 'power1.in' }, t);
+const pop = (s, t, d = 0.55) => tl.to(s, { opacity: 1, scale: 1, duration: d, ease: 'back.out(1.7)' }, t);
+const draw = (s, t, d = 1, ease = 'power1.inOut') => { tl.set(s, { opacity: 1 }, t); tl.to(s, { drawSVG: '100%', duration: d, ease }, t); };
+const drawArrow = (id, t, d = 0.8) => { tl.set('#' + id, { opacity: 1 }, t); tl.set('#' + id + 'L', { opacity: 1 }, t); tl.to('#' + id + 'L', { drawSVG: '100%', duration: d, ease: 'power1.inOut' }, t); tl.to('#' + id + 'H', { opacity: 1, duration: 0.15 }, t + d - 0.12); };
+const cam = (t, cx, cy, cs = 1, d = 1.4) => tl.to(S, { cx, cy, cs, duration: d, ease: 'power2.inOut' }, t);
+const billu = i => {
+  tl.to('#billuWrap', { xPercent: 26, rotate: -10, duration: 0.8, ease: 'back.out(1.5)' }, A(i, 1.8));
+  tl.to('#bEyes', { scaleY: 0.12, duration: 0.09, yoyo: true, repeat: 1, transformOrigin: '50% 50%', ease: 'none' }, A(i, 3.4));
+  tl.to('#bEarR', { rotate: -14, duration: 0.18, yoyo: true, repeat: 1, svgOrigin: '150 70' }, A(i, 4.6));
+  tl.to('#billuWrap', { rotate: -4, duration: 0.6, ease: 'sine.inOut' }, A(i, 5.2));
+  tl.to('#billuWrap', { xPercent: 110, rotate: 0, duration: 0.5, ease: 'power2.in' }, A(i, D[i] - OUT));
+};
+
+// scene text in and out
+for (let i = 0; i < N; i++) {
+  if (i > 0) tl.to(['#hd' + i, '#cp' + i], { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, A(i, 0.05));
+  if (i < N - 1) tl.to(['#hd' + i, '#cp' + i], { opacity: 0, y: -10, duration: 0.45, ease: 'power1.in' }, A(i, D[i] - OUT + 0.05));
+}
+
+/* 1. hook: a car climbs a hill road */
+draw('#road', A(0, 0.2), 1.6);
+tl.to(H, { o: 1, duration: 0.4 }, A(0, 1.1));
+tl.to(H, { motionPath: { path: ROAD1, autoRotate: true }, duration: 4.8, ease: 'power1.inOut' }, A(0, 1.6));
+billu(0);
+
+/* 2. slope on a straight ramp */
+tl.to('#road', { morphSVG: RAMP_UP, duration: 1.4 }, A(1, 0));
+tl.to(H, { x: 500, y: 600, rotation: -26.565, duration: 1.4 }, A(1, 0));
+draw('#runLeg', A(1, 1.6), 1.0); fin('#runTk', A(1, 1.8)); fin('#runL', A(1, 1.6));
+tl.to(S, { run: 4, duration: 1.0, ease: 'none' }, A(1, 1.6));
+draw('#riseLeg', A(1, 2.9), 0.8); fin('#riseTk', A(1, 3.1)); fin('#riseL', A(1, 2.9));
+tl.to(S, { rise: 2, duration: 0.8, ease: 'none' }, A(1, 2.9));
+draw('#stairs', A(1, 4.0), 1.4);
+pop('#f2', A(1, 5.4));
+tl.set('#fly2', { opacity: 1 }, A(1, 6.0)); tl.to('#fly2', { attr: { x: 400, y: 268 }, duration: 0.8 }, A(1, 6.0));
+tl.set('#fly4', { opacity: 1 }, A(1, 6.2)); tl.to('#fly4', { attr: { x: 520, y: 268 }, duration: 0.8 }, A(1, 6.2));
+fin('#f2e1', A(1, 6.0), 0.3); fin('#f2sl', A(1, 6.6), 0.3);
+fin('#f2e2,#f2r', A(1, 7.2), 0.3);
+tl.to(S, { s2: 0.5, duration: 1.0, ease: 'power1.out' }, A(1, 7.2));
+
+/* 3. uphill, flat, downhill */
+fout('#runLeg,#runTk,#riseLeg,#riseTk,#runL,#riseL,#stairs,#f2,#fly2,#fly4', A(2, 0));
+pop('#c3', A(2, 0.5)); fin('#u3', A(2, 0.5)); fin('#hArr', A(2, 0.7));
+tl.to('#road', { morphSVG: RAMP_FLAT, duration: 1.0 }, A(2, 3.0));
+tl.to(H, { rotation: 0, duration: 1.0 }, A(2, 3.0));
+tl.to(S, { s3: 0, duration: 1.0 }, A(2, 3.0));
+fout('#u3', A(2, 3.0), 0.3); fin('#f3', A(2, 3.3), 0.3);
+tl.to('#hArrL', { stroke: C.ink, duration: 0.5 }, A(2, 3.2)); tl.to('#hArrH', { fill: C.ink, duration: 0.5 }, A(2, 3.2));
+tl.to('#road', { morphSVG: RAMP_DOWN, duration: 1.0 }, A(2, 5.2));
+tl.to(H, { rotation: 26.565, duration: 1.0 }, A(2, 5.2));
+tl.to(S, { s3: -0.5, duration: 1.0 }, A(2, 5.2));
+fout('#f3', A(2, 5.2), 0.3); fin('#d3', A(2, 5.5), 0.3);
+tl.to('#hArrL', { stroke: C.terra, duration: 0.5 }, A(2, 5.4)); tl.to('#hArrH', { fill: C.terra, duration: 0.5 }, A(2, 5.4));
+billu(2);
+
+/* 4. a curved hill */
+fout('#c3,#hArr', A(3, 0));
+cam(A(3, 0.2), 2500, 470);
+tl.to(H, { x: bx(-3), y: by(9), rotation: 60.95, duration: 1.4 }, A(3, 0.2));
+fin('#axB', A(3, 0.7), 0.1); draw('#axBx', A(3, 0.8), 0.7); draw('#axBy', A(3, 0.9), 0.7); fin('#axBt', A(3, 1.6));
+draw('#hill', A(3, 1.0), 1.2); fin('#hillLbl', A(3, 1.8));
+fin('#hNeedle', A(3, 2.1), 0.3); tl.to(S, { nd: 1, duration: 0.3 }, A(3, 2.1));
+tl.to(H, { motionPath: { path: PARA, autoRotate: true }, duration: 4.2, ease: 'sine.inOut' }, A(3, 2.4));
+
+/* 5. zoom in until it looks straight */
+fout('#hNeedle', A(4, 0), 0.3); tl.to(S, { nd: 0, duration: 0.3 }, A(4, 0));
+tl.to('#hBody', { morphSVG: BALL, fill: C.terra, duration: 0.8 }, A(4, 0.2));
+fout('#hWh', A(4, 0.2), 0.3);
+tl.to('#hCar', { y: 0, duration: 0.8 }, A(4, 0.2));
+tl.to(H, { rotation: 0, s: 0.8, duration: 0.8 }, A(4, 0.2));
+cam(A(4, 0.4), 2800, 430, 1, 1.2);
+tl.to('#lensG', { opacity: 1, scale: 1, duration: 0.8, ease: 'back.out(1.4)' }, A(4, 1.0));
+tl.to(S, { z: 1, duration: 0.2 }, A(4, 1.6));
+fout('#hill,#axB,#axBt,#hillLbl', A(4, 1.7), 0.2);
+tl.to(H, { o: 0, duration: 0.3 }, A(4, 1.8));
+tl.to(S, { lz: Math.log(40), duration: 3.8, ease: 'power2.inOut' }, A(4, 2.2));
+tl.to('#zTan', { opacity: 1, duration: 0.5 }, A(4, 6.2));
+pop('#zLbl', A(4, 6.6));
+billu(4);
+
+/* 6. secant to tangent */
+fout('#zTan,#zLbl', A(5, 0), 0.3);
+tl.to(S, { lz: 0, duration: 1.2 }, A(5, 0));
+fin('#hill,#axB,#axBt,#hillLbl', A(5, 1.0), 0.3);
+tl.to(S, { z: 0, duration: 0.3 }, A(5, 1.0));
+tl.to('#lensG', { opacity: 0, scale: 0.3, duration: 0.4, ease: 'power2.in' }, A(5, 0.9));
+tl.to(H, { o: 1, duration: 0.3 }, A(5, 1.0));
+cam(A(5, 0.6), 2500, 590, 1, 1.0);
+tl.to('#dotB', { opacity: 1, duration: 0.3 }, A(5, 1.6));
+tl.set('#sec', { opacity: 1 }, A(5, 1.8)); tl.to(S, { secL: 1, duration: 0.8 }, A(5, 1.8));
+fin('#hBr', A(5, 2.0));
+pop('#c6', A(5, 2.4));
+fin('#r6a', A(5, 3.0));
+tl.to(S, { h: 0.1, duration: 2.0 }, A(5, 3.8));
+fin('#r6b', A(5, 6.0));
+tl.to(S, { h: 0.01, duration: 2.0 }, A(5, 6.6));
+fin('#r6c', A(5, 8.8));
+tl.to(S, { h: 0, duration: 1.2 }, A(5, 9.4));
+fout('#hBr', A(5, 9.6)); fout('#dotB', A(5, 10.2), 0.3);
+tl.to('#sec', { stroke: C.green, duration: 0.5 }, A(5, 10.2));
+fout('#hillLbl', A(5, 10.6), 0.3); pop('#d6', A(5, 10.8));
+
+/* 7. derivative everywhere */
+fout('#c6,#sec,#d6', A(6, 0)); fin('#hillLbl', A(6, 0.4));
+cam(A(6, 0.2), 2500, 690, 0.78, 1.2);
+tl.set(S, { hm: 7 }, A(6, 0.6));
+tl.to(S, { x7: -3, duration: 1.0 }, A(6, 0.6));
+fin('#ax7', A(6, 1.1), 0.1); draw('#ax7x', A(6, 1.2), 0.7); draw('#ax7y', A(6, 1.3), 0.7);
+fin('#s7L', A(6, 1.8)); fin('#r7', A(6, 2.0));
+tl.to(S, { p7: 1, duration: 0.2 }, A(6, 2.0));
+tl.to(S, { x7: 3, duration: 5.4, ease: 'sine.inOut' }, A(6, 2.2));
+
+/* 8. two dials: the gradient */
+tl.set(S, { hm: 0 }, A(7, 0));
+cam(A(7, 0), 4500, 560);
+tl.to(H, { x: 4500, y: 300, duration: 1.4 }, A(7, 0));
+draw('#uC', A(7, 0.8), 0.8);
+tl.to('#uC', { morphSVG: BOWL_D, duration: 1.2 }, A(7, 1.8));
+fin('#bowlF', A(7, 2.4), 0.6);
+draw('#rim', A(7, 2.4), 0.8);
+['#rg0', '#rg1', '#rg2'].forEach((r, j) => { tl.set(r, { opacity: 0.5 }, A(7, 2.8 + 0.2 * j)); tl.to(r, { drawSVG: '100%', duration: 0.7 }, A(7, 2.8 + 0.2 * j)); });
+tl.to(H, { x: PX, y: PY, duration: 0.6, ease: 'power2.in' }, A(7, 3.4));
+pop('#k1', A(7, 3.6)); pop('#k2', A(7, 3.75));
+drawArrow('a1', A(7, 4.4)); tl.to('#k1p', { rotate: 70, svgOrigin: '4330 860', duration: 0.8 }, A(7, 4.4)); fin('#l1', A(7, 5.0));
+drawArrow('a2', A(7, 5.8)); tl.to('#k2p', { rotate: 55, svgOrigin: '4670 860', duration: 0.8 }, A(7, 5.8)); fin('#l2', A(7, 6.4));
+fout('#l1,#l2', A(7, 7.2), 0.3);
+tl.to('#a2g', { x: 141, duration: 0.8 }, A(7, 7.2));
+drawArrow('ag', A(7, 8.0), 1.0); pop('#lg', A(7, 8.8));
+
+/* 9. the problem: a valley of error */
+cam(A(8, 0), 6500, 505);
+tl.to(H, { x: dx(-0.6), y: dy(Lf(-0.6)), duration: 1.4 }, A(8, 0));
+fin('#axD', A(8, 0.8), 0.1); draw('#axDx', A(8, 0.8), 0.8); fin('#axD text', A(8, 1.4), 0.4);
+pop('#c9', A(8, 1.2));
+tl.set(S, { hm: 9 }, A(8, 1.6));
+tl.to(S, { w9: 6.6, vEnd: 6.6, duration: 4.2, ease: 'sine.inOut' }, A(8, 1.8));
+tl.to(S, { w9: 3, duration: 1.4 }, A(8, 6.2));
+tl.set('#min9', { opacity: 1 }, A(8, 7.6)); tl.to('#min9L', { drawSVG: '100%', duration: 0.5 }, A(8, 7.6));
+gsap.set('#min9 text', { opacity: 0 }); fin('#min9 text', A(8, 7.8));
+billu(8);
+
+/* 10. blindfolded on the valley */
+fout('#c9,#min9', A(9, 0));
+tl.set(S, { hm: 10 }, A(9, 0));
+tl.to(S, { w10: 0, duration: 1.0 }, A(9, 0.2));
+cam(A(9, 0), 6500, 480, 1, 1.0);
+pop('#c10', A(9, 1.0));
+fin('#tg10', A(9, 1.4)); fin('#r10s0', A(9, 1.4));
+const step10 = (k, t, d) => { tl.to(S, { w10: W10[k + 1], duration: d }, t); tl.set('#tr' + k, { opacity: 1 }, t); tl.to('#tr' + k, { drawSVG: '100%', duration: d }, t); };
+fin('#r10a', A(9, 2.4)); step10(0, A(9, 2.8), 0.9); fout('#r10s0', A(9, 3.8), 0.2); fin('#r10s1', A(9, 4.0), 0.3);
+fout('#r10a', A(9, 4.2), 0.2); fin('#r10b', A(9, 4.4), 0.3); step10(1, A(9, 4.6), 0.9); fout('#r10s1', A(9, 5.6), 0.2); fin('#r10s2', A(9, 5.8), 0.3);
+fout('#r10b', A(9, 6.0), 0.2); fin('#r10c', A(9, 6.2), 0.3); step10(2, A(9, 6.4), 0.9); fout('#r10s2', A(9, 7.4), 0.2); fin('#r10s3', A(9, 7.6), 0.3);
+fout('#r10c,#r10s3', A(9, 8.3), 0.2); fin('#r10f,#r10s4', A(9, 8.5), 0.3);
+for (let k = 3; k < 9; k++) { const t = A(9, 8.6 + 0.65 * (k - 3)); tl.set(S, { f10: k + 1 }, t); step10(k, t, 0.5); }
+
+/* 11. learning rate: three balls */
+fout('#c10,#tg10,#trG path', A(10, 0));
+tl.to(H, { o: 0, duration: 0.4 }, A(10, 0));
+cam(A(10, 0.2), 8500, 550, 1, 1.2);
+[0, 1, 2].forEach(k => pop('#pn' + k, A(10, 0.8 + 0.2 * k)));
+gsap.set('#pn0,#pn1,#pn2', { scale: 0.85, transformOrigin: '50% 50%' });
+gsap.set('#lb0,#lb1,#lb2,#lc2', { opacity: 0 });
+fin('#b110,#b111,#b112', A(10, 1.4), 0.3);
+for (let j = 1; j <= 5; j++) tl.to(S, { wa: W11[0][j], wb: W11[1][j], wc: W11[2][j], duration: 0.8 }, A(10, 2.0 + 1.3 * (j - 1)));
+fin('#lb0', A(10, 5.6)); fin('#lb1', A(10, 5.8));
+tl.to('#pnb2', { fill: C.red, duration: 0.4 }, A(10, 6.7)); fin('#lb2', A(10, 7.0)); fin('#lc2', A(10, 7.2));
+fout('#b112', A(10, 7.9), 0.3);
+
+/* 12. how real training walks */
+cam(A(11, 0), 10500, 540, 1, 1.2);
+for (let k = 1; k <= 6; k++) { tl.set('#ct' + k, { opacity: k === 1 ? 1 : 0.55 }, A(11, 0.4 + 0.18 * (6 - k))); tl.to('#ct' + k, { drawSVG: '100%', duration: 0.6 }, A(11, 0.4 + 0.18 * (6 - k))); }
+fin('#st12', A(11, 1.6));
+[['pGD', GD_P, 2.0, 1.6, 'lab1'], ['pSG', SGD_P, 3.9, 1.7, 'lab2'], ['pMB', MB_P, 5.9, 1.4, 'lab3']].forEach(([id, d, t, du, lab]) => {
+  draw('#' + id, A(11, t), du, 'none');
+  tl.set('#' + id + 'd', { opacity: 1 }, A(11, t));
+  tl.to('#' + id + 'd', { motionPath: { path: d }, duration: du, ease: 'none' }, A(11, t));
+  fin('#' + lab, A(11, t + 0.3));
+});
+cam(A(11, 7.9), 10500, 2040, 1, 1.1);
+draw('#bump', A(11, 8.4), 1.0); fin('#lDip', A(11, 9.4));
+fin('#ghost,#mom', A(11, 9.4), 0.3);
+tl.to(S, { ug: DIPU, duration: 1.4, ease: 'power1.inOut' }, A(11, 9.6));
+tl.to(S, { ug: DIPU - 0.025, duration: 0.3, yoyo: true, repeat: 1, ease: 'sine.inOut' }, A(11, 11.0));
+fin('#lStk', A(11, 11.2));
+tl.to(S, { um: 0.9, duration: 2.2, ease: 'sine.inOut' }, A(11, 9.6));
+tl.to(S, { um: 0.7, duration: 0.8, ease: 'sine.inOut' }, A(11, 11.8));
+fin('#lM1', A(11, 12.0)); fin('#lM2', A(11, 12.2));
+cam(A(11, 13.0), 10500, 3470, 1, 1.0);
+tl.set('#nn', { opacity: 1 }, A(11, 13.3));
+tl.to('#nn line', { drawSVG: '100%', duration: 0.5, stagger: 0.02 }, A(11, 13.3));
+tl.to('.nd', { scale: 1, duration: 0.4, stagger: 0.04, ease: 'back.out(2)' }, A(11, 13.4));
+tl.to('#knobs circle', { scale: 1, duration: 0.3, stagger: 0.02, ease: 'back.out(2)' }, A(11, 13.8));
+fin('#nt1', A(11, 13.8)); fin('#nt2', A(11, 14.0)); fin('#nt3', A(11, 14.4)); fin('#nt4', A(11, 14.6));
+tl.to('.ed1', { stroke: C.terra, opacity: 1, duration: 0.3, stagger: 0.03 }, A(11, 14.5));
+tl.to('.ed0', { stroke: C.terra, opacity: 1, duration: 0.3, stagger: 0.03 }, A(11, 14.9));
+
+/* 13. formula decoder */
+cam(A(12, 0), 6500, 470, 1, 1.4);
+tl.set(S, { hm: 10, w10: 1.08 }, A(12, 0));
+tl.to(H, { o: 1, duration: 0.4 }, A(12, 1.2));
+pop('#c13', A(12, 1.0));
+fin('#tg10', A(12, 1.4)); fin('#k13,#wm13', A(12, 1.4));
+tl.set('#dh13', { opacity: 1 }, A(12, 1.6)); tl.to('#dh13L', { drawSVG: '100%', duration: 0.6 }, A(12, 1.6)); fin('#dh13H', A(12, 2.1), 0.2);
+const hl = (rects, def, ld, t) => { fin(rects, t, 0.3); fin(def, t, 0.3); draw(ld, t + 0.1, 0.6); };
+const unhl = (rects, def, ld, t) => fout([rects, def, ld].join(','), t, 0.3);
+hl('#h13w1,#h13w2', '#df13_0', '#ld0', A(12, 2.2)); tl.to(H, { s: 1.15, duration: 0.3, yoyo: true, repeat: 1 }, A(12, 2.9));
+unhl('#h13w1,#h13w2', '#df13_0', '#ld0', A(12, 3.6));
+hl('#h13e', '#df13_1', '#ld1', A(12, 3.8)); tl.to('#k13p', { rotate: 40, svgOrigin: '6150 790', duration: 0.4, yoyo: true, repeat: 1 }, A(12, 4.5));
+unhl('#h13e', '#df13_1', '#ld1', A(12, 5.1));
+hl('#h13d', '#df13_2', '#ld2', A(12, 5.3)); tl.to('#tan10', { attr: { 'stroke-width': 13 }, duration: 0.3, yoyo: true, repeat: 1 }, A(12, 6.0));
+unhl('#h13d', '#df13_2', '#ld2', A(12, 6.6));
+hl('#h13m', '#df13_3', '#ld3', A(12, 6.8)); tl.to('#dh13L', { attr: { 'stroke-width': 14 }, duration: 0.3, yoyo: true, repeat: 1 }, A(12, 7.4));
+cam(A(12, 8.2), 6500, 2010, 1, 1.2);
+pop('#c13b', A(12, 8.8));
+fin('#gFrame', A(12, 9.0)); draw('#gLine', A(12, 9.1), 0.6);
+tl.to('.gr', { opacity: 1, duration: 0.2, stagger: 0.1 }, A(12, 9.3)); tl.to('.gq', { opacity: 1, duration: 0.2, stagger: 0.1 }, A(12, 9.6));
+tl.to('#ms0,#ms1,#ms2,#ms3', { opacity: 1, duration: 0.3, stagger: 0.1 }, A(12, 9.9));
+fin('#g13y,#dg13_0', A(12, 10.4), 0.3); tl.to('.gr', { attr: { r: 21 }, duration: 0.25, yoyo: true, repeat: 1 }, A(12, 10.6));
+fout('#g13y,#dg13_0', A(12, 11.2), 0.3);
+fin('#g13h,#dg13_1', A(12, 11.4), 0.3); tl.to('.gq', { attr: { r: 20 }, duration: 0.25, yoyo: true, repeat: 1 }, A(12, 11.6));
+fout('#g13h,#dg13_1', A(12, 12.2), 0.3);
+fin('#g13s,#dg13_2', A(12, 12.4), 0.3);
+tl.to('#sq0,#sq1,#sq2,#sq3', { opacity: 1, scale: 1, duration: 0.5, stagger: 0.15, ease: 'back.out(1.5)' }, A(12, 12.5));
+fout('#g13s,#dg13_2', A(12, 13.3), 0.3);
+fin('#g13n,#dg13_3', A(12, 13.5), 0.3);
+[0, 1, 2, 3].forEach(k => tl.to('#sq' + k, { attr: { x: 6466.4, y: 2340 }, scale: 0.6, opacity: 0, duration: 0.7, ease: 'power2.in' }, A(12, 13.7 + 0.08 * k)));
+fin('#avg', A(12, 14.3), 0.3); fin('#avgT', A(12, 14.4), 0.3); fin('#avgL', A(12, 14.6));
+
+/* 14. cheat card */
+cam(A(13, 0), 12500, 500, 1, 1.2);
+tl.to(H, { o: 0, duration: 0.4 }, A(13, 0));
+tl.to('#panel', { autoAlpha: 1, duration: 0.5 }, A(13, 0.6));
+tl.to('#sh1 h3', { opacity: 1, y: 0, duration: 0.4 }, A(13, 0.8));
+tl.to('#sh1 .row', { opacity: 1, y: 0, duration: 0.4, stagger: 0.3, ease: 'power2.out' }, A(13, 1.1));
+tl.to('#sh2 h3', { opacity: 1, y: 0, duration: 0.4 }, A(13, 3.2));
+tl.to('#sh2 .qa', { opacity: 1, y: 0, duration: 0.4, stagger: 0.2, ease: 'power2.out' }, A(13, 3.4));
+tl.set({}, {}, TOT);
+
+/* ---------- render: everything derived from the state ---------- */
+const E = id => document.getElementById(id);
+const el = { cam: E('cam'), hero: E('hero'), runN: E('runN'), riseN: E('riseN'), f2r: E('f2r'), s3v: E('s3v'), wedge: E('wedge'), vref: E('vref'), nRef: E('nRef'),
+  zC: E('zCurve'), zT: E('zTan'), dotB: E('dotB'), sec: E('sec'), hBrL: E('hBrL'), hBrA: E('hBrA'), hBrB: E('hBrB'), hBrT: E('hBrT'), c6v: E('c6v'),
+  sl7: E('sl7'), mv7: E('mv7'), cn7: E('cn7'), sd7: E('sd7'), r7x: E('r7x'), r7s: E('r7s'), valley: E('valley'), k9p: E('k9p'), w9t: E('w9t'), e9t: E('e9t'),
+  tan10: E('tan10'), st10: E('st10'), st10h: E('st10h'), r10f: E('r10f'), ghost: E('ghost'), mom: E('mom'),
+  prog: $('#prog i'), cnt: E('cnt'), chap: E('chap'), ticks: [...document.querySelectorAll('.tk')], pr: [0, 1, 2, 3, 4, 5, 6].map(k => E('pr' + k)) };
+const b11 = [0, 1, 2].map(k => E('b11' + k)), w11 = [0, 1, 2].map(k => E('w11' + k));
+const setL = (n, x1, y1, x2, y2) => { n.setAttribute('x1', x1.toFixed(1)); n.setAttribute('y1', y1.toFixed(1)); n.setAttribute('x2', x2.toFixed(1)); n.setAttribute('y2', y2.toFixed(1)); };
+const sceneAt = t => { let i = 0; while (i < N - 1 && t >= ST[i + 1] - 1e-6) i++; return i; };
+let lastIdx = -1;
+
+function render() {
+  const t = tl.time();
+  const cs = S.cs * Math.exp(S.lz);
+  el.cam.setAttribute('transform', `translate(500 500) scale(${cs.toFixed(5)}) translate(${(-S.cx).toFixed(2)} ${(-S.cy).toFixed(2)})`);
+  // hero
+  let hx = H.x, hy = H.y, hr = H.rotation || 0;
+  if (S.hm === 7) { hx = bx(S.x7); hy = by(S.x7 * S.x7); hr = 0; }
+  else if (S.hm === 9) { hx = dx(S.w9); hy = dy(Lf(S.w9)); hr = 0; }
+  else if (S.hm === 10) { hx = dx(S.w10); hy = dy(Lf(S.w10)); hr = 0; }
+  el.hero.setAttribute('transform', `translate(${hx.toFixed(2)} ${hy.toFixed(2)}) rotate(${hr.toFixed(2)}) scale(${H.s.toFixed(3)})`);
+  el.hero.style.opacity = H.o;
+  // 2 and 3
+  el.runN.textContent = Math.round(S.run); el.riseN.textContent = Math.round(S.rise);
+  el.f2r.textContent = fmt(S.s2, 1);
+  el.s3v.textContent = (S.s3 > 0.0001 ? '+' : '') + fmt(S.s3, 1);
+  // 4: needle reference and wedge
+  el.nRef.style.opacity = S.nd;
+  if (S.nd > 0) {
+    const r = rad(hr), bxp = hx + 102 * Math.sin(r), byp = hy - 102 * Math.cos(r);
+    setL(el.vref, bxp, byp, bxp, byp - 70);
+    const R = 56, ax = bxp + R * Math.sin(r), ay = byp - R * Math.cos(r);
+    el.wedge.setAttribute('d', `M${bxp.toFixed(1)},${byp.toFixed(1)} L${bxp.toFixed(1)},${(byp - R).toFixed(1)} A${R},${R} 0 0,${hr > 0 ? 1 : 0} ${ax.toFixed(1)},${ay.toFixed(1)} Z`);
+  }
+  // 5: zoomed curve drawn in screen space
+  if (S.z > 0) {
+    const span = Math.min(8, 7 / cs), a = Math.max(-4, 3 - span), b = Math.min(4, 3 + span);
+    const sx = X => 500 + cs * (X - S.cx), sy = Y => 500 + cs * (Y - S.cy);
+    el.zC.setAttribute('d', P2(x => [sx(bx(x)), sy(by(x * x))], a, b, 120));
+    el.zT.setAttribute('d', P2(x => [sx(bx(x)), sy(by(9 + 6 * (x - 3)))], 3 - Math.min(0.8, span), 3 + Math.min(0.8, span), 2));
+  }
+  // 6: secant through x = 3 and x = 3 + h
+  { const ax = bx(3), ay = by(9), xb = 3 + S.h, Bx = bx(xb), By = by(xb * xb), m = -0.3 * (6 + S.h);
+    el.dotB.setAttribute('cx', Bx.toFixed(1)); el.dotB.setAttribute('cy', By.toFixed(1));
+    const n = Math.hypot(1, m), L = 320 * S.secL, ux = L / n, uy = L * m / n;
+    setL(el.sec, ax - ux, ay - uy, ax + ux, ay + uy);
+    setL(el.hBrL, ax, 492, Bx, 492); setL(el.hBrA, ax, 478, ax, 506); setL(el.hBrB, Bx, 478, Bx, 506);
+    el.hBrT.setAttribute('x', ((ax + Bx) / 2).toFixed(1));
+    el.c6v.textContent = fmt(6 + S.h, 2); }
+  // 7: slope graph drawn as the dot sweeps
+  { const on = S.p7, x = S.x7;
+    el.sl7.style.opacity = on; el.mv7.style.opacity = on;
+    el.sl7.setAttribute('d', x > -2.99 ? P2(u => [bx(u), 1080 - 44 * u], -3, x, 60) : 'M0,0');
+    setL(el.cn7, bx(x), by(x * x), bx(x), 1080 - 44 * x); el.sd7.setAttribute('cx', bx(x).toFixed(1)); el.sd7.setAttribute('cy', (1080 - 44 * x).toFixed(1));
+    el.pr.forEach((p, k) => p.style.opacity = on * (x >= k - 3 - 0.001 ? 1 : 0));
+    const xq = Math.round(x * 100) / 100; el.r7x.textContent = fmt(xq, 2); el.r7s.textContent = fmt(2 * xq, 2); }
+  // 9: error curve and model card
+  el.valley.setAttribute('d', S.vEnd > -0.59 ? P2(w => [dx(w), dy(Lf(w))], -0.6, S.vEnd, 90) : 'M0,0');
+  el.k9p.setAttribute('transform', `rotate(${(-135 + 270 * (S.w9 + 0.6) / 7.2).toFixed(2)} 6340 165)`);
+  { const wq = Math.round(S.w9 * 10) / 10; el.w9t.textContent = fmt(wq, 1); el.e9t.textContent = fmt(Lf(wq), 2); }
+  // 10 and 13: tangent under the ball and the next step on the axis
+  { const w = S.w10, m = 2 * (w - 3), L0 = Lf(w);
+    setL(el.tan10, dx(w - 0.7), dy(L0 - 0.7 * m), dx(w + 0.7), dy(L0 + 0.7 * m));
+    const w2 = w - 0.1 * m, x1 = dx(w), x2 = dx(w2);
+    if (Math.abs(x2 - x1) > 8) { const e = cut(x1, 874, x2, 874, 14); setL(el.st10, x1, 874, e[0], 874); el.st10h.setAttribute('points', head(x1, 874, x2, 874, 22)); el.st10.style.opacity = 1; el.st10h.style.opacity = 1; }
+    else { el.st10.style.opacity = 0; el.st10h.style.opacity = 0; }
+    el.r10f.textContent = F10[S.f10] || ''; }
+  // 11: three learning rates
+  [S.wa, S.wb, S.wc].forEach((w, k) => { b11[k].setAttribute('cx', ex(k, w).toFixed(1)); b11[k].setAttribute('cy', ey(Lf(w)).toFixed(1)); w11[k].textContent = fmt(w, 3); });
+  // 12: balls on the bumpy land
+  el.ghost.setAttribute('cx', fx(S.ug).toFixed(1)); el.ghost.setAttribute('cy', fy(S.ug).toFixed(1));
+  el.mom.setAttribute('cx', fx(S.um).toFixed(1)); el.mom.setAttribute('cy', fy(S.um).toFixed(1));
+  // chrome
+  el.prog.style.width = (100 * t / TOT).toFixed(2) + '%';
+  const idx = sceneAt(t);
+  if (idx !== lastIdx) {
+    lastIdx = idx;
+    el.cnt.textContent = String(idx + 1).padStart(2, '0') + ' / ' + N;
+    el.chap.innerHTML = idx < 8 ? '<span class="full">Chapter A: slope and the derivative</span><span class="short">A: Slope</span>' : '<span class="full">Chapter B: gradient descent</span><span class="short">B: Descent</span>';
+    el.ticks.forEach((b, i) => { b.classList.toggle('on', i === idx); b.classList.toggle('done', i < idx); b.toggleAttribute('aria-current', i === idx); });
+  }
+}
+
+/* ---------- scroll, play, keyboard ---------- */
+const timeFromScroll = p => {
+  p = Math.min(1, Math.max(0, p)); const f = p * N, i = Math.min(N - 1, Math.floor(f)), u = f - i, a = ST[i];
+  if (RM) return endOf(i);
+  if (i === N - 1) return a + Math.min(1, u / 0.85) * D[i];
+  if (u < 0.85) return a + (u / 0.85) * (D[i] - OUT);
+  if (u < 0.95) return a + D[i] - OUT;
+  return a + D[i] - OUT + (u - 0.95) / 0.05 * OUT;
+};
+const scrollFromTime = t => {
+  const i = sceneAt(t), loc = t - ST[i];
+  if (i === N - 1) return (i + 0.85 * Math.min(1, loc / D[i])) / N;
+  const u = loc <= D[i] - OUT ? 0.85 * loc / (D[i] - OUT) : 0.95 + 0.05 * (loc - D[i] + OUT) / OUT;
+  return (i + u) / N;
+};
+const SPEEDS = [0.5, 1, 1.5];
+let speed = 1, playing = false, playT = null, scrubT = null;
+const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
+const syncScroll = () => { if (!REC) window.scrollTo(0, Math.round(scrollFromTime(tl.time()) * maxScroll())); };
+const ICON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5 L14 8 L3 14.5 Z" fill="currentColor"/></svg><span class="pl">Play</span>';
+const ICON_PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="1.5" width="4" height="13" rx="1" fill="currentColor"/><rect x="9.5" y="1.5" width="4" height="13" rx="1" fill="currentColor"/></svg><span class="pl">Pause</span>';
+const playBtn = $('#play'), spdBtn = $('#spd');
+const updBtn = () => { playBtn.innerHTML = playing ? ICON_PAUSE : ICON_PLAY; playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play'); };
+
+let rmStep = null;
+function pause() { if (playT) playT.kill(); playT = null; if (rmStep) rmStep.kill(); rmStep = null; playing = false; updBtn(); }
+function play(target) {
+  if (playing) return;
+  if (scrubT) scrubT.kill();
+  let t = tl.time();
+  if (t >= TOT - 0.02) { tl.time(0); t = 0; render(); }
+  const end = target === undefined ? TOT : target;
+  if (end <= t) return;
+  playing = true; updBtn();
+  if (RM) {   // reduced motion: show each scene's final state in turn, no movement
+    const next = () => { const i = sceneAt(tl.time()); const e = tl.time() < endOf(i) - 0.02 ? endOf(i) : (i < N - 1 ? endOf(i + 1) : TOT);
+      tl.time(Math.min(e, end)); syncScroll();
+      if (tl.time() >= end - 0.02) { playing = false; rmStep = null; updBtn(); } else rmStep = gsap.delayedCall(4 / speed, next); };
+    next(); return;
+  }
+  playT = gsap.to(tl, { time: end, duration: Math.max(0.05, (end - t) / speed), ease: 'none', onUpdate: syncScroll, onComplete: () => { playing = false; playT = null; updBtn(); } });
+}
+function goTo(i) {
+  i = Math.max(0, Math.min(N - 1, i | 0)); pause(); if (scrubT) scrubT.kill();
+  tl.time(RM ? endOf(i) : ST[i]); syncScroll();
+}
+function setProgress(p) { pause(); if (scrubT) scrubT.kill(); tl.progress(Math.min(1, Math.max(0, +p || 0))); render(); }
+
+playBtn.addEventListener('click', () => playing ? pause() : play());
+spdBtn.addEventListener('click', () => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; spdBtn.textContent = speed + 'x'; if (playing) { pause(); play(); } });
+$('#ticks').addEventListener('click', e => { const b = e.target.closest('.tk'); if (b) { goTo(+b.dataset.i); play(); } });
+addEventListener('keydown', e => {
+  if (REC || e.altKey || e.ctrlKey || e.metaKey) return;
+  const k = e.key, onBtn = e.target.closest && e.target.closest('button');
+  if (k === ' ' || k === 'Spacebar') { if (onBtn) return; e.preventDefault(); playing ? pause() : play(); }
+  else if (k === 'ArrowRight' || k === 'ArrowDown') { e.preventDefault(); goTo(sceneAt(tl.time()) + 1); play(); }
+  else if (k === 'ArrowLeft' || k === 'ArrowUp') { e.preventDefault(); goTo(sceneAt(tl.time()) - 1); play(); }
+});
+['wheel', 'touchstart'].forEach(ev => addEventListener(ev, e => { if (playing && !(e.target.closest && e.target.closest('#bot,#panel'))) pause(); }, { passive: true }));
+
+const measure = () => ['#heads', '#caps'].forEach(s => { const box = $(s); let h = 0; box.querySelectorAll('.hd,.cp').forEach(c => h = Math.max(h, c.offsetHeight)); box.style.height = h + 'px'; });
+
+if (!REC) {
+  ScrollTrigger.create({ trigger: '#scroller', start: 'top top', end: 'bottom bottom', onUpdate: s => {
+    if (playing) return;
+    const target = timeFromScroll(s.progress);
+    if (scrubT) scrubT.kill();
+    if (RM) { tl.time(target); return; }
+    scrubT = gsap.to(tl, { time: target, duration: 0.55, ease: 'power3.out' });
+  } });
+}
+addEventListener('resize', () => { measure(); if (!REC) ScrollTrigger.refresh(); });
+updBtn(); measure();
+tl.time(RM ? endOf(0) : 0); render();
+
+window.BilluVisual = { tl, scenes, setProgress, goTo, play, pause, ready: document.fonts ? document.fonts.ready : Promise.resolve() };
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+  measure();
+  if (REC) return;
+  ScrollTrigger.refresh();
+  if (scrollY > 5) { tl.time(timeFromScroll(scrollY / maxScroll())); }
+  else if (!RM) play(endOf(0));
+});
+}
+})();
+</script>
+</body>
+</html>

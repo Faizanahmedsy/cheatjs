@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
       { source: `/:path((?!${BASE_PATH.slice(1)}(?:/|$)).*)`, has: host, destination: `https://ustadbillu.in${BASE_PATH}/:path`, basePath: false as const, permanent: true },
     ];
   },
+  // Fully visual explainers are static pages in public/visual/<slug>/index.html.
+  async rewrites() {
+    return [{ source: '/visual/:slug', destination: '/visual/:slug/index.html' }];
+  },
   /* config options here */
   // The AWS v2 pages read their Notion snapshots from content/aws-v2 at runtime.
   outputFileTracingIncludes: {
