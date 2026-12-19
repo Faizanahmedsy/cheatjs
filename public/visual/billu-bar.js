@@ -16,6 +16,6 @@
   bar.id = "billu-bar";
   bar.innerHTML = '<a class="bk" href="/class/explainers">&larr; Billu Class</a><div class="ttl"></div><div class="ch"></div>';
   bar.querySelector(".ttl").textContent = d.series || "";
-  bar.querySelector(".ch").textContent = d.total && d.total !== "1" ? "Chapter " + d.n + " of " + d.total : "Visual explainer";
+  bar.querySelector(".ch").textContent = d.total && d.total !== "1" ? "Chapters " + d.n + " of " + d.total : "Visual explainer";
   document.body.appendChild(bar);
 })();
