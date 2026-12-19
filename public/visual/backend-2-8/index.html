@@ -176,6 +176,7 @@ pre.code .k{color:#FF9F7F}pre.code .f{color:#FFD86B}pre.code .s{color:#A6F09A}pr
         <p class="lead">In chapter 1 a request travelled from the browser to the server's door: DNS, TCP, TLS, HTTP. Now we open the door and follow it inside.</p>
         <ul class="tl"><li>What a backend app really is</li><li>Routing and the middleware chain</li><li>Controller, service and repository</li><li>Validation and clean errors</li><li>Stateless servers, config and secrets</li><li>API design: names, methods, status codes, idempotency, pagination, versioning</li></ul>
         <p class="ex">Running example: a customer buys 2 Billu mugs, and the app receives <code>POST /orders</code>. We follow that one request all the way in and back out.</p>
+              <p class="ex nx">Where we are: chapter 1 got the request to the server. Next up, chapter 3 adds who is allowed in.</p>
       </article>
 
       <article class="card" data-lay="L" data-name="The app">
@@ -238,7 +239,7 @@ app.<span class="f">post</span>(<span class="s">'/orders'</span>, createOrder);<
         <h2>Controller, service, repository</h2>
         <div class="parts">
           <section class="pt s"><h3>Simple</h3><p>In a restaurant the waiter takes the order, the chef decides how to cook it, and the store-room helper fetches the ingredients. The waiter never cooks, and the chef never goes to the store room.</p></section>
-          <section class="pt t"><h3>Technical</h3><p>Larger apps split the handler into <b>layers</b>. The <b>controller</b> speaks HTTP: it reads <code>req</code>, calls the service and picks the status code. The <b>service</b> holds the <b>business logic</b>: is it in stock, what is the total, does the coupon apply, with no idea that HTTP exists. The <b>repository</b> is the only layer that talks to the <b>database</b>, with SQL or an ORM. This <b>separation of concerns</b> lets you <b>unit test</b> the service with a fake repository, reuse it from a queue worker, and change the database without touching business rules.</p>
+          <section class="pt t"><h3>Technical</h3><p>Larger apps split the handler into <b>layers</b>. The <b>controller</b> speaks HTTP: it reads <code>req</code>, calls the service and picks the status code. The <b>service</b> holds the <b>business logic</b>: is it in stock, what is the total, does the coupon apply, with no idea that HTTP exists. The <b>repository</b> is the only layer that talks to the <b>database</b>, with SQL (the language databases understand) or an ORM (a library that turns database rows into objects). This <b>separation of concerns</b> lets you <b>unit test</b> the service with a fake repository, reuse it from a background worker (a program that handles jobs from a waiting line, chapter 8), and change the database without touching business rules.</p>
 <pre class="code"><span class="c">// controller</span>
 <span class="k">async function</span> <span class="f">createOrder</span>(req, res) {
   <span class="k">const</span> order = <span class="k">await</span> orderService
@@ -404,6 +405,7 @@ app.<span class="f">post</span>(<span class="s">'/orders'</span>, createOrder);<
         <p class="lead">In chapter 2 an auth middleware checked a token and said 401 or 403. Now we open that box: how a server knows who you are, and what you're allowed to do.</p>
         <ul class="tl"><li>Who are you vs what can you do</li><li>Storing passwords safely</li><li>Sessions and cookies, and JWTs</li><li>“Sign in with Google”: OAuth2, OIDC and SSO</li><li>RBAC and ABAC</li><li>CORS, CSRF, XSS and API keys</li></ul>
         <p class="ex">Running example: you sign in to Billu Class, the course site, and open a lesson. We follow your login from the password box to every request after it.</p>
+              <p class="ex nx">Where we are: chapter 2 built the app that handles requests. Next up, chapter 4 opens the database where the order is saved.</p>
       </article>
 
       <article class="card" data-lay="L" data-name="Basics">
@@ -560,6 +562,7 @@ app.<span class="f">post</span>(<span class="s">'/orders'</span>, createOrder);<
         <p class="lead">In chapter 2 the repository wrote our order with <code>INSERT INTO orders</code>. Now we look inside that database: how data is laid out, queried, kept correct, and found fast.</p>
         <ul class="tl"><li>Tables, rows, primary and foreign keys</li><li>SELECT, WHERE, GROUP BY, ORDER BY</li><li>INNER, LEFT, RIGHT and FULL joins</li><li>Normalization from 1NF to 3NF</li><li>Transactions, ACID and isolation levels</li><li>Indexes, B-trees, query plans and deadlocks</li></ul>
         <p class="ex">Running example: the Billu shop's orders database, with customers, orders and products, the same one our POST /orders wrote to.</p>
+              <p class="ex nx">Where we are: chapter 3 let the right people in. Next up, chapter 5 shows the other kinds of databases and how to choose.</p>
       </article>
 
       <article class="card" data-lay="L" data-name="Basics">
@@ -694,6 +697,7 @@ app.<span class="f">post</span>(<span class="s">'/orders'</span>, createOrder);<
         <p class="lead">Chapter 4 was one kind of database: tables and SQL. Most real systems use a few kinds side by side, each picked for one job. This chapter is how to pick.</p>
         <ul class="tl"><li>Document, key-value, wide-column and graph databases</li><li>The CAP theorem and eventual consistency</li><li>A SQL vs NoSQL decision guide</li><li>ORMs and the N+1 query problem</li><li>Connection pooling</li><li>Search engines and vector databases</li></ul>
         <p class="ex">Running example: Billu Class. Its course pages, logins, watch history, recommendations and search each want a different kind of storage.</p>
+              <p class="ex nx">Where we are: chapter 4 covered the relational database. Next up, chapter 6 shows what to do when one database is not enough.</p>
       </article>
 
       <article class="card" data-lay="L" data-name="Kinds">
@@ -826,6 +830,7 @@ app.<span class="f">post</span>(<span class="s">'/orders'</span>, createOrder);<
         <p class="lead">In chapter 2 we scaled app servers by adding copies, because they keep no state. Databases are the state, so scaling them is the hard part. This chapter is how it's done.</p>
         <ul class="tl"><li>Why one database breaks</li><li>Scaling up vs scaling out</li><li>Replication, lag and read-your-writes</li><li>Failover</li><li>Sharding: range vs hash, hot shards, consistent hashing</li><li>Backups, point-in-time recovery, and resharding</li></ul>
         <p class="ex">Running example: the Billu shop's orders database on a big sale day, when orders jump from 50 to 5,000 a minute.</p>
+              <p class="ex nx">Where we are: chapter 5 chose the database. Next up, chapter 7 makes reads fast with caches.</p>
       </article>
 
       <article class="card" data-lay="L" data-name="Limits">
@@ -948,6 +953,7 @@ app.<span class="f">post</span>(<span class="s">'/orders'</span>, createOrder);<
         <p class="lead">A cache keeps a copy of an answer close by, so the next person who asks gets it fast and the database gets a rest. It is the cheapest big speed-up in backend work, and the easiest way to show someone stale data.</p>
         <ul class="tl"><li>Where caches live</li><li>Why caches work</li><li>Redis</li><li>Cache-aside, read-through, write-through, write-back</li><li>Eviction: LRU, LFU, TTL</li><li>Invalidation, stampedes, hit ratio, what not to cache</li></ul>
         <p class="ex">Running example: the Billu Class course page and its weekly leaderboard, read 20,000 times a minute.</p>
+              <p class="ex nx">Where we are: chapter 6 spread the data over many machines. Next up, chapter 8 moves slow work out of the request into queues.</p>
       </article>
 
       <article class="card" data-lay="C" data-name="Layers">
@@ -1088,6 +1094,7 @@ app.<span class="f">post</span>(<span class="s">'/orders'</span>, createOrder);<
         <p class="lead">Not every job has to finish before the user sees “Order placed”. Queues let the app say yes quickly and do the slow work in the background, safely, even when things fail.</p>
         <ul class="tl"><li>Why not do everything inside the request</li><li>Background jobs</li><li>Message queue vs pub/sub</li><li>Kafka: topics, partitions, consumer groups, offsets</li><li>Delivery guarantees, retries, dead letters, idempotent consumers</li><li>Event-driven design, the outbox pattern, backpressure</li></ul>
         <p class="ex">Running example: what happens after POST /orders succeeds, the email, the invoice PDF, the stock update and the analytics.</p>
+              <p class="ex nx">Where we are: chapter 7 made reads fast. Next up, chapter 9 grows the whole service for many more users.</p>
       </article>
 
       <article class="card" data-lay="L" data-name="Why">

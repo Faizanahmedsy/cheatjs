@@ -13,6 +13,12 @@
   document.head.appendChild(css);
   if (d.shift) { var sh = document.createElement("style"); sh.textContent = "html.ok #stage{top:56px!important}"; document.head.appendChild(sh); }
   var key = (d.key || "backend");
+  if (key === "backend") {
+    var s1 = document.createElement("script");
+    s1.src = "/class/visual/billu-terms.js";
+    s1.onload = function () { var s2 = document.createElement("script"); s2.src = "/class/visual/billu-terms-ui.js"; document.body.appendChild(s2); };
+    document.body.appendChild(s1);
+  }
   var data = (window.BILLU_CHAPTERS || {})[key];
   var first = parseInt(String(d.n || "1"), 10) || 1;
   var multi = /-/.test(String(d.n || ""));

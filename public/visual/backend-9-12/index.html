@@ -176,6 +176,7 @@ pre.code .k{color:#FF9F7F}pre.code .f{color:#FFD86B}pre.code .s{color:#A6F09A}pr
         <p class="lead">One server is fine until the day everyone shows up at once. This chapter is about adding more servers, spreading traffic across them, protecting them, and letting the system grow and shrink on its own.</p>
         <ul class="tl"><li>Where one server runs out: CPU, memory, connections</li><li>Vertical vs horizontal scaling, stateless servers</li><li>Load balancers: L4 vs L7, algorithms, health checks</li><li>API gateway and rate limiting</li><li>Monolith vs microservices, service discovery</li><li>Autoscaling</li></ul>
         <p class="ex">Running example: Billu Class opens a new DSA course at 8 PM, and traffic jumps from 500 to 20,000 requests a second.</p>
+              <p class="ex nx">Where we are: chapter 8 moved slow work to queues. Next up, chapter 10 handles big files, video and search.</p>
       </article>
 
       <article class="card" data-lay="L" data-name="Limits">
@@ -324,6 +325,7 @@ b.tokens -= <span class="n">1</span>;</pre></section>
         <p class="lead">Big files, videos and search don't fit the usual “request in, JSON out” shape. This chapter shows where big bytes live, how they get there safely, how video plays smoothly on any network, and how search and feeds stay fast.</p>
         <ul class="tl"><li>The 200 GB upload problem, solved step by step</li><li>Object storage, presigned URLs, multipart and resumable uploads</li><li>CDN and edge caching for files</li><li>Video: encoding, chunks, HLS, adaptive bitrate</li><li>Full-text search: inverted index, ranking, autocomplete</li><li>Feeds and notifications: fan-out on write vs on read</li></ul>
         <p class="ex">Running example: a Billu Class teacher uploads a 200 GB raw lecture recording. Students all over India stream it, search the course, and 1 lakh followers get a “new video” notification.</p>
+              <p class="ex nx">Where we are: chapter 9 scaled the service. Next up, chapter 11 keeps it running and ships changes safely.</p>
       </article>
 
       <article class="card" data-lay="L" data-name="Upload">
@@ -468,6 +470,7 @@ b.tokens -= <span class="n">1</span>;</pre></section>
         <p class="lead">Things will break: servers, networks, other companies' APIs and your own new code. This chapter is about seeing problems early, stopping one failure from spreading, and shipping changes in small, safe, reversible steps.</p>
         <ul class="tl"><li>Failures are normal; logs, metrics and traces</li><li>Health checks: liveness and readiness</li><li>Timeouts, retries with backoff and jitter, circuit breakers</li><li>Graceful degradation; SLA, SLO and error budget</li><li>Docker, Kubernetes, CI/CD</li><li>Blue-green, canary, feature flags, incidents</li></ul>
         <p class="ex">Running example: Billu Class ships a new quiz feature on Friday evening, the same night the payment provider starts responding slowly.</p>
+              <p class="ex nx">Where we are: chapter 10 added files and search. Next up, chapter 12 puts every chapter together for the interview.</p>
       </article>
 
       <article class="card" data-lay="L" data-name="Failures">
@@ -617,6 +620,7 @@ b.tokens -= <span class="n">1</span>;</pre></section>
         <p class="lead">Everything from chapters 1 to 11, used under a 45-minute clock. First a method you can repeat for any question, then four classic designs built piece by piece, then a cheat card for the whole series and a plan for this week.</p>
         <ul class="tl"><li>The 7-step ladder and how to spend 45 minutes</li><li>Back-of-envelope numbers</li><li>Design 1: URL shortener</li><li>Design 2: rate limiter</li><li>Design 3: chat app</li><li>Design 4: news feed</li><li>Series cheat card, practice plan, 8 mixed questions</li></ul>
         <p class="ex">Running example: the method is shown on “Design a URL shortener for Billu Class links”, then used again on three more classic questions.</p>
+              <p class="ex nx">Where we are: chapters 1 to 11 gave you every building block. Here you use them all under a 45-minute clock.</p>
       </article>
 
       <article class="card" data-lay="C" data-name="Method">

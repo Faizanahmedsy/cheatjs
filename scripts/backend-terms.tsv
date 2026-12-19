@@ -1,0 +1,153 @@
+client	\bclients?\b	A program that asks for something, like your browser or a phone app.
+server	\bservers?\b	A program on some machine that waits for requests and sends back answers.
+URL	\burls?\b	The full web address, like https://ustadbillu.in/class.
+host	\bhostname\b|\bhost\b	The name of the machine you are talking to, like ustadbillu.in.
+port	\bports?\b	A numbered door on a machine. Each program listens on its own door.
+IP address	\bip address(es)?\b|\bips?\b	The number address of a machine on the internet, like 76.76.21.21.
+DNS	\bdns\b	The internet's phone book. It turns a name like ustadbillu.in into an IP address.
+resolver	recursive resolver|\bresolver\b	The helper (often your internet provider's) that does the DNS lookup for you.
+TTL	\bttl\b	Time to live: how long an answer may be remembered before it must be asked for again.
+cache	\bcach(e|es|ed|ing)\b	A saved copy kept close by, so slow work is not repeated.
+TCP	\btcp\b	The rule that makes sure every piece of data arrives complete and in order. It opens a connection first.
+handshake	handshake	The few messages two computers swap first to agree how they will talk. TCP uses 3 (SYN, SYN-ACK, ACK).
+UDP	\budp\b	A faster way to send data with no promises. It never checks that pieces arrived.
+HTTP	\bhttp\b	The language browsers and servers use to ask for and send pages and data.
+HTTPS	\bhttps\b	HTTP made private. The conversation is encrypted so nobody in the middle can read it.
+TLS	\btls\b	The lock behind HTTPS. It encrypts the conversation and checks the server's identity.
+certificate	\bcertificates?\b	An ID card for a website, signed by a trusted authority.
+status code	status codes?	A 3-digit number in the reply that says what happened: 200 ok, 404 not found, 500 server error.
+header	\bheaders?\b	Extra labels sent along with a request or reply, like the type of content.
+REST	\brest\b|\brestful\b	A common API style. URLs name things and HTTP methods say what to do with them.
+API	\bapis?\b	A set of rules one program uses to ask another program for things.
+JSON	\bjson\b	A plain text format for data, like {"name": "Billu"}.
+GraphQL	\bgraphql\b	An API style where the client asks for exactly the fields it wants.
+gRPC	\bgrpc\b	A fast API style for server to server calls, using compact binary messages.
+WebSocket	\bwebsockets?\b	A connection that stays open so both sides can send messages at any time.
+SSE	\bsse\b|server-sent events	Server-sent events: one open connection where the server keeps pushing updates to the browser.
+polling	\bpolling\b	Asking again and again, "anything new?"
+idempotent	idempoten(t|cy)	Doing it twice has the same effect as doing it once.
+latency	\blatency\b	How long one request takes, from sending to getting the answer.
+process	\bprocess(es)?\b	A running program on a machine.
+reverse proxy	reverse prox(y|ies)	A server in front of your app that receives requests first and passes them on.
+load balancer	load balancers?	A traffic officer that spreads requests across many servers.
+middleware	\bmiddleware\b	A step every request passes through before the real code, like logging or a login check.
+routing	\brouting\b|\brouter\b|\broutes\b	Matching the method and path of a request to the function that should handle it.
+validation	\bvalidat(e|ed|es|ion)\b	Checking that incoming data is complete and correct before using it.
+stateless	\bstateless\b	The server remembers nothing between requests, so any server can answer any request.
+session	\bsessions?\b	A record on the server that says "this browser is logged in as this user".
+token	\btokens?\b	A small signed string the client sends to prove who it is.
+environment variable	environment variables?|\benv vars?\b	A setting kept outside the code, like a database address or a secret key.
+pagination	paginat(e|ed|ion)	Returning a long list in small pages instead of all at once.
+cursor	\bcursors?\b	A bookmark that says where the last page ended, so the next page starts right after it.
+idempotency key	idempotency[- ]keys?	A unique code sent with a request so a retry is not processed twice.
+rate limiting	rate[- ]limit(s|er|ers|ing)?	Capping how many requests one user can make in a given time.
+authentication	authentication|\bauthn\b	Proving who you are.
+authorization	authorization|\bauthz\b	Deciding what you are allowed to do.
+hash	\bhash(es|ed|ing)?\b	A one-way scramble of data. The same input gives the same result, and it can't be turned back.
+salt	\bsalt(ed)?\b	Random extra text mixed into a password before hashing, so equal passwords look different.
+cookie	\bcookies?\b	A small piece of data the browser stores and sends back with every request to that site.
+JWT	\bjwts?\b|json web token	A signed token that carries the user's identity, so the server does not need to look it up.
+OAuth	\boauth2?\b	A standard way to let one app act for you at another service without giving it your password.
+OIDC	\boidc\b|openid connect	A layer on OAuth that tells an app who the user is. It powers "Sign in with Google".
+SSO	\bsso\b|single sign-on	Log in once and use many apps.
+RBAC	\brbac\b	Role-based access control: permissions come from your role, like admin or student.
+ABAC	\babac\b	Attribute-based access control: permissions come from rules about the user, resource and situation.
+CORS	\bcors\b	A browser rule about which other websites may call your API from JavaScript.
+CSRF	\bcsrf\b	An attack where another site tricks your browser into sending a request you did not intend.
+XSS	\bxss\b	An attack where harmful JavaScript is slipped into a page and runs in other people's browsers.
+API key	api keys?	A secret string that identifies the app calling an API.
+primary key	primary keys?	A column whose value is unique for every row, like an order number.
+foreign key	foreign keys?	A column that points to a row in another table, linking the two.
+SQL	\bsql\b	The language used to ask relational databases for data.
+join	\bjoins?\b	Combining rows from two tables where a column matches.
+normalization	normaliz(e|ed|ation)|normalis(e|ed|ation)	Splitting data into tables so each fact is stored in only one place.
+transaction	\btransactions?\b	A group of database steps that either all happen or none happen.
+ACID	\bacid\b	4 promises of a transaction: atomic, consistent, isolated, durable.
+isolation level	isolation levels?	How much one running transaction can see of another's unfinished work.
+dirty read	dirty reads?	Reading data another transaction has not yet saved for good.
+index	\bindex(es)?\b|\bindices\b	An extra lookup structure, like a book's index, that finds rows without reading every row.
+B-tree	\bb-trees?\b	The tree structure most database indexes use, so a lookup takes a few hops.
+query plan	query planner|query plans?|explain analyze	The database's chosen step-by-step way to answer a query.
+deadlock	\bdeadlocks?\b	Two transactions each waiting for the other to let go, so neither can move.
+NoSQL	\bnosql\b	Databases that are not tables-and-joins, like document, key-value, wide-column and graph stores.
+document database	document databases?	Stores each record as a flexible JSON-like document.
+key-value store	key-value	A database that works like a giant dictionary: give a key, get a value.
+wide-column	wide-column	A database built for huge amounts of writes, organised by a partition key.
+graph database	graph databases?	A database that stores things and the links between them.
+CAP theorem	cap theorem|\bcap\b	When the network splits, a system must choose between staying consistent and staying available.
+eventual consistency	eventual(ly)? consisten(t|cy)	Copies may disagree for a short time, but they all agree in the end.
+ORM	\borms?\b	A library that lets you use database rows as objects in code.
+N+1 query	n\+1	One query for a list, then one more query per item. It is slow.
+connection pool	connection pool(s|ing)?	A set of ready database connections that requests borrow and return.
+inverted index	inverted index	A word-to-documents lookup that makes text search fast.
+vector database	vector databases?	A database that finds items by meaning, using lists of numbers called embeddings.
+embedding	\bembeddings?\b	A list of numbers that captures the meaning of a text or image.
+vertical scaling	vertical(ly)? scal(e|ing)|scale up	Making one machine bigger.
+horizontal scaling	horizontal(ly)? scal(e|ing)|scale out	Adding more machines.
+replication	\breplicat(e|ion|ed)\b	Keeping copies of the same data on several machines.
+replica	\breplicas?\b	One extra copy of the database that follows the main one.
+replication lag	replication lag	The short delay before a copy catches up with the main database.
+failover	\bfailover\b	Automatically switching to a backup when the main machine fails.
+sharding	\bshard(s|ing|ed)?\b	Splitting one big database into pieces, each on a different machine.
+consistent hashing	consistent hashing	A way to spread keys over machines so adding or removing one moves very few keys.
+point-in-time recovery	point-in-time	Restoring the database to any chosen moment, not just the last backup.
+single point of failure	single points? of failure	One part whose failure takes down the whole system.
+CDN	\bcdns?\b	Servers around the world that keep copies of your files close to users.
+Redis	\bredis\b	A very fast in-memory database, often used as a cache.
+cache-aside	cache-aside	The app checks the cache first, and on a miss reads the database and fills the cache.
+write-through	write-through	Every write goes to the cache and the database together.
+eviction	\bevict(ion|ed|s)?\b	Removing old items from a full cache to make room.
+LRU	\blru\b	Least recently used: throw away what has not been touched for the longest time.
+invalidation	invalidat(e|ed|ion)	Removing or updating a cached copy once the real data has changed.
+cache stampede	cache stampede|\bstampede\b	Many requests hit the database at once when a popular cache entry expires.
+queue	\bqueues?\b	A line of jobs or messages waiting to be handled in order.
+worker	\bworkers?\b	A program that takes jobs off a queue and does them.
+pub/sub	pub/sub|publish/subscribe	One message is delivered to every subscriber, not just one.
+Kafka	\bkafka\b	A system that stores events in an ordered log that many readers can replay.
+partition	\bpartitions?\b	One ordered slice of a Kafka topic, so work can be split up.
+offset	\boffsets?\b	A reader's position number in a log.
+consumer group	consumer groups?	Several workers sharing one stream, each handling part of it.
+at-least-once	at-least-once	A message is delivered one or more times, so duplicates are possible.
+dead-letter queue	dead-letter	A side queue for messages that kept failing, kept for a person to look at.
+backoff	\bbackoff\b	Waiting longer after each failed retry.
+outbox pattern	outbox	Saving the event in the same database transaction as the data, then sending it from there.
+backpressure	\bbackpressure\b	Telling producers to slow down when the consumers can't keep up.
+event-driven	event-driven	Parts of a system react to events instead of calling each other directly.
+health check	health checks?	A small request that asks "are you alive and ready?"
+API gateway	api gateway|\bgateway\b	One front door for all APIs that handles login, routing and limits.
+token bucket	token bucket	A rate limiter that gives each user tokens that refill over time. A request spends one.
+monolith	\bmonolith(ic)?\b	One big application deployed as a single unit.
+microservices	microservices?	Many small separate services that each do one job and talk over the network.
+service discovery	service discovery	How services find each other's current addresses.
+autoscaling	auto-?scal(e|ing|er)	Adding or removing servers automatically based on load.
+object storage	object storage	Storage for whole files (objects) kept in buckets, like S3.
+bucket	\bbuckets?\b	A named container that holds files in object storage.
+presigned URL	presigned	A temporary link that lets someone upload or download one file without a login.
+multipart upload	multipart	Uploading a huge file in many small parts that can be retried and joined at the end.
+HLS	\bhls\b	A video streaming method that sends many small chunks so the player can switch quality.
+adaptive bitrate	adaptive bitrate	The player picks a higher or lower quality chunk depending on the network speed.
+transcoding	transcod(e|ing)	Converting a video into several sizes and formats.
+TF-IDF	tf-idf	A search score that rewards words that are frequent in a document but rare overall.
+trie	\btrie\b	A tree of letters used for fast autocomplete.
+debounce	debounce	Waiting for the user to stop typing before sending the request.
+fan-out	fan-out	Copying one new post to many followers' feeds.
+logs	\blogs\b|\blogging\b	A written record of what the program did, line by line.
+metrics	\bmetrics?\b	Numbers measured over time, like requests per second or error rate.
+trace	(?<!stack )\btraces?\b|\btracing\b	The path of one request across many services, with timings.
+liveness	liveness	A check that the process is running at all.
+readiness	readiness	A check that the process is ready to take traffic.
+timeout	\btimeouts?\b	A limit on how long to wait before giving up.
+circuit breaker	circuit breakers?	A switch that stops calling a failing service for a while so it can recover.
+SLA	\bslas?\b	A promise to customers about uptime, often with penalties.
+SLO	\bslos?\b	An internal target for reliability, like 99.9% of requests succeed.
+error budget	error budget	How much failure the SLO still allows before you must stop shipping and fix things.
+Docker	\bdocker(file)?\b	A tool that packs an app and everything it needs into one image.
+container	\bcontainers?\b	A running copy of an image, isolated from other programs.
+Kubernetes	\bkubernetes\b|\bk8s\b	A system that runs and manages many containers across many machines.
+pod	\bpods?\b	The smallest unit Kubernetes runs: one or more containers together.
+CI/CD	\bci/cd\b|continuous integration|continuous delivery|continuous deployment	An automatic pipeline that tests every change and then ships it.
+blue-green	blue-green	Run the new version beside the old one, then switch all traffic at once.
+canary	\bcanary\b	Send the new version to a small share of users first, then widen.
+feature flag	feature flags?	A switch in the code that turns a feature on or off without a new deploy.
+rollback	\broll ?back\b	Going back to the previous working version.
+estimation	\bestimation\b|back-of-envelope	A quick rough calculation of load and size, to choose a design.

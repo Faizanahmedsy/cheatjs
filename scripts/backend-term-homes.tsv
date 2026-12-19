@@ -1,0 +1,17 @@
+stateless	2	7
+session	3	3
+XSS	3	10
+RBAC	3	7
+ABAC	3	7
+SQL	4	2
+index	4	8
+NoSQL	5	1
+N+1 query	5	7
+partition	8	4
+offset	8	4
+bucket	10	2
+logs	11	2
+rollback	11	10
+Redis	7	3
+sharding	6	6
+latency	1	8
