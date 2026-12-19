@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backend &amp; System Design, chapter 1: How a request travels</title>
+<meta name="claude:search" content="A scroll-driven visual lesson that follows one request to ustadbillu.in from typing the URL to the page loading: client and server, DNS lookup and caching, IP addresses and ports, the TCP handshake and UDP, HTTP requests and status codes, the TLS handshake, REST, GraphQL and gRPC, and polling, WebSockets and SSE. Each scene has a text card beside a moving drawing on warm paper, with a peeking white cat. Ends with a recap picture, a cheat card and interview questions. Also a networking explainer, backend basics, system design primer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');setTimeout(function(){var h=document.documentElement;if(!h.classList.contains('ok'))h.classList.add('fail')},6000);</script>
+<style>
+:root{color-scheme:light;--paper:#FFF6E5;--card:#FFFBF2;--ink:#1B2A22;--depth:#C9B48D;--focus:#FFC98F;--focusD:#C77F3F;--amber:#E8A33D;--terra:#B8432A;--green:#1E6B45;--red:#F2B5AB;--mute:#5b5a45}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button{font-family:'Baloo 2',system-ui,sans-serif}
+button{color:var(--ink)}
+button:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.88em;background:rgba(232,163,61,.2);padding:0 .25em;border-radius:5px;overflow-wrap:anywhere}
+
+/* until the script decides, show nothing; if it fails, show the plain lesson */
+html.js:not(.ok):not(.fail) body{visibility:hidden}
+#scroller{display:none}
+html.ok #scroller{display:block;height:calc(18 * 120vh + 100vh)}
+.plain{display:none}
+html:not(.ok) .plain{display:block}
+html:not(.ok) #stage{padding-top:56px}
+html:not(.ok) #top{height:auto;padding:12px 16px}
+html:not(.ok) #top .short,html:not(.ok) #top .meta,html:not(.ok) #prog,html:not(.ok) #vis,html:not(.ok) #billuWrap,html:not(.ok) #bot{display:none}
+html:not(.ok) #deck{max-width:46em;margin:0 auto;padding:8px 16px 60px}
+html:not(.ok) .card{position:static!important;opacity:1!important;visibility:visible!important;transform:none!important;width:auto!important;height:auto!important;margin:0 0 20px;font-size:16.5px!important}
+.plain h1{font-size:clamp(28px,6vw,44px);line-height:1.05;margin:10px 0 6px}
+.plain p{margin:0 0 20px;color:var(--mute)}
+
+/* stage */
+html.ok #stage{position:fixed;left:0;right:0;bottom:0;top:56px;display:grid;grid-template-rows:44px minmax(0,1fr) 56px;grid-template-columns:minmax(0,1fr);container-type:size;overflow:hidden;
+  background:var(--paper) radial-gradient(circle,rgba(27,42,34,.10) 1.3px,transparent 1.7px) 0 0/24px 24px}
+#top{grid-row:1;height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;position:relative;font-family:'Baloo 2',sans-serif;font-weight:700;border-bottom:2px solid rgba(27,42,34,.15)}
+#top .ttl{flex:1 1 auto;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top .meta{flex:none;display:flex;gap:10px;align-items:center;font-size:15px;white-space:nowrap}
+#chap{color:var(--terra)}
+#cnt{background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:0 10px;line-height:24px;font-variant-numeric:tabular-nums}
+#prog{position:absolute;left:0;right:0;bottom:-2px;height:3px;background:transparent}
+#prog i{display:block;height:100%;width:0;background:var(--ink)}
+@container (max-width:719px){.full{display:none}}
+@container (min-width:720px){.short{display:none}}
+@container (max-width:420px){#chap{display:none}}
+
+#main{grid-row:2;position:relative;overflow:hidden}
+#vis{position:absolute;left:0;top:0;width:20px;height:20px;z-index:1;background:var(--paper) radial-gradient(circle,rgba(27,42,34,.13) 1.3px,transparent 1.7px) 0 0/22px 22px;border:3px solid var(--ink);border-radius:22px;box-shadow:0 6px 0 var(--depth);overflow:hidden}
+#sv{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* text cards */
+.card{position:absolute;z-index:3;left:0;top:0;width:300px;height:300px;background:var(--card);border:3px solid var(--ink);border-radius:22px;box-shadow:0 6px 0 var(--depth);padding:.85em 1.1em .9em;overflow-y:auto;overflow-x:hidden;font-size:17px;visibility:hidden;opacity:0;scrollbar-width:thin}
+.card .ck{font:700 .82em/1.2 'Baloo 2',sans-serif;color:var(--terra)}
+.card h2{font-size:1.62em;line-height:1.08;margin:.12em 0 .35em}
+.card .lead{margin:0 0 .4em;line-height:1.45}
+.pt{border-top:2px dashed rgba(27,42,34,.18);padding:.45em 0 .05em}
+.pt h3{margin:0;font-size:.9em;line-height:1.2;letter-spacing:.01em}
+.pt.s h3{color:var(--green)}.pt.t h3{color:var(--terra)}.pt.i h3{color:var(--focusD)}
+.pt p{margin:.22em 0 .45em;line-height:1.5}
+.pt.i p{font-weight:600;background:#FFEBD2;border-left:4px solid var(--focusD);padding:.35em .6em;border-radius:8px}
+.card .note{font-size:.84em;color:var(--mute);margin:.2em 0 .3em}
+.card.wide .parts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:0 1.2em}
+.card.wide h2{margin-bottom:.15em}
+.card.scrolls::after{content:'';position:sticky;bottom:-.9em;display:block;height:1.4em;margin:0 -1.1em -.9em;background:linear-gradient(rgba(255,251,242,0),var(--card) 80%)}
+.row{display:grid;grid-template-columns:minmax(0,7.4em) minmax(0,1fr);gap:2px 12px;padding:.38em 0;border-top:2px dashed rgba(27,42,34,.18);line-height:1.35}
+.row b{font-family:'Baloo 2',sans-serif;font-weight:700;color:var(--terra);font-size:1.05em}
+.qa{border-top:2px dashed rgba(27,42,34,.18)}
+.qa button{width:100%;min-height:44px;border:0;background:none;text-align:left;font-size:1.08em;line-height:1.25;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:.3em 0}
+.qa button::after{content:'+';font-size:1.4em;color:var(--terra);flex:none}
+.qa.open button::after{content:'–'}
+.qa p{display:none;margin:0 0 .7em;line-height:1.5}
+.qa.open p{display:block}
+html:not(.ok) .qa p{display:block}
+
+#billuWrap{position:absolute;left:0;top:0;width:76px;z-index:2;pointer-events:none;opacity:0}
+#billuWrap svg{display:block;width:100%;height:auto;overflow:visible}
+
+#bot{grid-row:3;height:56px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 10px;border-top:2px solid rgba(27,42,34,.15)}
+#ticks{display:flex;align-items:center}
+.tk{width:clamp(10px,2.4cqw,26px);height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.tk i{display:block;width:5px;height:16px;border-radius:3px;background:var(--depth);transition:height .2s}
+.tk.done i{background:var(--ink)}
+.tk.on i{background:var(--terra);height:26px;width:7px}
+.gap{width:clamp(4px,1.2cqw,12px)}
+#ctl{display:flex;gap:4px;background:var(--card);border:3px solid var(--ink);border-radius:999px;padding:2px;box-shadow:0 4px 0 var(--depth);flex:none}
+#ctl button{height:42px;min-width:44px;border:0;border-radius:999px;background:transparent;font-weight:700;font-size:16px;padding:0 12px;cursor:pointer;display:flex;align-items:center;gap:6px}
+#play{background:var(--focus)!important}
+#play svg{width:16px;height:16px}
+@container (max-width:480px){#ctl button{padding:0 8px}.pl{display:none}}
+
+/* svg text */
+.tx{font:700 40px 'Baloo 2',sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--paper);stroke-width:8px;stroke-linejoin:round}
+.tc{stroke:var(--card)}.ns{stroke:none}
+.m{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700}
+.st{text-anchor:start}.en{text-anchor:end}
+.s24{font-size:24px}.s26{font-size:26px}.s28{font-size:28px}.s30{font-size:30px}.s32{font-size:32px}.s34{font-size:34px}.s36{font-size:36px}.s40{font-size:40px}.s46{font-size:46px}.big{font-size:52px}.xl{font-size:64px}
+.cg{fill:var(--green)}.ct{fill:var(--terra)}.ca{fill:var(--focusD)}.cd{fill:#6b5c40}
+
+/* record and preview sizing */
+html.rec body{overflow:hidden}
+html.rec #scroller{display:none}
+html.rec #stage{top:0;left:0;right:auto;bottom:auto;width:var(--rw);height:var(--rh);grid-template-rows:0 minmax(0,1fr) 0}
+html.rec #top,html.rec #bot{display:none}
+html.pv #stage{right:auto;bottom:auto;left:0;width:var(--rw);height:calc(var(--rh) - 56px);outline:2px dashed var(--terra)}
+</style>
+</head>
+<body>
+<div id="scroller" aria-hidden="true"></div>
+
+<div id="stage">
+  <header id="top">
+    <div class="ttl"><span class="full">Backend &amp; System Design: Bird's Eye · Chapter 1 of 12 · How a request travels</span><span class="short">Ch 1 of 12 · How a request travels</span></div>
+    <div class="meta"><span id="chap">Basics</span><span id="cnt">01 / 18</span></div>
+    <div id="prog"><i></i></div>
+  </header>
+
+  <main id="main">
+    <div id="vis" aria-hidden="true"><svg id="sv" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"><g id="cam"><g id="world"></g></g></svg></div>
+    <div id="billuWrap" aria-hidden="true"><svg viewBox="0 0 200 200">
+      <g id="billu">
+        <ellipse cx="100" cy="196" rx="74" ry="36" fill="#fff" stroke="#1B2A22" stroke-width="6"/>
+        <g id="bEarL"><path d="M44,78 L50,16 L94,52 Z" fill="#fff" stroke="#1B2A22" stroke-width="6" stroke-linejoin="round"/><path d="M55,64 L58,34 L80,53 Z" fill="#F2B5AB"/></g>
+        <g id="bEarR"><path d="M108,52 L152,16 L158,78 Z" fill="#fff" stroke="#1B2A22" stroke-width="6" stroke-linejoin="round"/><path d="M122,53 L144,34 L147,64 Z" fill="#F2B5AB"/></g>
+        <ellipse cx="100" cy="106" rx="70" ry="58" fill="#fff" stroke="#1B2A22" stroke-width="6"/>
+        <g id="bEyes"><ellipse cx="76" cy="104" rx="7.5" ry="9.5" fill="#1B2A22"/><ellipse cx="124" cy="104" rx="7.5" ry="9.5" fill="#1B2A22"/><circle cx="78.5" cy="100" r="2.6" fill="#fff"/><circle cx="126.5" cy="100" r="2.6" fill="#fff"/></g>
+        <ellipse cx="58" cy="128" rx="11" ry="7" fill="#F2B5AB"/><ellipse cx="142" cy="128" rx="11" ry="7" fill="#F2B5AB"/>
+        <ellipse cx="66" cy="166" rx="17" ry="12" fill="#fff" stroke="#1B2A22" stroke-width="5"/><ellipse cx="134" cy="166" rx="17" ry="12" fill="#fff" stroke="#1B2A22" stroke-width="5"/>
+      </g>
+    </svg></div>
+
+    <div id="deck">
+      <div class="plain"><h1>How a request travels</h1><p>Backend &amp; System Design: Bird's Eye, chapter 1 of 12. We follow one request, you opening ustadbillu.in, from the address bar to the finished page.</p></div>
+
+      <article class="card" data-lay="L" data-name="Basics">
+        <div class="ck">Scene 1 · The basics</div>
+        <h2>Client and server</h2>
+        <p class="lead">We follow one request through this whole chapter: you opening <code>ustadbillu.in</code>.</p>
+        <div class="parts">
+          <section class="pt s"><h3>Simple</h3><p>Think of a chai tapri. You are the client: you walk up and ask for one cutting chai. The chaiwala is the server: always at the stall, waiting for orders, handing back exactly what you asked for.</p></section>
+          <section class="pt t"><h3>Technical</h3><p>A <b>client</b> is the program that starts the conversation, like your browser or a mobile app. A <b>server</b> is a program running on some machine that <b>listens</b> for incoming requests and sends back a <b>response</b>. This is the <b>request–response</b> model: the client always asks first, and the server only answers. One server handles thousands of clients at once. The same machine can be both: your backend is a server to the browser and a client to a payment API.</p></section>
+          <section class="pt i"><h3>Say it in the interview</h3><p>“The client initiates a request, and the server listens and returns a response. The client can be a browser, a mobile app or another backend service.”</p></section>
+        </div>
+      </article>
+
+      <article class="card" data-lay="R" data-name="Basics">
+        <div class="ck">Scene 2 · The URL</div>
+        <h2>You type ustadbillu.in</h2>
+        <div class="parts">
+          <section class="pt s"><h3>Simple</h3><p>It's like telling an auto driver “Ustad Billu's shop, please”. A name is not enough to drive to. The driver first needs the exact street address.</p></section>
+          <section class="pt t"><h3>Technical</h3><p>A <b>URL</b> has parts: the <b>scheme</b> (<code>https</code>), the <b>host</b> (<code>ustadbillu.in</code>), the <b>path</b> (<code>/class</code>), an optional <b>query</b> (<code>?topic=dns</code>) and a <b>fragment</b> (<code>#notes</code>). When you type only the name, modern browsers try <code>https://</code> first and use the path <code>/</code>. The scheme also sets the default <b>port</b>: 443 for HTTPS, 80 for HTTP. The fragment is never sent to the server; the browser keeps it to jump within the page. Networks route by number, not by name, so the browser must first turn the host into an <b>IP address</b>.</p></section>
+          <section class="pt i"><h3>Say it in the interview</h3><p>“The browser parses the URL into scheme, host, port and path. It can't connect to a name, so the first network step is a DNS lookup for the host's IP.”</p></section>
+        </div>
+      </article>
+
+      <article class="card" data-lay="L" data-name="DNS">
+        <div class="ck">Scene 3 · DNS</div>
+        <h2>DNS: the internet's phonebook</h2>
+        <div class="parts">
+          <section class="pt s"><h3>Simple</h3><p>Like the contacts app on your phone: you tap “Mummy” and the phone dials the number. And before asking anyone else, you first check whether you already saved it.</p></section>
+          <section class="pt t"><h3>Technical</h3><p><b>DNS</b> (Domain Name System) turns names into IP addresses. The browser first checks its own <b>DNS cache</b>, then asks the <b>operating system</b>, which checks its cache and the <b>hosts file</b>. If nobody has the answer, the OS sends the question to a <b>recursive resolver</b>: usually your ISP's, or a public one like <code>1.1.1.1</code> (Cloudflare) or <code>8.8.8.8</code> (Google). The resolver's job is to come back with the final answer.</p></section>
+          <section class="pt i"><h3>Say it in the interview</h3><p>“Resolution goes browser cache, then OS cache and hosts file, then the recursive resolver. Only on a full miss does the resolver walk the DNS hierarchy.”</p></section>
+        </div>
+      </article>
+
+      <article class="card" data-lay="C" data-name="DNS">
+        <div class="ck">Scene 4 · DNS</div>
+        <h2>Root, then .in, then the owner's nameserver</h2>
+        <div class="parts">
+          <section class="pt s"><h3>Simple</h3><p>Like finding a house in a new city: the railway enquiry says “ask that area's post office”, the post office says “ask that colony's guard”, and only the guard knows the exact house.</p></section>
+          <section class="pt t"><h3>Technical</h3><p>On a miss, the resolver asks a <b>root server</b>: there are 13 named root server identities (a to m), each served by many machines worldwide through <b>anycast</b>. Root doesn't know the IP, so it returns a <b>referral</b> to the <b>TLD</b> servers for <code>.in</code>, which refer it on to the domain's <b>authoritative nameservers</b>. Only the authoritative server holds the real records, so it returns the <b>A record</b> (IPv4) or <b>AAAA record</b> (IPv6). Your computer made one <b>recursive</b> query; the resolver did the <b>iterative</b> ones.</p></section>
+          <section class="pt i"><h3>Say it in the interview</h3><p>“The resolver walks root, then TLD, then the authoritative nameserver. Root and TLD only hand out referrals; the authoritative server returns the actual A or AAAA record.”</p><p class="note">203.0.113.10 is an example address from a range reserved for documentation, not the site's real IP.</p></section>
+        </div>
+      </article>
+
+      <article class="card" data-lay="R" data-name="DNS">
+        <div class="ck">Scene 5 · DNS</div>
+        <h2>Caching and TTL</h2>
+        <div class="parts">
+          <section class="pt s"><h3>Simple</h3><p>Once a friend tells you their new number, you save it, so you don't ask around again. But you also make a mental note to check again after a while, in case it changes.</p></section>
+          <section class="pt t"><h3>Technical</h3><p>Every DNS record carries a <b>TTL</b> (time to live) in seconds, chosen by the domain owner, such as 300. The resolver, the OS and the browser <b>cache</b> the answer until the TTL runs out, so the next visit skips the whole walk. A <b>low TTL</b> lets you move a site to a new server quickly but causes more lookups; a <b>high TTL</b> is faster but changes spread slowly. DNS queries usually travel over <b>UDP port 53</b> and switch to TCP when an answer is too big.</p></section>
+          <section class="pt i"><h3>Say it in the interview</h3><p>“Answers are cached at several layers for the record's TTL. That's why DNS changes take time to ‘propagate’, and why you lower the TTL before migrating servers.”</p></section>
+        </div>
+      </article>
+
+      <article class="card" data-lay="L" data-name="Network">
+        <div class="ck">Scene 6 · Network</div>
+        <h2>IP address and port</h2>
+        <div class="parts">
+          <section class="pt s"><h3>Simple</h3><p>The IP address is the building's address. The port is the flat number inside it. A courier needs both to reach the right door.</p></section>
+          <section class="pt t"><h3>Technical</h3><p>An <b>IP address</b> identifies a machine on a network. <b>IPv4</b> is 32 bits, written as four numbers from 0 to 255; <b>IPv6</b> is 128 bits, because IPv4 addresses ran out. A <b>port</b> is a 16-bit number (0 to 65535) that picks which program on the machine gets the data: <b>443</b> HTTPS, <b>80</b> HTTP, <b>53</b> DNS, <b>22</b> SSH, <b>5432</b> Postgres. Your browser picks a temporary <b>ephemeral port</b> on its own side, and an IP plus a port together is called a <b>socket</b>.</p></section>
+          <section class="pt i"><h3>Say it in the interview</h3><p>“IP finds the machine, the port finds the process. A TCP connection is identified by source IP, source port, destination IP and destination port.”</p></section>
+        </div>
+      </article>
+
+      <article class="card" data-lay="C" data-name="Network">
+        <div class="ck">Scene 7 · Network</div>
+        <h2>TCP: the three-way handshake</h2>
+        <div class="parts">
+          <section class="pt s"><h3>Simple</h3><p>Like starting a phone call: “Hello, can you hear me?” “Yes, I can hear you. Can you hear me?” “Yes!” Only then does the real talking start.</p></section>
+          <section class="pt t"><h3>Technical</h3><p>The browser opens a <b>TCP</b> connection to <code>203.0.113.10:443</code>. In the <b>three-way handshake</b> the client sends <b>SYN</b> with its starting sequence number, the server replies <b>SYN-ACK</b> with its own number plus an acknowledgement, and the client answers <b>ACK</b>. That costs one <b>round trip (RTT)</b> before any data moves. After that, TCP gives a <b>reliable, ordered byte stream</b>: it numbers every byte, <b>retransmits</b> lost packets, and uses <b>flow control</b> and <b>congestion control</b> so neither side gets flooded.</p></section>
+          <section class="pt i"><h3>Say it in the interview</h3><p>“TCP sets up a connection with SYN, SYN-ACK, ACK, then guarantees ordered, reliable delivery with sequence numbers, ACKs and retransmission. The price is an extra round trip and some overhead.”</p></section>
+        </div>
+      </article>
+
+      <article class="card" data-lay="R" data-name="Network">
+        <div class="ck">Scene 8 · Network</div>
+        <h2>UDP, and when to use which</h2>
+        <div class="parts">
+          <section class="pt s"><h3>Simple</h3><p>TCP is speed post with an acknowledgement card: signed for, and sent again if lost. UDP is an announcement at the railway station: said once and fast, and if you missed a word, nobody repeats it.</p></section>
+          <section class="pt t"><h3>Technical</h3><p><b>UDP</b> sends independent <b>datagrams</b> with no handshake, no ordering and no retransmission, so it's lighter, has lower latency, and leaves any loss to the app. Pick <b>TCP</b> when every byte must arrive in order: web pages, APIs, payments, file downloads, database connections. Pick <b>UDP</b> when fresh beats complete: <b>DNS</b> lookups, <b>video calls</b>, <b>online games</b> and live streams. <b>HTTP/3</b> runs on <b>QUIC</b>, which is built on UDP and adds its own reliability and encryption.</p></section>
+          <section class="pt i"><h3>Say it in the interview</h3><p>“TCP is reliable and ordered but pays for a handshake and retransmissions. UDP is fire-and-forget with lower latency, so it suits DNS, real-time media and games, and QUIC builds reliability on top of it.”</p></section>
+        </div>
+      </article>
+
+      <article class="card" data-lay="L" data-name="HTTP">
+        <div class="ck">Scene 9 · HTTP</div>
+        <h2>The HTTP request</h2>
+        <div class="parts">
+          <section class="pt s"><h3>Simple</h3><p>Like a form at a government office counter: what you want done, which department, your details, and any documents you attach.</p></section>
+          <section class="pt t"><h3>Technical</h3><p>An <b>HTTP request</b> starts with a <b>request line</b>: the <b>method</b>, the <b>path</b> and the version (<code>GET / HTTP/1.1</code>). Then come <b>headers</b>, key–value pairs like <code>Host</code>, <code>User-Agent</code>, <code>Accept</code>, <code>Cookie</code> and <code>Authorization</code>, then a blank line and an optional <b>body</b>. <b>GET</b> reads, <b>POST</b> creates, <b>PUT</b> replaces, <b>PATCH</b> updates part, <b>DELETE</b> removes. GET is <b>safe</b> (it changes nothing), and GET, PUT and DELETE are <b>idempotent</b>: sending them twice leaves the same result, while two POSTs may create two records.</p></section>
+          <section class="pt i"><h3>Say it in the interview</h3><p>“A request is a method, a path, headers and an optional body. GET is safe and idempotent, PUT and DELETE are idempotent, POST isn't, which matters when clients retry.”</p></section>
+        </div>
+      </article>
+
+      <article class="card" data-lay="R" data-name="HTTP">
+        <div class="ck">Scene 10 · HTTP</div>
+        <h2>The response and its status code</h2>
+        <div class="parts">
+          <section class="pt s"><h3>Simple</h3><p>The clerk hands your form back with a stamp: “done”, “go to window 3”, “your form is wrong” or “our system is down”. That stamp is the status code.</p></section>
+          <section class="pt t"><h3>Technical</h3><p>The server replies with a <b>status line</b> (<code>HTTP/1.1 200 OK</code>), <b>response headers</b> such as <code>Content-Type</code>, <code>Cache-Control</code> and <code>Set-Cookie</code>, and a <b>body</b>, here the page's HTML. Status codes come in classes: <b>2xx</b> success (200 OK, 201 Created, 204 No Content), <b>3xx</b> redirect (301 Moved Permanently, 304 Not Modified), <b>4xx</b> the client's mistake (400, 401, 403, 404, 429 Too Many Requests) and <b>5xx</b> the server's failure (500, 502 Bad Gateway, 503). The browser then reads the HTML and sends more requests for CSS, JavaScript and images.</p></section>
+          <section class="pt i"><h3>Say it in the interview</h3><p>“4xx means the client sent something wrong; 5xx means the server failed. 401 means ‘I don't know who you are’, 403 means ‘I know you, but you're not allowed’.”</p></section>
+        </div>
+      </article>
+
+      <article class="card" data-lay="C" data-name="HTTP">
+        <div class="ck">Scene 11 · HTTPS</div>
+        <h2>HTTPS: the TLS handshake</h2>
+        <div class="parts">
+          <section class="pt s"><h3>Simple</h3><p>Before you hand over your details, the counter shows an ID card signed by an office you already trust. Then the two of you agree on a secret code without ever saying the code out loud.</p></section>
+          <section class="pt t"><h3>Technical</h3><p><b>HTTPS</b> is HTTP inside <b>TLS</b>, set up right after the TCP handshake and before the request goes out. The client sends <b>ClientHello</b> with its TLS versions, <b>cipher suites</b> and a <b>key share</b>; the server answers with <b>ServerHello</b>, its own key share, its <b>certificate</b> and a signature proving it holds the matching <b>private key</b>. The browser checks that the certificate chains up to a <b>Certificate Authority</b> it trusts and that the name matches <code>ustadbillu.in</code>. Both sides combine the key shares (<b>ECDHE</b>) into the same <b>session key</b>, which never travels over the network, then switch to fast <b>symmetric encryption</b> such as AES-GCM. In <b>TLS 1.3</b> all of this takes one round trip.</p></section>
+          <section class="pt i"><h3>Say it in the interview</h3><p>“TLS uses public-key crypto to prove the server's identity and agree on keys, then symmetric encryption for the data. TLS 1.3 needs one round trip, and resumed sessions can send data in zero.”</p></section>
+        </div>
+      </article>
+
+      <article class="card" data-lay="L" data-name="APIs">
+        <div class="ck">Scene 12 · APIs</div>
+        <h2>REST: nouns and HTTP verbs</h2>
+        <div class="parts">
+          <section class="pt s"><h3>Simple</h3><p>Like a restaurant menu where every dish has its own number, and you order with a few fixed actions: order it, change it, cancel it.</p></section>
+          <section class="pt t"><h3>Technical</h3><p><b>REST</b> treats data as <b>resources</b>, each with its own URL (<code>/lessons</code>, <code>/lessons/12</code>), and uses the HTTP methods as verbs. Requests are <b>stateless</b>: each one carries everything the server needs, such as an auth token. REST reuses HTTP <b>status codes</b> and <b>caching</b> (<code>Cache-Control</code>, <code>ETag</code>) and usually speaks <b>JSON</b>. Its weak spots are <b>over-fetching</b> (fields you don't need) and <b>under-fetching</b> (several calls for one screen).</p></section>
+          <section class="pt i"><h3>Say it in the interview</h3><p>“REST is resource-oriented and stateless over plain HTTP, so it's simple and cacheable. Its pain points are over-fetching and under-fetching on complex screens.”</p></section>
+        </div>
+      </article>
+
+      <article class="card" data-lay="C" data-name="APIs">
+        <div class="ck">Scene 13 · APIs</div>
+        <h2>REST, GraphQL or gRPC?</h2>
+        <div class="parts">
+          <section class="pt s"><h3>Simple</h3><p>REST is a fixed thali. GraphQL is a buffet where you put exactly what you want on your plate. gRPC is the kitchen staff's own quick shorthand, used between cooks, not with customers.</p></section>
+          <section class="pt t"><h3>Technical</h3><p><b>GraphQL</b> has one endpoint and a typed <b>schema</b>; the client's <b>query</b> names exactly the fields it wants, so one call can fetch nested data without over-fetching, but HTTP caching is harder and careless resolvers cause the <b>N+1 query</b> problem. <b>gRPC</b> sends compact binary <b>Protocol Buffers</b> over <b>HTTP/2</b>, generates client and server code from a <code>.proto</code> contract, and supports <b>streaming</b>; browsers need <b>gRPC-Web</b> and a proxy to call it. Pick <b>REST</b> for public and simple CRUD APIs, <b>GraphQL</b> when many screens need different shapes of data, and <b>gRPC</b> for fast service-to-service calls inside your backend.</p></section>
+          <section class="pt i"><h3>Say it in the interview</h3><p>“REST for simple, cacheable public APIs. GraphQL when clients need flexible, nested data in one round trip. gRPC for low-latency, strongly typed calls between internal services.”</p></section>
+        </div>
+      </article>
+
+      <article class="card" data-lay="R" data-name="Real-time">
+        <div class="ck">Scene 14 · Real-time</div>
+        <h2>Polling and long polling</h2>
+        <div class="parts">
+          <section class="pt s"><h3>Simple</h3><p>Short polling is a kid on a road trip asking “pahunch gaye?” every minute. Long polling is asking once, with the parent staying quiet until you actually arrive.</p></section>
+          <section class="pt t"><h3>Technical</h3><p>HTTP is started by the client, so the server can't just push news. In <b>short polling</b> the client asks every few seconds: simple and works everywhere, but most answers are empty, and news can wait up to one full interval. In <b>long polling</b> the server <b>holds</b> the request open until there is new data or a timeout, then the client immediately asks again. It feels close to real-time with plain HTTP, but every update still costs a full request, and the server keeps many requests waiting.</p></section>
+          <section class="pt i"><h3>Say it in the interview</h3><p>“Short polling is easy but wasteful and laggy; long polling holds the request until data is ready. Both are fallbacks when WebSockets or SSE aren't an option.”</p></section>
+        </div>
+      </article>
+
+      <article class="card" data-lay="L" data-name="Real-time">
+        <div class="ck">Scene 15 · Real-time</div>
+        <h2>WebSockets and SSE</h2>
+        <div class="parts">
+          <section class="pt s"><h3>Simple</h3><p>A WebSocket is a phone call: both sides can talk anytime. SSE is FM radio: the station keeps broadcasting and you just listen.</p></section>
+          <section class="pt t"><h3>Technical</h3><p>A <b>WebSocket</b> starts as an HTTP request with <code>Upgrade: websocket</code>; the server answers <b>101 Switching Protocols</b>, and the same TCP connection becomes <b>full-duplex</b>, so either side can send small messages anytime. It fits chat, multiplayer games and live collaborative editing. <b>SSE</b> (Server-Sent Events) keeps one normal HTTP response open as <code>text/event-stream</code> and pushes events <b>one way</b>, server to client. The browser's <b>EventSource</b> reconnects by itself and resumes using <b>Last-Event-ID</b>, which suits notifications, live scores and streaming an AI answer token by token.</p></section>
+          <section class="pt i"><h3>Say it in the interview</h3><p>“Polling for rare updates, SSE when only the server pushes, WebSockets when both sides talk often. SSE is plain HTTP and easy to scale; WebSockets are stateful, long-lived connections, which makes scaling harder.”</p></section>
+        </div>
+      </article>
+
+      <article class="card" data-lay="C" data-name="Recap">
+        <div class="ck">Scene 16 · Recap</div>
+        <h2>The whole journey in one picture</h2>
+        <div class="parts">
+          <section class="pt s"><h3>Simple</h3><p>Find the number, knock on the door, agree on a secret, ask politely, get the answer, and keep the line open if you need live updates.</p></section>
+          <section class="pt t"><h3>Technical</h3><p>Opening <code>https://ustadbillu.in</code>: the browser parses the URL, and <b>DNS</b> resolves the host through caches, the resolver, root, the <code>.in</code> TLD and the authoritative server. It opens <b>TCP</b> to port 443 (one round trip), runs the <b>TLS 1.3</b> handshake (one more), sends <b>GET /</b>, and gets <b>200 OK</b> with the HTML. The browser then fetches CSS, JavaScript and images, usually over the same connection, and may open a <b>WebSocket</b> or <b>SSE</b> stream for live data.</p></section>
+          <section class="pt i"><h3>Say it in the interview</h3><p>“DNS, TCP, TLS, request, response, render. On a cold visit that's a DNS lookup plus about three round trips before the first byte of HTML arrives.”</p></section>
+        </div>
+      </article>
+
+      <article class="card" data-lay="L" data-name="Recap">
+        <div class="ck">Scene 17 · Save this</div>
+        <h2>Cheat card</h2>
+        <div class="row"><b>Client, server</b><span>The client asks; the server listens and answers.</span></div>
+        <div class="row"><b>URL</b><span>Scheme, host, port, path, query, fragment.</span></div>
+        <div class="row"><b>DNS</b><span>Name to IP: caches, resolver, root, TLD, authoritative.</span></div>
+        <div class="row"><b>TTL</b><span>How long a DNS answer may be cached.</span></div>
+        <div class="row"><b>IP + port</b><span>The machine plus the program on it (443, 80, 53).</span></div>
+        <div class="row"><b>TCP</b><span>SYN, SYN-ACK, ACK; reliable and ordered.</span></div>
+        <div class="row"><b>UDP</b><span>No handshake, no retries: DNS, calls, games, QUIC.</span></div>
+        <div class="row"><b>HTTP</b><span>Method, path, headers, body; back comes status, headers, body.</span></div>
+        <div class="row"><b>TLS 1.3</b><span>Certificate check and key exchange in one round trip.</span></div>
+        <div class="row"><b>APIs, live</b><span>REST simple, GraphQL flexible, gRPC internal; polling, SSE, WebSocket.</span></div>
+      </article>
+
+      <article class="card" data-lay="P" data-name="Recap" id="qaCard">
+        <div class="ck">Scene 18 · Interview practice</div>
+        <h2>5 interview questions</h2>
+        <div class="qa"><button type="button" aria-expanded="false" aria-controls="qa0">What happens when you type a URL and press Enter?</button><p id="qa0">The browser parses the URL and resolves the host with DNS: its caches first, then the resolver, root, TLD and authoritative server. It opens a TCP connection to port 443, does the TLS handshake, sends an HTTP GET, gets the response and renders the HTML, fetching CSS, JavaScript and images as it goes.</p></div>
+        <div class="qa"><button type="button" aria-expanded="false" aria-controls="qa1">TCP or UDP: how do you choose?</button><p id="qa1">TCP when every byte must arrive in order, like web pages, APIs and payments. UDP when low latency matters more than a lost packet, like DNS, video calls and games. HTTP/3 uses QUIC, which adds reliability on top of UDP.</p></div>
+        <div class="qa"><button type="button" aria-expanded="false" aria-controls="qa2">How does HTTPS keep data safe?</button><p id="qa2">In the TLS handshake the server proves its identity with a certificate signed by a trusted CA, and both sides derive a shared session key with ECDHE without ever sending it. After that, all data is encrypted with fast symmetric encryption, so nobody in the middle can read or change it.</p></div>
+        <div class="qa"><button type="button" aria-expanded="false" aria-controls="qa3">REST, GraphQL or gRPC for a new feature?</button><p id="qa3">REST for public or simple CRUD APIs, because it's simple and cacheable. GraphQL when many clients need different, nested data in one call. gRPC for fast, typed calls between internal services.</p></div>
+        <div class="qa"><button type="button" aria-expanded="false" aria-controls="qa4">How would you build a live notifications feed?</button><p id="qa4">If only the server pushes, SSE: plain HTTP, automatic reconnect, easy to scale. If users also send messages often, as in chat, WebSockets. If updates are rare or the setup must stay very simple, polling is fine.</p></div>
+      </article>
+    </div>
+  </main>
+
+  <footer id="bot">
+    <div id="ticks" role="group" aria-label="Scenes"></div>
+    <div id="ctl"><button id="play" type="button" aria-label="Play"></button><button id="spd" type="button" aria-label="Playback speed">1x</button></div>
+  </footer>
+</div>
+
+<script src="/class/visual/vendor/gsap/gsap.min.js"></script>
+<script src="/class/visual/vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="/class/visual/vendor/gsap/MorphSVGPlugin.min.js"></script>
+<script src="/class/visual/vendor/gsap/DrawSVGPlugin.min.js"></script>
+<script src="/class/visual/vendor/gsap/MotionPathPlugin.min.js"></script>
+<script>
+(() => {
+'use strict';
+const ROOT = document.documentElement;
+const qaClick = e => { const b = e.target.closest('.qa button'); if (!b) return; const q = b.parentElement, o = q.classList.toggle('open'); b.setAttribute('aria-expanded', o); if (window.BilluVisual && window.BilluVisual.refit) window.BilluVisual.refit(); };
+document.getElementById('qaCard').addEventListener('click', qaClick);
+const libs = window.gsap && window.ScrollTrigger && window.MorphSVGPlugin && window.DrawSVGPlugin && window.MotionPathPlugin;
+if (!libs) { ROOT.classList.add('fail'); return; }
+try { ROOT.classList.add('ok'); init(); }
+catch (err) { console.error(err); ROOT.classList.remove('ok'); ROOT.classList.add('fail'); }
+
+function init() {
+gsap.registerPlugin(ScrollTrigger, MorphSVGPlugin, DrawSVGPlugin, MotionPathPlugin);
+
+/* ---------- settings ---------- */
+const Q = new URLSearchParams(location.search);
+const REC = Q.get('mode') === 'record';
+const PW = +Q.get('w') || 0, PH = +Q.get('h') || 0;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TALL = Q.get('ratio') !== '16x9';
+if (REC) {
+  const [rw, rh] = TALL ? [1080, 1920] : [1920, 1080];
+  ROOT.classList.add('rec'); ROOT.style.setProperty('--rw', rw + 'px'); ROOT.style.setProperty('--rh', rh + 'px');
+} else if (PW && PH) {
+  ROOT.classList.add('pv'); ROOT.style.setProperty('--rw', PW + 'px'); ROOT.style.setProperty('--rh', PH + 'px');
+}
+
+const C = { paper: '#FFF6E5', card: '#FFFBF2', ink: '#1B2A22', depth: '#C9B48D', focus: '#FFC98F', focusD: '#C77F3F', amber: '#E8A33D', terra: '#B8432A', green: '#1E6B45', red: '#F2B5AB', lgreen: '#DCEBD9', lterra: '#F8D9D1', lamber: '#FDEBD0' };
+const $ = s => document.querySelector(s);
+const cards = [...document.querySelectorAll('#deck .card')];
+const N = cards.length;
+const LAY = cards.map(c => c.dataset.lay), NAMES = cards.map(c => c.dataset.name);
+const D = [10, 11, 10, 14, 11, 10, 11, 10, 10, 10, 13, 10, 12, 12, 11, 13, 7, 6];
+if (D.length !== N) throw new Error('scene count');
+const OUT = 0.6;
+const ST = []; { let s = 0; for (const d of D) { ST.push(s); s += d; } }
+const TOT = ST[N - 1] + D[N - 1];
+const A = (i, t) => ST[i] + t;
+const endOf = i => i === N - 1 ? TOT : ST[i] + D[i] - OUT;
+const ZX = i => i * 3000;
+const FR = i => LAY[i] === 'C' ? [1100, 800] : [1000, 800];
+
+/* ---------- drawing helpers ---------- */
+const T = (x, y, txt, cls = '', id = '', op = 1, extra = '') => `<text${id ? ` id="${id}"` : ''} class="tx ${cls}" x="${x}" y="${y}"${op !== 1 ? ` opacity="${op}"` : ''}${extra ? ' ' + extra : ''}>${txt}</text>`;
+const box = (id, x, y, w, h, inner = '', fill = C.card, rx = 22, pp = true) => `<g id="${id}"${pp ? ' class="pp"' : ''} opacity="0"><rect x="${x + 6}" y="${y + 8}" width="${w}" height="${h}" rx="${rx}" fill="${C.depth}"/><rect class="bx" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${C.ink}" stroke-width="4"/>${inner}</g>`;
+const head = (x1, y1, x2, y2, s = 24) => { const a = Math.atan2(y2 - y1, x2 - x1), b = 0.5; return [[x2, y2], [x2 - s * Math.cos(a - b), y2 - s * Math.sin(a - b)], [x2 - s * Math.cos(a + b), y2 - s * Math.sin(a + b)]].map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' '); };
+const cut = (x1, y1, x2, y2, s) => { const L = Math.hypot(x2 - x1, y2 - y1) || 1; return [x2 - (x2 - x1) / L * s, y2 - (y2 - y1) / L * s]; };
+const arrow = (id, x1, y1, x2, y2, col, sw = 6, s = 24) => { const e = cut(x1, y1, x2, y2, s * 0.7); return `<g id="${id}" opacity="0"><line id="${id}L" class="dw" x1="${x1}" y1="${y1}" x2="${e[0].toFixed(1)}" y2="${e[1].toFixed(1)}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round"/><polygon id="${id}H" points="${head(x1, y1, x2, y2, s)}" fill="${col}" stroke="${col}" stroke-width="3" stroke-linejoin="round" opacity="0"/></g>`; };
+const line = (id, x1, y1, x2, y2, col = C.ink, sw = 4, dash = false, op = 0) => `<line id="${id}" class="${dash ? 'dsh' : 'dw'}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round"${dash ? ' stroke-dasharray="3 12"' : ''} opacity="${op}"/>`;
+const path = (id, d, col = C.ink, sw = 5, op = 0, extra = '') => `<path id="${id}" class="dw" d="${d}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"${extra ? ' ' + extra : ''}/>`;
+const laptop = (id, x, y, sc = 1, inner = '') => `<g transform="translate(${x} ${y}) scale(${sc})"><g id="${id}" class="pp" opacity="0"><rect x="-150" y="-200" width="300" height="190" rx="16" fill="${C.card}" stroke="${C.ink}" stroke-width="6"/><rect x="-132" y="-184" width="264" height="36" rx="12" fill="${C.paper}" stroke="${C.ink}" stroke-width="3"/>${inner}<path d="M-182,-10 H182 L160,20 H-160 Z" fill="${C.depth}" stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"/></g></g>`;
+const server = (id, x, y, sc = 1) => `<g transform="translate(${x} ${y}) scale(${sc})"><g id="${id}" class="pp" opacity="0"><rect x="-90" y="-130" width="180" height="260" rx="18" fill="${C.card}" stroke="${C.ink}" stroke-width="6"/>${[0, 1, 2].map(k => `<rect x="-68" y="${-108 + k * 78}" width="136" height="58" rx="10" fill="${C.paper}" stroke="${C.ink}" stroke-width="4"/><line x1="-50" y1="${-79 + k * 78}" x2="10" y2="${-79 + k * 78}" stroke="${C.ink}" stroke-width="5" stroke-linecap="round"/><circle class="led" cx="40" cy="${-79 + k * 78}" r="9" fill="${C.green}" stroke="${C.ink}" stroke-width="3"/>`).join('')}</g></g>`;
+const okB = (id, x, y, r = 26) => `<g id="${id}" class="pp" opacity="0"><circle cx="${x}" cy="${y}" r="${r}" fill="${C.green}" stroke="${C.ink}" stroke-width="4"/><path d="M${x - r * .42},${y} L${x - r * .1},${y + r * .34} L${x + r * .46},${y - r * .34}" fill="none" stroke="#fff" stroke-width="${r * .22}" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const noB = (id, x, y, r = 26) => `<g id="${id}" class="pp" opacity="0"><circle cx="${x}" cy="${y}" r="${r}" fill="${C.terra}" stroke="${C.ink}" stroke-width="4"/><path d="M${x - r * .34},${y - r * .34} L${x + r * .34},${y + r * .34} M${x + r * .34},${y - r * .34} L${x - r * .34},${y + r * .34}" stroke="#fff" stroke-width="${r * .22}" stroke-linecap="round"/></g>`;
+const pw = (s, fs, mono) => s.length * fs * (mono ? 0.6 : 0.52) + fs * 1.3;
+const pill = (id, x, y, txt, fill, fs = 30, cls = '', mono = false) => { const w = pw(txt, fs, mono), h = fs * 1.8; return `<g id="${id}" class="pp" opacity="0"><rect x="${(x - w / 2).toFixed(1)}" y="${(y - h / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${(h / 2).toFixed(1)}" fill="${fill}" stroke="${C.ink}" stroke-width="3.5"/>${T(x, (y + fs * 0.36).toFixed(1), txt, `ns s${fs} ${mono ? 'm ' : ''}${cls}`)}</g>`; };
+const pillRow = (pre, labels, y, fs, fill, cx = 0, gap = 12) => { const ws = labels.map(s => pw(s, fs)), tot = ws.reduce((a, b) => a + b, 0) + gap * (labels.length - 1); let x = cx - tot / 2, out = ''; labels.forEach((s, k) => { out += pill(pre + k, x + ws[k] / 2, y, s, fill, fs); x += ws[k] + gap; }); return out; };
+const lockG = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14,-6 V-16 A14,14 0 0 1 14,-16 V-6" fill="none" stroke="${C.ink}" stroke-width="5"/><rect x="-21" y="-8" width="42" height="34" rx="7" fill="${C.amber}" stroke="${C.ink}" stroke-width="4"/><circle cy="8" r="4.5" fill="${C.ink}"/></g>`;
+const Z = (i, inner) => `<g id="z${i}" class="zone" transform="translate(${ZX(i)} 0)">${inner}</g>`;
+
+/* shapes for the hero (the request) */
+const ENV = 'M-56,-42 H56 Q64,-42 64,-34 V34 Q64,42 56,42 H-56 Q-64,42 -64,34 V-34 Q-64,-42 -56,-42 Z';
+const BALL = 'M0,-32 C17.7,-32 32,-17.7 32,0 C32,17.7 17.7,32 0,32 C-17.7,32 -32,17.7 -32,0 C-32,-17.7 -17.7,-32 0,-32 Z';
+const HT = ['', 'ustadbillu.in ?', '203.0.113.10', 'to 203.0.113.10:443', 'GET /'];
+
+/* ---------- the world, one zone per scene ---------- */
+const W = [];
+const REQ0 = 'M-160,-100 C-60,-230 120,-230 205,-80', RESP0 = 'M205,150 C110,300 -50,300 -145,70';
+// 1. client and server
+W.push(Z(0, `
+  <g id="cl0" opacity="0" transform="translate(20 -300) scale(.8)"><path d="M-120,40 C-170,40 -170,-20 -120,-24 C-118,-80 -48,-96 -14,-58 C12,-104 96,-92 96,-30 C150,-34 158,40 110,40 Z" fill="${C.card}" stroke="${C.ink}" stroke-width="6" stroke-linejoin="round"/></g>
+  ${T(20, -296, 'internet', 'tc s32', 'cl0t', 0)}
+  ${path('rq0', REQ0, C.amber, 6)}${path('rsp0', RESP0, C.green, 6)}
+  ${T(30, -215, 'request', 'ca', 'l0r', 0)}${T(30, 322, 'response', 'cg', 'l0s', 0)}
+  ${laptop('lap0', -290, 110, 1, `<text id="u0t" class="tx m st s26" x="-118" y="-157" style="stroke:${C.paper}"></text><g id="pg0" opacity="0"><rect x="-120" y="-130" width="150" height="22" rx="8" fill="${C.terra}"/><rect x="-120" y="-96" width="240" height="14" rx="7" fill="${C.depth}"/><rect x="-120" y="-72" width="200" height="14" rx="7" fill="${C.depth}"/><rect x="-120" y="-48" width="110" height="26" rx="10" fill="${C.amber}"/></g>`)}
+  ${T(-290, 182, 'client', 's46', 'l0a', 0)}${T(-290, 228, 'your browser', 'cd s32', 'l0b', 0)}
+  ${server('srv0', 300, 60)}
+  ${T(300, 250, 'server', 's46', 'l0c', 0)}${T(300, 296, 'always listening', 'cd s32', 'l0d', 0)}
+  <g id="rs0" opacity="0"><rect x="-34" y="-44" width="68" height="88" rx="9" fill="${C.card}" stroke="${C.green}" stroke-width="6"/><line x1="-18" y1="-20" x2="18" y2="-20" stroke="${C.green}" stroke-width="5" stroke-linecap="round"/><line x1="-18" y1="0" x2="18" y2="0" stroke="${C.green}" stroke-width="5" stroke-linecap="round"/><line x1="-18" y1="20" x2="6" y2="20" stroke="${C.green}" stroke-width="5" stroke-linecap="round"/></g>`));
+
+// 2. the URL
+W.push(Z(1, `
+  ${box('bar1', -470, -335, 940, 110, `<text id="u1" class="tx tc m st s46" x="-440" y="-264"><tspan id="u1s" class="ct"></tspan><tspan id="u1h"></tspan><tspan id="u1p" class="cg"></tspan></text>`, C.card, 55)}
+  ${line('c1a', -330, -222, -330, -122, C.terra, 4)}${line('c1b', -40, -222, 20, -122, C.focusD, 4)}${line('c1c', 153, -222, 330, -122, C.green, 4)}
+  ${pill('ps1', -330, -80, 'https', C.red, 40)}${pill('ph1', 20, -80, 'ustadbillu.in', C.focus, 40)}${pill('pp1', 330, -80, '/', C.lgreen, 40)}
+  ${T(-330, 2, 'scheme', '', 'la1', 0)}${T(-330, 44, 'port 443', 'cd s32', 'lb1', 0)}
+  ${T(20, 2, 'host', '', 'lc1', 0)}${T(20, 44, 'needs an IP', 'cd s32', 'ld1', 0)}
+  ${T(330, 2, 'path', '', 'le1', 0)}${T(330, 44, 'which page', 'cd s32', 'lf1', 0)}
+  ${T(-378, 104, 'a longer example', 'st cd s30', 'ex1h', 0)}
+  <text id="ex1" class="tx m s36" x="0" y="160" opacity="0">ustadbillu.in<tspan class="cg">/class</tspan><tspan class="ca">?topic=dns</tspan><tspan class="ct">#notes</tspan></text>
+  ${line('ul1a', -97, 180, 30, 180, C.green, 5)}${line('ul1b', 35, 180, 246, 180, C.focusD, 5)}${line('ul1c', 251, 180, 378, 180, C.terra, 5)}
+  ${T(-32, 222, 'path', 'cg s32', 'tg1a', 0)}${T(140, 222, 'query', 'ca s32', 'tg1b', 0)}${T(313, 222, 'fragment', 'ct s32', 'tg1c', 0)}
+  ${T(313, 262, 'stays in the browser', 'cd s28', 'tg1d', 0)}
+  ${T(-240, 333, 'IP address = ?', 'st ct s36', 'ip1', 0)}`));
+
+// 3. DNS caches
+W.push(Z(2, `
+  ${box('b2a', -470, -330, 540, 120, T(-440, -266, 'Browser cache', 'st tc') + T(-440, -228, 'what this browser remembers', 'st tc cd s28'))}
+  ${box('b2b', -470, -150, 540, 120, T(-440, -86, 'OS cache + hosts file', 'st tc') + T(-440, -48, 'what your computer remembers', 'st tc cd s28'))}
+  ${noB('n2a', 25, -270)}${noB('n2b', 25, -90)}
+  ${box('b2c', 40, 90, 430, 250, T(255, 158, 'Recursive resolver', 'tc') + T(255, 206, 'your ISP, or a public one', 'tc cd s30') + T(255, 246, 'like 1.1.1.1 or 8.8.8.8', 'tc cd s30') + T(255, 304, "I'll find it", 'tc cg', 'f2', 0))}
+  ${T(-215, 215, 'First visit:', 'ct', 'fv2a', 0)}${T(-215, 262, 'nothing is cached yet', 'ct s34', 'fv2b', 0)}`));
+
+// 4. DNS hierarchy
+W.push(Z(3, `
+  ${line('ln3a', -150, 170, -380, -210, C.ink, 4, true)}${line('ln3b', 0, 170, 0, -240, C.ink, 4, true)}${line('ln3c', 150, 170, 380, -210, C.ink, 4, true)}${line('ln3d', -345, 255, -200, 245, C.ink, 4, true)}
+  ${laptop('lp3', -430, 300, .55)}${T(-430, 362, 'you', 's36', 'l3a', 0)}
+  ${box('r3', -200, 170, 400, 150, T(0, 232, 'Resolver', 'tc') + T(0, 280, 'asks on your behalf', 'tc cd s30'))}
+  ${box('k3a', -540, -350, 320, 140, T(-380, -290, 'Root  .', 'tc') + T(-380, -245, 'a to m, worldwide', 'tc cd s28'))}
+  ${box('k3b', -160, -380, 320, 140, T(0, -320, 'TLD  .in', 'tc') + T(0, -275, 'nameservers for .in', 'tc cd s28'))}
+  ${box('k3c', 220, -350, 320, 140, T(380, -290, 'Authoritative', 'tc') + T(380, -245, "the owner's DNS host", 'tc cd s28'))}
+  ${box('bb3a', -540, -175, 380, 80, T(-350, -123, 'Ask the .in servers', 'tc s32'), C.focus, 40)}
+  ${box('bb3b', -190, -205, 380, 80, T(0, -153, 'Ask its nameserver', 'tc s32'), C.focus, 40)}
+  ${box('bb3c', 160, -175, 390, 80, T(355, -123, 'A: 203.0.113.10', 'tc s32 cg'), C.lgreen, 40)}
+  ${T(-270, 225, 'recursive', 'ca s30', 'rc3', 0)}${T(400, 90, 'iterative queries', 'ca s30', 'it3', 0)}
+  ${T(0, 375, '203.0.113.10 is an example address', 'cd s28', 'nt3', 0)}`));
+
+// 5. caching and TTL
+W.push(Z(4, `
+  ${box('rc4', -460, -360, 920, 160, T(-430, -290, 'ustadbillu.in   A   203.0.113.10', 'st tc m s36') + T(-430, -236, 'TTL 300 seconds', 'st tc ct s36') + T(430, -236, 'example values', 'en tc cd s28'))}
+  ${[['a', -320, 'Browser'], ['b', 0, 'OS'], ['c', 320, 'Resolver']].map(([k, cx, n]) => box('sh4' + k, cx - 150, -140, 300, 150, T(cx, -88, n, 'tc s36'))).join('')}
+  ${[['a', -320], ['b', 0], ['c', 320]].map(([k, cx]) => `<g id="ch4${k}" opacity="0" transform="translate(${cx} -32)"><rect x="-112" y="-24" width="224" height="48" rx="14" fill="${C.focus}" stroke="${C.focusD}" stroke-width="3"/>${T(0, 10, '203.0.113.10', 'ns m s28')}</g>`).join('')}
+  <g id="ck4" class="pp" opacity="0"><circle cx="-250" cy="215" r="112" fill="${C.card}" stroke="${C.ink}" stroke-width="5"/><circle cx="-250" cy="215" r="90" fill="none" stroke="${C.depth}" stroke-width="14"/><path id="arc4" d="" fill="none" stroke="${C.terra}" stroke-width="14" stroke-linecap="round"/>${T(-250, 238, '300', 'tc xl', 'tt4')}</g>
+  ${T(-250, 374, 'seconds left', 'cd s30', 'sl4', 0)}
+  ${box('vp4', 30, 110, 440, 230, T(220, 172, 'Next visit', 'tc') + T(250, 234, 'answered from cache', 'tc cg s32', 'v4a', 0) + T(250, 234, 'expired: ask again', 'tc ct s32', 'v4b', 0) + T(250, 290, 'no DNS walk needed', 'tc cd s28', 'v4c', 0))}
+  ${okB('ok4', 412, 165)}${noB('no4', 412, 165)}`));
+
+// 6. IP and port
+{ const ports = [[22, 'SSH'], [53, 'DNS'], [80, 'HTTP'], [443, 'HTTPS'], [3000, 'dev app'], [5432, 'Postgres']];
+  W.push(Z(5, `
+  ${['203', '0', '113', '10'].map((v, k) => box('o5' + k, -460 + k * 104, -370, 92, 76, T(-414 + k * 104, -320, v, 'tc m s36'), C.card, 14)).join('')}
+  ${T(-460, -245, '4 numbers, 0 to 255 each = 32 bits', 'st cd s30', 'b5', 0)}
+  ${T(-460, -180, 'IPv6 is 128 bits: 2001:db8::10', 'st cd s30', 'v5', 0)}
+  ${box('bd5', 80, -140, 380, 440, '', C.card, 18)}
+  ${box('pl5', 110, -218, 320, 70, T(270, -171, '203.0.113.10', 'ns m s34'), C.focus, 16)}
+  ${ports.map(([p, n], k) => { const cx = k % 2 ? 360 : 180, cy = -65 + Math.floor(k / 2) * 135; return `<g id="dr5_${p}" class="pp" opacity="0"><rect class="door" x="${cx - 75}" y="${cy - 55}" width="150" height="110" rx="12" fill="${C.paper}" stroke="${C.ink}" stroke-width="4"/>${T(cx, cy + 2, p, 'ns s40')}${T(cx, cy + 38, n, 'ns cd s28')}</g>`; }).join('')}
+  ${laptop('lp5', -300, 170, .62)}
+  ${T(-300, 240, 'your laptop', 's34', 'l5a', 0)}${T(-300, 288, '198.51.100.7:52814', 'm s30', 'l5b', 0)}${T(-300, 330, 'temporary (ephemeral) port', 'cd s26', 'l5c', 0)}
+  ${T(270, 362, 'socket = IP + port', 'ct s34', 'sk5', 0)}`)); }
+
+// 7. TCP handshake
+W.push(Z(6, `
+  ${laptop('lp6', -400, -205, .5)}${server('sv6', 400, -245, .4)}
+  ${T(-400, -140, 'client', 's34', 'l6a', 0)}${T(400, -140, 'server', 's34', 'l6b', 0)}
+  ${line('tm6a', -400, -112, -400, 290, C.ink, 4, true)}${line('tm6b', 400, -112, 400, 290, C.ink, 4, true)}
+  ${arrow('a6a', -400, -80, 400, -20, C.amber)}${arrow('a6b', 400, 10, -400, 70, C.green)}${arrow('a6c', -400, 100, 400, 160, C.amber)}
+  ${T(0, -68, 'SYN  seq=100', 's34', 'lb6a', 0)}${T(0, 12, 'SYN-ACK  seq=300, ack=101', 's34', 'lb6b', 0)}${T(0, 108, 'ACK  ack=301', 's34', 'lb6c', 0)}
+  ${path('br6', 'M-430,-80 H-452 V70 H-430', C.focusD, 5)}
+  ${T(-485, -5, '1 round trip', 'ca s30', 'rt6', 0, 'transform="rotate(-90 -485 -5)"')}
+  ${line('pipe6', -400, 222, 400, 222, C.green, 20, false, 0)}
+  ${T(0, 182, 'connection open', 'cg s34', 'po6', 0)}
+  ${T(0, 330, 'example numbers; real ones start at random', 'cd s26', 'nt6', 0)}`));
+
+// 8. TCP vs UDP
+W.push(Z(7, `
+  ${T(-460, -330, 'TCP', 'st big', 't7a', 0)}${T(-322, -332, 'reliable and ordered', 'st cd s30', 't7b', 0)}
+  ${line('ln7a', -400, -240, 300, -240, C.ink, 4)}
+  <circle id="sd7a" class="pp" cx="-430" cy="-240" r="22" fill="${C.amber}" stroke="${C.ink}" stroke-width="4" opacity="0"/>
+  ${box('tr7', 330, -300, 140, 120, '', C.card, 18)}
+  ${[1, 2, 3].map(n => `<g id="pk7_${n}" opacity="0"><rect x="-18" y="-18" width="36" height="36" rx="8" fill="${C.amber}" stroke="${C.ink}" stroke-width="3"/>${T(0, 9, n, 'ns s26')}</g>`).join('')}
+  <g id="pk7_2b" opacity="0"><rect x="-18" y="-18" width="36" height="36" rx="8" fill="${C.amber}" stroke="${C.ink}" stroke-width="3"/>${T(0, 9, 2, 'ns s26')}</g>
+  ${noB('x7', 0, -185, 22)}${T(-70, -278, 'sent again', 'ca s28', 'rs7', 0)}
+  ${pillRow('c7a', ['web pages', 'APIs', 'payments', 'downloads'], -110, 30, C.card)}
+  ${T(-460, 12, 'UDP', 'st big', 'u7a', 0)}${T(-322, 10, 'fast, no retries', 'st cd s30', 'u7b', 0)}
+  ${line('ln7b', -400, 100, 400, 100, C.ink, 4)}
+  <circle id="sd7b" class="pp" cx="-430" cy="100" r="22" fill="${C.terra}" stroke="${C.ink}" stroke-width="4" opacity="0"/>
+  <circle id="rc7" class="pp" cx="440" cy="100" r="28" fill="${C.green}" stroke="${C.ink}" stroke-width="4" opacity="0"/>
+  ${[0, 1, 2, 3, 4].map(k => `<circle id="d7_${k}" cx="-400" cy="100" r="15" fill="${C.terra}" stroke="${C.ink}" stroke-width="3" opacity="0"/>`).join('')}
+  ${T(0, 165, 'lost, never sent again', 'ct s30', 'ls7', 0)}
+  ${pillRow('c7b', ['DNS', 'video calls', 'games', 'HTTP/3 (QUIC)'], 250, 30, C.card)}`));
+
+// 9. HTTP request
+W.push(Z(8, `
+  ${box('lt8', -170, -345, 640, 500, `
+    <rect id="hm8" x="-145" y="-310" width="68" height="40" rx="8" fill="${C.lgreen}" opacity="0"/><rect id="hp8" x="-68" y="-310" width="28" height="40" rx="8" fill="${C.lterra}" opacity="0"/>
+    <text class="tx tc m st s32 rq8" x="-140" y="-282" opacity="0"><tspan class="cg">GET</tspan> <tspan class="ct">/</tspan> HTTP/1.1</text>
+    ${['Host: ustadbillu.in', 'User-Agent: Chrome', 'Accept: text/html', 'Accept-Language: en-IN'].map((s, k) => T(-140, -228 + k * 52, s, 'tc m st s32 rq8', '', 0)).join('')}
+    ${T(150, -16, '(blank line)', 'tc cd s26 rq8', '', 0)}
+    ${T(-140, 48, 'body: empty for a GET', 'st tc cd s30 rq8', '', 0)}
+    ${T(-140, 100, '(a POST would carry JSON here)', 'st tc cd s26 rq8', '', 0)}`, C.card, 22, false)}
+  ${T(-190, -282, 'request line', 'en ct s32', 'q8a', 0)}
+  ${path('br8', 'M-180,-252 H-192 V-60 H-180', C.focusD, 5)}
+  ${T(-204, -146, 'headers', 'en ca s32', 'q8b', 0)}${T(-190, 50, 'body', 'en cg s32', 'q8c', 0)}
+  ${pillRow('m8', ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], 245, 30, C.card, 160)}
+  ${T(160, 310, 'read, create, replace, update, remove', 'cd s28', 'mn8', 0)}`));
+
+// 10. HTTP response
+{ const cols = [['2xx', 'success', '200  201', '204', C.lgreen, 'cg'], ['3xx', 'redirect', '301', '304', C.lamber, 'ca'], ['4xx', 'client error', '400  401  403', '404  429', C.lterra, 'ct'], ['5xx', 'server error', '500  502', '503', C.red, '']];
+  W.push(Z(9, `
+  ${box('lt9', -470, -355, 610, 380, `
+    <rect id="h9" x="-284" y="-322" width="64" height="38" rx="8" fill="${C.lgreen}" opacity="0"/>
+    <text class="tx tc m st s30 rs9" x="-440" y="-295" opacity="0">HTTP/1.1 <tspan class="cg">200 OK</tspan></text>
+    ${['Content-Type: text/html', 'Cache-Control: max-age=60', 'Set-Cookie: theme=paper'].map((s, k) => T(-440, -243 + k * 52, s, 'tc m st s30 rs9', '', 0)).join('')}
+    ${T(-170, -88, '(blank line)', 'tc cd s26 rs9', '', 0)}
+    ${T(-440, -36, '&lt;!doctype html&gt;…', 'tc m st s30 rs9', '', 0)}`, C.card, 22, false)}
+  ${T(165, -295, 'status line', 'st cg s32', 'q9a', 0)}
+  ${path('br9', 'M152,-266 H166 V-128 H152', C.focusD, 5)}
+  ${T(180, -188, 'headers', 'st ca s32', 'q9b', 0)}${T(165, -36, 'body: the HTML', 'st s32', 'q9c', 0)}
+  ${cols.map(([h, s, a, b, f, cc], k) => { const x = -470 + k * 235, cx = x + 110; return box('sc9_' + k, x, 100, 220, 270, T(cx, 162, h, 'ns big ' + cc) + T(cx, 202, s, 'ns cd s28') + T(cx, 266, a, 'ns m s30') + T(cx, 312, b, 'ns m s30'), f); }).join('')}
+  ${T(-251, -295, '200', 'm s30 cg', 'fl9', 0)}`)); }
+
+// 11. TLS
+W.push(Z(10, `
+  ${laptop('lp10', -420, -243, .45)}${server('sv10', 420, -262, .38)}
+  ${T(-420, -178, 'browser', 's34', 'l10a', 0)}${T(420, -178, 'ustadbillu.in', 's34', 'l10b', 0)}
+  ${T(0, -292, 'TCP connected', 'cg s34', 'tc10', 0)}
+  ${line('tm10a', -420, -150, -420, 140, C.ink, 4, true)}${line('tm10b', 420, -150, 420, 140, C.ink, 4, true)}
+  ${arrow('a10a', -420, -140, 420, -100, C.amber)}${arrow('a10b', 420, -60, -420, -20, C.green)}${arrow('a10c', -420, 80, 420, 120, C.amber)}
+  ${T(0, -178, 'ClientHello', 's36', 'la10', 0)}${T(0, -146, 'TLS versions, ciphers, key share', 'cd s28', 'lb10', 0)}
+  ${T(0, 12, 'ServerHello, key share', 's36', 'lc10', 0)}${T(0, 46, 'certificate, signature, Finished', 'cd s28', 'ld10', 0)}
+  ${T(0, 164, 'Finished, then the encrypted GET /', 's32', 'le10', 0)}
+  ${box('pn10a', -550, 205, 420, 170, T(-340, 252, 'certificate check', 'tc s34') + T(-490, 304, 'name is ustadbillu.in', 'st tc s28', 'ca10', 0) + T(-490, 350, 'signed by a trusted CA', 'st tc s28', 'cb10', 0))}
+  ${okB('cc10a', -515, 294, 16)}${okB('cc10b', -515, 340, 16)}
+  ${box('pn10b', 130, 205, 420, 170, T(340, 252, 'same key, never sent', 'tc s34'))}
+  <circle id="pc10" class="pp" cx="200" cy="315" r="26" fill="${C.amber}" stroke="${C.ink}" stroke-width="4" opacity="0"/>
+  <circle id="ps10" class="pp" cx="290" cy="315" r="26" fill="${C.green}" stroke="${C.ink}" stroke-width="4" opacity="0"/>
+  <circle id="mx10" class="pp" cx="390" cy="315" r="30" fill="#8C8A3C" stroke="${C.ink}" stroke-width="4" opacity="0"/>
+  <g id="ky10" class="pp" opacity="0"><circle cx="472" cy="315" r="18" fill="${C.focus}" stroke="${C.ink}" stroke-width="4"/><path d="M490,315 H526 M514,315 V330 M524,315 V326" fill="none" stroke="${C.ink}" stroke-width="5" stroke-linecap="round"/></g>`));
+
+// 12. REST
+{ const RQ = [['GET', '/lessons', 'cg', '200'], ['GET', '/lessons/12', 'cg', '200'], ['POST', '/lessons', 'ca', '201'], ['PATCH', '/lessons/12', 'ca', '200'], ['DELETE', '/lessons/12', 'ct', '204']];
+  W.push(Z(11, `
+  ${box('api11', 120, -340, 350, 200, T(295, -262, 'API server', 'tc') + T(295, -215, 'example API', 'tc cd s28'))}
+  ${RQ.map(([m, p, cc], k) => { const y = -300 + k * 78; return box('rq11_' + k, -470, y - 28, 400, 56, `<text class="tx tc m st s28" x="-448" y="${y + 10}"><tspan class="${cc}">${m}</tspan> ${p}</text>`, C.card, 28); }).join('')}
+  ${RQ.map(([m, p, cc, s], k) => pill('st11_' + k, 10, -300 + k * 78, s, C.lgreen, 26, '', true)).join('')}
+  ${RQ.map((r, k) => `<circle id="dt11_${k}" cx="-60" cy="${-300 + k * 78}" r="11" fill="${C.amber}" stroke="${C.ink}" stroke-width="3" opacity="0"/>`).join('')}
+  ${T(-470, 102, 'GET /lessons/12 returns', 'st cd s28', 'hd11', 0)}
+  ${box('js11', -470, 120, 940, 250, `
+    <text class="tx tc m st s28" x="-440" y="180"><tspan class="fd11">{ "id": 12, </tspan><tspan id="t11">"title": "DNS basics"</tspan><tspan class="fd11">,</tspan></text>
+    <text class="tx tc m st s28 fd11" x="-440" y="225">  "author": {…}, "tags": […],</text>
+    <text class="tx tc m st s28 fd11" x="-440" y="270">  "views": 5400, "updated": "…" }</text>
+    ${T(0, 335, 'the screen only needed the title: over-fetching', 'tc ct s28', 'ov11', 0)}`)}`)); }
+
+// 13. REST vs GraphQL vs gRPC
+W.push(Z(12, `
+  ${box('h12a', -540, -385, 340, 84, T(-370, -327, 'REST', 'tc big'))}${box('h12b', -170, -385, 340, 84, T(0, -327, 'GraphQL', 'tc big'))}${box('h12c', 200, -385, 340, 84, T(370, -327, 'gRPC', 'tc big'))}
+  <circle id="c12" class="pp" cx="-490" cy="-165" r="30" fill="${C.amber}" stroke="${C.ink}" stroke-width="4" opacity="0"/>${T(-490, -108, 'app', 'cd s28', 'c12t', 0)}
+  ${[['/lessons/12', -225], ['/authors/7', -165], ['/tags?id=12', -105]].map(([s, y], k) => arrow('ar12_' + k, -455, -165, -395, y - 8, C.amber, 5, 18) + T(-208, y, s, 'en m s28', 'e12_' + k, 0)).join('')}
+  ${T(-370, -30, '3 calls, 1 screen', 'ct s30', 'r12', 0)}
+  ${box('q12', -160, -270, 320, 200, ['lesson(id: 12) {', '  title', '  author { name }', '}'].map((s, k) => T(-140, -225 + k * 40, s, 'tc m st s28 qq12', '', 0)).join(''))}
+  ${arrow('ag12', 0, -62, 0, -2, C.amber)}${T(16, -24, '1 POST', 'st ca s28', 'g12a', 0)}
+  ${box('rp12', -160, 5, 320, 120, T(-140, 52, '{ "title": "DNS",', 'tc m st s28') + T(-140, 94, '  "author": {…} }', 'tc m st s28'), C.lgreen)}
+  ${T(0, 165, 'one call, exact fields', 'cg s28', 'g12', 0)}
+  ${box('sA12', 230, -275, 280, 80, T(370, -224, 'Orders service', 'tc s32'))}${box('sB12', 230, -55, 280, 80, T(370, -4, 'Payments service', 'tc s32'))}
+  ${line('v12a', 300, -190, 300, -62, C.ink, 4, true)}${line('v12b', 440, -62, 440, -190, C.ink, 4, true)}
+  ${T(300, -160, '0101', 'm cg s28', 'bt12a', 0)}${T(440, -80, '1100', 'm ca s28', 'bt12b', 0)}
+  ${T(370, 82, '.proto contract', 's30', 'pt12', 0)}${T(370, 122, 'binary over HTTP/2', 'cd s28', 'h212', 0)}
+  ${[['a', -370, 'public APIs,', 'simple CRUD, caching'], ['b', 0, 'many screens,', 'different data needs'], ['c', 370, 'internal services,', 'speed and streaming']].map(([k, cx, l1, l2]) => box('pk12' + k, cx - 170, 225, 340, 150, T(cx, 264, 'pick it for', 'tc cd s26') + T(cx, 310, l1, 'tc s30') + T(cx, 350, l2, 'tc s28'))).join('')}`));
+
+// 14. polling
+{ let polls = ''; [-320, -180, -40, 100].forEach((x, k) => { polls += arrow('pq13_' + k, x, -262, x + 40, -128, C.amber, 4, 16) + arrow('pr13_' + k, x + 55, -128, x + 95, -262, '#9a9278', 4, 16); });
+  W.push(Z(13, `
+  ${T(-460, -345, 'Short polling', 'st s40', 't13a', 0)}
+  ${line('cl13a', -380, -270, 460, -270, C.ink, 4)}${line('sl13a', -380, -120, 460, -120, C.ink, 4)}
+  ${T(-395, -260, 'client', 'en s30', 'k13a', 0)}${T(-395, -110, 'server', 'en s30', 'k13b', 0)}
+  ${polls}
+  <g id="nw13" class="pp" opacity="0"><path d="M210,-142 L216,-126 L233,-126 L219,-116 L225,-100 L210,-110 L195,-100 L201,-116 L187,-126 L204,-126 Z" fill="${C.amber}" stroke="${C.ink}" stroke-width="3"/></g>
+  ${arrow('pq13_4', 260, -262, 300, -128, C.amber, 4, 16)}${arrow('pr13_4', 315, -128, 355, -262, C.green, 6, 18)}
+  ${T(355, -290, 'got it', 'cg s28', 'gt13', 0)}
+  ${path('dl13', 'M210,-100 V-88 H315 V-100', C.terra, 4)}${T(262, -54, 'waits for the next ask', 'ct s26', 'dt13', 0)}
+  ${T(-460, -5, 'Long polling', 'st s40', 't13b', 0)}
+  ${line('cl13b', -380, 70, 460, 70, C.ink, 4)}${line('sl13b', -380, 220, 460, 220, C.ink, 4)}
+  ${T(-395, 80, 'client', 'en s30', 'k13c', 0)}${T(-395, 230, 'server', 'en s30', 'k13d', 0)}
+  ${arrow('lq13', -320, 78, -280, 212, C.amber, 4, 16)}
+  ${line('hb13', -268, 220, 196, 220, C.amber, 14, false, 0)}
+  ${T(-35, 264, 'server holds the request open', 'ca s28', 'hl13', 0)}
+  <g id="nw13b" class="pp" opacity="0"><path d="M206,198 L212,214 L229,214 L215,224 L221,240 L206,230 L191,240 L197,224 L183,214 L200,214 Z" fill="${C.amber}" stroke="${C.ink}" stroke-width="3"/></g>
+  ${arrow('lr13', 215, 212, 255, 78, C.green, 6, 18)}${T(255, 46, 'new data', 'cg s28', 'nd13', 0)}
+  ${arrow('lq13b', 285, 78, 325, 212, C.amber, 4, 16)}
+  ${T(0, 345, 'every update still costs a full request', 'cd s28', 'bt13', 0)}`)); }
+
+// 15. WebSockets and SSE
+W.push(Z(14, `
+  ${T(-460, -345, 'WebSocket: two-way', 'st s40', 't14a', 0)}
+  ${box('bw14a', -470, -290, 150, 120, T(-395, -221, 'browser', 'tc s28'))}${box('sv14a', 320, -290, 150, 120, T(395, -221, 'server', 'tc s28'))}
+  ${arrow('a14a', -310, -262, 310, -262, C.amber)}${T(0, -278, 'GET + Upgrade: websocket', 's28', 'la14', 0)}
+  ${arrow('a14b', 310, -198, -310, -198, C.green)}${T(0, -158, '101 Switching Protocols', 'cg s28', 'lb14', 0)}
+  <g id="pipe14" class="pp" opacity="0"><rect x="-310" y="-258" width="620" height="56" rx="28" fill="#FFE3C2" stroke="${C.ink}" stroke-width="4"/></g>
+  ${['hi!', 'typing…', 'ok!'].map((s, k) => `<g id="bb14_${k}" opacity="0"><rect x="-62" y="-22" width="124" height="44" rx="14" fill="${k === 1 ? C.lgreen : C.card}" stroke="${C.ink}" stroke-width="3"/>${T(0, 9, s, 'ns s28')}</g>`).join('')}
+  ${T(0, -130, 'one connection, both sides talk anytime', 'cd s28', 'cp14', 0)}
+  ${T(-460, 12, 'SSE: server to client', 'st s40', 't14b', 0)}
+  ${box('bw14b', -470, 70, 150, 120, T(-395, 139, 'browser', 'tc s28'))}${box('sv14b', 320, 70, 150, 120, T(395, 139, 'server', 'tc s28'))}
+  <g id="pipe14b" class="pp" opacity="0"><rect x="-300" y="102" width="610" height="56" rx="28" fill="${C.lgreen}" stroke="${C.ink}" stroke-width="4"/><polygon points="-318,130 -292,110 -292,150" fill="${C.green}" stroke="${C.ink}" stroke-width="3" stroke-linejoin="round"/></g>
+  ${['score 2-1', 'new lesson', 'next token'].map((s, k) => `<g id="ev14_${k}" opacity="0"><rect x="-86" y="-21" width="172" height="42" rx="21" fill="${C.card}" stroke="${C.ink}" stroke-width="3"/>${T(0, 9, s, 'ns s26')}</g>`).join('')}
+  ${T(0, 228, 'text/event-stream over plain HTTP', 'cd s28', 'lt14', 0)}
+  <g id="rc14" opacity="0"><path d="M-450,300 A20,20 0 1,1 -430,320" fill="none" stroke="${C.green}" stroke-width="6" stroke-linecap="round"/><polygon points="-438,312 -426,326 -440,330" fill="${C.green}"/></g>
+  ${T(-398, 312, 'EventSource reconnects by itself', 'st cd s28', 'lr14', 0)}`));
+
+// 16. recap
+const RP = 'M-420,-250 H420 C520,-250 520,20 420,20 H-420 C-520,20 -520,280 -420,280 H140';
+const STN = [[-420, -250, 'URL', C.terra], [-140, -250, 'DNS', C.focusD], [140, -250, 'IP : 443', C.green], [420, -250, 'TCP', C.green], [420, 20, 'TLS', C.terra], [140, 20, 'GET /', C.terra], [-140, 20, 'server', C.ink], [-420, 20, '200 + HTML', C.green], [-420, 280, 'render', C.focusD], [-140, 280, 'CSS, JS, images', C.focusD], [140, 280, 'WebSocket / SSE', C.terra]];
+W.push(Z(15, `
+  ${path('rp15', RP, C.depth, 12)}
+  ${STN.map(([x, y, l, col], k) => `<g id="sn15_${k}" class="pp" opacity="0"><circle cx="${x}" cy="${y}" r="44" fill="${C.card}" stroke="${col}" stroke-width="7"/>${T(x, y + 14, k + 1, 'tc s40', '', 1, `style="fill:${col}"`)}</g>${T(x, y + 84, l, 's32', 'sl15_' + k, 0)}`).join('')}`));
+
+// 17. the layers
+W.push(Z(16, `
+  ${[['ip', 460, 350, '#F4E2C4', 'IP: 203.0.113.10'], ['tcp', 380, 270, C.lgreen, 'TCP: port 443, in order'], ['tls', 300, 190, C.lterra, 'TLS: encrypted'], ['http', 220, 110, C.card, 'HTTP: GET /']].map(([k, hw, hh, f, l]) => `<g id="ly16_${k}" class="pp" opacity="0"><rect x="${-hw}" y="${-hh}" width="${2 * hw}" height="${2 * hh}" rx="28" fill="${f}" stroke="${C.ink}" stroke-width="4"/>${T(-hw + 30, -hh + 48, l, 'st ns s34')}</g>`).join('')}
+  ${T(0, 318, 'each layer wraps the one above it', 'cd s30', 'nt16', 0)}`));
+W.push(Z(17, ''));
+
+// the hero: our one request
+W.push(`<g id="hero" opacity="0"><g id="hIn">
+  <path id="hBody" d="${ENV}" fill="${C.amber}" stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"/>
+  <path id="hFlap" d="M-58,-36 L0,6 L58,-36" fill="none" stroke="${C.ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g id="hLock" opacity="0">${lockG(50, -46, 1)}</g>
+  <text id="hTag" class="tx s30" x="0" y="80"></text></g></g>`);
+$('#world').innerHTML = W.join('');
+
+/* ---------- ticks ---------- */
+$('#ticks').innerHTML = cards.map((c, i) => `${i > 0 && NAMES[i] !== NAMES[i - 1] ? '<span class="gap"></span>' : ''}<button class="tk" type="button" data-i="${i}" aria-label="Scene ${i + 1}: ${c.querySelector('h2').textContent}"><i></i></button>`).join('');
+const scenes = cards.map((c, i) => ({ index: i, title: c.querySelector('h2').textContent, layout: LAY[i], start: ST[i], duration: D[i], end: endOf(i) }));
+if (REC) document.querySelectorAll('#qaCard .qa').forEach(q => { q.classList.add('open'); q.querySelector('button').setAttribute('aria-expanded', 'true'); });
+
+/* ---------- state the timeline drives ---------- */
+const S = { la: 0, lb: 0, lk: 1, cx: 0, cy: 0, fw: 1000, fh: 800, hz: 0, ht: 0, bp: 0, ty0: 0, ty1: 0, pr1: 0, pa1: 0, ttl: 300 };
+const H = { x: -160, y: -100, rotation: 0, s: 0.7, o: 0 };
+
+/* initial states */
+gsap.set('.dw', { drawSVG: '0%' });
+gsap.set('.pp', { scale: 0.85, transformOrigin: '50% 50%' });
+gsap.set(cards, { autoAlpha: 0, y: 14 });
+gsap.set(cards[0], { autoAlpha: 1, y: 0 });
+gsap.set('.zone', { opacity: 0 }); gsap.set('#z0', { opacity: 1 });
+
+/* ---------- the master timeline ---------- */
+const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.inOut' }, onUpdate: render });
+const fin = (s, t, d = 0.5, o = 1) => tl.to(s, { opacity: o, duration: d, ease: 'power1.out' }, t);
+const fout = (s, t, d = 0.4) => tl.to(s, { opacity: 0, duration: d, ease: 'power1.in' }, t);
+const pop = (s, t, d = 0.55) => tl.to(s, { opacity: 1, scale: 1, duration: d, ease: 'back.out(1.7)' }, t);
+const draw = (s, t, d = 1, ease = 'power1.inOut', o = 1) => { tl.set(s, { opacity: o }, t); tl.to(s, { drawSVG: '100%', duration: d, ease }, t); };
+const drawArrow = (id, t, d = 0.8) => { tl.set('#' + id, { opacity: 1 }, t); tl.set('#' + id + 'L', { opacity: 1 }, t); tl.to('#' + id + 'L', { drawSVG: '100%', duration: d, ease: 'power1.inOut' }, t); tl.to('#' + id + 'H', { opacity: 1, duration: 0.15 }, t + d - 0.12); };
+const cam = (i, t, d = 1.0) => { const [fw, fh] = FR(i); tl.to(S, { cx: ZX(i), cy: 0, fw, fh, duration: d, ease: 'power2.inOut' }, t); };
+const hero = (i, t, x, y, s, ht = 0) => { tl.set(S, { hz: i, ht }, t); tl.set(H, { x, y, s, rotation: 0 }, t); };
+const hide = t => tl.to(H, { o: 0, duration: 0.3, ease: 'power1.in' }, t);
+const show = (t, d = 0.35) => tl.to(H, { o: 1, duration: d, ease: 'power1.out' }, t);
+const billu = i => {
+  tl.to(S, { bp: 1, duration: 0.7, ease: 'back.out(1.6)' }, A(i, 1.8));
+  tl.to('#bEyes', { scaleY: 0.12, duration: 0.09, yoyo: true, repeat: 1, transformOrigin: '50% 50%', ease: 'none' }, A(i, 3.2));
+  tl.to('#bEarR', { rotate: -14, duration: 0.18, yoyo: true, repeat: 1, svgOrigin: '150 70' }, A(i, 4.4));
+  tl.to('#bEyes', { scaleY: 0.12, duration: 0.09, yoyo: true, repeat: 1, transformOrigin: '50% 50%', ease: 'none' }, A(i, 5.6));
+  if (i < N - 1) tl.to(S, { bp: 0, duration: 0.45, ease: 'power2.in' }, A(i, D[i] - OUT - 0.55));
+};
+
+// layout, cards and camera between scenes
+for (let i = 1; i < N; i++) {
+  tl.set(S, { la: i - 1, lb: i, lk: 0 }, A(i, 0));
+  tl.to(S, { lk: 1, duration: 0.9, ease: 'power2.inOut' }, A(i, 0));
+  tl.to(cards[i], { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power2.out' }, A(i, 0.85));
+}
+for (let i = 0; i < N - 1; i++) tl.to(cards[i], { autoAlpha: 0, y: -10, duration: 0.4, ease: 'power1.in' }, A(i, D[i] - OUT + 0.05));
+for (let i = 0; i < N; i++) { if (i > 0) tl.to('#z' + i, { opacity: 1, duration: 0.45, ease: 'power1.out' }, A(i, 0.15)); if (i < N - 1) tl.to('#z' + i, { opacity: 0, duration: 0.4, ease: 'power1.in' }, A(i, D[i] - OUT + 0.1)); }
+for (let i = 1; i < N; i++) if (i !== N - 1) cam(i, A(i, 0));
+
+/* 1. client and server */
+pop('#lap0', A(0, 0.2)); fin('#l0a,#l0b', A(0, 0.6));
+pop('#srv0', A(0, 0.9)); fin('#l0c,#l0d', A(0, 1.2)); fin('#cl0,#cl0t', A(0, 1.4));
+tl.to(S, { ty0: 13, duration: 1.4, ease: 'none' }, A(0, 1.6));
+show(A(0, 3.2), 0.3);
+draw('#rq0', A(0, 3.5), 1.6, 'none', 0.7); tl.to(H, { motionPath: { path: REQ0 }, duration: 1.6, ease: 'none' }, A(0, 3.5)); fin('#l0r', A(0, 3.8));
+tl.to(H, { o: 0, s: 0.4, duration: 0.3 }, A(0, 5.1));
+tl.to('#srv0 .led', { fill: C.amber, duration: 0.15, yoyo: true, repeat: 3, stagger: 0.1 }, A(0, 5.2));
+tl.set('#rs0', { opacity: 1 }, A(0, 6.1)); draw('#rsp0', A(0, 6.1), 1.5, 'none', 0.7);
+tl.to('#rs0', { motionPath: { path: RESP0 }, duration: 1.5, ease: 'none' }, A(0, 6.1)); fin('#l0s', A(0, 6.4));
+fout('#rs0', A(0, 7.6), 0.3); fin('#pg0', A(0, 7.7));
+billu(0);
+
+/* 2. the URL */
+hero(1, A(1, 0.2), -330, 320, 0.8, 0);
+pop('#bar1', A(1, 0.8));
+tl.to(S, { ty1: 13, duration: 1.3, ease: 'none' }, A(1, 1.2));
+tl.to(S, { pr1: 8, duration: 0.5, ease: 'none' }, A(1, 2.8)); tl.to(S, { pa1: 1, duration: 0.1, ease: 'none' }, A(1, 3.35));
+draw('#c1a', A(1, 3.9), 0.5); draw('#c1b', A(1, 4.05), 0.5); draw('#c1c', A(1, 4.2), 0.5);
+pop('#ps1', A(1, 4.3)); pop('#ph1', A(1, 4.45)); pop('#pp1', A(1, 4.6));
+fin('#la1,#lb1', A(1, 4.8)); fin('#lc1,#ld1', A(1, 5.0)); fin('#le1,#lf1', A(1, 5.2));
+fin('#ex1h,#ex1', A(1, 6.2));
+draw('#ul1a', A(1, 6.6), 0.4); draw('#ul1b', A(1, 6.8), 0.4); draw('#ul1c', A(1, 7.0), 0.4);
+fin('#tg1a', A(1, 6.8)); fin('#tg1b', A(1, 7.0)); fin('#tg1c', A(1, 7.2)); fin('#tg1d', A(1, 7.6));
+show(A(1, 8.2), 0.4); fin('#ip1', A(1, 8.6));
+tl.to('#ph1', { scale: 1.12, yoyo: true, repeat: 1, duration: 0.25, ease: 'sine.inOut' }, A(1, 9.0));
+
+/* 3. DNS caches */
+hide(A(2, 0)); hero(2, A(2, 0.4), 300, -270, 0.8, 1);
+pop('#b2a', A(2, 0.7)); pop('#b2b', A(2, 0.95)); pop('#b2c', A(2, 1.2));
+show(A(2, 1.7), 0.3);
+tl.to(H, { x: 160, duration: 0.5, ease: 'power2.out' }, A(2, 2.2)); pop('#n2a', A(2, 2.7));
+tl.to(H, { x: 300, duration: 0.4 }, A(2, 3.1)); tl.to(H, { y: -90, duration: 0.6 }, A(2, 3.5));
+tl.to(H, { x: 160, duration: 0.5, ease: 'power2.out' }, A(2, 4.2)); pop('#n2b', A(2, 4.7));
+tl.to(H, { x: 300, duration: 0.4 }, A(2, 5.1));
+tl.to(H, { motionPath: { path: 'M300,-90 C340,-20 300,10 255,20' }, duration: 0.9 }, A(2, 5.6));
+tl.to('#b2c .bx', { stroke: C.green, attr: { 'stroke-width': 7 }, duration: 0.4 }, A(2, 6.6)); fin('#f2', A(2, 6.7));
+fin('#fv2a,#fv2b', A(2, 7.3));
+
+/* 4. DNS hierarchy */
+hide(A(3, 0)); hero(3, A(3, 0.4), -430, 130, 0.7, 1);
+pop('#lp3', A(3, 0.6)); fin('#l3a', A(3, 0.9)); pop('#r3', A(3, 0.9));
+pop('#k3a', A(3, 1.4)); pop('#k3b', A(3, 1.6)); pop('#k3c', A(3, 1.8));
+fin('#ln3d', A(3, 2.0), 0.4, 0.6); fin('#rc3', A(3, 2.2)); show(A(3, 2.0));
+tl.to(H, { x: 0, y: 100, duration: 0.9 }, A(3, 2.4));
+fin('#ln3a', A(3, 3.2), 0.4, 0.6); fin('#it3', A(3, 3.4));
+tl.to(H, { x: -380, y: -170, duration: 0.9 }, A(3, 3.3)); tl.to('#k3a .bx', { stroke: C.terra, duration: 0.2, yoyo: true, repeat: 1 }, A(3, 4.1));
+tl.to(H, { x: 0, y: 100, duration: 0.9 }, A(3, 4.3)); pop('#bb3a', A(3, 4.5)); fout('#bb3a', A(3, 5.7));
+fin('#ln3b', A(3, 5.4), 0.4, 0.6);
+tl.to(H, { x: 0, y: -190, duration: 0.8 }, A(3, 5.6)); tl.to('#k3b .bx', { stroke: C.terra, duration: 0.2, yoyo: true, repeat: 1 }, A(3, 6.3));
+tl.to(H, { x: 0, y: 100, duration: 0.8 }, A(3, 6.5)); pop('#bb3b', A(3, 6.7)); fout('#bb3b', A(3, 7.9));
+fin('#ln3c', A(3, 7.6), 0.4, 0.6);
+tl.to(H, { x: 380, y: -170, duration: 0.9 }, A(3, 7.8)); tl.to('#k3c .bx', { stroke: C.green, duration: 0.2, yoyo: true, repeat: 1 }, A(3, 8.6));
+tl.to(H, { x: 0, y: 100, duration: 0.9 }, A(3, 8.8)); pop('#bb3c', A(3, 9.0));
+tl.set(S, { ht: 2 }, A(3, 9.9));
+tl.to(H, { x: -430, y: 130, duration: 1.1 }, A(3, 10.2));
+tl.to('#lp3', { scale: 0.6, yoyo: true, repeat: 1, duration: 0.25, transformOrigin: '50% 100%' }, A(3, 11.4));
+fin('#nt3', A(3, 11.6));
+
+/* 5. caching and TTL */
+hide(A(4, 0));
+pop('#rc4', A(4, 0.7)); pop('#sh4a', A(4, 1.2)); pop('#sh4b', A(4, 1.35)); pop('#sh4c', A(4, 1.5));
+[['a', -320], ['b', 0], ['c', 320]].forEach(([k, cx], j) => tl.fromTo('#ch4' + k, { x: 0, y: -290, scale: 0.5, opacity: 0 }, { x: cx, y: -32, scale: 1, opacity: 1, duration: 0.7, ease: 'power2.inOut', immediateRender: false }, A(4, 2.0 + 0.4 * j)));
+pop('#ck4', A(4, 3.5)); fin('#sl4', A(4, 3.7)); pop('#vp4', A(4, 3.9)); pop('#ok4', A(4, 4.4)); fin('#v4a,#v4c', A(4, 4.4));
+tl.to(S, { ttl: 0, duration: 3.8, ease: 'none' }, A(4, 4.8));
+tl.to('#ch4a,#ch4b,#ch4c', { opacity: 0.25, duration: 0.4 }, A(4, 8.7));
+fout('#v4a,#v4c,#ok4', A(4, 8.8), 0.3); fin('#v4b', A(4, 9.0)); pop('#no4', A(4, 9.0));
+billu(4);
+
+/* 6. IP and port */
+hero(5, A(5, 0.4), -280, -60, 0.8, 3);
+[0, 1, 2, 3].forEach(k => pop('#o5' + k, A(5, 0.6 + 0.15 * k)));
+fin('#b5', A(5, 1.4)); fin('#v5', A(5, 1.8));
+pop('#bd5', A(5, 0.9)); pop('#pl5', A(5, 1.2));
+tl.to('[id^="dr5_"]', { opacity: 1, scale: 1, duration: 0.45, stagger: 0.12, ease: 'back.out(1.7)' }, A(5, 1.5));
+pop('#lp5', A(5, 2.3)); fin('#l5a', A(5, 2.6)); fin('#l5b', A(5, 2.8)); fin('#l5c', A(5, 3.0));
+show(A(5, 3.4));
+tl.to('#dr5_443 .door', { fill: C.focus, duration: 0.4 }, A(5, 4.0));
+tl.to(H, { motionPath: { path: 'M-280,-60 C-120,-130 200,-40 360,70' }, duration: 1.5, ease: 'power1.inOut' }, A(5, 4.3));
+tl.to(H, { s: 0.3, o: 0, duration: 0.4 }, A(5, 5.9));
+tl.to('#dr5_443', { scale: 1.08, yoyo: true, repeat: 1, duration: 0.25 }, A(5, 6.2));
+fin('#sk5', A(5, 6.6));
+
+/* 7. TCP handshake */
+hero(6, A(6, 0.4), -400, -80, 0.7, 0);
+tl.to('#hBody', { morphSVG: BALL, duration: 0.01 }, A(6, 0.4)); tl.set('#hFlap', { opacity: 0 }, A(6, 0.4));
+pop('#lp6', A(6, 0.6)); pop('#sv6', A(6, 0.8)); fin('#l6a,#l6b', A(6, 1.0));
+fin('#tm6a,#tm6b', A(6, 1.0), 0.6, 0.55);
+show(A(6, 1.6), 0.3);
+drawArrow('a6a', A(6, 1.9), 1.0); tl.to(H, { x: 400, y: -20, duration: 1.0, ease: 'power1.inOut' }, A(6, 1.9)); fin('#lb6a', A(6, 2.3));
+drawArrow('a6b', A(6, 3.3), 1.0); tl.to(H, { x: -400, y: 70, duration: 1.0, ease: 'power1.inOut' }, A(6, 3.3)); fin('#lb6b', A(6, 3.7));
+draw('#br6', A(6, 4.4), 0.5); fin('#rt6', A(6, 4.8));
+drawArrow('a6c', A(6, 5.0), 1.0); tl.to(H, { x: 400, y: 160, duration: 1.0, ease: 'power1.inOut' }, A(6, 5.0)); fin('#lb6c', A(6, 5.4));
+hide(A(6, 6.05));
+tl.set(H, { x: -400, y: 222 }, A(6, 6.4)); tl.to('#hBody', { morphSVG: ENV, duration: 0.01 }, A(6, 6.4)); tl.set('#hFlap', { opacity: 1 }, A(6, 6.4));
+draw('#pipe6', A(6, 6.4), 0.8, 'power1.inOut', 0.45); fin('#po6', A(6, 6.9));
+show(A(6, 7.3)); tl.to(H, { x: 400, duration: 1.6, ease: 'power1.inOut' }, A(6, 7.6));
+fin('#nt6', A(6, 9.2));
+
+/* 8. TCP vs UDP */
+hide(A(7, 0));
+fin('#t7a,#t7b', A(7, 0.6)); draw('#ln7a', A(7, 0.8), 0.6, 'power1.inOut', 0.5); pop('#sd7a', A(7, 0.8)); pop('#tr7', A(7, 1.0));
+gsap.set('#pk7_1,#pk7_2,#pk7_3,#pk7_2b', { x: -400, y: -240 });
+tl.set('#pk7_1,#pk7_2,#pk7_3', { opacity: 1 }, A(7, 1.4));
+tl.to('#pk7_1', { x: 355, duration: 1.0, ease: 'power1.inOut' }, A(7, 1.4));
+tl.to('#pk7_2', { x: 0, duration: 0.7, ease: 'power1.in' }, A(7, 1.7)); tl.to('#pk7_2', { y: -160, opacity: 0, rotation: 40, duration: 0.4 }, A(7, 2.4)); pop('#x7', A(7, 2.6));
+tl.to('#pk7_3', { x: 290, duration: 0.9, ease: 'power1.inOut' }, A(7, 2.0));
+fin('#rs7', A(7, 3.4)); tl.set('#pk7_2b', { opacity: 1 }, A(7, 3.5)); tl.to('#pk7_2b', { x: 400, duration: 1.0, ease: 'power1.inOut' }, A(7, 3.5));
+tl.to('#pk7_3', { x: 445, duration: 0.4 }, A(7, 4.6)); fout('#x7', A(7, 4.7));
+tl.to('[id^="c7a"]', { opacity: 1, scale: 1, duration: 0.45, stagger: 0.15, ease: 'back.out(1.7)' }, A(7, 5.0));
+fin('#u7a,#u7b', A(7, 5.4)); draw('#ln7b', A(7, 5.5), 0.5, 'power1.inOut', 0.5); pop('#sd7b', A(7, 5.5)); pop('#rc7', A(7, 5.7));
+for (let k = 0; k < 5; k++) {
+  const t = A(7, 6.0 + 0.25 * k);
+  tl.set('#d7_' + k, { opacity: 1 }, t);
+  if (k === 2) { tl.to('#d7_2', { attr: { cx: 0 }, duration: 0.45, ease: 'none' }, t); tl.to('#d7_2', { attr: { cy: 140 }, opacity: 0, duration: 0.35 }, t + 0.45); }
+  else { tl.to('#d7_' + k, { attr: { cx: 440 }, duration: 0.9, ease: 'none' }, t); tl.to('#d7_' + k, { opacity: 0, duration: 0.1 }, t + 0.85); }
+}
+fin('#ls7', A(7, 6.9));
+tl.to('#rc7', { scale: 1.15, yoyo: true, repeat: 3, duration: 0.15 }, A(7, 6.9));
+tl.to('[id^="c7b"]', { opacity: 1, scale: 1, duration: 0.45, stagger: 0.15, ease: 'back.out(1.7)' }, A(7, 7.8));
+
+/* 9. HTTP request */
+hero(8, A(8, 0.3), -330, 255, 0.9, 4);
+show(A(8, 0.7));
+tl.fromTo('#lt8', { opacity: 0, scale: 0.3, transformOrigin: '0% 100%' }, { opacity: 1, scale: 1, duration: 0.7, ease: 'back.out(1.4)', immediateRender: false }, A(8, 1.2));
+tl.to('#lt8 .rq8', { opacity: 1, duration: 0.3, stagger: 0.2 }, A(8, 2.0));
+fin('#hm8', A(8, 3.4), 0.3); fin('#hp8', A(8, 3.6), 0.3);
+fin('#q8a', A(8, 3.5)); draw('#br8', A(8, 3.9), 0.5); fin('#q8b', A(8, 4.1)); fin('#q8c', A(8, 4.6));
+tl.to('[id^="m8"]', { opacity: 1, scale: 1, duration: 0.45, stagger: 0.15, ease: 'back.out(1.7)' }, A(8, 5.4));
+fin('#mn8', A(8, 6.4));
+tl.to(H, { y: 240, yoyo: true, repeat: 3, duration: 0.4, ease: 'sine.inOut' }, A(8, 7.0));
+billu(8);
+
+/* 10. HTTP response */
+hide(A(9, 0));
+tl.fromTo('#lt9', { opacity: 0, x: 500 }, { opacity: 1, x: 0, duration: 1.0, ease: 'power3.out', immediateRender: false }, A(9, 0.6));
+tl.to('#lt9 .rs9', { opacity: 1, duration: 0.3, stagger: 0.25 }, A(9, 1.9));
+fin('#h9', A(9, 3.6), 0.3);
+fin('#q9a', A(9, 3.6)); draw('#br9', A(9, 3.8), 0.5); fin('#q9b', A(9, 4.0)); fin('#q9c', A(9, 4.4));
+[0, 1, 2, 3].forEach(k => pop('#sc9_' + k, A(9, 5.0 + 0.25 * k)));
+tl.set('#fl9', { opacity: 1 }, A(9, 6.4)); tl.to('#fl9', { attr: { x: -360, y: 266 }, duration: 0.8 }, A(9, 6.4)); fout('#fl9', A(9, 7.25), 0.2);
+[0, 2, 3].forEach((k, j) => tl.to('#sc9_' + k, { scale: 1.07, yoyo: true, repeat: 1, duration: 0.25 }, A(9, 7.3 + 0.55 * j)));
+
+/* 11. TLS */
+hero(10, A(10, 0.4), -420, 80, 0.6, 0);
+pop('#lp10', A(10, 0.5)); pop('#sv10', A(10, 0.7)); fin('#l10a,#l10b', A(10, 0.9)); fin('#tc10', A(10, 1.0));
+fin('#tm10a,#tm10b', A(10, 1.1), 0.6, 0.55);
+drawArrow('a10a', A(10, 1.7), 0.9); fin('#la10', A(10, 2.0)); fin('#lb10', A(10, 2.2));
+drawArrow('a10b', A(10, 3.1), 0.9); fin('#lc10', A(10, 3.4)); fin('#ld10', A(10, 3.6));
+pop('#pn10a', A(10, 4.4)); fin('#ca10', A(10, 4.8)); pop('#cc10a', A(10, 4.9)); fin('#cb10', A(10, 5.4)); pop('#cc10b', A(10, 5.5));
+pop('#pn10b', A(10, 6.2)); pop('#pc10', A(10, 6.5)); pop('#ps10', A(10, 6.6));
+tl.to('#pc10,#ps10', { attr: { cx: 390 }, duration: 0.7 }, A(10, 7.1)); fout('#pc10,#ps10', A(10, 7.7), 0.2); pop('#mx10', A(10, 7.7)); pop('#ky10', A(10, 8.2));
+drawArrow('a10c', A(10, 9.0), 0.9); fin('#le10', A(10, 9.3));
+show(A(10, 9.6)); fin('#hLock', A(10, 9.7), 0.3);
+tl.to(H, { x: 420, y: 120, duration: 1.4, ease: 'power1.inOut' }, A(10, 10.1));
+tl.to('#hLock', { scale: 1.25, yoyo: true, repeat: 1, duration: 0.25, transformOrigin: '50% 50%' }, A(10, 11.6));
+
+/* 12. REST */
+hide(A(11, 0)); tl.set('#hLock', { opacity: 0 }, A(11, 0.4));
+pop('#api11', A(11, 0.6));
+[0, 1, 2, 3, 4].forEach(k => pop('#rq11_' + k, A(11, 0.9 + 0.15 * k)));
+[0, 1, 2, 3, 4].forEach(k => { const t = A(11, 2.0 + 0.6 * k);
+  tl.set('#dt11_' + k, { opacity: 1 }, t);
+  tl.to('#dt11_' + k, { attr: { cx: 120, cy: -240 }, duration: 0.45, ease: 'power1.in' }, t);
+  tl.to('#dt11_' + k, { opacity: 0, duration: 0.1 }, t + 0.45);
+  pop('#st11_' + k, t + 0.5, 0.4); });
+fin('#hd11', A(11, 5.3)); pop('#js11', A(11, 5.5));
+tl.to('#js11 .fd11', { opacity: 0.28, duration: 0.5 }, A(11, 6.6)); tl.to('#t11', { fill: C.green, duration: 0.4 }, A(11, 6.6)); fin('#ov11', A(11, 7.0));
+
+/* 13. REST vs GraphQL vs gRPC */
+pop('#h12a', A(12, 0.5)); pop('#h12b', A(12, 0.7)); pop('#h12c', A(12, 0.9));
+pop('#c12', A(12, 1.3)); fin('#c12t', A(12, 1.4));
+[0, 1, 2].forEach(k => { drawArrow('ar12_' + k, A(12, 1.6 + 0.45 * k), 0.4); fin('#e12_' + k, A(12, 1.8 + 0.45 * k)); });
+fin('#r12', A(12, 3.2));
+pop('#q12', A(12, 3.6)); tl.to('#q12 .qq12', { opacity: 1, duration: 0.3, stagger: 0.18 }, A(12, 3.9));
+drawArrow('ag12', A(12, 4.7), 0.4); fin('#g12a', A(12, 4.8)); pop('#rp12', A(12, 5.1)); fin('#g12', A(12, 5.7));
+pop('#sA12', A(12, 6.2)); pop('#sB12', A(12, 6.4)); fin('#v12a,#v12b', A(12, 6.6), 0.4, 0.6);
+fin('#bt12a,#bt12b', A(12, 6.9), 0.3);
+tl.fromTo('#bt12a', { attr: { y: -160 } }, { attr: { y: -76 }, duration: 0.8, repeat: 2, ease: 'none', immediateRender: false }, A(12, 6.9));
+tl.fromTo('#bt12b', { attr: { y: -76 } }, { attr: { y: -160 }, duration: 0.8, repeat: 2, ease: 'none', immediateRender: false }, A(12, 6.9));
+fin('#pt12', A(12, 7.5)); fin('#h212', A(12, 7.8));
+pop('#pk12a', A(12, 9.0)); pop('#pk12b', A(12, 9.3)); pop('#pk12c', A(12, 9.6));
+
+/* 14. polling */
+fin('#t13a', A(13, 0.6)); draw('#cl13a', A(13, 0.8), 0.7); draw('#sl13a', A(13, 0.9), 0.7); fin('#k13a,#k13b', A(13, 1.0));
+[0, 1, 2, 3].forEach(k => { drawArrow('pq13_' + k, A(13, 1.5 + 0.72 * k), 0.32); drawArrow('pr13_' + k, A(13, 1.88 + 0.72 * k), 0.32); });
+pop('#nw13', A(13, 4.4));
+drawArrow('pq13_4', A(13, 4.8), 0.32); drawArrow('pr13_4', A(13, 5.2), 0.32); fin('#gt13', A(13, 5.5));
+draw('#dl13', A(13, 5.8), 0.4); fin('#dt13', A(13, 6.0));
+fin('#t13b', A(13, 6.6)); draw('#cl13b', A(13, 6.8), 0.7); draw('#sl13b', A(13, 6.9), 0.7); fin('#k13c,#k13d', A(13, 7.0));
+drawArrow('lq13', A(13, 7.4), 0.35);
+draw('#hb13', A(13, 7.8), 1.6, 'none', 0.75); fin('#hl13', A(13, 8.0));
+pop('#nw13b', A(13, 9.2)); drawArrow('lr13', A(13, 9.6), 0.35); fin('#nd13', A(13, 9.9)); drawArrow('lq13b', A(13, 10.2), 0.35);
+fin('#bt13', A(13, 10.6));
+billu(13);
+
+/* 15. WebSockets and SSE */
+fin('#t14a', A(14, 0.5)); pop('#bw14a', A(14, 0.7)); pop('#sv14a', A(14, 0.9));
+drawArrow('a14a', A(14, 1.3), 0.7); fin('#la14', A(14, 1.5));
+drawArrow('a14b', A(14, 2.3), 0.7); fin('#lb14', A(14, 2.5));
+fout('#a14a,#a14b,#la14,#lb14', A(14, 3.3), 0.3); pop('#pipe14', A(14, 3.4));
+[[-230, 230], [230, -230], [-230, 230]].forEach(([x0, x1], k) => { const t = A(14, 3.8 + 0.75 * k);
+  tl.fromTo('#bb14_' + k, { x: x0, y: -230, opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, t);
+  tl.to('#bb14_' + k, { x: x1, duration: 1.0, ease: 'power1.inOut' }, t);
+  tl.to('#bb14_' + k, { opacity: 0, duration: 0.15 }, t + 0.9); });
+fin('#cp14', A(14, 5.9));
+fin('#t14b', A(14, 6.4)); pop('#bw14b', A(14, 6.6)); pop('#sv14b', A(14, 6.8)); pop('#pipe14b', A(14, 7.0));
+[0, 1, 2].forEach(k => { const t = A(14, 7.4 + 0.7 * k);
+  tl.fromTo('#ev14_' + k, { x: 200, y: 130, opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, t);
+  tl.to('#ev14_' + k, { x: -200, duration: 1.1, ease: 'power1.inOut' }, t);
+  tl.to('#ev14_' + k, { opacity: 0, duration: 0.15 }, t + 1.0); });
+fin('#lt14', A(14, 8.2)); fin('#rc14,#lr14', A(14, 9.6));
+tl.to('#rc14', { rotation: 360, svgOrigin: '-430 300', duration: 1.0, ease: 'power1.inOut' }, A(14, 9.8));
+
+/* 16. recap */
+hero(15, A(15, 0.4), -420, -250, 0.55, 0);
+draw('#rp15', A(15, 0.6), 1.4, 'power1.inOut', 0.9);
+show(A(15, 2.0));
+const RP0 = A(15, 2.3), RPD = 8.0;
+tl.to(H, { motionPath: { path: RP }, duration: RPD, ease: 'none' }, RP0);
+{ const pe = document.getElementById('rp15'), L = pe.getTotalLength();
+  STN.forEach(([x, y], k) => { let best = 0, bd = 1e9; for (let i = 0; i <= 600; i++) { const p = pe.getPointAtLength(L * i / 600), d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; best = i / 600; } }
+    pop('#sn15_' + k, RP0 + RPD * best - 0.15, 0.45); fin('#sl15_' + k, RP0 + RPD * best); }); }
+
+/* 17. the layers, with the cheat card */
+hide(A(16, 0)); hero(16, A(16, 0.4), 0, 35, 0.9, 0); show(A(16, 0.8));
+['http', 'tls', 'tcp', 'ip'].forEach((k, j) => tl.fromTo('#ly16_' + k, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.55, ease: 'back.out(1.5)', immediateRender: false }, A(16, 0.9 + 0.5 * j)));
+fin('#nt16', A(16, 3.2));
+billu(16);
+
+/* 18. interview questions */
+hide(A(17, 0)); tl.to('#vis', { autoAlpha: 0, duration: 0.4 }, A(17, 0.1));
+billu(17);
+tl.set({}, {}, TOT);
+
+/* ---------- layout ---------- */
+const main = $('#main'), vis = $('#vis'), sv = $('#sv'), bw = $('#billuWrap');
+let MW = 0, MH = 0, MODE = 'side', RECTS = [], BW = 76, lastVB = '';
+function rectFor(L) {
+  const g = MODE === 'phone' ? 10 : Math.round(Math.min(24, Math.max(12, MW * 0.016)));
+  const bs = Math.round(BW * 0.6) + 2;
+  if (L === 'P') { const w = Math.min(MW - 2 * g, 1100); return { c: [(MW - w) / 2, g + bs, w, MH - 2 * g - bs], v: [MW / 2, MH * 0.4, 0, 0] }; }
+  if (MODE === 'side') {
+    if (L === 'C') { const vh = Math.round(MH * (MH < 700 ? 0.47 : 0.53)), w = Math.min(MW - 2 * g, 1320); return { v: [g, g, MW - 2 * g, vh], c: [(MW - w) / 2, g + vh + g, w, MH - vh - 3 * g] }; }
+    const cw = Math.round(Math.min(560, Math.max(300, MW * 0.38))), vw = MW - cw - 3 * g;
+    return L === 'L' ? { c: [g, g + bs, cw, MH - 2 * g - bs], v: [2 * g + cw, g, vw, MH - 2 * g] } : { v: [g, g, vw, MH - 2 * g], c: [MW - g - cw, g + bs, cw, MH - 2 * g - bs] };
+  }
+  const vh = Math.round(MH * (MODE === 'tab' && L === 'C' ? 0.5 : 0.45));
+  if (MODE === 'tab' && L === 'R') return { c: [g, g + bs, MW - 2 * g, MH - vh - 3 * g - bs], v: [g, MH - g - vh, MW - 2 * g, vh] };
+  return { v: [g, g, MW - 2 * g, vh], c: [g, 2 * g + vh + bs, MW - 2 * g, MH - vh - 3 * g - bs] };
+}
+const FSMAX = () => REC ? (TALL ? 30 : 24) : MODE === 'phone' ? 15 : 18;
+const FSMIN = () => REC ? 18 : MODE === 'phone' ? 15 : 13.5;
+function fit(c) {
+  c.classList.remove('scrolls');
+  const over = () => c.scrollHeight > c.clientHeight + 1;
+  let lo = FSMIN(), hi = FSMAX();
+  c.style.fontSize = hi + 'px';
+  if (over()) {
+    for (let k = 0; k < 7; k++) { const m = (lo + hi) / 2; c.style.fontSize = m + 'px'; if (over()) hi = m; else lo = m; }
+    c.style.fontSize = Math.max(FSMIN(), lo - 0.3).toFixed(2) + 'px';
+  }
+  c.classList.toggle('scrolls', over());
+}
+function measure() {
+  MW = main.clientWidth; MH = main.clientHeight;
+  MODE = MW >= 760 && MW / MH >= 0.95 ? 'side' : MW >= 760 ? 'tab' : 'phone';
+  BW = REC ? (TALL ? 120 : 110) : MODE === 'phone' ? 56 : 76;
+  bw.style.width = BW + 'px';
+  RECTS = LAY.map(rectFor);
+  cards.forEach((c, i) => { const r = RECTS[i].c; c.style.left = r[0] + 'px'; c.style.top = r[1] + 'px'; c.style.width = r[2] + 'px'; c.style.height = r[3] + 'px';
+    c.classList.toggle('wide', LAY[i] === 'C' && MODE === 'side' && r[2] >= 900); });
+  cards.forEach(fit);
+  lastVB = '';
+}
+
+/* ---------- render: everything derived from the state ---------- */
+const E = id => document.getElementById(id);
+const el = { cam: E('cam'), hero: E('hero'), hTag: E('hTag'), u0t: E('u0t'), u1s: E('u1s'), u1h: E('u1h'), u1p: E('u1p'), arc4: E('arc4'), tt4: E('tt4'),
+  prog: $('#prog i'), cnt: E('cnt'), chap: E('chap'), ticks: [...document.querySelectorAll('.tk')] };
+const sceneAt = t => { let i = 0; while (i < N - 1 && t >= ST[i + 1] - 1e-6) i++; return i; };
+const lerp = (a, b, k) => a.map((v, j) => v + (b[j] - v) * k);
+let lastIdx = -1, lastTag = -1;
+function render() {
+  const t = tl.time();
+  // visual stage rectangle
+  const v = lerp(RECTS[S.la].v, RECTS[S.lb].v, S.lk);
+  vis.style.left = v[0].toFixed(1) + 'px'; vis.style.top = v[1].toFixed(1) + 'px'; vis.style.width = Math.max(0, v[2]).toFixed(1) + 'px'; vis.style.height = Math.max(0, v[3]).toFixed(1) + 'px';
+  const vw = Math.max(1, v[2] - 6), vh = Math.max(1, v[3] - 6), vb = `0 0 ${vw.toFixed(1)} ${vh.toFixed(1)}`;
+  if (vb !== lastVB) { sv.setAttribute('viewBox', vb); lastVB = vb; }
+  const sc = Math.min(vw / S.fw, vh / S.fh) * 0.97;
+  el.cam.setAttribute('transform', `translate(${(vw / 2).toFixed(2)} ${(vh / 2).toFixed(2)}) scale(${sc.toFixed(5)}) translate(${(-S.cx).toFixed(2)} ${(-S.cy).toFixed(2)})`);
+  // the request
+  el.hero.setAttribute('transform', `translate(${(ZX(Math.round(S.hz)) + H.x).toFixed(2)} ${H.y.toFixed(2)}) rotate(${(H.rotation || 0).toFixed(2)}) scale(${H.s.toFixed(3)})`);
+  el.hero.style.opacity = H.o;
+  const tg = Math.round(S.ht); if (tg !== lastTag) { el.hTag.textContent = HT[tg] || ''; lastTag = tg; }
+  // typing and counters
+  el.u0t.textContent = 'ustadbillu.in'.slice(0, Math.round(S.ty0));
+  el.u1s.textContent = 'https://'.slice(0, Math.round(S.pr1));
+  el.u1h.textContent = 'ustadbillu.in'.slice(0, Math.round(S.ty1));
+  el.u1p.textContent = '/'.slice(0, Math.round(S.pa1));
+  { const f = S.ttl / 300, r = 90, cx = -250, cy = 215;
+    el.tt4.textContent = Math.round(S.ttl);
+    if (f > 0.999) el.arc4.setAttribute('d', `M${cx},${cy - r} A${r},${r} 0 1,1 ${cx - 0.01},${cy - r}`);
+    else if (f < 0.002) el.arc4.setAttribute('d', 'M0,0');
+    else { const a = -Math.PI / 2 + f * 2 * Math.PI, x = cx + r * Math.cos(a), y = cy + r * Math.sin(a); el.arc4.setAttribute('d', `M${cx},${cy - r} A${r},${r} 0 ${f > 0.5 ? 1 : 0},1 ${x.toFixed(1)},${y.toFixed(1)}`); } }
+  // the cat peeks over the top edge of the current text card
+  const idx = sceneAt(t);
+  { const r = RECTS[idx].c; bw.style.left = (r[0] + r[2] - BW - 22).toFixed(1) + 'px'; bw.style.top = (r[1] - BW * 0.62).toFixed(1) + 'px';
+    bw.style.transform = `translateY(${((1 - S.bp) * BW * 0.75).toFixed(1)}px)`; bw.style.opacity = S.bp > 0.02 ? 1 : 0; }
+  // chrome
+  el.prog.style.width = (100 * t / TOT).toFixed(2) + '%';
+  if (idx !== lastIdx) {
+    lastIdx = idx;
+    el.cnt.textContent = String(idx + 1).padStart(2, '0') + ' / ' + N;
+    el.chap.textContent = NAMES[idx];
+    el.ticks.forEach((b, i) => { b.classList.toggle('on', i === idx); b.classList.toggle('done', i < idx); b.toggleAttribute('aria-current', i === idx); });
+    cards.forEach((c, i) => { if (i !== idx) c.scrollTop = 0; });
+  }
+}
+
+/* ---------- scroll, play, keyboard ---------- */
+const timeFromScroll = p => {
+  p = Math.min(1, Math.max(0, p)); const f = p * N, i = Math.min(N - 1, Math.floor(f)), u = f - i, a = ST[i];
+  if (RM) return endOf(i);
+  if (i === N - 1) return a + Math.min(1, u / 0.85) * D[i];
+  if (u < 0.85) return a + (u / 0.85) * (D[i] - OUT);
+  if (u < 0.95) return a + D[i] - OUT;
+  return a + D[i] - OUT + (u - 0.95) / 0.05 * OUT;
+};
+const scrollFromTime = t => {
+  const i = sceneAt(t), loc = t - ST[i];
+  if (i === N - 1) return (i + 0.85 * Math.min(1, loc / D[i])) / N;
+  const u = loc <= D[i] - OUT ? 0.85 * loc / (D[i] - OUT) : 0.95 + 0.05 * (loc - D[i] + OUT) / OUT;
+  return (i + u) / N;
+};
+const SPEEDS = [0.5, 1, 1.5];
+let speed = 1, playing = false, playT = null, scrubT = null, rmStep = null;
+const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
+const syncScroll = () => { if (!REC) window.scrollTo(0, Math.round(scrollFromTime(tl.time()) * maxScroll())); };
+const ICON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5 L14 8 L3 14.5 Z" fill="currentColor"/></svg><span class="pl">Play</span>';
+const ICON_PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="1.5" width="4" height="13" rx="1" fill="currentColor"/><rect x="9.5" y="1.5" width="4" height="13" rx="1" fill="currentColor"/></svg><span class="pl">Pause</span>';
+const playBtn = $('#play'), spdBtn = $('#spd');
+const updBtn = () => { playBtn.innerHTML = playing ? ICON_PAUSE : ICON_PLAY; playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play'); };
+function pause() { if (playT) playT.kill(); playT = null; if (rmStep) rmStep.kill(); rmStep = null; playing = false; updBtn(); }
+function play(target) {
+  if (playing) return;
+  if (scrubT) scrubT.kill();
+  let t = tl.time();
+  if (t >= TOT - 0.02) { tl.time(0); t = 0; render(); }
+  const end = target === undefined ? TOT : target;
+  if (end <= t) return;
+  playing = true; updBtn();
+  if (RM) {
+    const next = () => { const i = sceneAt(tl.time()); const e = tl.time() < endOf(i) - 0.02 ? endOf(i) : (i < N - 1 ? endOf(i + 1) : TOT);
+      tl.time(Math.min(e, end)); syncScroll();
+      if (tl.time() >= end - 0.02) { playing = false; rmStep = null; updBtn(); } else rmStep = gsap.delayedCall(5 / speed, next); };
+    next(); return;
+  }
+  playT = gsap.to(tl, { time: end, duration: Math.max(0.05, (end - t) / speed), ease: 'none', onUpdate: syncScroll, onComplete: () => { playing = false; playT = null; updBtn(); } });
+}
+function goTo(i) { i = Math.max(0, Math.min(N - 1, i | 0)); pause(); if (scrubT) scrubT.kill(); tl.time(RM ? endOf(i) : ST[i]); syncScroll(); }
+function setProgress(p) { pause(); if (scrubT) scrubT.kill(); tl.progress(Math.min(1, Math.max(0, +p || 0))); render(); }
+
+playBtn.addEventListener('click', () => playing ? pause() : play());
+spdBtn.addEventListener('click', () => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; spdBtn.textContent = speed + 'x'; if (playing) { pause(); play(); } });
+$('#ticks').addEventListener('click', e => { const b = e.target.closest('.tk'); if (b) { goTo(+b.dataset.i); play(); } });
+addEventListener('keydown', e => {
+  if (REC || e.altKey || e.ctrlKey || e.metaKey) return;
+  const k = e.key, onBtn = e.target.closest && e.target.closest('button');
+  if (k === ' ' || k === 'Spacebar') { if (onBtn) return; e.preventDefault(); playing ? pause() : play(); }
+  else if (k === 'ArrowRight' || k === 'ArrowDown') { e.preventDefault(); goTo(sceneAt(tl.time()) + 1); play(endOf(sceneAt(tl.time()))); }
+  else if (k === 'ArrowLeft' || k === 'ArrowUp') { e.preventDefault(); goTo(sceneAt(tl.time()) - 1); play(endOf(sceneAt(tl.time()))); }
+});
+['wheel', 'touchstart'].forEach(ev => addEventListener(ev, e => { if (playing && !(e.target.closest && e.target.closest('#bot'))) pause(); }, { passive: true }));
+
+if (!REC) {
+  ScrollTrigger.create({ trigger: '#scroller', start: 'top top', end: 'bottom bottom', onUpdate: s => {
+    if (playing) return;
+    const target = timeFromScroll(s.progress);
+    if (scrubT) scrubT.kill();
+    if (RM) { tl.time(target); return; }
+    scrubT = gsap.to(tl, { time: target, duration: 0.55, ease: 'power3.out' });
+  } });
+}
+let rsT;
+addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { measure(); render(); if (!REC) ScrollTrigger.refresh(); }, 120); });
+updBtn(); measure();
+tl.time(RM ? endOf(0) : 0); render();
+
+const ready = document.fonts ? document.fonts.ready : Promise.resolve();
+window.BilluVisual = { tl, scenes, setProgress, goTo, play, pause, ready, refit: () => cards.forEach(fit) };
+ready.then(() => {
+  measure(); render();
+  if (REC) return;
+  ScrollTrigger.refresh();
+  if (scrollY > 5) tl.time(timeFromScroll(scrollY / maxScroll()));
+  else if (!RM) play(endOf(0));
+});
+}
+})();
+</script>
+<script src="/class/visual/billu-bar.js" data-series="Backend &amp; System Design" data-n="1" data-total="12"></script>
+</body>
+</html>
