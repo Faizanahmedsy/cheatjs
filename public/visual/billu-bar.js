@@ -33,7 +33,8 @@
   document.head.appendChild(st);
   var bar = document.createElement("div");
   bar.id = "billu-bar";
-  bar.innerHTML = '<a class="bk" href="/class/explainers">&larr; <span>Billu Class</span></a><div class="ttl"></div><div class="ch"></div><div class="acts"><a class="act alt" id="bb-info" target="_blank" rel="noopener">Detailed info</a><a class="act" id="bb-gpt" target="_blank" rel="noopener">Learn in detail using GPT</a></div>';
+  var back = ({aiml:'/class/explainers/ai-ml',ai:'/class/explainers/ai-ml',backend:'/class/explainers/backend'})[key] || '/class/explainers';
+  bar.innerHTML = '<a class="bk" href="' + back + '">&larr; <span>Billu Class</span></a><div class="ttl"></div><div class="ch"></div><div class="acts"><a class="act alt" id="bb-info" target="_blank" rel="noopener">Detailed info</a><a class="act" id="bb-gpt" target="_blank" rel="noopener">Learn in detail using GPT</a></div>';
   bar.querySelector(".ttl").textContent = d.series || "";
   bar.querySelector(".ch").textContent = d.total && d.total !== "1" ? "Chapters " + d.n + " of " + d.total : "Visual explainer";
   document.body.appendChild(bar);

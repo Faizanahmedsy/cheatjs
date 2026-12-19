@@ -136,3 +136,23 @@ export const VISUAL_EXPLAINERS: VisualExplainer[] = [
     chapter: "Maths basics",
   },
 ];
+
+/** One page per series: /explainers/<slug>. */
+export const EXPLAINER_SERIES = [
+  {
+    slug: "ai-ml",
+    series: "AI and ML" as const,
+    title: "AI and ML: Bird's Eye",
+    intro: "From zero to LLMs in 22 chapters, one story: Billu's chai stall. No word is used before it is explained.",
+    start: "aiml-a-foundations",
+    chapters: 22,
+  },
+  {
+    slug: "backend",
+    series: "Backend & System Design" as const,
+    title: "Backend and System Design: Bird's Eye",
+    intro: "12 chapters from a request leaving the browser to scaling, caching and deploys, with a line to say in the interview.",
+    start: "backend-1-request",
+    chapters: 12,
+  },
+];

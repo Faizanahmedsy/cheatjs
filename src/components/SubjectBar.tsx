@@ -3,12 +3,14 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { findSubject } from "@/lib/subjects";
+import { STEP_LABEL, STEP_ORDER, findSubject } from "@/lib/subjects";
 
-
-/** Under the navbar on every subject page: Read / See / Practice for that subject, plus a quiet Billu video link. */
+/**
+ * Under the navbar on every subject page. The same four steps everywhere
+ * (See, Learn, Practice, Revise); only the steps a subject has are shown.
+ * When a step has more than one page (Visual Lab / Notes) they sit next to it.
+ */
 export function SubjectBar() {
   const pathname = usePathname();
   const [track, setTrack] = useState<string | null>(null);
@@ -17,29 +19,56 @@ export function SubjectBar() {
   if (!current || current.subject.tabs.length < 2) return null;
   const { subject, tab } = current;
 
+  const steps = STEP_ORDER.filter((k) => subject.tabs.some((t) => t.kind === k));
+  const siblings = subject.tabs.filter((t) => t.kind === tab.kind);
+
   return (
     <div data-chrome className="border-b border-slate-800 px-3 sm:px-4 lg:px-6 2xl:px-16">
-      <div className="container mx-auto flex h-12 items-center gap-4">
-        {subject.tabs.length > 1 && (
-          <nav aria-label={`${subject.label} pages`} className="flex gap-1 overflow-x-auto">
-            {subject.tabs.map((t) => {
-              const active = t.href === tab.href;
+      <div className="container mx-auto flex h-12 items-center gap-2 overflow-x-auto sm:gap-3">
+        {steps.length > 1 && (
+          <nav aria-label={`${subject.label} steps`} className="flex shrink-0 items-center gap-1">
+            {steps.map((k, i) => {
+              const first = subject.tabs.find((t) => t.kind === k)!;
+              const active = k === tab.kind;
               return (
                 <Link
-                  key={t.href}
-                  href={t.href}
-                  aria-current={active ? "page" : undefined}
+                  key={k}
+                  href={first.href}
+                  aria-current={active ? "step" : undefined}
                   className={cn(
-                    "relative isolate shrink-0 rounded-full px-3.5 py-1.5 text-[13px] transition-colors",
-                    active ? "font-medium text-cyan-300" : "text-slate-400 hover:text-slate-100",
+                    "flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[13px] transition-colors sm:px-3",
+                    active ? "bg-cyan-500/15 font-medium text-cyan-300" : "text-slate-400 hover:text-slate-100",
                   )}
                 >
-                  {active && <motion.span layoutId="subject-pill" className="absolute inset-0 -z-10 rounded-full bg-cyan-500/15" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
-                  {t.label}
+                  <span className={cn("hidden h-4 w-4 place-items-center sm:grid rounded-full text-[10px]", active ? "bg-cyan-400 text-slate-900" : "bg-slate-800 text-slate-400")}>{i + 1}</span>
+                  {STEP_LABEL[k]}
                 </Link>
               );
             })}
           </nav>
+        )}
+        {siblings.length > 1 && (
+          <>
+            {steps.length > 1 && <span aria-hidden="true" className="h-5 w-px shrink-0 bg-slate-800" />}
+            <nav aria-label={`${STEP_LABEL[tab.kind]} pages`} className="flex shrink-0 gap-1">
+              {siblings.map((t) => {
+                const active = t.href === tab.href;
+                return (
+                  <Link
+                    key={t.href}
+                    href={t.href}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "shrink-0 rounded-full px-2.5 py-1.5 text-[13px] transition-colors sm:px-3",
+                      active ? "bg-slate-800 font-medium text-slate-50" : "text-slate-400 hover:text-slate-100",
+                    )}
+                  >
+                    {t.label}
+                  </Link>
+                );
+              })}
+            </nav>
+          </>
         )}
       </div>
     </div>

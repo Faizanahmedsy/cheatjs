@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { ArrowDown01Icon, ArrowRight01Icon, YoutubeIcon } from "hugeicons-react";
-import { BILLU, SITE_NAME, SUBJECTS } from "@/lib/subjects";
+import { ArrowDown01Icon, YoutubeIcon } from "hugeicons-react";
+import { BILLU, SITE_NAME, STEP_LABEL, SUBJECTS } from "@/lib/subjects";
+import { EXPLAINER_SERIES } from "@/lib/visual-explainers";
+import { BASE_PATH } from "@/lib/base-path";
 import type { Metadata } from "next";
 import { HOME_FAQ } from "@/lib/faq";
 import { JsonLd, absolute, pageMeta } from "@/lib/seo";
@@ -48,38 +50,61 @@ export default function Home() {
       <section>
         <h1 className="text-4xl font-semibold tracking-tight text-slate-50 md:text-5xl">{SITE_NAME}</h1>
         <p className="mt-3 max-w-xl text-lg text-slate-400">
-          Free visual lessons by <span className="text-cyan-400">Ustad Billu</span>. Watch code run, break AWS on purpose, and see how AI works.
+          Free lessons by <span className="text-cyan-400">Ustad Billu</span>. See the big picture first, then learn it, practise it and revise it.
         </p>
-        <div className="mt-6 flex flex-wrap gap-2">
-          <Link href="/visualizer" className="rounded-full bg-cyan-500 px-5 py-2.5 text-sm font-medium text-white shadow-lg shadow-cyan-900/30 transition hover:bg-cyan-600">
-            <span className="flex items-center gap-1.5">Start with DSA <ArrowRight01Icon size={16} /></span>
-          </Link>
-          <Link href="/deep-dive" className="rounded-full bg-slate-800/70 px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-slate-800">
-            Deep Dive: 78 topics
-          </Link>
-          <a href={BILLU.youtube} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:bg-slate-800/70">
-            <YoutubeIcon size={18} className="text-[#ff3b30]" /> Watch on YouTube
-          </a>
-        </div>
       </section>
 
-      <ul className="mt-14 grid gap-3 sm:grid-cols-2">
-        {SUBJECTS.map((subject) => (
-          <li key={subject.id} className="flex flex-col justify-between gap-4 rounded-3xl bg-slate-900 p-6 transition hover:bg-slate-800/80">
-            <Link href={subject.tabs[0].href} className="group">
-              <h2 className="text-lg font-medium text-slate-100 group-hover:underline">{subject.label}</h2>
-              <p className="text-sm text-slate-500">{subject.blurb}</p>
-            </Link>
-            <div className="flex flex-wrap gap-3 text-sm">
-              {subject.tabs.map((tab, i) => (
-                <Link key={tab.href} href={tab.href} className={i === 0 ? "rounded-full bg-cyan-500/15 px-3 py-1 font-medium text-cyan-300 hover:bg-cyan-500/25" : "rounded-full bg-slate-800/80 px-3 py-1 text-slate-300 hover:text-cyan-300"}>
-                  {tab.label}
-                </Link>
-              ))}
-            </div>
-          </li>
-        ))}
-      </ul>
+      <section aria-labelledby="start-here" className="mt-10">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 id="start-here" className="text-sm font-medium uppercase tracking-wide text-orange-300">Start here: Bird&apos;s Eye</h2>
+          <Link href="/explainers" className="text-sm text-slate-400 hover:text-slate-100">All chapters</Link>
+        </div>
+        <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+          {EXPLAINER_SERIES.map((s) => (
+            <li key={s.slug} className="flex flex-col justify-between gap-5 rounded-3xl border border-orange-400/30 bg-orange-400/10 p-6">
+              <div>
+                <h3 className="text-xl font-semibold text-slate-50">{s.title.replace(": Bird's Eye", "")}</h3>
+                <p className="mt-1 text-sm text-slate-300">{s.intro}</p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <a href={`${BASE_PATH}/visual/${s.start}`} className="rounded-full bg-orange-400 px-5 py-2 text-sm font-semibold text-slate-900 hover:bg-orange-300">
+                  Start chapter 1
+                </a>
+                <Link href={`/explainers/${s.slug}`} className="text-sm text-slate-300 hover:text-slate-50">See all {s.chapters} chapters</Link>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-sm text-slate-500">
+          Every topic below follows the same path: <span className="text-slate-300">{STEP_LABEL.see}</span> the big picture, <span className="text-slate-300">{STEP_LABEL.learn}</span> it in detail (visual or text), <span className="text-slate-300">{STEP_LABEL.practice}</span>, then <span className="text-slate-300">{STEP_LABEL.revise}</span>.
+        </p>
+      </section>
+
+      <section aria-labelledby="topics" className="mt-12">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 id="topics" className="text-sm font-medium uppercase tracking-wide text-slate-400">Pick a topic</h2>
+          <a href={BILLU.youtube} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-sm text-slate-400 hover:text-slate-100">
+            <YoutubeIcon size={16} className="text-[#ff3b30]" /> Watch on YouTube
+          </a>
+        </div>
+        <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+          {SUBJECTS.filter((subject) => subject.id !== "explainers").map((subject) => (
+            <li key={subject.id} className="flex flex-col justify-between gap-4 rounded-3xl bg-slate-900 p-6 transition hover:bg-slate-800/80">
+              <Link href={subject.tabs.find((t) => t.kind === "learn")?.href ?? subject.tabs[0].href} className="group">
+                <h3 className="text-lg font-medium text-slate-100 group-hover:underline">{subject.label}</h3>
+                <p className="text-sm text-slate-500">{subject.blurb}</p>
+              </Link>
+              <div className="flex flex-wrap gap-2 text-sm">
+                {subject.tabs.map((tab) => (
+                  <Link key={tab.href} href={tab.href} className="rounded-full bg-slate-800/80 px-3 py-1 text-slate-300 hover:text-cyan-300">
+                    <span className="mr-1.5 text-[11px] uppercase text-slate-500">{STEP_LABEL[tab.kind]}</span>{tab.label}
+                  </Link>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section aria-labelledby="faq-title" className="mt-14">
         <details className="group">

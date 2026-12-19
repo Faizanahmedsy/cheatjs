@@ -2,8 +2,8 @@ import { BASE_PATH } from "./base-path";
 
 /**
  * The four "doors" of Billu Class and the pages behind each one.
- * Every subject has the same three kinds of page: Read (notes), See (a
- * visual lab) and Practice. The navbar, the subject tabs and the home page
+ * Every subject follows the same steps: See (Bird's Eye), Learn (visual or
+ * text), Practice and Revise. The navbar, the subject tabs and the home page
  * all read from here, so a new page only needs adding once.
  */
 
@@ -20,7 +20,11 @@ export const BILLU = {
 
 export const SITE_NAME = "Billu Class";
 
-export type TabKind = "read" | "see" | "practice";
+/** The four steps every subject follows: see the big picture, learn it, practise it, revise it. */
+export type TabKind = "see" | "learn" | "practice" | "revise";
+
+export const STEP_LABEL: Record<TabKind, string> = { see: "See", learn: "Learn", practice: "Practice", revise: "Revise" };
+export const STEP_ORDER: TabKind[] = ["see", "learn", "practice", "revise"];
 
 export interface SubjectTab {
   kind: TabKind;
@@ -44,16 +48,24 @@ export interface Subject {
 
 export const SUBJECTS: Subject[] = [
   {
+    id: "explainers",
+    label: "Bird's Eye",
+    emoji: "",
+    blurb: "Scroll-driven picture stories: AI and ML from zero, and backend and system design. Simple first, then technical, then the interview line.",
+    accent: "from-orange-400/20 border-orange-400/40 text-orange-200",
+    tabs: [{ kind: "see", label: "All chapters", href: "/explainers" }],
+    video: { label: "Billu on YouTube", href: BILLU.youtube },
+  },
+  {
     id: "dsa",
     label: "DSA",
     emoji: "",
     blurb: "A full course from Big-O to dynamic programming, plus 174 problems that run line by line.",
     accent: "from-emerald-400/20 border-emerald-400/40 text-emerald-200",
     tabs: [
-      { kind: "see", label: "Visual Lab", href: "/visualizer" },
-      { kind: "see", label: "Deep Dive", href: "/deep-dive", match: ["/deep-dive/"] },
-      { kind: "read", label: "Course", href: "/dsa-course", match: ["/dsa-course/"] },
-      { kind: "read", label: "Old notes", href: "/dsa" },
+      { kind: "learn", label: "Visual Lab", href: "/visualizer" },
+      { kind: "learn", label: "Course", href: "/dsa-course", match: ["/dsa-course/"] },
+      { kind: "learn", label: "Deep Dive", href: "/deep-dive", match: ["/deep-dive/"] },
     ],
     video: { label: "LeetCode Ki Soch on YouTube", href: BILLU.dsaPlaylist },
   },
@@ -64,9 +76,10 @@ export const SUBJECTS: Subject[] = [
     blurb: "How LLMs, RAG and agents work, in plain words and pictures.",
     accent: "from-violet-400/20 border-violet-400/40 text-violet-200",
     tabs: [
-      { kind: "see", label: "Visual Lab", href: "/ai-engineering/visual-lab" },
-      { kind: "read", label: "Notes", href: "/gen-ai", match: ["/gen-ai/"] },
-      { kind: "practice", label: "Flashcards", href: "/flashcards?track=gen-ai" },
+      { kind: "see", label: "Bird's Eye", href: "/explainers/ai-ml" },
+      { kind: "learn", label: "Visual Lab", href: "/ai-engineering/visual-lab" },
+      { kind: "learn", label: "Notes", href: "/gen-ai", match: ["/gen-ai/"] },
+      { kind: "revise", label: "Flashcards", href: "/flashcards?track=gen-ai" },
     ],
     video: { label: "Billu on YouTube", href: BILLU.youtube },
   },
@@ -77,9 +90,9 @@ export const SUBJECTS: Subject[] = [
     blurb: "SAA exam notes plus 49 services you can break and watch recover.",
     accent: "from-amber-400/20 border-amber-400/40 text-amber-200",
     tabs: [
-      { kind: "see", label: "Visual Lab", href: "/aws-lab", match: ["/aws-lab/"] },
-      { kind: "read", label: "SAA notes", href: "/aws-saa-v2", match: ["/aws-saa-v2/"] },
-      { kind: "practice", label: "Flashcards", href: "/flashcards?track=aws" },
+      { kind: "learn", label: "Visual Lab", href: "/aws-lab", match: ["/aws-lab/"] },
+      { kind: "learn", label: "SAA notes", href: "/aws-saa-v2", match: ["/aws-saa-v2/"] },
+      { kind: "revise", label: "Flashcards", href: "/flashcards?track=aws" },
     ],
     video: { label: "Billu on YouTube", href: BILLU.youtube },
   },
@@ -89,16 +102,10 @@ export const SUBJECTS: Subject[] = [
     emoji: "",
     blurb: "Backend from first principles: servers, databases, scaling, deploys, interview answers.",
     accent: "from-rose-400/20 border-rose-400/40 text-rose-200",
-    tabs: [{ kind: "read", label: "Lessons", href: "/system-design", match: ["/system-design/"] }],
-    video: { label: "Billu on YouTube", href: BILLU.youtube },
-  },
-  {
-    id: "explainers",
-    label: "Explainers",
-    emoji: "",
-    blurb: "Scroll-driven picture stories: backend and system design, and AI and ML from zero. Simple first, then technical, then the interview line.",
-    accent: "from-orange-400/20 border-orange-400/40 text-orange-200",
-    tabs: [{ kind: "see", label: "All explainers", href: "/explainers", match: ["/explainers", "/visual/"] }],
+    tabs: [
+      { kind: "see", label: "Bird's Eye", href: "/explainers/backend" },
+      { kind: "learn", label: "Lessons", href: "/system-design", match: ["/system-design/"] },
+    ],
     video: { label: "Billu on YouTube", href: BILLU.youtube },
   },
   {
@@ -107,12 +114,13 @@ export const SUBJECTS: Subject[] = [
     emoji: "",
     blurb: "Frontend cheatsheets: JS, React, Next.js and more.",
     accent: "from-cyan-400/20 border-cyan-400/40 text-cyan-200",
-    tabs: [{ kind: "read", label: "Cheatsheets", href: "/javascript" }],
+    tabs: [{ kind: "learn", label: "Cheatsheets", href: "/javascript" }],
     video: { label: "Billu on Instagram", href: BILLU.instagram },
   },
 ];
 
 export const ARCHIVED = [
+  { href: "/dsa", label: "DSA notes (old)" },
   { href: "/features", label: "JS Features (old)" },
   { href: "/ai-engineering", label: "AI Engineering (old)" },
   { href: "/aws-saa", label: "AWS SAA (old)" },
@@ -127,7 +135,7 @@ function tabMatches(tab: SubjectTab, pathname: string): boolean {
 export function findSubject(pathname: string, track?: string | null): { subject: Subject; tab: SubjectTab } | null {
   if (pathname === "/flashcards") {
     const subject = SUBJECTS.find((s) => s.id === (track === "gen-ai" ? "gen-ai" : track === "aws" ? "aws" : ""));
-    const tab = subject?.tabs.find((t) => t.kind === "practice");
+    const tab = subject?.tabs.find((t) => t.kind === "revise");
     return subject && tab ? { subject, tab } : null;
   }
   for (const subject of SUBJECTS) {
