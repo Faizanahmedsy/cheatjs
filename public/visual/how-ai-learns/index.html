@@ -287,10 +287,10 @@ W.push(`<g id="nRef" opacity="0"><path id="wedge" d="" fill="${C.focus}" stroke=
 W.push(`<line id="sec" stroke="${C.terra}" stroke-width="7" stroke-linecap="round" opacity="0"/>`);
 W.push(`<g id="hBr" opacity="0"><line id="hBrL" stroke="${C.ink}" stroke-width="4"/><line id="hBrA" stroke="${C.ink}" stroke-width="4"/><line id="hBrB" stroke="${C.ink}" stroke-width="4"/><text id="hBrT" class="t" y="545">h</text></g>`);
 W.push(`<circle id="dotB" r="16" fill="${C.amber}" stroke="${C.ink}" stroke-width="4" opacity="0"/>`);
-W.push(cardSVG('c6', 2050, 740, 900, 255,
-  `<text class="t tc" x="2500" y="802">slope of the line: <tspan id="c6v">7</tspan></text>` +
-  T(2500, 860, 'h = 1:  (16 − 9) / 1 = 7', 'tc', 'r6a') + T(2500, 910, 'h = 0.1:  (9.61 − 9) / 0.1 = 6.1', 'tc', 'r6b') +
-  T(2500, 960, 'h = 0.01: (9.0601 − 9) / 0.01 = 6.01', 'tc', 'r6c')));
+W.push(cardSVG('c6', 2050, 785, 900, 255,
+  `<text class="t tc" x="2500" y="847">slope of the line: <tspan id="c6v">7</tspan></text>` +
+  T(2500, 905, 'h = 1:  (16 − 9) / 1 = 7', 'tc', 'r6a') + T(2500, 955, 'h = 0.1:  (9.61 − 9) / 0.1 = 6.1', 'tc', 'r6b') +
+  T(2500, 1005, 'h = 0.01: (9.0601 − 9) / 0.01 = 6.01', 'tc', 'r6c')));
 W.push(T(2500, 150, 'the derivative at x = 3 is 6', 'big cg', 'd6'));
 // scene 7: slope graph
 W.push(`<g id="ax7" opacity="0" stroke="${C.ink}" stroke-width="4" stroke-linecap="round"><line id="ax7x" x1="2100" y1="1080" x2="2900" y2="1080"/><line id="ax7y" x1="2500" y1="880" x2="2500" y2="1280"/></g>`);
@@ -316,7 +316,7 @@ W.push(T(4744, 502, 'w1 slope', '', 'l1') + T(4650, 374, 'w2 slope', 'en', 'l2')
 // zone D: valley
 W.push(`<g id="axD" opacity="0"><line id="axDx" x1="6100" y1="900" x2="6900" y2="900" stroke="${C.ink}" stroke-width="4" stroke-linecap="round"/>
   <g stroke="${C.ink}" stroke-width="4">${[0, 3, 6].map(w => `<line x1="${dx(w)}" y1="890" x2="${dx(w)}" y2="910"/>`).join('')}</g>
-  ${[0, 3, 6].map(w => T(dx(w), 952, w, '', '', 1)).join('')}${T(6935, 914, 'w', 'st', '', 1)}${T(6090, 352, 'error', 'st', '', 1)}</g>`);
+  ${[0, 3, 6].map(w => T(dx(w), 952, w, '', '', 1)).join('')}${T(6935, 914, 'w', 'st', '', 1)}${T(6010, 392, 'error', 'st', '', 1)}</g>`);
 W.push(`<path id="valley" d="" fill="none" stroke="${C.ink}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`);
 W.push(cardSVG('c9', 6240, 70, 520, 190,
   `<circle cx="6340" cy="165" r="56" fill="${C.card}" stroke="${C.ink}" stroke-width="5"/><g id="k9p"><line x1="6340" y1="165" x2="6340" y2="122" stroke="${C.terra}" stroke-width="8" stroke-linecap="round"/></g><circle cx="6340" cy="165" r="8" fill="${C.ink}"/>` +
