@@ -1,5 +1,7 @@
 import type { Question } from "./types";
-import { ALL, FRESHER_3S, SERVICE3_PRODUCT, opts } from "./helpers";
+import { ALL, FRESHER, FRESHER_3S, PRODUCT, SERVICE3, SERVICE3_PRODUCT, opts, topicQ } from "./helpers";
+
+const q = topicQ("web");
 
 const questions: readonly Question[] = [
   {
