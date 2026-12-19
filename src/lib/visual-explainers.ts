@@ -101,6 +101,27 @@ export const VISUAL_EXPLAINERS: VisualExplainer[] = [
     chapter: "Chapters 1 to 4 of 22",
   },
   {
+    slug: "aiml-b-classic",
+    title: "AI and ML Bird's Eye, Part B: Classic machine learning",
+    blurb: "Loss and gradient descent, linear and logistic regression, the classic models, data work, evaluation and overfitting.",
+    series: "AI and ML",
+    chapter: "Chapters 5 to 10 of 22",
+  },
+  {
+    slug: "aiml-c-deep",
+    title: "AI and ML Bird's Eye, Part C: Deep learning",
+    blurb: "Neuron to network, backpropagation, PyTorch end to end, CNNs and sequences.",
+    series: "AI and ML",
+    chapter: "Chapters 11 to 15 of 22",
+  },
+  {
+    slug: "aiml-e-shipping",
+    title: "AI and ML Bird's Eye, Part E: Shipping and interviews",
+    blurb: "MLOps: serving, monitoring and drift, then the interview capstone with the full map and rapid-fire questions.",
+    series: "AI and ML",
+    chapter: "Chapters 21 and 22 of 22",
+  },
+  {
     slug: "how-ai-learns",
     title: "How AI learns: slope, then gradient descent",
     blurb: "The maths behind training, from a car's speed to a ball rolling down a valley, with every number shown.",
