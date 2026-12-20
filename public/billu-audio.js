@@ -47,10 +47,20 @@
     return out;
   }
 
+  var HOLD = [], unlocked = false;
+  /* Safari (and some Opera builds) only allow speech after a tap. One silent utterance on the first tap unlocks it for every later call. */
+  function unlock() {
+    if (unlocked || !can()) return; unlocked = true;
+    try { var u = new SpeechSynthesisUtterance("."); u.volume = 0; HOLD.push(u); speechSynthesis.speak(u); } catch (e) { /* ignore */ }
+  }
+  ["pointerdown", "touchend", "click", "keydown"].forEach(function (ev) { document.addEventListener(ev, unlock, { capture: true, passive: true }); });
+
   function speak(text, rate, onDone, opts) {
     opts = opts || {};
     if (!can() || !text) { var t0 = setTimeout(onDone, 0); return function () { clearTimeout(t0); }; }
-    var synth = speechSynthesis; synth.cancel();
+    var synth = speechSynthesis;
+    if (synth.speaking || synth.pending) synth.cancel();
+    try { synth.resume(); } catch (e) { /* Safari can start paused */ }
     var parts = chunks(text), stopped = false, finished = false, i = 0, voice = pickVoice(), est = null;
     var guard = setTimeout(finish, Math.max(4000, (text.length / 13) * 1000 / Math.max(0.6, rate) + 6000));
     function finish() { if (finished || stopped) return; finished = true; clearTimeout(guard); clearInterval(est); onDone(); }
@@ -76,6 +86,7 @@
       };
       u.onend = function () { clearTimeout(estT); clearInterval(est); next(); };
       u.onerror = function (e) { if (e.error === "canceled" || e.error === "interrupted") return; finish(); };
+      HOLD.push(u); if (HOLD.length > 8) HOLD.shift(); // Safari and Opera drop events if the utterance is garbage collected
       synth.speak(u);
     }
     next();
@@ -119,5 +130,5 @@
   };
   Tracker.prototype.clear = function () { if (window.CSS && CSS.highlights) CSS.highlights.delete("billu-word"); };
 
-  window.BilluAudio = { can: can, speak: speak, stop: stop, clean: clean, Tracker: Tracker, getChoice: getChoice, setChoice: setChoice };
+  window.BilluAudio = { unlock: unlock, can: can, speak: speak, stop: stop, clean: clean, Tracker: Tracker, getChoice: getChoice, setChoice: setChoice };
 })();

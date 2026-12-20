@@ -118,6 +118,8 @@ function pickVoice(): SpeechSynthesisVoice | null {
   return [...voices].sort((a, b) => score(b) - score(a))[0];
 }
 
+const HOLD: SpeechSynthesisUtterance[] = [];
+
 /**
  * Speak `text` sentence by sentence. Returns a stop function.
  * `onDone` fires once, after the last sentence (also when the browser fails to speak, so autoplay never gets stuck).
@@ -128,7 +130,12 @@ export function speak(text: string, rate: number, onDone: () => void, onWord?: (
     return () => window.clearTimeout(t);
   }
   const synth = window.speechSynthesis;
-  synth.cancel();
+  if (synth.speaking || synth.pending) synth.cancel();
+  try {
+    synth.resume(); // Safari can start paused
+  } catch {
+    /* ignore */
+  }
   const parts = chunks(text);
   let stopped = false;
   let finished = false;
@@ -163,6 +170,8 @@ export function speak(text: string, rate: number, onDone: () => void, onWord?: (
       if (e.error === "canceled" || e.error === "interrupted") return;
       finish();
     };
+    HOLD.push(u); // Safari and Opera drop events if the utterance is garbage collected
+    if (HOLD.length > 8) HOLD.shift();
     synth.speak(u);
   }
   next();
