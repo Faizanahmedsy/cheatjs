@@ -85,7 +85,7 @@ export function Navbar() {
                   aria-expanded={mega}
                   aria-haspopup="true"
                   onClick={() => { if (mega && Date.now() - openedAt.current > 350) setMega(false); else openMega(); }}
-                  className={cn("flex items-center gap-2 rounded-full border px-4 py-1.5 font-semibold shadow-sm transition", mega || topicSubject ? "border-orange-500 bg-orange-500 text-slate-950 shadow-orange-500/30" : "border-orange-400/50 bg-orange-400/15 text-orange-700 hover:bg-orange-400/25 dark:text-orange-200")}
+                  className={cn("flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-medium transition-colors", mega || topicSubject ? "border-slate-600 bg-slate-800 text-slate-50" : "border-slate-700/70 text-slate-300 hover:bg-slate-800/70 hover:text-slate-50")}
                 >
                   <GridViewIcon size={16} />
                   {topicSubject ? topicSubject.label : "Subjects"}
@@ -138,14 +138,9 @@ export function Navbar() {
                   <Link
                     key={subject.id}
                     href={subject.tabs[0].href}
-                    className={cn(
-                      "flex items-center gap-2 rounded-full border px-4 py-1.5 font-semibold transition",
-                      subject.id === "quiz"
-                        ? active ? "border-violet-500 bg-violet-500 text-white" : "border-violet-400/50 bg-violet-400/15 text-violet-700 hover:bg-violet-400/25 dark:text-violet-200"
-                        : active ? "border-sky-500 bg-sky-500 text-white" : "border-sky-400/50 bg-sky-400/15 text-sky-700 hover:bg-sky-400/25 dark:text-sky-200",
-                    )}
+                    className={cn("flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-medium transition-colors", active ? "border-slate-600 bg-slate-800 text-slate-50" : "border-slate-700/70 text-slate-300 hover:bg-slate-800/70 hover:text-slate-50")}
                   >
-                    <Icon3D name={SUBJECT_ICON[subject.id]} size={22} />
+                    <Icon3D name={SUBJECT_ICON[subject.id]} size={20} />
                     {subject.label}
                   </Link>
                 );

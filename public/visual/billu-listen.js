@@ -16,15 +16,15 @@
     "#bb-gate button.go{display:block;width:100%;margin:8px 0 0;padding:13px 14px;border-radius:999px;border:3px solid #1B2A22;font:700 16px 'Baloo 2',Inter,sans-serif;cursor:pointer;background:#FFC98F;color:#1B2A22}" +
     "#bb-gate button.go.alt{background:transparent}" +
     "#bb-gate label{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:14px;font-weight:400;font-size:13.5px}" +
-    "#bb-audio{width:36px;height:36px;border-radius:50%;border:2px solid #FFF6E5;background:transparent;color:#FFF6E5;font-size:16px;cursor:pointer;display:grid;place-items:center;flex:none}" +
-    "#bb-audio[aria-pressed=true]{background:#FFC98F;color:#1B2A22;border-color:#FFC98F}";
+    "#bb-audio{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:inherit;font-size:18px;cursor:pointer;display:grid;place-items:center;flex:none;padding:0}" +
+    "#bb-audio[aria-pressed=true]{background:#FFC98F;color:#1B2A22;border-color:#FFC98F}#bb-audio:focus-visible{outline:2px solid #FFC98F;outline-offset:2px}";
   document.head.appendChild(css);
 
   function rate() { var r = Number(localStorage.getItem(RATE_KEY)); return r > 0 ? r : 1; }
   function sceneAt(t) { var s = BV.scenes; for (var i = s.length - 1; i >= 0; i--) if (t >= s[i].start - 0.001) return i; return 0; }
   function cardOf(g) {
-    var sc = BV.scenes[g], sec = document.querySelector('section.chap[data-ch="' + sc.chapter + '"]');
-    if (!sec) return document.querySelectorAll("#caps .cp")[g] || null;
+    var sc = BV.scenes[g], sec = sc.chapter != null ? document.querySelector('section.chap[data-ch="' + sc.chapter + '"]') : null;
+    if (!sec) return document.querySelectorAll("article.card")[g] || document.querySelectorAll("#caps .cp")[g] || null;
     return sec.querySelectorAll("article.card")[sc.scene - 1];
   }
   function endDot(t) { return /[.!?]$/.test(t) ? t : t + "."; }
@@ -87,25 +87,35 @@
   function begin() { on = true; paused = false; syncPill(); startScene(sceneAt(Math.max(0, BV.time() - 0.03))); }
   function end() { on = false; paused = false; runId++; clearInterval(poll); halt(); clearMarks(); syncPill(); }
 
+  /* lets the Prev / Next buttons restart the voice on the new scene */
+  window.BilluListen = {
+    isOn: function () { return on; },
+    jump: function (g) {
+      if (!on) return false;
+      if (paused) { runId++; clearInterval(poll); halt(); clearMarks(); cur = { g: g, bi: 0 }; BV.goTo(g); BV.pause(); return true; }
+      startScene(g); return true;
+    }
+  };
+
   /* the page's own Play / Pause button controls the audio loop while audio is on */
   var playBtn = document.getElementById("play");
   if (playBtn) playBtn.addEventListener("click", function (e) {
     if (!on) return;
     e.stopImmediatePropagation(); e.preventDefault();
     if (!paused) { paused = true; halt(); BV.pause(); clearInterval(poll); playBtn.classList.remove("on"); }
-    else { paused = false; startScene(cur.g); }
+    else { paused = false; startScene(sceneAt(Math.max(0, BV.time() - 0.03))); }
   }, true);
 
   /* the small speaker button in the top bar */
   var pill;
-  function syncPill() { if (pill) { pill.setAttribute("aria-pressed", on ? "true" : "false"); pill.textContent = on ? "🔊" : "🔇"; pill.title = on ? "Audio on. Tap to turn off." : "Audio off. Tap to read aloud."; } }
+  function syncPill() { if (pill) { pill.setAttribute("aria-pressed", on ? "true" : "false"); pill.textContent = on ? "🔊" : "🔇"; pill.title = on ? "Audio on. Tap to mute." : "Audio muted. Tap to unmute."; pill.setAttribute("aria-label", pill.title); } }
   function addPill() {
-    var acts = document.querySelector("#billu-bar .acts"); if (!acts) return;
+    var ctl = document.getElementById("ctl"), pl = document.getElementById("play"); if (!ctl || !pl) return;
     pill = document.createElement("button"); pill.id = "bb-audio"; pill.type = "button";
     pill.addEventListener("click", function () {
       if (on) { A.setChoice("off"); end(); BV.play(); } else { A.setChoice("on"); begin(); }
     });
-    acts.insertBefore(pill, acts.firstChild); syncPill();
+    ctl.insertBefore(pill, pl.nextSibling); syncPill();
   }
 
   function gate(remembered) {

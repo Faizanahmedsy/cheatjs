@@ -107,6 +107,7 @@
       ctl.insertBefore(prev, play); ctl.insertBefore(next, play.nextSibling);
       function go(d) {
         var r = range(), n = Math.max(r.lo, Math.min(r.hi, idx() + d));
+        if (window.BilluListen && window.BilluListen.isOn() && window.BilluListen.jump(n)) return;
         BV.goTo(n); BV.play(BV.scenes[n].end);
       }
       prev.addEventListener("click", function () { go(-1); });
