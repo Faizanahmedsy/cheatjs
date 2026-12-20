@@ -1,6 +1,22 @@
 /** Shown on the home page and sent as FAQPage structured data (for answer engines). */
 export const HOME_FAQ: { q: string; a: string }[] = [
   {
+    q: "Is there a simple visual explainer for AI and ML?",
+    a: "Yes. AI and ML: Bird's Eye is a free 22-chapter series that explains AI and machine learning with pictures and one running story, a chai stall. Each chapter gives a simple explanation, the technical version, and a line you can say in an interview. It needs no maths background.",
+  },
+  {
+    q: "What is the easiest way to learn AI and ML?",
+    a: "Start with the big picture, then go deeper. In Billu Class, begin with the AI and ML Bird's Eye series, which shows how data, a model, a loss and training fit together. Then use the Learn and Practice steps to go further. Everything is free and needs no sign up.",
+  },
+  {
+    q: "Is there a simple visual way to learn DSA?",
+    a: "Yes. The DSA Problems page runs 174 questions line by line so you see what each variable and pointer does. The DSA Course and Deep Dive pages explain the ideas with animations before you code.",
+  },
+  {
+    q: "Is Billu Class really free?",
+    a: "Yes. There is no sign up, no credit card and no third-party ads. Your progress is saved on your own device.",
+  },
+  {
     q: "What is Billu Class?",
     a: "Billu Class (formerly Cheat JS) is a free website from Ustad Billu with visual lessons for DSA, Gen AI, AWS and JavaScript. You watch code run line by line instead of only reading about it.",
   },
