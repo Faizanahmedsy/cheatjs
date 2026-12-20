@@ -262,7 +262,7 @@ export const EXPLAINER_SERIES = [
     slug: "ai-ml",
     series: "AI and ML" as const,
     title: "AI and ML: Bird's Eye",
-    intro: "From zero to LLMs in 22 chapters, one story: Billu's chai stall. No word is used before it is explained.",
+    intro: "From zero to LLMs in 22 chapters, one story: Billu's chai stall.",
     start: "aiml-a-foundations#chapter-1",
     chapters: 22,
   },

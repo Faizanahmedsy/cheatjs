@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { QuizApp } from "@/components/interview-quiz/QuizApp";
+import { QuizHub } from "@/components/interview-quiz/QuizHub";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -10,5 +10,5 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default function InterviewQuizPage() {
-  return <QuizApp />;
+  return <QuizHub />;
 }

@@ -116,9 +116,17 @@ export const SUBJECTS: Subject[] = [
     accent: "from-cyan-400/20 border-cyan-400/40 text-cyan-200",
     tabs: [
       { kind: "learn", label: "Cheatsheets", href: "/javascript" },
-      { kind: "practice", label: "Interview Quiz", href: "/interview-quiz" },
     ],
     video: { label: "Billu on Instagram", href: BILLU.instagram },
+  },
+  {
+    id: "quiz",
+    label: "Quiz",
+    emoji: "",
+    blurb: "Pick a subject and practise interview questions, with a plain-words explanation for each.",
+    accent: "from-rose-400/20 border-rose-400/40 text-rose-200",
+    tabs: [{ kind: "practice", label: "Subjects", href: "/interview-quiz" }],
+    video: { label: "Billu on YouTube", href: BILLU.youtube },
   },
 ];
 

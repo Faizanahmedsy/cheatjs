@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { ArrowDown01Icon, Clock01Icon, Home01Icon, InstagramIcon, Search01Icon, YoutubeIcon } from "hugeicons-react";
 import { motion } from "framer-motion";
-import { ARCHIVED, BILLU, SITE_NAME, SUBJECTS, findSubject } from "@/lib/subjects";
+import { ARCHIVED, BILLU, SITE_NAME, STEP_LABEL, SUBJECTS, findSubject } from "@/lib/subjects";
 import { SearchDialog } from "./SearchDialog";
 import { MobileBar } from "./MobileBar";
 import { ModeToggle } from "./ModeToggle";
@@ -24,6 +24,10 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const archivedLinks = ARCHIVED;
+const SIDE_IDS = ["explainers", "quiz"];
+const topicSubjects = SUBJECTS.filter((x) => !SIDE_IDS.includes(x.id));
+const explainersSubject = SUBJECTS.find((x) => x.id === "explainers");
+const quizSubject = SUBJECTS.find((x) => x.id === "quiz");
 
 export function Navbar() {
   const pathname = usePathname();
@@ -33,6 +37,18 @@ export function Navbar() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [mega, setMega] = useState(false);
+  const megaRef = useRef<HTMLDivElement>(null);
+  const topicSubject = current && !SIDE_IDS.includes(current.subject.id) ? current.subject : null;
+  useEffect(() => setMega(false), [pathname]);
+  useEffect(() => {
+    if (!mega) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMega(false);
+    const onDown = (e: PointerEvent) => { if (megaRef.current && !megaRef.current.contains(e.target as Node)) setMega(false); };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onDown);
+    return () => { window.removeEventListener("keydown", onKey); window.removeEventListener("pointerdown", onDown); };
+  }, [mega]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -59,19 +75,61 @@ export function Navbar() {
               <Image src={BILLU.mascot} alt="" width={24} height={24} className="h-7 w-7 rounded-full bg-[#fdf3dc] object-contain p-0.5" priority />
               <span className="text-[15px] font-semibold text-slate-100 whitespace-nowrap">{SITE_NAME}</span>
             </Link>
-            <nav className="hidden lg:flex items-center gap-0.5 text-sm whitespace-nowrap">
-              {SUBJECTS.map((subject) => {
+            <nav className="hidden lg:flex items-center gap-0.5 text-sm whitespace-nowrap" aria-label="Main">
+              <div ref={megaRef} className="relative" onMouseEnter={() => setMega(true)} onMouseLeave={() => setMega(false)}>
+                <button
+                  type="button"
+                  aria-expanded={mega}
+                  aria-haspopup="true"
+                  onClick={() => setMega(true)}
+                  className={cn("flex items-center gap-1.5 rounded-full px-3.5 py-1.5 transition-colors hover:text-slate-100", mega || topicSubject ? "bg-slate-800 text-slate-50" : "text-slate-300")}
+                >
+                  {topicSubject ? topicSubject.label : "Subjects"}
+                  <ArrowDown01Icon size={14} className={cn("transition-transform", mega && "rotate-180")} />
+                </button>
+                {mega && (
+                  <div className="absolute left-0 top-full z-50 pt-2">
+                    <div className="w-[min(980px,92vw)] rounded-3xl border border-slate-800 bg-slate-900 p-5 shadow-2xl">
+                      <div className="grid grid-cols-5 gap-5">
+                        {topicSubjects.map((subject) => (
+                          <div key={subject.id}>
+                            <Link href={subject.tabs[0].href} onClick={() => setMega(false)} className="block border-b border-slate-800 pb-2 text-[15px] font-semibold text-orange-300 hover:text-orange-200">
+                              {subject.label}
+                            </Link>
+                            <ul className="mt-2 space-y-0.5">
+                              {subject.tabs.map((tab) => (
+                                <li key={tab.href}>
+                                  <Link
+                                    href={tab.href}
+                                    onClick={() => setMega(false)}
+                                    className={cn("block rounded-lg px-2 py-1.5 hover:bg-slate-800", current?.tab.href === tab.href ? "bg-slate-800 text-slate-50" : "text-slate-300")}
+                                  >
+                                    <span className="block text-sm font-medium">{tab.label}</span>
+                                    <span className="block text-[11px] uppercase tracking-wide text-slate-500">{STEP_LABEL[tab.kind]}</span>
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="mt-4 flex items-center justify-between gap-4 rounded-2xl border border-orange-400/30 bg-orange-400/10 px-4 py-3">
+                        <p className="text-sm text-slate-200"><b className="text-orange-200">New here?</b> Start with Bird&apos;s Eye. Big picture first, then go deeper.</p>
+                        <Link href="/explainers" onClick={() => setMega(false)} className="shrink-0 rounded-full bg-orange-500 px-4 py-1.5 text-sm font-semibold text-slate-950 hover:bg-orange-400">Open Bird&apos;s Eye</Link>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+              {[explainersSubject, quizSubject].map((subject) => {
+                if (!subject) return null;
                 const active = current?.subject.id === subject.id;
                 return (
                   <Link
                     key={subject.id}
                     href={subject.tabs[0].href}
-                    className={cn(
-                      "relative isolate rounded-full px-3.5 py-1.5 transition-colors hover:text-slate-100",
-                      active ? "text-slate-50 font-medium" : "text-slate-400",
-                    )}
+                    className={cn("rounded-full px-3.5 py-1.5 transition-colors hover:text-slate-100", active ? "bg-slate-800 font-medium text-slate-50" : "text-slate-300")}
                   >
-                    {active && <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-slate-800" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
                     {subject.label}
                   </Link>
                 );
