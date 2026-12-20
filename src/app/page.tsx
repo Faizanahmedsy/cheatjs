@@ -53,6 +53,11 @@ export default function Home() {
         <p className="mt-3 max-w-xl text-lg text-slate-400">
           Free lessons by <span className="text-cyan-400">Ustad Billu</span>. See the big picture first, then learn it, practise it and revise it.
         </p>
+        <ul className="mt-6 flex flex-wrap gap-2 text-base font-semibold md:text-xl" aria-label="What you get">
+          {["No sign up", "No credit card", "Fully free", "No third-party ads"].map((t) => (
+            <li key={t} className="rounded-xl border border-emerald-400/40 bg-emerald-400/10 px-4 py-2 text-emerald-300">{t}</li>
+          ))}
+        </ul>
         <ContinueCard />
       </section>
 

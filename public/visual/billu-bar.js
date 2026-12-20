@@ -114,4 +114,34 @@
       setInterval(function () { var r = range(), i = idx(); prev.disabled = i <= r.lo; next.disabled = i >= r.hi; }, 300);
     }, 250);
   }
+
+  /* The chapter menu lists every chapter of the series, not just the ones in this file. */
+  if (window.BilluVisual && data && data.list && data.list.length > 1) {
+    var mTry = 0, mT = setInterval(function () {
+      var menu = document.getElementById("menu"), BV = window.BilluVisual;
+      if (++mTry > 60) clearInterval(mT);
+      if (!menu || !BV || !BV.chapters || !menu.querySelector("button[data-c]") || menu.getAttribute("data-all")) return;
+      clearInterval(mT);
+      menu.setAttribute("data-all", "1");
+      var key = (document.querySelector("script[data-key]") || {}).dataset ? document.querySelector("script[data-key]").dataset.key : "";
+      function fileFor(n) {
+        if (key === "aiml") return n <= 4 ? "aiml-a-foundations" : n <= 10 ? "aiml-b-classic" : n <= 15 ? "aiml-c-deep" : n <= 20 ? "aiml-d-language" : "aiml-e-shipping";
+        if (key === "backend") return n === 1 ? "backend-1-request" : n <= 8 ? "backend-2-8" : "backend-9-12";
+        return null;
+      }
+      if (!fileFor(1)) return;
+      var local = {};
+      BV.chapters.forEach(function (c, i) { local[c.chapter] = i; });
+      var cur = (/chapter-(\d+)/.exec(location.hash) || [])[1];
+      menu.innerHTML = '<div class="mh">Jump to a chapter (all ' + data.list.length + ')</div>' + data.list.map(function (c) {
+        var t = c.title.replace(/</g, "&lt;");
+        if (local[c.n] !== undefined) return '<button type="button" data-c="' + local[c.n] + '"><b>' + c.n + "</b><span>" + t + "</span><i>" + BV.chapters[local[c.n]].scenes + " scenes</i></button>";
+        return '<button type="button" data-go="' + fileFor(c.n) + "#chapter-" + c.n + '"><b>' + c.n + "</b><span>" + t + "</span><i>open</i></button>";
+      }).join("");
+      menu.addEventListener("click", function (e) {
+        var b = e.target.closest && e.target.closest("button[data-go]"); if (!b) return;
+        e.stopPropagation(); location.href = "/class/visual/" + b.getAttribute("data-go");
+      }, true);
+    }, 300);
+  }
 })();

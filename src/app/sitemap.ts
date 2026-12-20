@@ -12,7 +12,8 @@ import { absolute } from "@/lib/seo";
  * build teaches search engines to ignore the field.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const main = ["/", "/visualizer", "/dsa", "/gen-ai", "/system-design", "/dsa-course", "/ai-engineering/visual-lab", "/aws-saa-v2", "/aws-lab", "/deep-dive", "/javascript", "/interview-quiz", "/flashcards"];
+  const main = ["/", "/visualizer", "/dsa", "/gen-ai", "/system-design", "/dsa-course", "/ai-engineering/visual-lab", "/aws-saa-v2", "/aws-lab", "/deep-dive", "/javascript", "/interview-quiz", "/flashcards", "/explainers", "/explainers/ai-ml", "/explainers/backend"];
+  const visuals = ["aiml-a-foundations", "aiml-b-classic", "aiml-c-deep", "aiml-d-language", "aiml-e-shipping", "backend-1-request", "backend-2-8", "backend-9-12", "how-ai-learns"].map((v) => `/visual/${v}`);
   const articles = [
     ...AWS_TRACK.pages.filter((p) => p.slug !== "home").map((p) => `/aws-saa-v2/${p.slug}`),
     ...GENAI_TRACK.pages.filter((p) => p.slug !== "home").map((p) => `/gen-ai/${p.slug}`),
@@ -22,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lessons = [...LESSONS.map((l) => `/deep-dive/${l.slug}`), ...AWS_LESSONS.map((l) => `/aws-lab/${l.slug}`)];
   return [
     ...main.map((path, i) => ({ url: absolute(path), changeFrequency: "weekly" as const, priority: i === 0 ? 1 : 0.8 })),
+    ...visuals.map((path) => ({ url: absolute(path), changeFrequency: "monthly" as const, priority: 0.7 })),
     ...articles.map((path) => ({ url: absolute(path), changeFrequency: "monthly" as const, priority: 0.6 })),
     ...lessons.map((path) => ({ url: absolute(path), changeFrequency: "monthly" as const, priority: 0.6 })),
   ];

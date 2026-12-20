@@ -19,7 +19,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   ...pageMeta({
     title: "Billu Class",
-    description: "Free visual lessons from Ustad Billu: watch 174 DSA questions run line by line (Pre-DSA to Level 3), break AWS services in the AWS Lab, see how Gen AI works, and revise JavaScript cheatsheets.",
+    description: "Free visual lessons from Ustad Billu, with no sign up, no credit card and no ads: watch 174 DSA questions run line by line (Pre-DSA to Level 3), break AWS services in the AWS Lab, see how Gen AI works, and revise JavaScript cheatsheets.",
     path: "/",
     keywords: ["DSA visualizer", "learn DSA", "AWS SAA-C03", "Gen AI", "JavaScript cheatsheet"],
   }),
@@ -29,6 +29,14 @@ export const metadata: Metadata = {
   applicationName: "Billu Class",
   authors: [{ name: "Faizan", url: "https://faizansaiyed.in" }],
   creator: "Ustad Billu",
+  icons: {
+    icon: [
+      { url: `${BASE_PATH}/favicon.ico`, sizes: "48x48" },
+      { url: `${BASE_PATH}/favicon-48.png`, sizes: "48x48", type: "image/png" },
+      { url: `${BASE_PATH}/favicon-192.png`, sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: `${BASE_PATH}/favicon.ico`,
+  },
   manifest: `${BASE_PATH}/manifest.webmanifest`,
   appleWebApp: { capable: true, title: "Billu Class", statusBarStyle: "black-translucent" },
 };
