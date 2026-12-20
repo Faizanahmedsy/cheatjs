@@ -103,7 +103,7 @@
     if (!on) return;
     e.stopImmediatePropagation(); e.preventDefault();
     if (!paused) { paused = true; halt(); BV.pause(); clearInterval(poll); playBtn.classList.remove("on"); }
-    else { paused = false; startScene(sceneAt(Math.max(0, BV.time() - 0.03))); }
+    else { paused = false; startScene(sceneAt(BV.time() + 0.02)); }
   }, true);
 
   /* the small speaker button in the top bar */
