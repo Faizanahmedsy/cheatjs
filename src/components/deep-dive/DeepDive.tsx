@@ -15,6 +15,7 @@ import { useLessonFrame } from "@/components/LabFrame";
 import { useVoices } from "@/components/ai-lab/engine/useVoices";
 import { StepProgress } from "@/components/ai-lab/parts/RightPanel";
 import { cn } from "@/lib/utils";
+import { markDoneKey } from "@/lib/study";
 
 /** The Deep Dive lesson screen: stage, step rail, step card, code and state. Shared by every lab. */
 export function LessonShell({ lessons, slug, base, home }: { lessons: Lesson[]; slug: string; base: string; home: string }) {
@@ -33,6 +34,11 @@ export function LessonShell({ lessons, slug, base, home }: { lessons: Lesson[]; 
   const setSide = frame?.setSide;
   const actionsEl = frame?.actionsEl ?? null;
   const { voiceList, voiceName, pick } = useVoices();
+  // One progress store: the lesson counts as done when its last step is reached.
+  useEffect(() => {
+    if (index >= total - 1) markDoneKey(`${base.replace(/^\//, "")}:${slug}`);
+  }, [index, total, base, slug]);
+
   // The open lesson unfolds into its steps in the shared sidebar.
   useEffect(() => {
     setSide?.({ slug, steps: lesson.steps.map((st, i) => ({ id: `${slug}-${i}`, title: st.title })), index, go });
@@ -62,7 +68,11 @@ export function LessonShell({ lessons, slug, base, home }: { lessons: Lesson[]; 
     let timer = 0;
     const st = lesson.steps[index];
     const say = cleanForSpeech(`Step ${index + 1} of ${total}. ${st.title}. ${st.text} ${st.note ?? ""}`);
+    const A = (window as unknown as { BilluAudio?: { Tracker: new (r: Element) => { say(w: string): void; clear(): void } } }).BilluAudio;
+    const panel = document.querySelector("[data-lesson-text]");
+    const tr = A && panel ? new A.Tracker(panel) : null;
     const stop = speak(say, 1, () => {
+      tr?.clear();
       timer = window.setTimeout(() => {
         if (index < total - 1) setIndex(index + 1);
         else if (next) {
@@ -74,8 +84,9 @@ export function LessonShell({ lessons, slug, base, home }: { lessons: Lesson[]; 
           router.push(`${base}/${next.slug}`);
         } else setListening(false);
       }, 900);
-    });
+    }, tr ? (w) => tr.say(w) : undefined);
     return () => {
+      tr?.clear();
       stop();
       window.clearTimeout(timer);
     };
@@ -102,6 +113,13 @@ export function LessonShell({ lessons, slug, base, home }: { lessons: Lesson[]; 
         <button
           onClick={() => {
             if (listening) stopSpeaking();
+            else {
+              try {
+                window.localStorage.setItem("billu-audio", "on");
+              } catch {
+                /* private mode */
+              }
+            }
             setListening((l) => !l);
           }}
           aria-pressed={listening}
@@ -186,7 +204,7 @@ export function LessonShell({ lessons, slug, base, home }: { lessons: Lesson[]; 
       </section>
 
       <aside className="min-w-0 space-y-3 bg-lab-panel p-4 lg:min-h-0 lg:overflow-y-auto">
-        <section className="rounded-3xl border border-lab-border p-4">
+        <section data-lesson-text className="rounded-3xl border border-lab-border p-4">
           <AnimatePresence mode="wait">
             <motion.div key={index} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }}>
               <p className="text-[11px] text-lab-muted">

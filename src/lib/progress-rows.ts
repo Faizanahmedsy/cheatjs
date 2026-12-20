@@ -1,3 +1,5 @@
+import { LESSONS as DEEP_DIVE_LESSONS } from "@/lib/deep-dive/lessons";
+import { AWS_LESSONS } from "@/lib/deep-dive/aws";
 import { AWS_TRACK, DSA_COURSE_TRACK, GENAI_TRACK, SYSTEM_DESIGN_TRACK } from "@/lib/aws-v2/pages";
 import { SCENARIOS } from "@/components/ai-lab/scenarios";
 
@@ -27,6 +29,8 @@ export const PROGRESS_ROWS: ProgressRow[] = [
   { id: "notes-genai", group: "Gen AI", label: "Notes", href: GENAI_TRACK.base, total: pagesOf(GENAI_TRACK), prefix: `${GENAI_TRACK.id}:` },
   { id: "dsa-course", group: "DSA", label: "Course lessons", href: DSA_COURSE_TRACK.base, total: pagesOf(DSA_COURSE_TRACK), prefix: `${DSA_COURSE_TRACK.id}:` },
   { id: "dsa-problems", group: "DSA", label: "Visual Lab problems", href: "/visualizer", total: DSA_PROBLEM_TOTAL, prefix: "viz:", legacy: "viz-done-problems" },
+  { id: "dsa-deep", group: "DSA", label: "Deep Dive lessons", href: "/deep-dive", total: DEEP_DIVE_LESSONS.length, prefix: "deep-dive:" },
+  { id: "aws-lab", group: "AWS", label: "AWS Lab lessons", href: "/aws-lab", total: AWS_LESSONS.length, prefix: "aws-lab:" },
   { id: "quiz", group: "Practice", label: "Interview Quiz: questions answered right", href: "/interview-quiz", total: 0, prefix: "iq:", legacy: "billu-iq-stats-v1", custom: "quiz" },
   { id: "notes-aws", group: "AWS", label: "SAA notes", href: AWS_TRACK.base, total: pagesOf(AWS_TRACK), prefix: `${AWS_TRACK.id}:` },
   { id: "sd-lessons", group: "System Design", label: "Lessons", href: SYSTEM_DESIGN_TRACK.base, total: pagesOf(SYSTEM_DESIGN_TRACK), prefix: `${SYSTEM_DESIGN_TRACK.id}:` },
