@@ -6,6 +6,7 @@ export const SUBJECT_ICON: Record<string, string> = {
   dsa: "dsa",
   "gen-ai": "ai-ml",
   aws: "aws",
+  "system-design": "system-design",
   javascript: "javascript",
   quiz: "quiz",
 };
