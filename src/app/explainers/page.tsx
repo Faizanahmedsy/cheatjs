@@ -6,8 +6,8 @@ import { SeriesProgress } from "@/components/progress/SeriesProgress";
 import { ExplainerGrid } from "@/components/explainers/ExplainerGrid";
 
 export const metadata: Metadata = {
-  title: "Bird's Eye: visual explainers",
-  description: "Scroll-driven visual explainers for AI and ML and for backend and system design. Simple first, then technical, then what to say in the interview.",
+  title: "Simple visual explainers for AI, ML and backend (Bird's Eye)",
+  description: "Free, simple visual explainers. Easy AI and ML, backend and system design, shown with pictures. No sign up. Scroll-driven for AI and ML and for backend and system design. Simple first, then technical, then what to say in the interview.",
 };
 
 export default function ExplainersPage() {

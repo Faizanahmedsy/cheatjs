@@ -13,7 +13,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ series: string }> }): Promise<Metadata> {
   const { series } = await params;
   const s = EXPLAINER_SERIES.find((x) => x.slug === series);
-  return s ? { title: s.title, description: s.intro } : {};
+  return s ? { title: `${s.title}: simple visual explainer`, description: `${s.intro} Free, no sign up.` } : {};
 }
 
 export default async function SeriesPage({ params }: { params: Promise<{ series: string }> }) {
