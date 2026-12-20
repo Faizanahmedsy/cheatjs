@@ -921,6 +921,7 @@ function rectFor(L) {
   const bs = Math.round(BW * 0.6) + 2;
   if (L === 'P') { const w = Math.min(MW - 2 * g, 1100); return { c: [(MW - w) / 2, g + bs, w, MH - 2 * g - bs], v: [MW / 2, MH * 0.4, 0, 0] }; }
   if (MODE === 'side') {
+    if (L === 'C' && MW < 1500) L = 'R'; /* tablet and laptop: visual and text side by side */
     if (L === 'C') { const vh = Math.round(MH * (MH < 700 ? 0.47 : 0.53)), w = Math.min(MW - 2 * g, 1320); return { v: [g, g, MW - 2 * g, vh], c: [(MW - w) / 2, g + vh + g, w, MH - vh - 3 * g] }; }
     const cw = Math.round(Math.min(560, Math.max(300, MW * 0.38))), vw = MW - cw - 3 * g;
     return L === 'L' ? { c: [g, g + bs, cw, MH - 2 * g - bs], v: [2 * g + cw, g, vw, MH - 2 * g] } : { v: [g, g, vw, MH - 2 * g], c: [MW - g - cw, g + bs, cw, MH - 2 * g - bs] };
@@ -1069,7 +1070,7 @@ updBtn(); measure();
 tl.time(RM ? endOf(0) : 0); render();
 
 const ready = document.fonts ? document.fonts.ready : Promise.resolve();
-window.BilluVisual = { tl, scenes, setProgress, goTo, play, pause, ready, refit: () => cards.forEach(fit) };
+window.BilluVisual = { tl, scenes, setProgress, goTo, play, pause, ready, refit: () => cards.forEach(fit), time: () => tl.time() };
 ready.then(() => {
   measure(); render();
   if (REC) return;

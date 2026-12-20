@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import { ArrowDown01Icon, Clock01Icon, Home01Icon, InstagramIcon, Search01Icon, YoutubeIcon } from "hugeicons-react";
+import { ArrowDown01Icon, Clock01Icon, GridViewIcon, Home01Icon, InstagramIcon, Search01Icon, YoutubeIcon } from "hugeicons-react";
 import { motion } from "framer-motion";
 import { Icon3D, STEP_COLOR, STEP_ICON, SUBJECT_ICON } from "@/components/ui/Icon3D";
 import { ARCHIVED, BILLU, SITE_NAME, STEP_LABEL, SUBJECTS, findSubject } from "@/lib/subjects";
@@ -40,6 +40,8 @@ export function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [mega, setMega] = useState(false);
   const megaRef = useRef<HTMLDivElement>(null);
+  const openedAt = useRef(0);
+  const openMega = () => { if (!mega) openedAt.current = Date.now(); setMega(true); };
   const topicSubject = current && !SIDE_IDS.includes(current.subject.id) ? current.subject : null;
   useEffect(() => setMega(false), [pathname]);
   useEffect(() => {
@@ -77,14 +79,15 @@ export function Navbar() {
               <span className="text-[15px] font-semibold text-slate-100 whitespace-nowrap">{SITE_NAME}</span>
             </Link>
             <nav className="hidden lg:flex items-center gap-0.5 text-sm whitespace-nowrap" aria-label="Main">
-              <div ref={megaRef} className="relative" onMouseEnter={() => setMega(true)} onMouseLeave={() => setMega(false)}>
+              <div ref={megaRef} className="relative" onMouseEnter={openMega} onMouseLeave={() => setMega(false)}>
                 <button
                   type="button"
                   aria-expanded={mega}
                   aria-haspopup="true"
-                  onClick={() => setMega(true)}
-                  className={cn("flex items-center gap-1.5 rounded-full px-3.5 py-1.5 transition-colors hover:text-slate-100", mega || topicSubject ? "bg-slate-800 text-slate-50" : "text-slate-300")}
+                  onClick={() => { if (mega && Date.now() - openedAt.current > 350) setMega(false); else openMega(); }}
+                  className={cn("flex items-center gap-2 rounded-full border px-4 py-1.5 font-semibold shadow-sm transition", mega || topicSubject ? "border-orange-500 bg-orange-500 text-slate-950 shadow-orange-500/30" : "border-orange-400/50 bg-orange-400/15 text-orange-700 hover:bg-orange-400/25 dark:text-orange-200")}
                 >
+                  <GridViewIcon size={16} />
                   {topicSubject ? topicSubject.label : "Subjects"}
                   <ArrowDown01Icon size={14} className={cn("transition-transform", mega && "rotate-180")} />
                 </button>
@@ -135,8 +138,14 @@ export function Navbar() {
                   <Link
                     key={subject.id}
                     href={subject.tabs[0].href}
-                    className={cn("rounded-full px-3.5 py-1.5 transition-colors hover:text-slate-100", active ? "bg-slate-800 font-medium text-slate-50" : "text-slate-300")}
+                    className={cn(
+                      "flex items-center gap-2 rounded-full border px-4 py-1.5 font-semibold transition",
+                      subject.id === "quiz"
+                        ? active ? "border-violet-500 bg-violet-500 text-white" : "border-violet-400/50 bg-violet-400/15 text-violet-700 hover:bg-violet-400/25 dark:text-violet-200"
+                        : active ? "border-sky-500 bg-sky-500 text-white" : "border-sky-400/50 bg-sky-400/15 text-sky-700 hover:bg-sky-400/25 dark:text-sky-200",
+                    )}
                   >
+                    <Icon3D name={SUBJECT_ICON[subject.id]} size={22} />
                     {subject.label}
                   </Link>
                 );

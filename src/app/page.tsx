@@ -98,19 +98,22 @@ export default function Home() {
         </div>
         <ul className="mt-3 grid gap-3 sm:grid-cols-2">
           {SUBJECTS.filter((subject) => subject.id !== "explainers").map((subject) => (
-            <li key={subject.id} className="flex flex-col justify-between gap-4 rounded-3xl bg-slate-900 p-6 transition hover:bg-slate-800/80">
-              <Link href={subject.tabs.find((t) => t.kind === "learn")?.href ?? subject.tabs[0].href} className="group flex items-start justify-between gap-3">
+            <li key={subject.id} className="flex flex-col justify-between gap-5 rounded-3xl border border-slate-700/70 bg-slate-900/60 p-6 transition hover:border-orange-400/50">
+              <Link href={subject.tabs.find((t) => t.kind === "learn")?.href ?? subject.tabs[0].href} className="group flex items-start justify-between gap-4">
                 <span>
-                  <h3 className="text-lg font-medium text-slate-100 group-hover:underline">{subject.label}</h3>
-                  <p className="text-sm text-slate-500">{subject.blurb}</p>
+                  <h3 className="text-xl font-semibold text-slate-50 group-hover:text-orange-300">{subject.label}</h3>
+                  <p className="mt-1 text-sm text-slate-300">{subject.blurb}</p>
                 </span>
-                <Icon3D name={SUBJECT_ICON[subject.id]} size={56} className="transition-transform group-hover:scale-105" />
+                <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl border border-slate-700/70 bg-slate-800/60">
+                  <Icon3D name={SUBJECT_ICON[subject.id]} size={48} className="transition-transform group-hover:scale-110" />
+                </span>
               </Link>
               <div className="flex flex-wrap gap-2 text-sm">
                 {subject.tabs.map((tab) => (
-                  <Link key={tab.href} href={tab.href} className="inline-flex items-center rounded-full bg-slate-800/80 px-3 py-1 text-slate-300 hover:text-cyan-300">
-                    <Icon3D name={STEP_ICON[tab.kind]} size={18} className="mr-1.5" />
-                    <span className={`mr-1.5 text-[11px] font-semibold uppercase ${STEP_COLOR[tab.kind].text}`}>{STEP_LABEL[tab.kind]}</span>{tab.label}
+                  <Link key={tab.href} href={tab.href} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium transition hover:brightness-125 ${STEP_COLOR[tab.kind].soft}`}>
+                    <Icon3D name={STEP_ICON[tab.kind]} size={18} />
+                    <span className="text-[11px] font-semibold uppercase tracking-wide opacity-80">{STEP_LABEL[tab.kind]}</span>
+                    <span className="text-slate-100">{tab.label}</span>
                   </Link>
                 ))}
               </div>

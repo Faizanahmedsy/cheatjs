@@ -1,6 +1,6 @@
 /* Billu Class service worker: lets saved pages open offline. */
 const PAGES = "cheatjs-pages-v1";
-const ASSETS = "cheatjs-assets-v1";
+const ASSETS = "cheatjs-assets-v2";
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => {
@@ -55,11 +55,24 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       (async () => {
         const cache = await caches.open(ASSETS);
-        const hit = await cache.match(req);
-        if (hit) return hit;
-        const res = await fetch(req);
-        if (res.ok) cache.put(req, res.clone());
-        return res;
+        // Hashed build files never change, so cache first. Every other file (visual pages scripts, icons)
+        // can change between deploys, so ask the network first and use the saved copy only when offline.
+        if (url.pathname.startsWith("/_next/static/") || /\/_next\/static\//.test(url.pathname)) {
+          const hit = await cache.match(req);
+          if (hit) return hit;
+          const res = await fetch(req);
+          if (res.ok) cache.put(req, res.clone());
+          return res;
+        }
+        try {
+          const res = await fetch(req, { cache: "no-cache" });
+          if (res.ok) cache.put(req, res.clone());
+          return res;
+        } catch {
+          const hit = await cache.match(req);
+          if (hit) return hit;
+          throw new Error("offline");
+        }
       })()
     );
     return;
