@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { ArrowDown01Icon, Clock01Icon, Home01Icon, InstagramIcon, Search01Icon, YoutubeIcon } from "hugeicons-react";
 import { motion } from "framer-motion";
-import { Icon3D, SUBJECT_ICON } from "@/components/ui/Icon3D";
+import { Icon3D, STEP_COLOR, STEP_ICON, SUBJECT_ICON } from "@/components/ui/Icon3D";
 import { ARCHIVED, BILLU, SITE_NAME, STEP_LABEL, SUBJECTS, findSubject } from "@/lib/subjects";
 import { SearchDialog } from "./SearchDialog";
 import { MobileBar } from "./MobileBar";
@@ -91,23 +91,28 @@ export function Navbar() {
                 {mega && (
                   <div className="fixed inset-x-0 top-[44px] z-50 flex justify-center px-4 pt-3">
                     <div className="max-h-[calc(100vh-80px)] w-full max-w-[980px] overflow-y-auto rounded-3xl border border-slate-800 bg-slate-900 p-5 shadow-2xl">
-                      <div className="grid grid-cols-5 gap-5">
+                      <div className="grid grid-cols-5 gap-3">
                         {topicSubjects.map((subject) => (
-                          <div key={subject.id}>
-                            <Link href={subject.tabs[0].href} onClick={() => setMega(false)} className="flex min-h-10 items-center justify-between gap-2 border-b border-slate-800 pb-2 text-[15px] font-semibold text-orange-300 hover:text-orange-200">
-                              {subject.label}
-                              <Icon3D name={SUBJECT_ICON[subject.id]} size={32} />
+                          <div key={subject.id} className="flex flex-col rounded-2xl border border-slate-800 bg-slate-950/40 p-3 transition-colors hover:border-orange-400/40">
+                            <Link href={subject.tabs[0].href} onClick={() => setMega(false)} className="group block">
+                              <span className="flex h-12 items-center">
+                                <Icon3D name={SUBJECT_ICON[subject.id]} size={44} className="transition-transform group-hover:scale-110" />
+                              </span>
+                              <span className="mt-2 block text-[15px] font-semibold text-slate-50 group-hover:text-orange-300">{subject.label}</span>
                             </Link>
-                            <ul className="mt-2 space-y-0.5">
+                            <ul className="mt-3 space-y-0.5 border-t border-slate-800 pt-2">
                               {subject.tabs.map((tab) => (
                                 <li key={tab.href}>
                                   <Link
                                     href={tab.href}
                                     onClick={() => setMega(false)}
-                                    className={cn("block rounded-lg px-2 py-1.5 hover:bg-slate-800", current?.tab.href === tab.href ? "bg-slate-800 text-slate-50" : "text-slate-300")}
+                                    className={cn("flex items-center gap-2.5 rounded-lg px-1.5 py-1.5 text-sm hover:bg-slate-800", current?.tab.href === tab.href ? "bg-slate-800 text-slate-50" : "text-slate-200")}
                                   >
-                                    <span className="block text-sm font-medium">{tab.label}</span>
-                                    <span className="block text-[11px] uppercase tracking-wide text-slate-500">{STEP_LABEL[tab.kind]}</span>
+                                    <Icon3D name={STEP_ICON[tab.kind]} size={24} />
+                                    <span className="min-w-0 flex-1 leading-tight">
+                                      <span className="block font-medium">{tab.label}</span>
+                                      <span className={cn("block text-[10.5px] font-semibold uppercase tracking-wide", STEP_COLOR[tab.kind].text)}>{STEP_LABEL[tab.kind]}</span>
+                                    </span>
                                   </Link>
                                 </li>
                               ))}

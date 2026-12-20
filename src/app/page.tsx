@@ -3,7 +3,7 @@ import { ArrowDown01Icon, YoutubeIcon } from "hugeicons-react";
 import { BILLU, SITE_NAME, STEP_LABEL, SUBJECTS } from "@/lib/subjects";
 import { EXPLAINER_SERIES } from "@/lib/visual-explainers";
 import { BASE_PATH } from "@/lib/base-path";
-import { Icon3D, STEP_ICON, SUBJECT_ICON } from "@/components/ui/Icon3D";
+import { Icon3D, STEP_COLOR, STEP_ICON, SUBJECT_ICON } from "@/components/ui/Icon3D";
 import { ContinueCard, SeriesProgress } from "@/components/progress/SeriesProgress";
 import type { Metadata } from "next";
 import { HOME_FAQ } from "@/lib/faq";
@@ -85,7 +85,7 @@ export default function Home() {
           ))}
         </ul>
         <p className="mt-3 text-sm text-slate-500">
-          Every topic below follows the same path: <span className="text-slate-300">{STEP_LABEL.see}</span> the big picture, <span className="text-slate-300">{STEP_LABEL.learn}</span> it in detail (visual or text), <span className="text-slate-300">{STEP_LABEL.practice}</span>, then <span className="text-slate-300">{STEP_LABEL.revise}</span>.
+          Every topic below follows the same path: <span className={`font-semibold ${STEP_COLOR.see.text}`}>{STEP_LABEL.see}</span> the big picture, <span className={`font-semibold ${STEP_COLOR.learn.text}`}>{STEP_LABEL.learn}</span> it in detail (visual or text), <span className={`font-semibold ${STEP_COLOR.practice.text}`}>{STEP_LABEL.practice}</span>, then <span className={`font-semibold ${STEP_COLOR.revise.text}`}>{STEP_LABEL.revise}</span>.
         </p>
       </section>
 
@@ -110,7 +110,7 @@ export default function Home() {
                 {subject.tabs.map((tab) => (
                   <Link key={tab.href} href={tab.href} className="inline-flex items-center rounded-full bg-slate-800/80 px-3 py-1 text-slate-300 hover:text-cyan-300">
                     <Icon3D name={STEP_ICON[tab.kind]} size={18} className="mr-1.5" />
-                    <span className="mr-1.5 text-[11px] uppercase text-slate-500">{STEP_LABEL[tab.kind]}</span>{tab.label}
+                    <span className={`mr-1.5 text-[11px] font-semibold uppercase ${STEP_COLOR[tab.kind].text}`}>{STEP_LABEL[tab.kind]}</span>{tab.label}
                   </Link>
                 ))}
               </div>

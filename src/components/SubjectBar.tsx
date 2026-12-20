@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { Icon3D, STEP_COLOR, STEP_ICON } from "@/components/ui/Icon3D";
 import { STEP_LABEL, STEP_ORDER, findSubject } from "@/lib/subjects";
 
 /**
@@ -31,7 +32,7 @@ export function SubjectBar() {
               const first = subject.tabs.find((t) => t.kind === k);
               const active = k === tab.kind;
               const num = (
-                <span className={cn("hidden h-4 w-4 place-items-center sm:grid rounded-full text-[10px]", active ? "bg-cyan-400 text-slate-900" : "bg-slate-800 text-slate-400")}>{i + 1}</span>
+                <span className={cn("hidden h-4 w-4 place-items-center sm:grid rounded-full text-[10px]", active ? STEP_COLOR[k].dot : "bg-slate-800 text-slate-400")}>{i + 1}</span>
               );
               if (!first)
                 return (
@@ -47,9 +48,10 @@ export function SubjectBar() {
                   aria-current={active ? "step" : undefined}
                   className={cn(
                     "flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[13px] transition-colors sm:px-3",
-                    active ? "bg-cyan-500/15 font-medium text-cyan-300" : "text-slate-400 hover:text-slate-100",
+                    active ? cn("font-semibold", STEP_COLOR[k].soft) : cn("hover:text-slate-100", STEP_COLOR[k].text, "opacity-80 hover:opacity-100"),
                   )}
                 >
+                  <Icon3D name={STEP_ICON[k]} size={20} />
                   {num}
                   {STEP_LABEL[k]}
                 </Link>
