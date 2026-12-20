@@ -10,7 +10,7 @@ export default function AwsLabPage() {
   return (
     <>
       <AwsLegacyRedirect />
-      <LessonIndex lessons={AWS_LESSONS} base="/aws-lab" title="AWS Lab" intro="49 services as live diagrams. Every lesson ends by breaking something on purpose, so you see what survives." />
+      <LessonIndex lessons={AWS_LESSONS} base="/aws-lab" title="AWS Lab" cat="aws" intro="49 services as live diagrams. Every lesson ends by breaking something on purpose, so you see what survives." />
     </>
   );
 }

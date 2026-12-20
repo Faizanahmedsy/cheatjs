@@ -89,8 +89,8 @@ export function Navbar() {
                   <ArrowDown01Icon size={14} className={cn("transition-transform", mega && "rotate-180")} />
                 </button>
                 {mega && (
-                  <div className="absolute left-0 top-full z-50 pt-2">
-                    <div className="w-[min(980px,92vw)] rounded-3xl border border-slate-800 bg-slate-900 p-5 shadow-2xl">
+                  <div className="fixed inset-x-0 top-[44px] z-50 flex justify-center px-4 pt-3">
+                    <div className="max-h-[calc(100vh-80px)] w-full max-w-[980px] overflow-y-auto rounded-3xl border border-slate-800 bg-slate-900 p-5 shadow-2xl">
                       <div className="grid grid-cols-5 gap-5">
                         {topicSubjects.map((subject) => (
                           <div key={subject.id}>

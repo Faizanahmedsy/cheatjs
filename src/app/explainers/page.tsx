@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CatHeader } from "@/components/ui/CatArt";
 import Link from "next/link";
 import { EXPLAINER_SERIES } from "@/lib/visual-explainers";
 import { BASE_PATH } from "@/lib/base-path";
@@ -13,10 +14,12 @@ export const metadata: Metadata = {
 export default function ExplainersPage() {
   return (
     <main className="mx-auto max-w-4xl px-4 py-8">
-      <h1 className="text-3xl font-bold">Bird's Eye</h1>
-      <p className="mt-2 text-sm opacity-80">
-        Start here. Scroll to learn: each chapter begins with a simple picture and analogy, then gives the technical version and a line to say in the interview.
-      </p>
+      <CatHeader cat="billu-books">
+        <h1 className="text-3xl font-bold">Bird's Eye</h1>
+        <p className="mt-2 text-sm opacity-80">
+          Start here. Scroll to learn: each chapter begins with a simple picture and analogy, then gives the technical version and a line to say in the interview.
+        </p>
+      </CatHeader>
       {EXPLAINER_SERIES.map((s) => (
         <section key={s.slug} className="mt-8">
           <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
