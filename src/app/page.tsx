@@ -3,6 +3,7 @@ import { ArrowDown01Icon, YoutubeIcon } from "hugeicons-react";
 import { BILLU, SITE_NAME, STEP_LABEL, SUBJECTS } from "@/lib/subjects";
 import { EXPLAINER_SERIES } from "@/lib/visual-explainers";
 import { BASE_PATH } from "@/lib/base-path";
+import { Icon3D, STEP_ICON, SUBJECT_ICON } from "@/components/ui/Icon3D";
 import { ContinueCard, SeriesProgress } from "@/components/progress/SeriesProgress";
 import type { Metadata } from "next";
 import { HOME_FAQ } from "@/lib/faq";
@@ -98,13 +99,17 @@ export default function Home() {
         <ul className="mt-3 grid gap-3 sm:grid-cols-2">
           {SUBJECTS.filter((subject) => subject.id !== "explainers").map((subject) => (
             <li key={subject.id} className="flex flex-col justify-between gap-4 rounded-3xl bg-slate-900 p-6 transition hover:bg-slate-800/80">
-              <Link href={subject.tabs.find((t) => t.kind === "learn")?.href ?? subject.tabs[0].href} className="group">
-                <h3 className="text-lg font-medium text-slate-100 group-hover:underline">{subject.label}</h3>
-                <p className="text-sm text-slate-500">{subject.blurb}</p>
+              <Link href={subject.tabs.find((t) => t.kind === "learn")?.href ?? subject.tabs[0].href} className="group flex items-start justify-between gap-3">
+                <span>
+                  <h3 className="text-lg font-medium text-slate-100 group-hover:underline">{subject.label}</h3>
+                  <p className="text-sm text-slate-500">{subject.blurb}</p>
+                </span>
+                <Icon3D name={SUBJECT_ICON[subject.id]} size={56} className="transition-transform group-hover:scale-105" />
               </Link>
               <div className="flex flex-wrap gap-2 text-sm">
                 {subject.tabs.map((tab) => (
-                  <Link key={tab.href} href={tab.href} className="rounded-full bg-slate-800/80 px-3 py-1 text-slate-300 hover:text-cyan-300">
+                  <Link key={tab.href} href={tab.href} className="inline-flex items-center rounded-full bg-slate-800/80 px-3 py-1 text-slate-300 hover:text-cyan-300">
+                    <Icon3D name={STEP_ICON[tab.kind]} size={18} className="mr-1.5" />
                     <span className="mr-1.5 text-[11px] uppercase text-slate-500">{STEP_LABEL[tab.kind]}</span>{tab.label}
                   </Link>
                 ))}

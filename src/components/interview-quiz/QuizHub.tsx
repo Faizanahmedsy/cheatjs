@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon3D } from "@/components/ui/Icon3D";
 import "./quiz.css";
 import { useEffect, useState } from "react";
 import { TOPICS, type Topic } from "@/data/interview-quiz/types";
@@ -54,9 +55,12 @@ export function QuizHub() {
       <main className="mx-auto max-w-4xl">
         <h1 style={{ fontFamily: "var(--iq-font-head)", fontSize: "2.2rem", margin: "0 0 .3rem" }}>Quiz</h1>
         <p style={{ margin: "0 0 1.2rem", color: "var(--iq-muted)" }}>Pick a subject and practise as many questions as you like. Every answer comes with a plain-words explanation and a line to say in the interview. Free, no sign up.</p>
-        <button type="button" className="iq-card" onClick={() => start(ready.map((t) => t.id))} disabled={ready.length === 0} style={{ width: "100%", textAlign: "left", padding: "1rem 1.2rem", cursor: "pointer", marginBottom: "1rem" }}>
-          <b style={{ fontFamily: "var(--iq-font-head)", fontSize: "1.3rem" }}>Mix of everything</b>
-          <span style={{ display: "block", color: "var(--iq-muted)" }}>{total ? `${total} questions from ${ready.length} subjects` : "Loading…"}</span>
+        <button type="button" className="iq-card" onClick={() => start(ready.map((t) => t.id))} disabled={ready.length === 0} style={{ width: "100%", textAlign: "left", padding: "1rem 1.2rem", cursor: "pointer", marginBottom: "1rem", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+          <span>
+            <b style={{ fontFamily: "var(--iq-font-head)", fontSize: "1.3rem" }}>Mix of everything</b>
+            <span style={{ display: "block", color: "var(--iq-muted)" }}>{total ? `${total} questions from ${ready.length} subjects` : "Loading…"}</span>
+          </span>
+          <Icon3D name="quiz" size={52} />
         </button>
         <div style={{ display: "grid", gap: ".8rem", gridTemplateColumns: "repeat(auto-fill,minmax(230px,1fr))" }}>
           {TOPICS.map((t) => {

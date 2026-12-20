@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { ArrowDown01Icon, Clock01Icon, Home01Icon, InstagramIcon, Search01Icon, YoutubeIcon } from "hugeicons-react";
 import { motion } from "framer-motion";
+import { Icon3D, SUBJECT_ICON } from "@/components/ui/Icon3D";
 import { ARCHIVED, BILLU, SITE_NAME, STEP_LABEL, SUBJECTS, findSubject } from "@/lib/subjects";
 import { SearchDialog } from "./SearchDialog";
 import { MobileBar } from "./MobileBar";
@@ -93,8 +94,9 @@ export function Navbar() {
                       <div className="grid grid-cols-5 gap-5">
                         {topicSubjects.map((subject) => (
                           <div key={subject.id}>
-                            <Link href={subject.tabs[0].href} onClick={() => setMega(false)} className="block border-b border-slate-800 pb-2 text-[15px] font-semibold text-orange-300 hover:text-orange-200">
+                            <Link href={subject.tabs[0].href} onClick={() => setMega(false)} className="flex min-h-10 items-center justify-between gap-2 border-b border-slate-800 pb-2 text-[15px] font-semibold text-orange-300 hover:text-orange-200">
                               {subject.label}
+                              <Icon3D name={SUBJECT_ICON[subject.id]} size={32} />
                             </Link>
                             <ul className="mt-2 space-y-0.5">
                               {subject.tabs.map((tab) => (
