@@ -97,6 +97,22 @@ html.rec #scroller{display:none}
 html.rec #stage,html.pv #stage{inset:auto;top:0;left:0;width:var(--rw);height:var(--rh)}
 html.pv #stage{outline:2px dashed var(--terra)}
 html.rec #top,html.rec #bot{display:none}
+
+/* text card under the visual, same look as the other Bird's Eye pages */
+#heads,#cp13{display:none}
+#art{margin:8px 14px 0;border:3px solid var(--ink);border-radius:22px;box-shadow:0 6px 0 var(--depth);background:var(--paper);overflow:hidden}
+#caps{width:min(calc(100cqw - 28px),1180px);height:clamp(200px,32cqh,330px);margin:14px auto clamp(10px,1.6cqh,20px);text-align:left}
+.cp{inset:0;bottom:0;background:var(--card);border:3px solid var(--ink);border-radius:22px;box-shadow:0 6px 0 var(--depth);padding:.7em 1.1em .8em;overflow-y:auto;overflow-x:hidden;font-size:clamp(14.5px,2cqmin,18px);line-height:1.45;scrollbar-width:thin}
+.cp .ck{font:700 .82em/1.2 'Baloo 2',sans-serif;color:var(--terra)}
+.cp h2{font-size:1.5em;line-height:1.08;margin:.1em 0 .3em}
+.cp .parts{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+@container (min-width:900px){.cp .parts{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:0 1.2em}}
+.pt{border-top:2px dashed rgba(27,42,34,.18);padding:.4em 0 .05em}
+.pt h3{margin:0;font-size:.9em;line-height:1.2}
+.pt.ps h3{color:var(--green)}.pt.pt2 h3{color:var(--terra)}.pt.pi h3{color:var(--focusD)}
+.pt p{margin:.2em 0 .4em}
+.pt.pi p{font-weight:600;background:#FFEBD2;border-left:4px solid var(--focusD);padding:.35em .6em;border-radius:8px}
+.listen-now{background:#FFE08A;border-radius:4px}
 </style>
 </head>
 <body>
@@ -415,7 +431,26 @@ $('#ui').innerHTML = `<g id="lensG" opacity="0">
 const secs = [...document.querySelectorAll('#plain section')];
 const scenes = secs.map((s, i) => ({ index: i, title: s.querySelector('h2').textContent, caption: s.querySelector('.cap').textContent, start: ST[i], duration: D[i], end: endOf(i) }));
 $('#heads').innerHTML = scenes.map((s, i) => `<h2 class="hd" id="hd${i}">${s.title}</h2>`).join('');
-$('#caps').innerHTML = scenes.map((s, i) => `<p class="cp" id="cp${i}">${s.caption}</p>`).join('');
+const INTERVIEW = [
+  'Training a model is feeling the slope and walking downhill. Everything else here builds on slope.',
+  'Slope is rise over run: how much the output changes for each step of the input.',
+  'Positive slope means rising, zero means flat, negative means falling. The sign tells you which way to move.',
+  'On a curve the slope changes at every point, so we need the slope at one exact point.',
+  'Up close, any smooth curve looks like a straight line. That is why a slope can exist at a single point.',
+  'The derivative is the slope at a point: rise over run as the gap h shrinks towards zero.',
+  'The derivative of x squared is 2x. It gives the slope at every point, so it is itself a function.',
+  'The gradient is the list of slopes, one per parameter. It points where the loss rises fastest, so we step the opposite way.',
+  'Training means minimising a loss: finding the parameters that give the lowest error.',
+  'Gradient descent repeats: new w equals w minus learning rate times slope, until the slope is near zero.',
+  'Too small a learning rate trains slowly. Too big overshoots and can diverge. It is the first hyperparameter to tune.',
+  'Batch uses all the data per step, SGD one example, mini-batch a small group. Mini-batch is the usual default, and momentum rolls past shallow dips.',
+  'The update rule is w ← w − η × dL/dw. Mean squared error averages the squared misses, so big misses cost more.',
+  'Save the cheat card, then try the four interview answers on the sheet.'
+];
+$('#caps').innerHTML = scenes.map((s, i) => `<article class="cp" id="cp${i}"><div class="ck">${secs[i].querySelector('.n').textContent} of 14</div><h2>${s.title}</h2><div class="parts">` +
+  `<div class="pt ps"><h3>Simple</h3><p>${i === 13 ? 'The six ideas and the interview answers are on the sheet above.' : s.caption}</p></div>` +
+  `<div class="pt pt2"><h3>Technical</h3><p>${i === 13 ? 'Slope, derivative, gradient, gradient descent, learning rate, SGD and mini-batch.' : (secs[i].querySelector('.more') || {}).textContent || ''}</p></div>` +
+  `<div class="pt pi"><h3>Say it in the interview</h3><p>${INTERVIEW[i]}</p></div></div></article>`).join('');
 const CHEAT = [['slope', 'rise over run'], ['derivative', 'slope at one point'], ['gradient', 'uphill arrow over many dials'], ['gradient descent', 'step against the gradient'], ['learning rate', 'step size'], ['SGD / mini-batch', 'estimate the slope from part of the data']];
 const QA = [...secs[13].querySelectorAll('ul')[1].querySelectorAll('li')].map(li => { const b = li.querySelector('b').textContent; return [b, li.textContent.slice(b.length).trim()]; });
 $('#panel').innerHTML = `<div id="panelIn"><div class="sheet" id="sh1"><h3>The six ideas</h3>${CHEAT.map(([a, b]) => `<div class="row"><b>${a}</b><span>${b}</span></div>`).join('')}</div>
@@ -826,7 +861,7 @@ addEventListener('keydown', e => {
 });
 ['wheel', 'touchstart'].forEach(ev => addEventListener(ev, e => { if (playing && !(e.target.closest && e.target.closest('#bot,#panel'))) pause(); }, { passive: true }));
 
-const measure = () => ['#heads', '#caps'].forEach(s => { const box = $(s); let h = 0; box.querySelectorAll('.hd,.cp').forEach(c => h = Math.max(h, c.offsetHeight)); box.style.height = h + 'px'; });
+const measure = () => ['#heads'].forEach(s => { const box = $(s); let h = 0; box.querySelectorAll('.hd,.cp').forEach(c => h = Math.max(h, c.offsetHeight)); box.style.height = h + 'px'; });
 
 if (!REC) {
   ScrollTrigger.create({ trigger: '#scroller', start: 'top top', end: 'bottom bottom', onUpdate: s => {
@@ -841,7 +876,7 @@ addEventListener('resize', () => { measure(); if (!REC) ScrollTrigger.refresh();
 updBtn(); measure();
 tl.time(RM ? endOf(0) : 0); render();
 
-window.BilluVisual = { tl, scenes, setProgress, goTo, play, pause, ready: document.fonts ? document.fonts.ready : Promise.resolve() };
+window.BilluVisual = { tl, scenes, time: () => tl.time(), setProgress, goTo, play, pause, ready: document.fonts ? document.fonts.ready : Promise.resolve() };
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
   measure();
   if (REC) return;

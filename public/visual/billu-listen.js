@@ -24,7 +24,8 @@
   function sceneAt(t) { var s = BV.scenes; for (var i = s.length - 1; i >= 0; i--) if (t >= s[i].start - 0.001) return i; return 0; }
   function cardOf(g) {
     var sc = BV.scenes[g], sec = document.querySelector('section.chap[data-ch="' + sc.chapter + '"]');
-    return sec ? sec.querySelectorAll("article.card")[sc.scene - 1] : null;
+    if (!sec) return document.querySelectorAll("#caps .cp")[g] || null;
+    return sec.querySelectorAll("article.card")[sc.scene - 1];
   }
   function endDot(t) { return /[.!?]$/.test(t) ? t : t + "."; }
   function blocksOf(card) {
