@@ -19,9 +19,9 @@ import "./globals.css";
 export const metadata: Metadata = {
   ...pageMeta({
     title: "Billu Class",
-    description: "Free visual lessons from Ustad Billu, with no sign up, no credit card and no ads: watch 174 DSA questions run line by line (Pre-DSA to Level 3), break AWS services in the AWS Lab, see how Gen AI works, and revise JavaScript cheatsheets.",
+    description: "Free visual lessons from Ustad Billu, with no sign up, no credit card and no ads: watch 174 DSA questions run line by line (Pre-DSA to Level 3), break AWS services in the AWS Lab, see how AI and ML work, and revise JavaScript cheatsheets.",
     path: "/",
-    keywords: ["DSA visualizer", "learn DSA", "AWS SAA-C03", "Gen AI", "JavaScript cheatsheet"],
+    keywords: ["DSA visualizer", "learn DSA", "AWS SAA-C03", "AI and ML", "Gen AI", "JavaScript cheatsheet"],
   }),
   // Each page sets its own canonical; the layout must not point every page at the home page.
   alternates: undefined,

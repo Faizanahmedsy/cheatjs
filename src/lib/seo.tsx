@@ -15,7 +15,7 @@ const OG_IMAGE = { url: `${SITE_URL}/opengraph-image`, width: 1200, height: 630,
 
 export function pageMeta({ title, description, path, keywords = [] }: { title: string; description: string; path: string; keywords?: string[] }): Metadata {
   const url = absolute(path);
-  const fullTitle = title === SITE_NAME ? `${SITE_NAME} · Visual DSA, Gen AI, AWS and JavaScript` : `${title} · ${SITE_NAME}`;
+  const fullTitle = title === SITE_NAME ? `${SITE_NAME} · Visual DSA, AI and ML, AWS and JavaScript` : `${title} · ${SITE_NAME}`;
   return {
     title: fullTitle,
     description,

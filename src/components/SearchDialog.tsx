@@ -90,7 +90,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
               else if (e.key === "ArrowUp") { e.preventDefault(); setSel((s) => Math.max(0, s - 1)); }
               else if (e.key === "Enter" && results[sel]) go(results[sel]);
             }}
-            placeholder="Search cheatsheets, AWS, Gen AI, terms…"
+            placeholder="Search cheatsheets, AWS, AI and ML, terms…"
             className="h-12 flex-1 bg-transparent text-base text-slate-100 outline-none placeholder:text-slate-500"
             aria-label="Search"
           />

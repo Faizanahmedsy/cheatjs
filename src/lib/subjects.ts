@@ -71,9 +71,9 @@ export const SUBJECTS: Subject[] = [
   },
   {
     id: "gen-ai",
-    label: "Gen AI",
+    label: "AI & ML",
     emoji: "",
-    blurb: "How LLMs, RAG and agents work, in plain words and pictures.",
+    blurb: "How AI and machine learning work, from data to LLMs, RAG and agents, in plain words and pictures.",
     accent: "from-violet-400/20 border-violet-400/40 text-violet-200",
     tabs: [
       { kind: "see", label: "Bird's Eye", href: "/explainers/ai-ml" },

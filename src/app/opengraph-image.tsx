@@ -22,7 +22,7 @@ export default async function OpenGraphImage() {
           <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.05, marginTop: 12 }}>Billu Class</div>
           <div style={{ fontSize: 34, color: "#d3cdc1", marginTop: 20 }}>Watch code run. Break AWS. See how AI works.</div>
           <div style={{ display: "flex", gap: 14, marginTop: 34 }}>
-            {["DSA", "Gen AI", "AWS", "JavaScript"].map((label) => (
+            {["DSA", "AI & ML", "AWS", "JavaScript"].map((label) => (
               <div key={label} style={{ fontSize: 26, padding: "10px 22px", borderRadius: 999, border: "2px solid #3a3a36", color: "#f6f4ef" }}>
                 {label}
               </div>
