@@ -79,4 +79,39 @@
   }
   refresh();
   if (multi) { window.addEventListener("hashchange", refresh); setInterval(refresh, 400); }
+
+  /* Prev / Next scene buttons next to Play, so phones do not have to scroll the visual. */
+  if (window.BilluVisual) {
+    var navTry = 0, navT = setInterval(function () {
+      var BV = window.BilluVisual, ctl = document.getElementById("ctl");
+      if (++navTry > 60) clearInterval(navT);
+      if (!BV || !BV.ready || !BV.scenes || !ctl || document.getElementById("bb-prev")) return;
+      clearInterval(navT);
+      var st = document.createElement("style");
+      st.textContent = "#bb-prev,#bb-next{min-width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:inherit;font:700 15px system-ui,sans-serif;cursor:pointer;padding:0 12px}#bb-prev:disabled,#bb-next:disabled{opacity:.35;cursor:default}#bb-prev:focus-visible,#bb-next:focus-visible{outline:2px solid #FFC98F;outline-offset:2px}";
+      document.head.appendChild(st);
+      function idx() {
+        var t = BV.time(), sc = BV.scenes, k = 0;
+        for (var i = 0; i < sc.length; i++) if (t >= sc[i].start - 0.05) k = i;
+        return k;
+      }
+      function range() {
+        var m = /chapter-(\d+)/.exec(location.hash), sc = BV.scenes, lo = 0, hi = sc.length - 1;
+        if (m) { var a = sc.filter(function (x) { return x.chapter === +m[1]; }); if (a.length) { lo = sc.indexOf(a[0]); hi = sc.indexOf(a[a.length - 1]); } }
+        return { lo: lo, hi: hi };
+      }
+      var prev = document.createElement("button"), next = document.createElement("button");
+      prev.id = "bb-prev"; prev.type = "button"; prev.setAttribute("aria-label", "Previous scene"); prev.textContent = "\u2039 Prev";
+      next.id = "bb-next"; next.type = "button"; next.setAttribute("aria-label", "Next scene"); next.textContent = "Next \u203A";
+      var play = document.getElementById("play");
+      ctl.insertBefore(prev, play); ctl.insertBefore(next, play.nextSibling);
+      function go(d) {
+        var r = range(), n = Math.max(r.lo, Math.min(r.hi, idx() + d));
+        BV.goTo(n); BV.play(BV.scenes[n].end);
+      }
+      prev.addEventListener("click", function () { go(-1); });
+      next.addEventListener("click", function () { go(1); });
+      setInterval(function () { var r = range(), i = idx(); prev.disabled = i <= r.lo; next.disabled = i >= r.hi; }, 300);
+    }, 250);
+  }
 })();

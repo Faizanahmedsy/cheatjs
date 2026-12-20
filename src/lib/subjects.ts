@@ -63,7 +63,7 @@ export const SUBJECTS: Subject[] = [
     blurb: "A full course from Big-O to dynamic programming, plus 174 problems that run line by line.",
     accent: "from-emerald-400/20 border-emerald-400/40 text-emerald-200",
     tabs: [
-      { kind: "learn", label: "Visual Lab", href: "/visualizer" },
+      { kind: "practice", label: "Problems", href: "/visualizer" },
       { kind: "learn", label: "Course", href: "/dsa-course", match: ["/dsa-course/"] },
       { kind: "learn", label: "Deep Dive", href: "/deep-dive", match: ["/deep-dive/"] },
     ],

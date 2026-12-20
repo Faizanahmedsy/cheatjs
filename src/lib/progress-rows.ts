@@ -12,6 +12,8 @@ export type ProgressRow = {
   prefix: string;
   /** older store that also holds progress for this row */
   legacy?: string;
+  /** count comes from a store that is not the study store */
+  custom?: "quiz";
 };
 
 const pagesOf = (t: { pages: { slug: string }[] }) => t.pages.filter((p) => p.slug !== "home").length;
@@ -25,12 +27,21 @@ export const PROGRESS_ROWS: ProgressRow[] = [
   { id: "notes-genai", group: "Gen AI", label: "Notes", href: GENAI_TRACK.base, total: pagesOf(GENAI_TRACK), prefix: `${GENAI_TRACK.id}:` },
   { id: "dsa-course", group: "DSA", label: "Course lessons", href: DSA_COURSE_TRACK.base, total: pagesOf(DSA_COURSE_TRACK), prefix: `${DSA_COURSE_TRACK.id}:` },
   { id: "dsa-problems", group: "DSA", label: "Visual Lab problems", href: "/visualizer", total: DSA_PROBLEM_TOTAL, prefix: "viz:", legacy: "viz-done-problems" },
+  { id: "quiz", group: "Practice", label: "Interview Quiz: questions answered right", href: "/interview-quiz", total: 0, prefix: "iq:", legacy: "billu-iq-stats-v1", custom: "quiz" },
   { id: "notes-aws", group: "AWS", label: "SAA notes", href: AWS_TRACK.base, total: pagesOf(AWS_TRACK), prefix: `${AWS_TRACK.id}:` },
   { id: "sd-lessons", group: "System Design", label: "Lessons", href: SYSTEM_DESIGN_TRACK.base, total: pagesOf(SYSTEM_DESIGN_TRACK), prefix: `${SYSTEM_DESIGN_TRACK.id}:` },
 ];
 
 /** How many items of a row are done. DSA problems also live in the older viz store. */
 export function countDone(row: ProgressRow, doneKeys: string[]): number {
+  if (row.custom === "quiz") {
+    try {
+      const raw = JSON.parse(window.localStorage.getItem("billu-iq-stats-v1") ?? "{}") as { byQuestion?: Record<string, { last?: string }> };
+      return Math.min(Object.values(raw.byQuestion ?? {}).filter((q) => q.last === "correct").length, row.total || Infinity);
+    } catch {
+      return 0;
+    }
+  }
   let n = doneKeys.filter((k) => k.startsWith(row.prefix)).length;
   if (row.legacy && typeof window !== "undefined") {
     try {

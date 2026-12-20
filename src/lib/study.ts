@@ -69,7 +69,7 @@ export function markDoneKey(key: string) {
 }
 
 /** Old stores that still hold progress of their own; reset clears them too. */
-export const LEGACY_PROGRESS_KEYS = ["viz-done-problems", "cheatjs:pre-dsa-checklist:v1", "ai-lab-last-topic"];
+export const LEGACY_PROGRESS_KEYS = ["viz-done-problems", "cheatjs:pre-dsa-checklist:v1", "ai-lab-last-topic", "billu-iq-stats-v1"];
 
 /** Forget progress for every done-key that starts with one of the prefixes. */
 export function resetPrefixes(prefixes: string[], legacy: string[] = []) {

@@ -16,20 +16,30 @@ export function SubjectBar() {
   const [track, setTrack] = useState<string | null>(null);
   useEffect(() => setTrack(new URLSearchParams(window.location.search).get("track")), [pathname]);
   const current = findSubject(pathname, track);
-  if (!current || current.subject.tabs.length < 2) return null;
+  if (!current) return null;
   const { subject, tab } = current;
 
-  const steps = STEP_ORDER.filter((k) => subject.tabs.some((t) => t.kind === k));
+  const steps = STEP_ORDER;
   const siblings = subject.tabs.filter((t) => t.kind === tab.kind);
 
   return (
     <div data-chrome className="border-b border-slate-800 px-3 sm:px-4 lg:px-6 2xl:px-16">
       <div className="container mx-auto flex h-12 items-center gap-2 overflow-x-auto sm:gap-3">
-        {steps.length > 1 && (
+        {(
           <nav aria-label={`${subject.label} steps`} className="flex shrink-0 items-center gap-1">
             {steps.map((k, i) => {
-              const first = subject.tabs.find((t) => t.kind === k)!;
+              const first = subject.tabs.find((t) => t.kind === k);
               const active = k === tab.kind;
+              const num = (
+                <span className={cn("hidden h-4 w-4 place-items-center sm:grid rounded-full text-[10px]", active ? "bg-cyan-400 text-slate-900" : "bg-slate-800 text-slate-400")}>{i + 1}</span>
+              );
+              if (!first)
+                return (
+                  <span key={k} title={`${STEP_LABEL[k]} is coming for ${subject.label}`} className="flex cursor-default items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[13px] text-slate-600 sm:px-3">
+                    {num}
+                    {STEP_LABEL[k]}
+                  </span>
+                );
               return (
                 <Link
                   key={k}
@@ -40,7 +50,7 @@ export function SubjectBar() {
                     active ? "bg-cyan-500/15 font-medium text-cyan-300" : "text-slate-400 hover:text-slate-100",
                   )}
                 >
-                  <span className={cn("hidden h-4 w-4 place-items-center sm:grid rounded-full text-[10px]", active ? "bg-cyan-400 text-slate-900" : "bg-slate-800 text-slate-400")}>{i + 1}</span>
+                  {num}
                   {STEP_LABEL[k]}
                 </Link>
               );
@@ -49,7 +59,7 @@ export function SubjectBar() {
         )}
         {siblings.length > 1 && (
           <>
-            {steps.length > 1 && <span aria-hidden="true" className="h-5 w-px shrink-0 bg-slate-800" />}
+            {<span aria-hidden="true" className="h-5 w-px shrink-0 bg-slate-800" />}
             <nav aria-label={`${STEP_LABEL[tab.kind]} pages`} className="flex shrink-0 gap-1">
               {siblings.map((t) => {
                 const active = t.href === tab.href;

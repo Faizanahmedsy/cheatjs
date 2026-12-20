@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { resetAllProgress, resetPrefixes, useStudy } from "@/lib/study";
-import { PROGRESS_ROWS, countDone } from "@/lib/progress-rows";
+import { PROGRESS_ROWS as BASE_ROWS, countDone } from "@/lib/progress-rows";
+import { loadTopics } from "@/lib/interview-quiz/loader";
+import { TOPIC_IDS } from "@/data/interview-quiz/types";
 
 /** One place that shows how far the learner is in every part of Billu Class, with reset. */
 export function ProgressOverview() {
@@ -17,6 +19,15 @@ export function ProgressOverview() {
     return () => window.removeEventListener("viz-progress", bump);
   }, []);
   void tick;
+  const [quizTotal, setQuizTotal] = useState(0);
+  useEffect(() => {
+    let live = true;
+    loadTopics(TOPIC_IDS).then((q) => live && setQuizTotal(q.length)).catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
+  const PROGRESS_ROWS = BASE_ROWS.filter((r) => r.custom !== "quiz" || quizTotal > 0).map((r) => (r.custom === "quiz" ? { ...r, total: quizTotal } : r));
   const keys = Object.keys(study.done);
   const groups = Array.from(new Set(PROGRESS_ROWS.map((r) => r.group)));
   const totals = PROGRESS_ROWS.reduce((a, r) => ({ done: a.done + countDone(r, keys), total: a.total + r.total }), { done: 0, total: 0 });
