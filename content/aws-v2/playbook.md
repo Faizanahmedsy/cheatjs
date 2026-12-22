@@ -91,7 +91,7 @@ The exam is not a memory test. Almost every question is a short story: a company
 - <b>Multi-AZ ≠ read replicas.</b> Multi-AZ = standby copy for failover (availability). Read replicas = extra copies to share reading load (performance).
 - <b>Security group is stateful</b> (reply traffic auto-allowed). <b>NACL is stateless</b> (must allow both directions) and works at subnet level.
 - Gateway endpoints exist <b>only for S3 and DynamoDB</b>.
-- Lambda runs <b>max 15 minutes</b>. Longer jobs → ECS/Fargate, Batch or EC2.
+- Lambda runs <b>max 30 minutes</b> (15 before November 2026, so older exam questions still say 15). Longer jobs → ECS/Fargate, Batch or EC2.
 - EBS lives in <b>one AZ</b>. Instance store data is lost when the instance stops.
 - One NAT gateway is a single point of failure — for HA use <b>one per AZ</b>.
 - SQS is <b>pull</b> (consumers poll). SNS is <b>push</b>. SQS + SNS together = fan-out.

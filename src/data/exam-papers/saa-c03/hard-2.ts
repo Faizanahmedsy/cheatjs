@@ -105,7 +105,7 @@ const hardPerformanceCost: readonly PaperQuestion[] = [
     why: [
       "EMR is for big data frameworks like Spark and Hadoop, not general container jobs.",
       "Right. Managed batch scheduling with Spot support.",
-      "Jobs of up to 3 hours exceed Lambda's 15-minute limit.",
+      "Jobs of up to 3 hours exceed Lambda's 30-minute limit.",
       "A home-made scheduler is the work the company wants to avoid, and it is a single point of failure.",
     ],
     tip: "\"Batch jobs\", \"job queue\" or \"dependencies between jobs\" = AWS Batch.",

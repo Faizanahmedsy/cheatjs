@@ -803,7 +803,7 @@ A. Store shared session state in a managed data store and use stateless app inst
 - You upload code and select a runtime, memory, timeout, and execution role. AWS manages the underlying servers.
 - Common triggers include API Gateway, S3 events, EventBridge, SQS, SNS, DynamoDB Streams, and scheduled invocations.
 - Lambda can run synchronously or asynchronously. The trigger type decides how invocation and retry behavior work.
-- <b>Maximum execution timeout:</b> One Lambda invocation can run for up to 15 minutes.
+- <b>Maximum execution timeout:</b> One Lambda invocation can run for up to 30 minutes. Before November 2026 the limit was 15 minutes, so older exam questions still use that number.
 - <b>Memory:</b> Configure memory from 128 MB to 10,240 MB. CPU power increases with the selected memory.
 - <b>Concurrency:</b> Number of invocations running at the same time.
 - <b>Reserved concurrency:</b> Reserves capacity for a function and sets its maximum concurrent executions. It protects other functions from being starved.
@@ -814,7 +814,7 @@ A. Store shared session state in a managed data store and use stateless app inst
 - A Lambda function in a public subnet does not automatically receive internet access. Use NAT or suitable VPC endpoints for outbound access where needed.
 - For SQS triggers, Lambda polls the queue and invokes batches of messages. Configure visibility timeout, batch size, and failure handling carefully.
 - Async invocation retries can create duplicate processing. Design functions to be idempotent.
-- Use Lambda for short event-driven work and unpredictable traffic. Do not use it for jobs requiring more than 15 minutes per invocation or persistent servers.
+- Use Lambda for short event-driven work and unpredictable traffic. Do not use it for jobs requiring more than 30 minutes per invocation or persistent servers.
 
 📚 JARGON BOX
 
@@ -833,7 +833,7 @@ A. Store shared session state in a managed data store and use stateless app inst
 
 | Option | Best use | Main constraint |
 | --- | --- | --- |
-| Lambda | Event-driven short functions | 15-minute invocation limit |
+| Lambda | Event-driven short functions | 30-minute invocation limit |
 | EC2 | Long-running server workloads | Customer manages OS and capacity |
 | ECS/Fargate | Long-running container workloads | Container/task design required |
 | Provisioned concurrency | Reduce cold-start delay | Additional cost |
@@ -842,7 +842,7 @@ A. Store shared session state in a managed data store and use stateless app inst
 🎯 EXAM LENS
 
 - "Run code when an S3 object arrives" → Lambda trigger.
-- "Maximum function duration" → 15 minutes.
+- "Maximum function duration" → 30 minutes.
 - "Reduce cold starts" → Provisioned concurrency.
 - "Stop one function consuming all account concurrency" → Reserved concurrency.
 - "Share libraries between functions" → Lambda layers.
@@ -850,7 +850,7 @@ A. Store shared session state in a managed data store and use stateless app inst
 
 🪤 TRAPS
 
-- Lambda is not unlimited; each invocation has a 15-minute maximum.
+- Lambda is not unlimited; each invocation has a 30-minute maximum.
 - More memory also gives more CPU.
 - Reserved concurrency does not pre-warm environments.
 - Provisioned concurrency does not mean unlimited concurrency.
@@ -860,7 +860,7 @@ A. Store shared session state in a managed data store and use stateless app inst
 
 <b>Answer: A.</b> Provisioned concurrency keeps environments initialized. Reserved concurrency limits or reserves capacity but does not pre-initialize environments.
 
-🔁 ONE-LINE RECAP<br />Lambda runs event-driven code with a 15-minute maximum; use concurrency settings and layers for performance and control.
+🔁 ONE-LINE RECAP<br />Lambda runs event-driven code with a 30-minute maximum; use concurrency settings and layers for performance and control.
 
 ---
 
@@ -2056,7 +2056,7 @@ Topics to cover, in this order:
 - Protect API backends from request spikes → API Gateway throttling.
 - Reduce Lambda cold starts → Provisioned concurrency.
 - Limit one function's maximum concurrent runs → Reserved concurrency.
-- Lambda execution time limit → 15 minutes.
+- Lambda execution time limit → 30 minutes.
 - Containers without managing EC2 hosts → Fargate.
 - AWS-native container orchestration → ECS.
 - Standard Kubernetes APIs on AWS → EKS.

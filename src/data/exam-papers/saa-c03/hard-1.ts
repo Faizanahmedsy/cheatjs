@@ -445,12 +445,12 @@ const hardSecureResilient: readonly PaperQuestion[] = [
     simple: "Every new job gets a token in the queue, and more workers are called in when the line gets long.",
     detail: "SQS stores every event durably, so bursts do not drop jobs. Workers set a visibility timeout longer than the processing time (or extend it while working) so messages are not handed to two workers. A backlog-per-instance metric drives scaling, and a dead-letter queue catches files that fail repeatedly.",
     why: [
-      "Lambda has a 15-minute limit and no GPUs, so 20 to 40 minute GPU jobs cannot run there.",
+      "Lambda has no GPUs, and jobs longer than its 30-minute limit would be cut off.",
       "Right. Durable buffering with elastic GPU workers.",
       "One instance is a single point of failure, and push delivery to a busy or down endpoint can lose work.",
       "Firehose delivers streaming records to destinations. It does not run video processing.",
     ],
-    tip: "Long jobs (over 15 minutes) or special hardware rule out Lambda. Think SQS plus EC2 or AWS Batch.",
+    tip: "Long jobs (over 30 minutes) or special hardware rule out Lambda. Think SQS plus EC2 or AWS Batch.",
   }),
   q({
     id: "022", d: 2, t: "2.2", topic: "Aurora Global Database",
@@ -636,14 +636,14 @@ const hardSecureResilient: readonly PaperQuestion[] = [
     ok: "b",
     answer: "ECS on Fargate: serverless containers with per-task IAM roles and no time limit like Lambda's.",
     simple: "Rent rooms by the hour without owning the building, and give each tenant their own key.",
-    detail: "Fargate runs each task on capacity that AWS manages, so there are no instances to patch or scale. A task role gives each service its own AWS permissions. Tasks can run for as long as needed, unlike Lambda's 15-minute maximum.",
+    detail: "Fargate runs each task on capacity that AWS manages, so there are no instances to patch or scale. A task role gives each service its own AWS permissions. Tasks can run for as long as needed, unlike Lambda's 30-minute maximum.",
     why: [
       "Self-managed instances are exactly the server work the team wants to avoid.",
       "Right. Serverless containers with per-service permissions.",
-      "Lambda stops after 15 minutes, so 45-minute tasks fail.",
+      "Lambda stops after 30 minutes, so 45-minute tasks fail.",
       "Self-managed worker nodes still mean managing servers.",
     ],
-    tip: "Containers, no servers, long-running = Fargate. Under 15 minutes and event-driven = Lambda can fit.",
+    tip: "Containers, no servers, long-running = Fargate. Under 30 minutes and event-driven = Lambda can fit.",
   }),
   q({
     id: "031", d: 2, t: "2.2", topic: "S3 replication",

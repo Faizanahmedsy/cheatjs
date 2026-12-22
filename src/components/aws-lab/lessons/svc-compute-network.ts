@@ -135,7 +135,7 @@ export const fargate = service({
   nodes: "u:user:Users@0,1 | a:box:Your container:2 vCPU, 4 GB@3,1* | f:server:Fargate:AWS owns servers@6,1",
   links: "u>a, ~a>f:runs on",
   how: ["You describe the container and Fargate finds a place to run it.", "No instances to patch or scale. You pay only while the container runs, based on the CPU and memory you asked for.", "Task size from 0.25 vCPU to 16 vCPU. Ephemeral storage up to 200 GB, EFS support. Spot pricing for fault-tolerant tasks."],
-  use: ["Use it when you want containers without managing servers.", "For very large steady workloads, EC2 can be cheaper. For short event code, Lambda is simpler.", "'Serverless containers' → Fargate. Run longer than 15 minutes serverless → Fargate."],
+  use: ["Use it when you want containers without managing servers.", "For very large steady workloads, EC2 can be cheaper. For short event code, Lambda is simpler.", "'Serverless containers' → Fargate. Run longer than 30 minutes serverless → Fargate."],
   quiz: [["Run containers without managing EC2 instances?", ["Fargate", "Bare metal", "Dedicated Host", "Snowball"], 0, "**Fargate** is serverless compute for containers."], ["You pay Fargate by…", ["vCPU and memory per second", "Per Region", "Per image", "Per cluster only"], 0, "Pay for **vCPU and memory** used."], ["Fargate works with…", ["ECS and EKS", "RDS only", "S3 only", "SQS only"], 0, "It is a launch type for **ECS and EKS**."]],
 });
 

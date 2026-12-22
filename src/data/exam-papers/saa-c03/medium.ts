@@ -255,7 +255,7 @@ const medium: readonly PaperQuestion[] = [
     detail: "A Step Functions standard workflow can run for up to one year, has built-in Retry and Catch per step, and can pause for a callback (task token) until a person approves. The visual history shows where each request is. Lambda functions can do the work inside each step.",
     why: [
       "Right. Orchestration with state, retries and waits.",
-      "A Lambda function stops after 15 minutes, so it cannot wait two days.",
+      "A Lambda function stops after 30 minutes, so it cannot wait two days.",
       "A queue holds messages but does not know the order of steps or handle approvals.",
       "A cron job means writing your own state tracking and retries.",
     ],

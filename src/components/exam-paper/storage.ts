@@ -1,6 +1,9 @@
 import type { Level, Paper, PaperQuestion } from "@/data/exam-papers/types";
 
-/** Everything is kept in this browser only. No account, nothing sent anywhere. */
+/**
+ * Everything is kept in this browser only. No account, nothing sent anywhere.
+ * People have attempts saved in this exact shape, so only add optional fields and never rename or remove one.
+ */
 
 export type Mode = "learn" | "exam";
 
@@ -31,7 +34,7 @@ export interface Store {
   options: { mode: Mode; timer: boolean };
 }
 
-const EMPTY: Store = { attempts: {}, best: {}, last: {}, options: { mode: "learn", timer: false } };
+export const EMPTY: Store = { attempts: {}, best: {}, last: {}, options: { mode: "learn", timer: false } };
 
 const key = (paper: string) => `billu-paper-${paper}-v1`;
 
@@ -62,11 +65,40 @@ function shuffle<T>(a: T[]): T[] {
   return b;
 }
 
-export function newAttempt(paper: Paper, level: Level, mode: Mode, timer: boolean): Attempt {
-  const qs = paper.questions.filter((q) => q.level === level);
+export function newAttempt(level: Level, questions: readonly PaperQuestion[], mode: Mode, timer: boolean): Attempt {
   const optOrder: Record<string, string[]> = {};
-  for (const q of qs) optOrder[q.id] = shuffle(q.options.map((o) => o.id));
-  return { level, mode, timer, order: shuffle(qs.map((q) => q.id)), optOrder, picked: {}, locked: [], flagged: [], idx: 0, startedAt: Date.now(), spentMs: 0 };
+  for (const q of questions) optOrder[q.id] = shuffle(q.options.map((o) => o.id));
+  return { level, mode, timer, order: shuffle(questions.map((q) => q.id)), optOrder, picked: {}, locked: [], flagged: [], idx: 0, startedAt: Date.now(), spentMs: 0 };
+}
+
+/**
+ * A saved attempt that is safe to open with today's questions, or null when there is nothing to open.
+ * Normally this is the saved attempt itself. Only if a question was removed or its options changed since then,
+ * the removed question is dropped and the changed one is asked again, so an old attempt can never break the page.
+ */
+export function resume(saved: Attempt | undefined, questions: readonly PaperQuestion[]): Attempt | null {
+  if (!saved || !Array.isArray(saved.order)) return null;
+  const options = new Map(questions.map((q) => [q.id, q.options.map((o) => o.id)]));
+  const order = saved.order.filter((id) => options.has(id));
+  if (!order.length) return null;
+  const same = (id: string) => {
+    const now = options.get(id)!;
+    const then = saved.optOrder?.[id];
+    return Array.isArray(then) && then.length === now.length && now.every((o) => then.includes(o));
+  };
+  const changed = order.filter((id) => !same(id));
+  const a: Attempt = { ...saved, picked: saved.picked ?? {}, locked: saved.locked ?? [], flagged: saved.flagged ?? [], idx: saved.idx ?? 0, spentMs: saved.spentMs ?? 0 };
+  if (!changed.length && order.length === saved.order.length && a.idx < order.length) return a;
+  const kept = (id: string) => options.has(id) && !changed.includes(id);
+  return {
+    ...a,
+    order,
+    optOrder: Object.fromEntries(order.map((id) => [id, changed.includes(id) ? shuffle(options.get(id)!) : a.optOrder[id]])),
+    picked: Object.fromEntries(Object.entries(a.picked).filter(([id]) => kept(id))),
+    locked: a.locked.filter(kept),
+    flagged: a.flagged.filter((id) => options.has(id)),
+    idx: Math.max(0, order.indexOf(saved.order[a.idx])),
+  };
 }
 
 export function isRight(q: PaperQuestion, picked: readonly string[] | undefined) {
@@ -74,9 +106,9 @@ export function isRight(q: PaperQuestion, picked: readonly string[] | undefined)
   return q.correct.every((c) => picked.includes(c));
 }
 
-export function score(paper: Paper, a: Attempt) {
-  const byId = new Map(paper.questions.map((q) => [q.id, q]));
-  const perDomain = paper.domains.map((d) => ({ ...d, right: 0, total: 0 }));
+export function score(domains: Paper["domains"], questions: readonly PaperQuestion[], a: Attempt) {
+  const byId = new Map(questions.map((q) => [q.id, q]));
+  const perDomain = domains.map((d) => ({ ...d, right: 0, total: 0 }));
   let right = 0;
   for (const id of a.order) {
     const q = byId.get(id)!;

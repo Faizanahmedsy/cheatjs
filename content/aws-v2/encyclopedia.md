@@ -19,7 +19,7 @@ Every service listed in the official SAA-C03 exam guide. <b>Priority stars:</b> 
 
 | Service | Like I'm 5 | What it really does | Exam clue words |
 | --- | --- | --- | --- |
-| ⭐⭐⭐ AWS Lambda | Light that turns on only when someone enters; pay per second used | Runs your code when an event happens. Max 15 minutes per run | "serverless", "event-driven", "S3 upload triggers", "short tasks" |
+| ⭐⭐⭐ AWS Lambda | Light that turns on only when someone enters; pay per second used | Runs your code when an event happens. Max 30 minutes per run | "serverless", "event-driven", "S3 upload triggers", "short tasks" |
 | ⭐⭐⭐ AWS Fargate | Booking a cab — you ride, you don't own or maintain the car | Runs containers (with ECS or EKS) without managing servers | "containers without managing EC2" |
 
 ## 📦 Containers

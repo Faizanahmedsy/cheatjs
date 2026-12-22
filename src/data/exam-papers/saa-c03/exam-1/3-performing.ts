@@ -1,0 +1,342 @@
+import { paperQ, type PaperQuestion } from "../../types";
+
+const q = paperQ("exam1", "saa-p1");
+
+/** Exam level, paper 1. Domain 3: Design high-performing architectures (15 questions). */
+const performing: readonly PaperQuestion[] = [
+  // Task 3.1: storage
+  q({
+    id: "038", d: 3, t: "3.1", topic: "EBS Multi-Attach",
+    q: "A bank moves a clustered database from its data center to AWS. The cluster software runs on four Amazon EC2 instances based on the AWS Nitro System in one Availability Zone. All four instances must read and write the same block device at the same time. The cluster software handles the locking on its own and needs very low latency for its small random writes. Which storage solution meets these requirements?",
+    o: [
+      "A Provisioned IOPS SSD (io2) volume with Multi-Attach enabled for all four instances",
+      "A General Purpose SSD (gp3) volume with Multi-Attach enabled for all four instances",
+      "An Amazon EFS file system with a mount target in the Availability Zone of the instances",
+      "An instance store volume on each instance with software that mirrors the data between them",
+    ],
+    ok: "a",
+    answer: "Only Provisioned IOPS volumes can be attached to several instances at the same time.",
+    simple: "Four cooks work on one chopping board at the same time. Only the special board has room for that, and the cooks must agree among themselves who cuts where.",
+    detail: "Multi-Attach lets up to 16 Nitro-based instances in the same Availability Zone attach one Provisioned IOPS volume, for example io2, with full read and write access. A normal file system such as ext4 or XFS would be damaged by this, so the software must control the writes itself. Cluster software is made for that.",
+    why: [
+      "Right. A shared block device with low latency for instances in one Availability Zone.",
+      "Multi-Attach works only with Provisioned IOPS volumes, not with General Purpose volumes.",
+      "Amazon EFS is a shared file system over NFS. The cluster software needs a shared block device.",
+      "Every instance would have its own disk, and instance store data is lost when an instance stops.",
+    ],
+    tip: "Several instances, one block device, one Availability Zone: io2 with Multi-Attach.",
+  }),
+  q({
+    id: "039", d: 3, t: "3.1", topic: "Fast snapshot restore",
+    q: "An analytics team needs a fresh copy of a production volume every morning. At 8:00 a script creates a 2 TB Amazon EBS volume from the snapshot of the previous night and attaches it to one large EC2 instance. For the first two hours the queries are very slow, because each block is slow when it is read for the first time. The volume must deliver its full performance as soon as it is attached. Which solution meets this requirement with the LEAST operational overhead?",
+    o: [
+      "Create the volume as an io2 volume with twice the provisioned IOPS for the first two hours",
+      "Enable fast snapshot restore for the snapshot in the Availability Zone of the instance",
+      "Read every block of the volume with a script after 8:00 and start the queries after that",
+      "Copy the snapshot to a second Region and create the volume from the copied snapshot",
+    ],
+    ok: "b",
+    answer: "Fast snapshot restore gives a new volume its full speed from the first second.",
+    simple: "Normally the books arrive in boxes, and you unpack each one when you need it. With this option all books are already on the shelf when you open the library.",
+    detail: "A volume from a snapshot can be used at once, but its blocks are loaded from Amazon S3 when they are read for the first time. Fast snapshot restore prepares the snapshot in a chosen Availability Zone, so volumes created there are fully initialized. It is charged per hour, snapshot and zone, so turn it on only for the snapshots that need it.",
+    why: [
+      "More IOPS do not help while the blocks still have to come from Amazon S3.",
+      "Right. New volumes from this snapshot are fully loaded when they are created.",
+      "This warms the volume, but reading 2 TB takes hours. The team would still wait in the morning.",
+      "A copy in another Region does not change how blocks are loaded, and the instance is not in that Region.",
+    ],
+    tip: "A volume from a snapshot is slow only at first: fast snapshot restore.",
+  }),
+  q({
+    id: "040", d: 3, t: "3.1", topic: "EBS bandwidth of an instance",
+    q: "A reporting database runs on an Amazon EC2 instance with a small instance size. Its io2 volume has 40,000 provisioned IOPS, but Amazon CloudWatch never shows more than about 12,000 IOPS, even when many requests wait in the disk queue. CPU and memory of the instance are less than half used. The database must reach the IOPS that the company already pays for. Which change should a solutions architect recommend?",
+    o: [
+      "Raise the provisioned IOPS of the volume to 80,000 so that more requests are served",
+      "Enable enhanced networking on the instance so that volume requests have less latency",
+      "Change to an instance size whose EBS-optimized limit is at least 40,000 IOPS",
+      "Convert the volume to gp3 and provision the same number of IOPS for a lower price",
+    ],
+    ok: "c",
+    answer: "The instance size limits how much EBS performance can be used. A bigger size lifts the limit.",
+    simple: "You bought a wide water pipe for the street, but the tap in the kitchen is small. A wider street pipe does not help. You need a bigger tap.",
+    detail: "Every instance size has its own maximum for EBS IOPS and EBS throughput. The lower limit of volume and instance always wins. A long disk queue while the volume is far below its provisioned IOPS is the typical sign. The EC2 documentation lists the EBS-optimized limits for each instance size.",
+    why: [
+      "The volume already has enough IOPS. The instance cannot use more of them.",
+      "Enhanced networking improves traffic between instances. It does not raise the EBS limit of the instance size.",
+      "Right. The instance can now use all the IOPS that the volume offers.",
+      "This may lower the price, but the instance would still stop at about 12,000 IOPS.",
+    ],
+    tip: "Volume not reaching its IOPS and a long queue: check the EBS limit of the instance size.",
+  }),
+
+  // Task 3.2: compute
+  q({
+    id: "041", d: 3, t: "3.2", topic: "Warm pools",
+    q: "A flash-sale website runs on Amazon EC2 instances in an Auto Scaling group. A new instance needs 14 minutes to install the software and to download the product data to its disk. Sales are announced by influencers without notice, so nobody can predict the peaks. During a peak, customers see errors until the new instances are ready. The company wants faster scaling without paying for many running instances all day. Which solution meets these requirements?",
+    o: [
+      "Turn on predictive scaling so that the group learns the daily pattern and adds instances early",
+      "Raise the minimum size of the group to the number of instances that the largest sale needed",
+      "Shorten the cooldown of the group and lower the target value of the CPU scaling policy",
+      "Add a warm pool of stopped instances that have already finished their installation",
+    ],
+    ok: "d",
+    answer: "A warm pool keeps prepared instances in a stopped state, ready to start in a minute or two.",
+    simple: "The dough is already made and waits in the fridge. When guests arrive, you only put it into the oven.",
+    detail: "Instances in a warm pool go through the long setup once and are then stopped. When the group scales out, it takes instances from the pool first. For stopped instances you pay only for their EBS volumes, not for compute. The size of the pool can be adjusted to the largest expected peak.",
+    why: [
+      "Predictive scaling learns from patterns that repeat. These peaks come without a pattern.",
+      "This works, but the company would pay for the size of the largest sale all day.",
+      "The group would react a little earlier, but each new instance still needs 14 minutes.",
+      "Right. The long setup is already done, and stopped instances cost very little.",
+    ],
+    tip: "Long start time and peaks that nobody can predict: warm pool.",
+  }),
+  q({
+    id: "042", d: 3, t: "3.2", topic: "Burstable instance credits",
+    q: "A text analysis service runs on t3.micro instances in standard mode. Every weekday it works at about 70% CPU for ten hours. The service is fast in the morning, but after two hours the response times triple, and the Amazon CloudWatch metric `CPUCreditBalance` is at zero. The company wants steady performance for the whole day at a predictable price. Which change should a solutions architect recommend?",
+    o: [
+      "Move the service to M or C family instances that deliver their full CPU all the time",
+      "Turn on detailed monitoring so that the instances receive new CPU credits every minute",
+      "Change to t3.small instances so that they earn twice as many CPU credits per hour",
+      "Add a scheduled reboot at noon so that the instances start again with a full credit balance",
+    ],
+    ok: "a",
+    answer: "Steady high CPU does not fit burstable instances. Use a family with fixed performance.",
+    simple: "A sprinter is great for 100 meters. For ten hours of walking with a heavy bag you hire a hiker.",
+    detail: "T instances earn CPU credits at a fixed rate, save them while they work below their baseline and spend them above it. A load of 70% for ten hours uses up all credits here, and in standard mode the CPU then falls back to the baseline. M instances (general purpose) and C instances (compute optimized) have no credits. Apart from the cheaper flex types, they always deliver their full CPU.",
+    why: [
+      "Right. No credits, no sudden slowdown and a fixed price per hour.",
+      "Monitoring only shows metrics more often. It does not give credits.",
+      "They last longer, but at 70% CPU the credits are still used up before the ten hours are over.",
+      "A reboot does not give T3 instances new credits.",
+    ],
+    tip: "T instances are for short bursts. High CPU for many hours needs M or C instances.",
+  }),
+  q({
+    id: "043", d: 3, t: "3.2", topic: "Scaling on memory",
+    q: "A search service that keeps its index in memory runs on Amazon EC2 instances in an Auto Scaling group. The CPU usage is low, but the service becomes slow and crashes when memory use goes above 85%. The group scales on CPU and therefore does not react. A solutions architect wants the group to add instances so that average memory use stays near 70%. Which combination of steps meets this requirement? (Choose two.)",
+    o: [
+      "Turn on detailed monitoring for the instances to receive memory values every minute",
+      "Create a target tracking policy on the predefined memory metric of Amazon EC2",
+      "Install the CloudWatch agent on the instances and publish memory use as a custom metric",
+      "Change the health check of the group to ELB so that instances with full memory are replaced",
+      "Create a target tracking policy on the custom memory metric with a target value of 70",
+    ],
+    ok: "ce",
+    answer: "Memory is not a standard EC2 metric. The CloudWatch agent must send it, and then Auto Scaling can track it.",
+    simple: "From outside the house you can see the electricity meter, but not how full the wardrobe is. Somebody inside has to tell you.",
+    detail: "AWS measures CPU, network and disk activity from outside the operating system. Memory use is known only inside it. The CloudWatch agent runs on the instance and publishes memory use as a custom metric. A target tracking policy with a customized metric then adds and removes instances to stay near 70%.",
+    why: [
+      "Detailed monitoring sends the standard metrics every minute, but memory is not one of them.",
+      "There is no predefined memory metric for EC2 Auto Scaling.",
+      "Right. The agent reads memory use inside the operating system and sends it to CloudWatch.",
+      "A health check replaces broken instances. It does not add capacity before memory runs out.",
+      "Right. The group follows the value that really limits the service.",
+    ],
+    tip: "Memory or disk space of an EC2 instance in CloudWatch: you need the CloudWatch agent.",
+  }),
+
+  // Task 3.3: databases
+  q({
+    id: "044", d: 3, t: "3.3", topic: "Write sharding",
+    q: "A TV show collects live votes in an Amazon DynamoDB table. The partition key is the candidate ID, and there are only five candidates. During the show the writes for the favorite candidate are throttled, although the table has far more write capacity than it uses. Every vote must be stored within seconds, and the totals are read once per minute. Which solution removes the throttling?",
+    o: [
+      "Put a DynamoDB Accelerator (DAX) cluster in front of the table to absorb the writes",
+      "Switch the table to on-demand capacity mode so that it can take any number of writes",
+      "Create a global secondary index with the candidate ID as its key and write to the index",
+      "Add a random suffix to the partition key and add up a candidate's items when reading",
+    ],
+    ok: "d",
+    answer: "Spread one hot key over many partitions with a suffix and add up the parts when you read.",
+    simple: "Everybody drops their vote into one box, and there is a crowd. Put up twenty boxes for the same candidate and add up the numbers at the end.",
+    detail: "All items with the same partition key are stored together, and one partition takes about 1,000 write units per second, no matter how much capacity the table has. With a suffix from 1 to 20 the votes of one candidate go to up to 20 partitions. The reader asks for all 20 keys and adds the values, which is fine once per minute.",
+    why: [
+      "DAX sends every write through to the table. It helps with repeated reads.",
+      "On-demand mode raises the capacity of the table, but the limit of a single partition stays the same.",
+      "An index is filled from the table and cannot be written directly. It would have the same hot key.",
+      "Right. The writes are spread evenly, and the reads are rare enough for the extra work.",
+    ],
+    tip: "Throttled with unused capacity means a hot partition. Change the key, not the capacity.",
+  }),
+  q({
+    id: "045", d: 3, t: "3.3", topic: "Aurora custom endpoints",
+    q: "An online bank uses an Amazon Aurora PostgreSQL cluster with one writer and four readers. Two of the readers have a larger instance class and were added for the monthly risk reports. The reports and the mobile app both use the reader endpoint. On report days the app becomes slow, because heavy queries also run on the readers that serve the app. Which change separates the two workloads with the LEAST effort?",
+    o: [
+      "Create one custom endpoint for the two large readers and another one for the readers of the app",
+      "Let the reports use the cluster endpoint so that all four readers are free for the mobile app",
+      "Add two more large readers behind the reader endpoint so that the load is spread more widely",
+      "Create a second Aurora cluster from a snapshot on the day before each report is needed",
+    ],
+    ok: "a",
+    answer: "Custom endpoints let you decide which readers serve which workload.",
+    simple: "Give the wholesale customers their own counter. The shoppers with one bottle of milk no longer stand behind their carts.",
+    detail: "The reader endpoint spreads connections over all readers and does not know which queries are heavy. A custom endpoint is a DNS name for a group of instances that you choose. The reports connect to the endpoint of the large readers, the app connects to the other one, and the data stays in the same cluster.",
+    why: [
+      "Right. Only two connection strings change, and the workloads no longer share readers.",
+      "The cluster endpoint points to the writer. Heavy reports would slow down every write of the bank.",
+      "The reader endpoint would still send some reports to the readers that serve the app.",
+      "This separates the workloads, but it means a new cluster, extra cost and older data every month.",
+    ],
+    tip: "Different readers for different jobs in one Aurora cluster: custom endpoints.",
+  }),
+  q({
+    id: "046", d: 3, t: "3.3", topic: "Zero-ETL integration",
+    q: "A food delivery company stores its orders in Amazon Aurora MySQL. Analysts want to join the orders of the last minutes with two years of history in Amazon Redshift. Heavy analytics queries must not run on the production database. The company has one data engineer, who does not want to build or run a pipeline. Which solution makes new orders available in Amazon Redshift within about a minute with the LEAST operational overhead?",
+    o: [
+      "Run an AWS Glue job every hour that reads the new orders and loads them into Amazon Redshift",
+      "Create an AWS DMS task that streams changes to Amazon S3 and load the files with COPY commands",
+      "Set up an Aurora zero-ETL integration that replicates the orders into Amazon Redshift",
+      "Query the Aurora cluster from Amazon Redshift with federated queries each time a report runs",
+    ],
+    ok: "c",
+    answer: "A zero-ETL integration copies Aurora data into Amazon Redshift in near real time without a pipeline.",
+    simple: "The shop's cash book writes itself into the accountant's book. Nobody has to carry papers from one office to the other.",
+    detail: "With a zero-ETL integration, Aurora sends its changes from the storage layer to Amazon Redshift, usually within seconds. The analysts query the copy in Amazon Redshift together with the history, so the production database is not loaded. There are no jobs, files or schedules to maintain.",
+    why: [
+      "An hourly job is too slow, and it is a pipeline that somebody has to run.",
+      "This can be fast, but the task, the files and the load jobs must be built and watched.",
+      "Right. The data arrives quickly, and there is nothing to operate.",
+      "Federated queries read from the Aurora cluster at query time, so the heavy work would hit production.",
+    ],
+    tip: "Aurora data in Amazon Redshift, near real time and no pipeline: zero-ETL integration.",
+  }),
+
+  // Task 3.4: networks
+  q({
+    id: "047", d: 3, t: "3.4", topic: "CloudFront cache key",
+    q: "An airline shows flight pages through Amazon CloudFront. The content of a page depends only on the path and on the query string parameter `lang`. The cache key of the distribution contains all query strings, all cookies and the `User-Agent` header. The cache hit ratio is 4%, and the origin is overloaded. Links from marketing emails add many tracking parameters to the URLs. Which change improves the cache hit ratio the MOST?",
+    o: [
+      "Create a cache policy whose cache key contains only the path and the `lang` parameter",
+      "Raise the maximum TTL of the cache behavior from one day to one year for all pages",
+      "Turn on Origin Shield so that all edge locations ask one regional cache for the page",
+      "Choose the price class with all edge locations so that more caches can hold the pages",
+    ],
+    ok: "a",
+    answer: "Put only the values that change the page into the cache key.",
+    simple: "The copy shop makes a new copy of the same page for each customer name. Sort by page and language only, and one copy serves everybody.",
+    detail: "CloudFront stores one copy for each different cache key. Cookies and tracking parameters make almost every request look unique, so nearly nothing is found in the cache. A cache policy with only the path and `lang` makes thousands of requests share one copy. If the origin still needs other values, an origin request policy can forward them without adding them to the cache key.",
+    why: [
+      "Right. Requests that show the same page now use the same cached copy.",
+      "A longer lifetime does not help when each request has its own cache key.",
+      "Origin Shield adds a common cache in front of the origin, but the keys are still unique, so it would also miss.",
+      "More edge locations hold more separate caches, which does not raise the hit ratio here.",
+    ],
+    tip: "A low cache hit ratio is mostly a cache key problem. Remove what does not change the content.",
+  }),
+  q({
+    id: "048", d: 3, t: "3.4", topic: "Longest prefix match",
+    q: "The route table below belongs to a private subnet. An Amazon EC2 instance in this subnet sends a packet to the address 10.1.5.20. The VPC peering connection, the transit gateway and the NAT gateway are all available, and no security group or network ACL blocks the traffic. Where does the VPC send the packet?",
+    code: `Destination       Target
+10.0.0.0/16       local
+10.1.0.0/16       pcx-0a11   (VPC peering connection)
+10.1.5.0/24       tgw-0b22   (transit gateway)
+0.0.0.0/0         nat-0c33   (NAT gateway)`,
+    o: [
+      "To the VPC peering connection, because peering routes are used before transit gateway routes",
+      "To the transit gateway, because the /24 route is the most specific match for this address",
+      "To the NAT gateway, because the address is outside the VPC range of the local route",
+      "To the peering connection and the transit gateway, which share the traffic equally",
+    ],
+    ok: "b",
+    answer: "The most specific route wins. A /24 is more specific than a /16.",
+    simple: "The letter has a rule for the city and a rule for the street. The postman follows the street rule, because it is more exact.",
+    detail: "The address 10.1.5.20 matches three routes: 0.0.0.0/0, 10.1.0.0/16 and 10.1.5.0/24. A route table always uses the longest prefix, which is the route with the most fixed bits. The type of the target plays no role in this case.",
+    why: [
+      "The target type does not decide. The peering route is less specific than the transit gateway route.",
+      "Right. /24 is the longest prefix that contains 10.1.5.20.",
+      "The default route is used only when no other route matches.",
+      "A route table picks one route. It does not split traffic between a /16 and a /24.",
+    ],
+    tip: "In a route table the highest number after the slash that still matches wins.",
+  }),
+  q({
+    id: "049", d: 3, t: "3.4", topic: "Static IPs for an ALB",
+    q: "A payroll provider offers a web application behind an Application Load Balancer (ALB) that uses path-based rules and AWS WAF. A new customer, a government office, allows outbound traffic only to fixed IP addresses that are entered in its firewall. The provider must give this customer IP addresses that never change and keep all ALB features. Other customers must not notice any change. Which solution meets these requirements?",
+    o: [
+      "Attach an Elastic IP address to each network interface of the ALB and send both to the customer",
+      "Look up the current addresses of the ALB and enter them as A records in Amazon Route 53",
+      "Create a Network Load Balancer with Elastic IP addresses and use the ALB as its target",
+      "Route the customer through a NAT gateway with an Elastic IP address in each public subnet",
+    ],
+    ok: "c",
+    answer: "A Network Load Balancer can have fixed IP addresses and can forward to the ALB.",
+    simple: "The office behind the reception keeps moving its desks, but the reception itself has one address that never changes.",
+    detail: "The IP addresses of an ALB can change at any time. A Network Load Balancer has one static address per Availability Zone and can use Elastic IP addresses. It supports a target group of the type Application Load Balancer, so the traffic still passes the ALB rules and AWS WAF. Other customers keep using the old name.",
+    why: [
+      "AWS manages the network interfaces of an ALB. You cannot attach Elastic IP addresses to them.",
+      "AWS can replace these addresses at any time, and then the records and the firewall are wrong.",
+      "Right. Fixed addresses in front and all ALB features behind them.",
+      "A NAT gateway is for connections from the VPC to the outside. Nobody can connect in through it.",
+    ],
+    tip: "Fixed IP addresses plus ALB features: Network Load Balancer in front of the ALB, or Global Accelerator.",
+  }),
+
+  // Task 3.5: data ingestion and transformation
+  q({
+    id: "050", d: 3, t: "3.5", topic: "Athena Federated Query",
+    q: "A sports retailer keeps its order history as Parquet files in Amazon S3 and queries them with Amazon Athena. Customer profiles are in an Amazon DynamoDB table, and stock levels are in an Amazon RDS for MySQL database. Twice a month an analyst must join all three sources in one SQL query. The company does not want to copy data or run a data warehouse for such rare questions. Which solution meets these requirements with the LEAST operational overhead?",
+    o: [
+      "Load all three sources into an Amazon Redshift provisioned cluster with AWS Glue jobs every night",
+      "Use Athena Federated Query with data source connectors for Amazon DynamoDB and Amazon RDS",
+      "Export both databases to Amazon S3 before each query and join the files with Amazon Athena",
+      "Start an Amazon EMR cluster twice a month and write an Apache Spark job that joins the sources",
+    ],
+    ok: "b",
+    answer: "Athena can query other databases in place through data source connectors.",
+    simple: "The librarian calls the two other libraries during your visit and reads you the missing pages. Nobody has to move the books.",
+    detail: "Athena Federated Query uses connectors that run as AWS Lambda functions. A connector reads from DynamoDB, a relational database or another source while the query runs, and Athena joins the result with the files in Amazon S3. You pay for the scanned data and for the function, only when somebody runs a query.",
+    why: [
+      "This copies everything every night and runs a cluster for two questions per month.",
+      "Right. One SQL query, no copies and nothing that runs between the queries.",
+      "Two exports must be started and watched before each question, and the data is copied.",
+      "The analyst wants SQL. A cluster and a Spark job are much more work for the same join.",
+    ],
+    tip: "Join Amazon S3 data with live databases now and then: Athena Federated Query.",
+  }),
+  q({
+    id: "051", d: 3, t: "3.5", topic: "Managed Service for Apache Flink",
+    q: "A payment company receives card transactions in an Amazon Kinesis data stream. It must find cards that are used more than five times in any period of ten minutes and raise an alarm within seconds. The logic needs a sliding window over the stream and must survive a restart without losing the counts. The team wants to write Java code but does not want to run servers. Which solution meets these requirements?",
+    o: [
+      "Deliver the stream to Amazon S3 with Amazon Data Firehose and run an Athena query every minute",
+      "Load the stream into Amazon Redshift and refresh a materialized view with the counts every hour",
+      "Invoke an AWS Lambda function for each batch and keep the counts of the window in its memory",
+      "Process the stream with Amazon Managed Service for Apache Flink and keep the state in checkpoints",
+    ],
+    ok: "d",
+    answer: "Apache Flink is made for windows over a stream, and the managed service saves its state.",
+    simple: "A guard with a good memory watches the door all day and always knows who came in during the last ten minutes. When the shift changes, he hands over his notes.",
+    detail: "Flink keeps state for each card, for example the count in the last ten minutes, and updates it with every event. The managed service runs the application, scales it and stores checkpoints, so after a restart the counts continue where they stopped. Results appear within a second or so.",
+    why: [
+      "A query that runs once a minute cannot raise an alarm within seconds, and it reads the same files again and again.",
+      "An hourly refresh is far too slow for this alarm.",
+      "Every copy of a function has its own memory, and it can disappear at any time. The counts would be wrong.",
+      "Right. Sliding windows, saved state, fast results and no servers.",
+    ],
+    tip: "Sliding windows, running counts or patterns over a stream: Managed Service for Apache Flink.",
+  }),
+  q({
+    id: "052", d: 3, t: "3.5", topic: "Loading Amazon Redshift",
+    q: "A supermarket chain loads 800 GB of sales data into an Amazon Redshift provisioned cluster every night. A program reads one large CSV file and sends a separate INSERT statement for each row, and the load takes nine hours. The load must become many times faster on the same cluster. Which combination of changes should a solutions architect recommend? (Choose two.)",
+    o: [
+      "Load the data from Amazon S3 with a single COPY command for the table",
+      "Send the INSERT statements through Amazon RDS Proxy to reuse the connections",
+      "Turn on concurrency scaling so that extra clusters take over INSERT statements",
+      "Split the file into many compressed files of similar size before the load",
+      "Store the rows in Amazon DynamoDB and let Amazon Redshift read them in queries",
+    ],
+    ok: "ad",
+    answer: "Use COPY from Amazon S3 with many files, so that all parts of the cluster load at the same time.",
+    simple: "One person carries 800 boxes one by one. Better: open ten doors and let ten people carry ten boxes each at the same time.",
+    detail: "Amazon Redshift stores data on several slices. COPY reads files from Amazon S3 in parallel, one or more files per slice. COPY can split a large uncompressed CSV file by itself, but it cannot split a gzip file. Many compressed files of similar size keep all slices busy, and less data travels over the network. Single-row inserts are the slowest way to load a data warehouse.",
+    why: [
+      "Right. COPY is made for bulk loads and uses the whole cluster.",
+      "RDS Proxy works with RDS and Aurora databases, not with Amazon Redshift.",
+      "Extra clusters help when many users run queries at the same time. A long line of single-row inserts stays slow.",
+      "Right. Every slice gets files to load, and compression saves time as well.",
+      "This moves the problem to every query and does not load the data warehouse.",
+    ],
+    tip: "Bulk load into Amazon Redshift: many files in Amazon S3 and one COPY command.",
+  }),
+];
+
+export default performing;

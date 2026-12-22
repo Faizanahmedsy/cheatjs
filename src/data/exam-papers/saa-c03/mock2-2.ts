@@ -257,7 +257,7 @@ const mock2PerformanceCost: readonly PaperQuestion[] = [
       "Right. Cheap capacity where interruptions are safe.",
       "One big always-on instance is slower than a cluster and costs money all day.",
       "Copying 50 TB to EBS adds time and cost.",
-      "Lambda cannot run Spark jobs of this size and has a 15-minute limit.",
+      "Lambda cannot run Spark jobs of this size and has a 30-minute limit.",
     ],
     tip: "Spark or Hadoop at scale = EMR. Spot belongs on task nodes.",
   }),

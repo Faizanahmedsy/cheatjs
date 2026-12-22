@@ -14,7 +14,8 @@
     "check:lab": "tsx scripts/check-lab-flow.ts",
     "validate:quiz": "tsx scripts/validate-quiz.ts",
     "validate:papers": "tsx scripts/validate-papers.ts",
-    "test:quiz": "tsx --test scripts/test-quiz.ts"
+    "test:quiz": "tsx --test scripts/test-quiz.ts",
+    "test:papers": "tsx --test scripts/test-papers.ts"
   },
   "dependencies": {
     "@fontsource/baloo-2": "^5.3.0",

@@ -672,7 +672,7 @@ const mock2SecureResilient: readonly PaperQuestion[] = [
     ok: "b",
     answer: "EventBridge Scheduler invokes Lambda on a schedule, with no servers to run or patch.",
     simple: "Set an alarm clock that wakes a worker only for the five minutes of work, instead of paying them to wait all day.",
-    detail: "EventBridge Scheduler runs cron or rate schedules with time zone support and built-in retries, and can target Lambda and many other services. A 5-minute job fits Lambda's 15-minute limit. You stop paying for and maintaining an idle instance.",
+    detail: "EventBridge Scheduler runs cron or rate schedules with time zone support and built-in retries, and can target Lambda and many other services. A 5-minute job fits Lambda's 30-minute limit. You stop paying for and maintaining an idle instance.",
     why: [
       "Two idle instances double the waste and still need patching.",
       "Right. Serverless, scheduled and reliable.",

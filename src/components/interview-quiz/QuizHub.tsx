@@ -134,7 +134,7 @@ export function QuizHub() {
               <Icon3D name="aws" size={44} />
               <span>
                 <b style={{ fontFamily: "var(--iq-font-head)", fontSize: "1.15rem", display: "block" }}>AWS Solutions Architect Associate</b>
-                <span style={{ color: "var(--iq-muted)", fontSize: ".92rem", display: "block" }}>SAA-C03 in Easy and Medium, plus three full 65-question papers at real exam level.</span>
+                <span style={{ color: "var(--iq-muted)", fontSize: ".92rem", display: "block" }}>SAA-C03, from Easy questions to full 65-question papers at real exam level.</span>
               </span>
             </Link>
           </div>

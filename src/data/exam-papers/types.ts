@@ -1,6 +1,9 @@
 /** Exam practice papers (AWS SAA-C03 first). Data only, no UI. */
 
-export type Level = "easy" | "medium" | "hard" | "mock2" | "mock3";
+/** One id per paper. The browser keeps saved progress under this id, so never rename a published one. */
+export type Level = "easy" | "medium" | "hard" | "mock2" | "mock3" | "exam1" | "exam2" | "exam3" | "exam4" | "exam5" | "exam6";
+/** The levels a visitor sees. One level holds one or more papers. */
+export type Group = "easy" | "medium" | "hard" | "exam";
 export type Domain = 1 | 2 | 3 | 4;
 
 export interface PaperOption {
@@ -20,6 +23,8 @@ export interface PaperQuestion {
   /** Short topic label shown on the question, for example "VPC endpoints". */
   topic: string;
   question: string;
+  /** A policy, route table or setting shown in a monospace block under the question. */
+  code?: string;
   /** 4 options for a single answer, 5 or more when more than one answer is right (like the real exam). */
   options: readonly PaperOption[];
   /** One id for a single answer, two or more for "choose two" questions. */
@@ -38,25 +43,39 @@ export interface PaperQuestion {
   };
 }
 
-export interface PaperLevel {
-  id: Level;
+export interface PaperGroup {
+  id: Group;
   label: string;
   blurb: string;
+}
+
+export interface PaperLevel {
+  id: Level;
+  /** The level this paper belongs to. */
+  group: Group;
+  /** Name on screen, for example "Paper 2". When a level has only one paper it is the name of the level. */
+  label: string;
+  /** Number of questions, counted from the data. */
+  count: number;
   /** Minutes for the optional exam timer. */
   minutes: number;
-  /** A full-length paper at real exam level (65 questions, official domain mix). */
+  /** A full-length paper (65 questions, official domain mix). */
   full?: boolean;
 }
 
+/** Everything the page needs before a paper is opened. The questions are not in here: each paper is its own download. */
 export interface Paper {
   id: string;
   title: string;
   short: string;
   code: string;
   domains: readonly { id: Domain; label: string; weight: number }[];
+  groups: readonly PaperGroup[];
   levels: readonly PaperLevel[];
-  questions: readonly PaperQuestion[];
 }
+
+/** Downloads the questions of one paper. */
+export type PaperFile = () => Promise<{ default: readonly PaperQuestion[] }>;
 
 /** Flat authoring shape, turned into a PaperQuestion by `paperQ`. */
 export interface Spec {
@@ -65,6 +84,8 @@ export interface Spec {
   t: string;
   topic: string;
   q: string;
+  /** Optional policy, route table or setting, shown under the question. */
+  code?: string;
   o: readonly string[];
   /** Right option ids, for example "b" or "bd". Ids follow the order of `o`: a, b, c ... */
   ok: string;
@@ -90,6 +111,7 @@ export function paperQ(level: Level, prefix: string) {
       task: s.t,
       topic: s.topic,
       question: s.q,
+      ...(s.code ? { code: s.code } : {}),
       options,
       correct: s.ok.split(""),
       explanation: { answer: s.answer, simple: s.simple, detail: s.detail, options: reasons, tip: s.tip },

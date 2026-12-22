@@ -208,7 +208,7 @@ const easy: readonly PaperQuestion[] = [
     ok: "b",
     answer: "S3 event notification to Lambda. No servers, and it runs once per upload.",
     simple: "A doorbell that rings the moment a parcel arrives, instead of someone checking the door every minute.",
-    detail: "S3 can send an event for each new object to Lambda (or to SQS, SNS or EventBridge). Lambda scales with the number of uploads and you pay only while the code runs. A 5-second job is well inside Lambda's 15-minute limit.",
+    detail: "S3 can send an event for each new object to Lambda (or to SQS, SNS or EventBridge). Lambda scales with the number of uploads and you pay only while the code runs. A 5-second job is well inside Lambda's 30-minute limit.",
     why: [
       "Polling wastes money and you still have to patch and run the server.",
       "Right. Event-driven and serverless.",
