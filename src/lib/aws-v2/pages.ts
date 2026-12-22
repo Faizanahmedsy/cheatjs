@@ -2,6 +2,7 @@ import awsPagesJson from "../../../content/aws-v2/pages.json";
 import genAiPagesJson from "../../../content/gen-ai/pages.json";
 import systemDesignPagesJson from "../../../content/system-design/pages.json";
 import dsaCoursePagesJson from "../../../content/dsa-course/pages.json";
+import csCorePagesJson from "../../../content/cs-core/pages.json";
 
 export type V2Page = {
   slug: string;
@@ -17,7 +18,7 @@ export type V2Page = {
 };
 
 export type Track = {
-  id: "aws" | "gen-ai" | "system-design" | "dsa-course";
+  id: "aws" | "gen-ai" | "system-design" | "dsa-course" | "cs-core";
   base: string;
   dir: string;
   label: string;
@@ -101,8 +102,23 @@ export const DSA_COURSE_TRACK: Track = {
   pages: dsaCoursePagesJson as V2Page[],
 };
 
+export const CS_CORE_TRACK: Track = {
+  id: "cs-core",
+  base: "/cs-core",
+  dir: "cs-core",
+  label: "CS Core",
+  shortLabel: "CS Core",
+  groups: ["Start here", "Operating systems", "Computer networks", "DBMS", "OOP and design", "Revision sheets"],
+  unitName: "Lesson",
+  backHref: "/",
+  lab: { label: "See the Bird's Eye", href: "/explainers/cs-core" },
+  backLabel: "← Billu Class home",
+  plain: true,
+  pages: csCorePagesJson as V2Page[],
+};
+
 /** Every notes track, in the order menus, search and the sitemap list them. */
-export const ALL_TRACKS: Track[] = [AWS_TRACK, GENAI_TRACK, SYSTEM_DESIGN_TRACK, DSA_COURSE_TRACK];
+export const ALL_TRACKS: Track[] = [AWS_TRACK, GENAI_TRACK, SYSTEM_DESIGN_TRACK, DSA_COURSE_TRACK, CS_CORE_TRACK];
 
 export function trackById(id: string): Track | undefined {
   return ALL_TRACKS.find((t) => t.id === id);

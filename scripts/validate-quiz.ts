@@ -19,6 +19,9 @@ import web from "../src/data/interview-quiz/web";
 import aiMl from "../src/data/interview-quiz/ai-ml";
 import dsa from "../src/data/interview-quiz/dsa";
 import aws from "../src/data/interview-quiz/aws";
+import os from "../src/data/interview-quiz/os";
+import networks from "../src/data/interview-quiz/networks";
+import oop from "../src/data/interview-quiz/oop";
 
 const FILES: Record<Topic, readonly Question[]> = {
   "js-core": jsCore,
@@ -32,6 +35,9 @@ const FILES: Record<Topic, readonly Question[]> = {
   "ai-ml": aiMl,
   dsa,
   aws,
+  os,
+  networks,
+  oop,
 };
 
 /** First release target: questions available per topic for each role. */

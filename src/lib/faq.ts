@@ -13,6 +13,10 @@ export const HOME_FAQ: { q: string; a: string }[] = [
     a: "Yes. The DSA Problems page runs 174 questions line by line so you see what each variable and pointer does. The DSA Course and Deep Dive pages explain the ideas with animations before you code.",
   },
   {
+    q: "Where can I learn OS, networks, DBMS and OOP for interviews?",
+    a: "CS Core in Billu Class covers all four: 8 visual chapters, 17 lessons with worked examples, a quiz, a mock interview and a one-page revision sheet for each subject. It is written for product company interviews and is free.",
+  },
+  {
     q: "Is Billu Class really free?",
     a: "Yes. There is no sign up, no credit card and no third-party ads. Your progress is saved on your own device.",
   },

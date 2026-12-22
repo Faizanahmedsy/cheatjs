@@ -6,6 +6,7 @@ const root = process.cwd();
 const tracks = [
   { dir: "system-design", base: "/system-design" },
   { dir: "dsa-course", base: "/dsa-course" },
+  { dir: "cs-core", base: "/cs-core" },
 ];
 let errors = 0;
 let warns = 0;

@@ -3,7 +3,7 @@ export interface VisualExplainer {
   slug: string;
   title: string;
   blurb: string;
-  series: "Backend & System Design" | "AI and ML" | "DSA" | "AWS";
+  series: "Backend & System Design" | "AI and ML" | "DSA" | "AWS" | "CS Core";
   chapter: string;
   minutes?: number;
 }
@@ -268,10 +268,18 @@ export const VISUAL_EXPLAINERS: VisualExplainer[] = [
   { slug: "aws-birds-eye#chapter-4", title: "Storage and databases", blurb: "S3 classes, presigned uploads, EBS and EFS, RDS, DynamoDB keys and caching.", series: "AWS", chapter: "Chapter 4 of 6" },
   { slug: "aws-birds-eye#chapter-5", title: "Messages: services that do not wait", blurb: "SQS, visibility timeout, dead letters, SNS fan-out, EventBridge and Step Functions.", series: "AWS", chapter: "Chapter 5 of 6" },
   { slug: "aws-birds-eye#chapter-6", title: "Ship it, watch it, put it together", blurb: "CI/CD, blue/green, CloudWatch and CloudTrail, secrets, cost, and the full design.", series: "AWS", chapter: "Chapter 6 of 6" },
+  { slug: "cs-birds-eye#chapter-1", title: "Processes and threads", blurb: "What a process owns, what threads share, states, context switches, system calls and IPC.", series: "CS Core", chapter: "Chapter 1 of 8" },
+  { slug: "cs-birds-eye#chapter-2", title: "CPU scheduling", blurb: "FCFS, shortest job first, round robin, priority, starvation, aging and feedback queues.", series: "CS Core", chapter: "Chapter 2 of 8" },
+  { slug: "cs-birds-eye#chapter-3", title: "Locks and deadlocks", blurb: "Race conditions, mutex, semaphore, producer and consumer, the four deadlock conditions and the fix.", series: "CS Core", chapter: "Chapter 3 of 8" },
+  { slug: "cs-birds-eye#chapter-4", title: "Memory", blurb: "Virtual memory, paging, the TLB, page faults, page replacement and thrashing.", series: "CS Core", chapter: "Chapter 4 of 8" },
+  { slug: "cs-birds-eye#chapter-5", title: "Networks: layers and addresses", blurb: "Layers, IP and MAC, subnets, switches and routers, NAT, DHCP and DNS.", series: "CS Core", chapter: "Chapter 5 of 8" },
+  { slug: "cs-birds-eye#chapter-6", title: "Networks: TCP and the web", blurb: "TCP or UDP, the handshake, lost packets, flow and congestion control, TLS and HTTP/3.", series: "CS Core", chapter: "Chapter 6 of 8" },
+  { slug: "cs-birds-eye#chapter-7", title: "DBMS: how databases work inside", blurb: "Normal forms, B+ trees, joins, the write-ahead log, isolation levels and MVCC.", series: "CS Core", chapter: "Chapter 7 of 8" },
+  { slug: "cs-birds-eye#chapter-8", title: "OOP and good design", blurb: "The four ideas, overriding, interfaces, composition, SOLID and common patterns.", series: "CS Core", chapter: "Chapter 8 of 8" },
 ];
 
 /** Short key used by the progress store ("be:<key>:<chapter>"). */
-export type SeriesKey = "aiml" | "backend" | "dsa" | "aws";
+export type SeriesKey = "aiml" | "backend" | "dsa" | "aws" | "cs";
 
 /** One page per series: /explainers/<slug>. */
 export const EXPLAINER_SERIES = [
@@ -314,6 +322,16 @@ export const EXPLAINER_SERIES = [
     intro: "6 chapters that follow one online shop: IAM, networking, compute, storage, queues, and the full design you can draw in an interview.",
     start: "aws-birds-eye#chapter-1",
     chapters: 6,
+  },
+  {
+    slug: "cs-core",
+    key: "cs" as SeriesKey,
+    cat: "billu-books" as const,
+    series: "CS Core" as const,
+    title: "CS Core: Bird's Eye",
+    intro: "8 chapters on operating systems, networks, DBMS and OOP, the theory rounds of product companies. Each scene ends with a line to say in the interview.",
+    start: "cs-birds-eye#chapter-1",
+    chapters: 8,
   },
 ];
 

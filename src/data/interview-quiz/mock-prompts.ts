@@ -56,6 +56,24 @@ export const MOCK_TRACKS: readonly MockTrack[] = [
     ],
   },
   {
+    id: "cs-core",
+    title: "CS core round",
+    blurb: "Operating systems, networks, databases and OOP.",
+    icon: "learn",
+    topics: ["os", "networks", "databases", "oop"],
+    prompts: [
+      { id: "cs-process-thread", q: "Explain the difference between a process and a thread. When do you use each?", points: ["Process: own address space", "Thread: shares heap, code and files", "Own stack and registers for each thread", "Trade-off: isolation against speed and easy sharing", "A real example, such as browser tabs or a web server"] },
+      { id: "cs-url", q: "What happens when you type a URL and press Enter?", points: ["DNS: root, TLD, authoritative, and caches", "TCP handshake", "TLS: certificate and session key", "HTTP request, load balancer, app, cache or database", "The browser builds the DOM, layout and paint"] },
+      { id: "cs-deadlock", q: "What is a deadlock, and how do you prevent it in code?", points: ["Gave an example, such as two bank transfers", "Named the four conditions", "One fixed order for all locks", "Short locks or a timeout", "Databases roll back one, so the app retries"] },
+      { id: "cs-slow-query", q: "A query on a big table is slow. Walk me through your steps.", points: ["EXPLAIN or a query plan first", "Full scan, bad estimates or a big sort", "Right index, column order in a composite index", "Selected fewer rows or columns, cursor pagination", "Measured again, and named the cost for writes"] },
+      { id: "cs-last-seat", q: "Two users book the last seat at the same moment. How do you make it safe?", points: ["Named the race condition", "Unique constraint or one atomic update", "SELECT FOR UPDATE or an optimistic version check", "Clear message for the user who was slower", "Payment: hold the seat for a short time"] },
+      { id: "cs-virtual-memory", q: "Explain virtual memory and what happens on a page fault.", points: ["Each process has its own address space", "MMU and page table, cached in the TLB", "Page fault: trap, load the page, run again", "Replacement when memory is full, such as LRU or clock", "Thrashing when working sets do not fit"] },
+      { id: "cs-tcp", q: "How does TCP make sure that data arrives, and arrives in order?", points: ["Sequence numbers", "Cumulative ACKs", "Timeout and fast retransmit", "Sliding window and flow control", "Congestion control protects the network"] },
+      { id: "cs-parking-lot", q: "Design the classes for a parking lot.", points: ["Asked about vehicles, floors and price first", "Lot, floor, spot, ticket, each with one job", "Price behind an interface (Strategy)", "Main path from entry to exit works", "Two cars and one spot at the same time"] },
+      { id: "cs-solid", q: "Pick two SOLID principles and show them in code you wrote.", points: ["Explained each in one sentence", "A real example, not only a definition", "What was bad before", "What became easier: tests or new features", "When it would be too much"] },
+    ],
+  },
+  {
     id: "ai",
     title: "AI engineer",
     blurb: "Machine learning, LLMs, RAG, agents, plus data structures.",
@@ -79,9 +97,12 @@ export const MOCK_TRACKS: readonly MockTrack[] = [
 export const TOPIC_LESSON: Partial<Record<Topic, { label: string; href: string }>> = {
   "system-design": { label: "System Design lessons", href: "/system-design" },
   backend: { label: "Backend Bird's Eye", href: "/explainers/backend" },
-  databases: { label: "Database chapters", href: "/explainers/backend" },
+  databases: { label: "DBMS lessons", href: "/cs-core/database-design" },
   "ai-ml": { label: "AI & ML Bird's Eye", href: "/explainers/ai-ml" },
   dsa: { label: "DSA Bird's Eye", href: "/explainers/dsa" },
   aws: { label: "AWS Bird's Eye", href: "/explainers/aws" },
+  os: { label: "Operating systems lessons", href: "/cs-core/processes-and-threads" },
+  networks: { label: "Network lessons", href: "/cs-core/network-layers" },
+  oop: { label: "OOP and design lessons", href: "/cs-core/oop-basics" },
   "js-core": { label: "JavaScript cheatsheets", href: "/javascript" },
 };

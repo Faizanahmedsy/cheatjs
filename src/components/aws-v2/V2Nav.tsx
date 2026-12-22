@@ -4,9 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { useStudy } from "@/lib/study";
-import { AWS_TRACK, DSA_COURSE_TRACK, GENAI_TRACK, SYSTEM_DESIGN_TRACK, hrefFor, type Track } from "@/lib/aws-v2/pages";
+import { AWS_TRACK, CS_CORE_TRACK, DSA_COURSE_TRACK, GENAI_TRACK, SYSTEM_DESIGN_TRACK, hrefFor, type Track } from "@/lib/aws-v2/pages";
 
-const TRACKS: Record<Track["id"], Track> = { aws: AWS_TRACK, "gen-ai": GENAI_TRACK, "system-design": SYSTEM_DESIGN_TRACK, "dsa-course": DSA_COURSE_TRACK };
+const TRACKS: Record<Track["id"], Track> = { aws: AWS_TRACK, "gen-ai": GENAI_TRACK, "system-design": SYSTEM_DESIGN_TRACK, "dsa-course": DSA_COURSE_TRACK, "cs-core": CS_CORE_TRACK };
 
 export function V2Nav({ trackId = "aws" }: { trackId?: Track["id"] }) {
   const track = TRACKS[trackId];

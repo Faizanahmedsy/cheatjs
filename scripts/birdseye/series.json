@@ -12,5 +12,12 @@
     "series": "AWS: Bird's Eye",
     "short": "AWS",
     "about": "The main AWS services explained with moving pictures: regions, IAM, VPC, EC2, Lambda, S3, databases, queues, deploys and a complete web app. Simple first, then technical, then what to say in the interview."
+  },
+  {
+    "key": "cs",
+    "slug": "cs-birds-eye",
+    "series": "CS Core: Bird's Eye",
+    "short": "CS Core",
+    "about": "Operating systems, computer networks, DBMS and OOP explained with moving pictures: processes, scheduling, deadlocks, virtual memory, TCP, subnets, B+ trees, isolation levels and SOLID. Simple first, then technical, then what to say in the interview."
   }
 ]

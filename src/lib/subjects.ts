@@ -51,7 +51,7 @@ export const SUBJECTS: Subject[] = [
     id: "explainers",
     label: "Bird's Eye",
     emoji: "",
-    blurb: "Moving picture stories for DSA, AI and ML, backend, system design and AWS. Simple first, then technical, then the interview line.",
+    blurb: "Moving picture stories for DSA, AI and ML, backend, system design, AWS and CS core. Simple first, then technical, then the interview line.",
     accent: "from-orange-400/20 border-orange-400/40 text-orange-200",
     tabs: [{ kind: "see", label: "All chapters", href: "/explainers" }],
     video: { label: "Billu on YouTube", href: BILLU.youtube },
@@ -116,6 +116,20 @@ export const SUBJECTS: Subject[] = [
     video: { label: "Billu on YouTube", href: BILLU.youtube },
   },
   {
+    id: "cs-core",
+    label: "CS Core",
+    emoji: "",
+    blurb: "Operating systems, networks, DBMS and OOP: the theory product companies ask, with answers to say aloud.",
+    accent: "from-teal-400/20 border-teal-400/40 text-teal-200",
+    tabs: [
+      { kind: "see", label: "Bird's Eye", href: "/explainers/cs-core" },
+      { kind: "learn", label: "Lessons", href: "/cs-core", match: ["/cs-core/"] },
+      { kind: "practice", label: "Quiz", href: "/interview-quiz?topic=cs-core" },
+      { kind: "revise", label: "Revision sheets", href: "/cs-core/revision-os", match: ["/cs-core/revision-"] },
+    ],
+    video: { label: "Billu on YouTube", href: BILLU.youtube },
+  },
+  {
     id: "javascript",
     label: "JavaScript",
     emoji: "",
@@ -156,8 +170,14 @@ export function findSubject(pathname: string, track?: string | null): { subject:
     const tab = subject?.tabs.find((t) => t.kind === "revise");
     return subject && tab ? { subject, tab } : null;
   }
+  // Every subject links to the same quiz page, so it belongs to the Quiz door.
+  if (pathname === "/interview-quiz") {
+    const subject = SUBJECTS.find((s) => s.id === "quiz");
+    if (subject) return { subject, tab: subject.tabs[0] };
+  }
   for (const subject of SUBJECTS) {
-    const tab = subject.tabs.find((t) => tabMatches(t, pathname));
+    // An exact or longer match wins, so a revision sheet is not counted as a lesson.
+    const tab = subject.tabs.find((t) => t.kind === "revise" && tabMatches(t, pathname)) ?? subject.tabs.find((t) => tabMatches(t, pathname));
     if (tab) return { subject, tab };
   }
   return null;

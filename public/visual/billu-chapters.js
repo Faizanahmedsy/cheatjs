@@ -26,6 +26,20 @@ window.BILLU_CHAPTERS = {
       {"n": 6, "title": "Ship it, watch it, put it together", "lesson": "cloudwatch", "topics": "CodePipeline, CodeBuild, CodeDeploy, blue/green and canary, CloudWatch, CloudTrail, Secrets Manager, cost control, three-tier architecture", "example": "a new version of Billu's shop on a Friday"}
     ]
   },
+  cs: {
+    series: "CS Core: Bird's Eye",
+    lessonBase: "/class/cs-core/",
+    list: [
+      {"n": 1, "title": "Processes and threads", "lesson": "processes-and-threads", "topics": "process and thread, PCB, process states, context switch, system calls, IPC, zombie and orphan", "example": "a restaurant kitchen"},
+      {"n": 2, "title": "CPU scheduling", "lesson": "cpu-scheduling", "topics": "FCFS and the convoy effect, SJF, SRTF, round robin and quantum, priority, aging, priority inversion, MLFQ, CFS and EEVDF", "example": "one counter at a bank"},
+      {"n": 3, "title": "Locks and deadlocks", "lesson": "synchronization", "topics": "race condition, critical section, mutex, semaphore, producer-consumer, deadlock conditions, lock ordering, Banker's algorithm", "example": "one bank account, two phones"},
+      {"n": 4, "title": "Memory", "lesson": "memory-management", "topics": "virtual memory, paging, page table, TLB, page fault, FIFO, LRU and clock replacement, Belady's anomaly, thrashing", "example": "books, a desk and a library"},
+      {"n": 5, "title": "Networks: layers and addresses", "lesson": "network-layers", "topics": "OSI and TCP/IP, encapsulation, IP and MAC, ARP, subnets, switch and router, NAT, DHCP, DNS", "example": "sending a parcel"},
+      {"n": 6, "title": "Networks: TCP and the web", "lesson": "tcp-and-udp", "topics": "TCP and UDP, three-way handshake, retransmission, flow and congestion control, TLS, HTTP/1.1, HTTP/2, HTTP/3", "example": "a phone call and a postcard"},
+      {"n": 7, "title": "DBMS: how databases work inside", "lesson": "transactions", "topics": "normal forms, B+ trees, join algorithms, ACID, write-ahead log, isolation levels, locks and MVCC", "example": "a school with students and courses"},
+      {"n": 8, "title": "OOP and good design", "lesson": "oop-basics", "topics": "class and object, four pillars, overloading and overriding, interface and abstract class, composition, SOLID, design patterns", "example": "a payment system for Billu's shop"}
+    ]
+  },
   backend: {
     series: "Backend and System Design",
     lessonBase: "/class/system-design/",

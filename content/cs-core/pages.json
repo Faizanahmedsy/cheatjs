@@ -1,0 +1,243 @@
+[
+  {
+    "slug": "home",
+    "notionId": "",
+    "title": "CS Core",
+    "subtitle": "Four subjects product companies ask about",
+    "icon": "",
+    "blurb": "OS, networks, DBMS and OOP in plain words, with interview answers and revision sheets.",
+    "group": "Start here",
+    "snapshotEditedAt": "2026-12-22T00:00:00.000Z"
+  },
+  {
+    "slug": "processes-and-threads",
+    "notionId": "",
+    "title": "1.1 Processes and threads",
+    "subtitle": "Two kitchens or two cooks",
+    "icon": "",
+    "blurb": "What a process owns, what threads share, states, context switches, fork and zombies.",
+    "group": "Operating systems",
+    "weight": "20 min",
+    "snapshotEditedAt": "2026-12-22T00:00:00.000Z"
+  },
+  {
+    "slug": "cpu-scheduling",
+    "notionId": "",
+    "title": "1.2 CPU scheduling",
+    "subtitle": "Who goes next?",
+    "icon": "",
+    "blurb": "FCFS, SJF, round robin, priority and MLFQ, with the numbers worked out by hand.",
+    "group": "Operating systems",
+    "weight": "18 min",
+    "snapshotEditedAt": "2026-12-22T00:00:00.000Z"
+  },
+  {
+    "slug": "synchronization",
+    "notionId": "",
+    "title": "1.3 Locks and synchronization",
+    "subtitle": "How money disappears",
+    "icon": "",
+    "blurb": "Race conditions, mutex, semaphore, condition variables and the classic problems.",
+    "group": "Operating systems",
+    "weight": "20 min",
+    "snapshotEditedAt": "2026-12-22T00:00:00.000Z"
+  },
+  {
+    "slug": "deadlocks",
+    "notionId": "",
+    "title": "1.4 Deadlocks",
+    "subtitle": "A circle where nobody moves",
+    "icon": "",
+    "blurb": "The four conditions, lock ordering, Banker's algorithm and deadlocks in databases.",
+    "group": "Operating systems",
+    "weight": "16 min",
+    "snapshotEditedAt": "2026-12-22T00:00:00.000Z"
+  },
+  {
+    "slug": "memory-management",
+    "notionId": "",
+    "title": "1.5 Memory",
+    "subtitle": "Pages, faults and the TLB",
+    "icon": "",
+    "blurb": "Virtual memory, paging sums, page replacement, thrashing, stack and heap.",
+    "group": "Operating systems",
+    "weight": "22 min",
+    "snapshotEditedAt": "2026-12-22T00:00:00.000Z"
+  },
+  {
+    "slug": "files-and-disks",
+    "notionId": "",
+    "title": "1.6 Files, disks and waiting",
+    "subtitle": "Inodes and epoll",
+    "icon": "",
+    "blurb": "Inodes, links, the page cache, epoll, disk scheduling and RAID.",
+    "group": "Operating systems",
+    "weight": "16 min",
+    "snapshotEditedAt": "2026-12-22T00:00:00.000Z"
+  },
+  {
+    "slug": "network-layers",
+    "notionId": "",
+    "title": "2.1 Layers and addresses",
+    "subtitle": "Envelopes inside envelopes",
+    "icon": "",
+    "blurb": "OSI and TCP/IP, IP and MAC, subnets by hand, switches, routers, NAT and DHCP.",
+    "group": "Computer networks",
+    "weight": "20 min",
+    "snapshotEditedAt": "2026-12-22T00:00:00.000Z"
+  },
+  {
+    "slug": "tcp-and-udp",
+    "notionId": "",
+    "title": "2.2 TCP and UDP",
+    "subtitle": "The phone call and the postcard",
+    "icon": "",
+    "blurb": "Handshake, lost packets, flow and congestion control, TIME_WAIT and CLOSE_WAIT.",
+    "group": "Computer networks",
+    "weight": "20 min",
+    "snapshotEditedAt": "2026-12-22T00:00:00.000Z"
+  },
+  {
+    "slug": "url-to-page",
+    "notionId": "",
+    "title": "2.3 From URL to page",
+    "subtitle": "The most famous network question",
+    "icon": "",
+    "blurb": "DNS, TLS, HTTP versions, status codes, cookies and how to find what is slow.",
+    "group": "Computer networks",
+    "weight": "20 min",
+    "snapshotEditedAt": "2026-12-22T00:00:00.000Z"
+  },
+  {
+    "slug": "database-design",
+    "notionId": "",
+    "title": "3.1 Database design",
+    "subtitle": "One fact, one place",
+    "icon": "",
+    "blurb": "Keys, relations, normal forms step by step, constraints and when to denormalize.",
+    "group": "DBMS",
+    "weight": "18 min",
+    "snapshotEditedAt": "2026-12-22T00:00:00.000Z"
+  },
+  {
+    "slug": "sql-for-interviews",
+    "notionId": "",
+    "title": "3.2 SQL for interviews",
+    "subtitle": "Eleven patterns that come back",
+    "icon": "",
+    "blurb": "Joins, nth highest, top per group, duplicates, running totals and NULL traps.",
+    "group": "DBMS",
+    "weight": "25 min",
+    "snapshotEditedAt": "2026-12-22T00:00:00.000Z"
+  },
+  {
+    "slug": "indexing",
+    "notionId": "",
+    "title": "3.3 Indexes",
+    "subtitle": "Why the query is slow",
+    "icon": "",
+    "blurb": "B+ trees, clustered and composite indexes, query plans and pagination.",
+    "group": "DBMS",
+    "weight": "20 min",
+    "snapshotEditedAt": "2026-12-22T00:00:00.000Z"
+  },
+  {
+    "slug": "transactions",
+    "notionId": "",
+    "title": "3.4 Transactions",
+    "subtitle": "All or nothing",
+    "icon": "",
+    "blurb": "ACID, the write-ahead log, isolation levels, MVCC, locking and sagas.",
+    "group": "DBMS",
+    "weight": "22 min",
+    "snapshotEditedAt": "2026-12-22T00:00:00.000Z"
+  },
+  {
+    "slug": "oop-basics",
+    "notionId": "",
+    "title": "4.1 OOP basics",
+    "subtitle": "The four ideas and what follows",
+    "icon": "",
+    "blurb": "Encapsulation, abstraction, inheritance, polymorphism, interfaces and composition.",
+    "group": "OOP and design",
+    "weight": "20 min",
+    "snapshotEditedAt": "2026-12-22T00:00:00.000Z"
+  },
+  {
+    "slug": "solid",
+    "notionId": "",
+    "title": "4.2 SOLID",
+    "subtitle": "Five rules for easy changes",
+    "icon": "",
+    "blurb": "Each principle with bad code, good code and when not to use it.",
+    "group": "OOP and design",
+    "weight": "16 min",
+    "snapshotEditedAt": "2026-12-22T00:00:00.000Z"
+  },
+  {
+    "slug": "design-patterns",
+    "notionId": "",
+    "title": "4.3 Design patterns",
+    "subtitle": "Nine patterns by the problem they solve",
+    "icon": "",
+    "blurb": "Strategy, Factory, Singleton, Observer, Decorator, Adapter and more, with code.",
+    "group": "OOP and design",
+    "weight": "20 min",
+    "snapshotEditedAt": "2026-12-22T00:00:00.000Z"
+  },
+  {
+    "slug": "low-level-design",
+    "notionId": "",
+    "title": "4.4 Low-level design",
+    "subtitle": "A parking lot in 45 minutes",
+    "icon": "",
+    "blurb": "A seven-step method, one full design with code, and four short ones.",
+    "group": "OOP and design",
+    "weight": "30 min",
+    "snapshotEditedAt": "2026-12-22T00:00:00.000Z"
+  },
+  {
+    "slug": "revision-os",
+    "notionId": "",
+    "title": "Revision: Operating systems",
+    "subtitle": "One page for the evening before",
+    "icon": "",
+    "blurb": "One-line answers, differences, formulas and ten quick questions.",
+    "group": "Revision sheets",
+    "weight": "10 min",
+    "snapshotEditedAt": "2026-12-22T00:00:00.000Z"
+  },
+  {
+    "slug": "revision-networks",
+    "notionId": "",
+    "title": "Revision: Networks",
+    "subtitle": "One page for the evening before",
+    "icon": "",
+    "blurb": "Layers, one-line answers, numbers and ten quick questions.",
+    "group": "Revision sheets",
+    "weight": "10 min",
+    "snapshotEditedAt": "2026-12-22T00:00:00.000Z"
+  },
+  {
+    "slug": "revision-dbms",
+    "notionId": "",
+    "title": "Revision: DBMS",
+    "subtitle": "One page for the evening before",
+    "icon": "",
+    "blurb": "Normal forms, isolation, index rules, SQL patterns and ten quick questions.",
+    "group": "Revision sheets",
+    "weight": "10 min",
+    "snapshotEditedAt": "2026-12-22T00:00:00.000Z"
+  },
+  {
+    "slug": "revision-oop",
+    "notionId": "",
+    "title": "Revision: OOP and design",
+    "subtitle": "One page for the evening before",
+    "icon": "",
+    "blurb": "Four ideas, SOLID, patterns by problem and ten quick questions.",
+    "group": "Revision sheets",
+    "weight": "10 min",
+    "snapshotEditedAt": "2026-12-22T00:00:00.000Z"
+  }
+]

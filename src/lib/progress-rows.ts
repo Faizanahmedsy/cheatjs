@@ -1,6 +1,6 @@
 import { LESSONS as DEEP_DIVE_LESSONS } from "@/lib/deep-dive/lessons";
 import { AWS_LESSONS } from "@/lib/deep-dive/aws";
-import { AWS_TRACK, DSA_COURSE_TRACK, GENAI_TRACK, SYSTEM_DESIGN_TRACK } from "@/lib/aws-v2/pages";
+import { AWS_TRACK, CS_CORE_TRACK, DSA_COURSE_TRACK, GENAI_TRACK, SYSTEM_DESIGN_TRACK } from "@/lib/aws-v2/pages";
 import { SCENARIOS } from "@/components/ai-lab/scenarios";
 
 /** Everything that counts toward progress, grouped the way the learner thinks of it. */
@@ -27,6 +27,7 @@ export const PROGRESS_ROWS: ProgressRow[] = [
   { id: "be-backend", group: "Bird's Eye", label: "Backend and system design chapters", href: "/explainers/backend", total: 12, prefix: "be:backend:" },
   { id: "be-dsa", group: "Bird's Eye", label: "DSA chapters", href: "/explainers/dsa", total: 8, prefix: "be:dsa:" },
   { id: "be-aws", group: "Bird's Eye", label: "AWS chapters", href: "/explainers/aws", total: 6, prefix: "be:aws:" },
+  { id: "be-cs", group: "Bird's Eye", label: "CS Core chapters", href: "/explainers/cs-core", total: 8, prefix: "be:cs:" },
   { id: "lab-genai", group: "AI & ML", label: "Visual Lab topics", href: "/ai-engineering/visual-lab", total: SCENARIOS.length, prefix: "lab:" },
   { id: "notes-genai", group: "AI & ML", label: "Notes", href: GENAI_TRACK.base, total: pagesOf(GENAI_TRACK), prefix: `${GENAI_TRACK.id}:` },
   { id: "dsa-course", group: "DSA", label: "Course lessons", href: DSA_COURSE_TRACK.base, total: pagesOf(DSA_COURSE_TRACK), prefix: `${DSA_COURSE_TRACK.id}:` },
@@ -36,6 +37,7 @@ export const PROGRESS_ROWS: ProgressRow[] = [
   { id: "quiz", group: "Practice", label: "Interview Quiz: questions answered right", href: "/interview-quiz", total: 0, prefix: "iq:", legacy: "billu-iq-stats-v1", custom: "quiz" },
   { id: "notes-aws", group: "AWS", label: "SAA notes", href: AWS_TRACK.base, total: pagesOf(AWS_TRACK), prefix: `${AWS_TRACK.id}:` },
   { id: "sd-lessons", group: "System Design", label: "Lessons", href: SYSTEM_DESIGN_TRACK.base, total: pagesOf(SYSTEM_DESIGN_TRACK), prefix: `${SYSTEM_DESIGN_TRACK.id}:` },
+  { id: "cs-lessons", group: "CS Core", label: "Lessons and revision sheets", href: CS_CORE_TRACK.base, total: pagesOf(CS_CORE_TRACK), prefix: `${CS_CORE_TRACK.id}:` },
 ];
 
 /** How many items of a row are done. DSA problems also live in the older viz store. */

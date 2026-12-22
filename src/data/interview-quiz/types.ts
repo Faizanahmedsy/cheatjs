@@ -15,6 +15,9 @@ export const TOPIC_IDS = [
   "ai-ml",
   "dsa",
   "aws",
+  "os",
+  "networks",
+  "oop",
 ] as const;
 export type Topic = (typeof TOPIC_IDS)[number];
 
@@ -97,6 +100,9 @@ export const TOPICS: readonly TopicMeta[] = [
   { id: "ai-ml", label: "AI and ML", short: "AI & ML" },
   { id: "dsa", label: "DSA", short: "DSA" },
   { id: "aws", label: "AWS", short: "AWS" },
+  { id: "os", label: "Operating systems", short: "OS" },
+  { id: "networks", label: "Computer networks", short: "Networks" },
+  { id: "oop", label: "OOP and design", short: "OOP" },
 ];
 
 export const ROLES: readonly RoleMeta[] = [
