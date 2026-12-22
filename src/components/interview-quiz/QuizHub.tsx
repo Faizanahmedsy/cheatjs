@@ -55,6 +55,13 @@ export function QuizHub() {
     window.scrollTo({ top: 0 });
   };
 
+  // A subject page can link straight to its questions: /interview-quiz?topic=aws
+  useEffect(() => {
+    const t = TOPICS.find((x) => x.id === new URLSearchParams(window.location.search).get("topic"));
+    if (t) start([t.id]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   if (started) {
     return (
       <div>

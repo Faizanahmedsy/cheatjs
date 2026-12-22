@@ -1,5 +1,31 @@
 /* Per-chapter data for the top-bar buttons (detailed lesson link and the ChatGPT prompt). */
 window.BILLU_CHAPTERS = {
+  dsa: {
+    series: "DSA: Bird's Eye",
+    lessonBase: "/class/dsa-course/",
+    list: [
+      {"n": 1, "title": "Big O: how fast is your code?", "lesson": "big-o", "topics": "counting steps, O(1), O(n), O(log n), O(n log n), O(n^2), dropping constants, space complexity", "example": "finding one student in a school register"},
+      {"n": 2, "title": "Arrays: boxes in a row", "lesson": "arrays-strings", "topics": "arrays in memory, insert and delete cost, dynamic arrays and amortized cost, two pointers, sliding window, prefix sums", "example": "seats in a cinema row"},
+      {"n": 3, "title": "Linked lists, stacks and queues", "lesson": "linked-lists", "topics": "singly linked lists, insert, reverse, Floyd's cycle detection, stack and valid brackets, queue", "example": "a treasure hunt, a pile of plates and a ticket line"},
+      {"n": 4, "title": "Hash maps: find it at once", "lesson": "hashing", "topics": "hash function, buckets, collisions, load factor and rehashing, two sum, frequency maps, group anagrams", "example": "a coat check that gives a number"},
+      {"n": 5, "title": "Trees and heaps", "lesson": "binary-trees", "topics": "binary trees, BST, preorder, inorder, postorder, level order, balanced trees and B-trees, heaps and top k", "example": "folders on a computer and a hospital queue"},
+      {"n": 6, "title": "Graphs: things and connections", "lesson": "graph-basics", "topics": "adjacency list, BFS, DFS, topological sort with Kahn's algorithm, Dijkstra, union find, choosing the algorithm", "example": "a small city with six places"},
+      {"n": 7, "title": "Searching and sorting", "lesson": "sorting", "topics": "binary search, binary search on the answer, bubble sort, merge sort, quick sort and quickselect, stability", "example": "exam marks on paper cards"},
+      {"n": 8, "title": "Recursion, backtracking and DP", "lesson": "dp-intro", "topics": "recursion and the call stack, backtracking, memoization, bottom-up DP, house robber, greedy and counterexamples, choosing a pattern", "example": "climbing stairs and paying with coins"}
+    ]
+  },
+  aws: {
+    series: "AWS: Bird's Eye",
+    lessonBase: "/class/aws-lab/",
+    list: [
+      {"n": 1, "title": "The AWS world and who may enter", "lesson": "iam", "topics": "regions, Availability Zones, edge locations, shared responsibility, IAM users, groups, roles, policy evaluation", "example": "Billu opens an online shop on AWS"},
+      {"n": 2, "title": "Networking: your private town", "lesson": "vpc", "topics": "VPC, subnets, internet gateway, NAT gateway, security groups and network ACLs, Route 53 routing, CloudFront with a private bucket", "example": "the streets and gates around Billu's shop"},
+      {"n": 3, "title": "Compute: where your code runs", "lesson": "ec2", "topics": "EC2, ALB and NLB, Auto Scaling, Lambda, ECS, Fargate and EKS, On-Demand, Savings Plans and Spot", "example": "Billu's shop on a normal day and on sale day"},
+      {"n": 4, "title": "Storage and databases", "lesson": "s3", "topics": "S3 and storage classes, presigned URLs and multipart upload, EBS, EFS, RDS Multi-AZ and read replicas, DynamoDB keys, ElastiCache", "example": "photos, orders and carts in Billu's shop"},
+      {"n": 5, "title": "Messages: services that do not wait", "lesson": "messaging", "topics": "SQS, visibility timeout and idempotency, dead-letter queues, SNS fan-out, EventBridge, Kinesis, Step Functions and sagas", "example": "one order, many jobs"},
+      {"n": 6, "title": "Ship it, watch it, put it together", "lesson": "cloudwatch", "topics": "CodePipeline, CodeBuild, CodeDeploy, blue/green and canary, CloudWatch, CloudTrail, Secrets Manager, cost control, three-tier architecture", "example": "a new version of Billu's shop on a Friday"}
+    ]
+  },
   backend: {
     series: "Backend and System Design",
     lessonBase: "/class/system-design/",

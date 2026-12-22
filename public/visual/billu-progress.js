@@ -3,7 +3,7 @@
 (function () {
   var me = document.currentScript, d = me.dataset, KEY = "cheatjs-study-v1";
   var series = d.key || "backend";
-  var names = { aiml: "AI and ML Bird's Eye", backend: "Backend Bird's Eye", ai: "How AI learns" };
+  var names = { aiml: "AI and ML Bird's Eye", backend: "Backend Bird's Eye", dsa: "DSA Bird's Eye", aws: "AWS Bird's Eye", ai: "How AI learns" };
   function read() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
   function write(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* storage blocked */ } }
   var done = {}, lastChap = -1;

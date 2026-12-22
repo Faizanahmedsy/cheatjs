@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useStudy } from "@/lib/study";
+import type { SeriesKey } from "@/lib/visual-explainers";
 
 /** "3 of 22 chapters done" for one Bird's Eye series, from the shared progress store. */
-export function SeriesProgress({ series, total, className = "" }: { series: "aiml" | "backend"; total: number; className?: string }) {
+export function SeriesProgress({ series, total, className = "" }: { series: SeriesKey; total: number; className?: string }) {
   const { study } = useStudy();
   const done = Object.keys(study.done).filter((k) => k.startsWith(`be:${series}:`)).length;
   if (!done) return null;
@@ -12,7 +13,7 @@ export function SeriesProgress({ series, total, className = "" }: { series: "aim
 }
 
 /** Tick on a chapter card when every chapter inside that file is done. */
-export function ChapterBadge({ series, from, to }: { series: "aiml" | "backend"; from: number; to: number }) {
+export function ChapterBadge({ series, from, to }: { series: SeriesKey; from: number; to: number }) {
   const { study } = useStudy();
   let done = 0;
   for (let n = from; n <= to; n++) if (study.done[`be:${series}:${n}`]) done++;

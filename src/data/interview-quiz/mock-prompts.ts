@@ -81,7 +81,7 @@ export const TOPIC_LESSON: Partial<Record<Topic, { label: string; href: string }
   backend: { label: "Backend Bird's Eye", href: "/explainers/backend" },
   databases: { label: "Database chapters", href: "/explainers/backend" },
   "ai-ml": { label: "AI & ML Bird's Eye", href: "/explainers/ai-ml" },
-  dsa: { label: "DSA course", href: "/dsa-course" },
-  aws: { label: "AWS Visual Lab", href: "/aws-lab" },
+  dsa: { label: "DSA Bird's Eye", href: "/explainers/dsa" },
+  aws: { label: "AWS Bird's Eye", href: "/explainers/aws" },
   "js-core": { label: "JavaScript cheatsheets", href: "/javascript" },
 };

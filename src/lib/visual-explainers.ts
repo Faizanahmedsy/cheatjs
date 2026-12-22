@@ -3,7 +3,7 @@ export interface VisualExplainer {
   slug: string;
   title: string;
   blurb: string;
-  series: "Backend & System Design" | "AI and ML";
+  series: "Backend & System Design" | "AI and ML" | "DSA" | "AWS";
   chapter: string;
   minutes?: number;
 }
@@ -254,12 +254,31 @@ export const VISUAL_EXPLAINERS: VisualExplainer[] = [
     series: "AI and ML",
     chapter: "Bonus chapter · Maths",
   },
+  { slug: "dsa-birds-eye#chapter-1", title: "Big O: how fast is your code?", blurb: "Counting steps, O(1), O(log n), O(n), O(n²), all on one graph, and memory.", series: "DSA", chapter: "Chapter 1 of 8" },
+  { slug: "dsa-birds-eye#chapter-2", title: "Arrays: boxes in a row", blurb: "Memory, insert and resize, two pointers, sliding window and prefix sums.", series: "DSA", chapter: "Chapter 2 of 8" },
+  { slug: "dsa-birds-eye#chapter-3", title: "Linked lists, stacks and queues", blurb: "Nodes and arrows, reversing a list, fast and slow pointers, brackets with a stack, and queues.", series: "DSA", chapter: "Chapter 3 of 8" },
+  { slug: "dsa-birds-eye#chapter-4", title: "Hash maps: find it at once", blurb: "Hashing, collisions, resizing, Two Sum, counting and grouping.", series: "DSA", chapter: "Chapter 4 of 8" },
+  { slug: "dsa-birds-eye#chapter-5", title: "Trees and heaps", blurb: "Search trees, four ways to visit a tree, balance, heaps and top k.", series: "DSA", chapter: "Chapter 5 of 8" },
+  { slug: "dsa-birds-eye#chapter-6", title: "Graphs: things and connections", blurb: "Adjacency lists, BFS, DFS, topological sort, Dijkstra, and how to pick one.", series: "DSA", chapter: "Chapter 6 of 8" },
+  { slug: "dsa-birds-eye#chapter-7", title: "Searching and sorting", blurb: "Binary search, searching for an answer, bubble, merge and quick sort.", series: "DSA", chapter: "Chapter 7 of 8" },
+  { slug: "dsa-birds-eye#chapter-8", title: "Recursion, backtracking and DP", blurb: "Call stack, backtracking, repeated work, filling a table, greedy, and choosing the pattern.", series: "DSA", chapter: "Chapter 8 of 8" },
+  { slug: "aws-birds-eye#chapter-1", title: "The AWS world and who may enter", blurb: "Regions, zones and edge, shared responsibility, IAM roles and policies.", series: "AWS", chapter: "Chapter 1 of 6" },
+  { slug: "aws-birds-eye#chapter-2", title: "Networking: your private town", blurb: "VPC, public and private subnets, NAT, security groups, Route 53 and CloudFront.", series: "AWS", chapter: "Chapter 2 of 6" },
+  { slug: "aws-birds-eye#chapter-3", title: "Compute: where your code runs", blurb: "EC2, load balancers, Auto Scaling, Lambda, containers on Fargate, and price.", series: "AWS", chapter: "Chapter 3 of 6" },
+  { slug: "aws-birds-eye#chapter-4", title: "Storage and databases", blurb: "S3 classes, presigned uploads, EBS and EFS, RDS, DynamoDB keys and caching.", series: "AWS", chapter: "Chapter 4 of 6" },
+  { slug: "aws-birds-eye#chapter-5", title: "Messages: services that do not wait", blurb: "SQS, visibility timeout, dead letters, SNS fan-out, EventBridge and Step Functions.", series: "AWS", chapter: "Chapter 5 of 6" },
+  { slug: "aws-birds-eye#chapter-6", title: "Ship it, watch it, put it together", blurb: "CI/CD, blue/green, CloudWatch and CloudTrail, secrets, cost, and the full design.", series: "AWS", chapter: "Chapter 6 of 6" },
 ];
+
+/** Short key used by the progress store ("be:<key>:<chapter>"). */
+export type SeriesKey = "aiml" | "backend" | "dsa" | "aws";
 
 /** One page per series: /explainers/<slug>. */
 export const EXPLAINER_SERIES = [
   {
     slug: "ai-ml",
+    key: "aiml" as SeriesKey,
+    cat: "ai-ml" as const,
     series: "AI and ML" as const,
     title: "AI and ML: Bird's Eye",
     intro: "From zero to LLMs in 22 chapters, one story: Billu's chai stall.",
@@ -268,18 +287,40 @@ export const EXPLAINER_SERIES = [
   },
   {
     slug: "backend",
+    key: "backend" as SeriesKey,
+    cat: "system-design" as const,
     series: "Backend & System Design" as const,
     title: "Backend and System Design: Bird's Eye",
     intro: "12 chapters from a request leaving the browser to scaling, caching and deploys, with a line to say in the interview.",
     start: "backend-1-request",
     chapters: 12,
   },
+  {
+    slug: "dsa",
+    key: "dsa" as SeriesKey,
+    cat: "billu-books" as const,
+    series: "DSA" as const,
+    title: "DSA: Bird's Eye",
+    intro: "8 chapters from Big O to dynamic programming. Watch pointers, trees and graphs move, then learn what to say in the interview.",
+    start: "dsa-birds-eye#chapter-1",
+    chapters: 8,
+  },
+  {
+    slug: "aws",
+    key: "aws" as SeriesKey,
+    cat: "aws" as const,
+    series: "AWS" as const,
+    title: "AWS: Bird's Eye",
+    intro: "6 chapters that follow one online shop: IAM, networking, compute, storage, queues, and the full design you can draw in an interview.",
+    start: "aws-birds-eye#chapter-1",
+    chapters: 6,
+  },
 ];
 
 /** Which series key and chapter numbers a card covers, read from its "Chapters 5 to 10 of 22" text. */
-export function explainerRange(v: VisualExplainer): { series: "aiml" | "backend"; from: number; to: number } | null {
+export function explainerRange(v: VisualExplainer): { series: SeriesKey; from: number; to: number } | null {
   const m = /Chapters?\s+(\d+)(?:\s+(?:to|and)\s+(\d+))?/.exec(v.chapter);
   if (!m) return null;
   const from = Number(m[1]);
-  return { series: v.series === "AI and ML" ? "aiml" : "backend", from, to: m[2] ? Number(m[2]) : from };
+  return { series: EXPLAINER_SERIES.find((s) => s.series === v.series)?.key ?? "backend", from, to: m[2] ? Number(m[2]) : from };
 }

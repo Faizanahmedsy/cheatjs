@@ -73,7 +73,7 @@ export default function Home() {
               <div>
                 <h3 className="text-xl font-semibold text-slate-50">{s.title.replace(": Bird's Eye", "")}</h3>
                 <p className="mt-1 text-sm text-slate-300">{s.intro}</p>
-                <SeriesProgress series={s.slug === "ai-ml" ? "aiml" : "backend"} total={s.chapters} className="mt-2 block" />
+                <SeriesProgress series={s.key} total={s.chapters} className="mt-2 block" />
               </div>
               <div className="flex flex-wrap items-center gap-3">
                 <a href={`${BASE_PATH}/visual/${s.start}`} className="rounded-full bg-orange-400 px-5 py-2 text-sm font-semibold text-slate-900 hover:bg-orange-300">
