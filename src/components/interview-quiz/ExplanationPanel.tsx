@@ -1,4 +1,4 @@
-import type { Question, QuizOption } from "@/data/interview-quiz/types";
+import type { OptionId, Question, QuizOption } from "@/data/interview-quiz/types";
 import { CodeSnippet } from "./CodeSnippet";
 import { RichText } from "./RichText";
 
@@ -6,7 +6,9 @@ interface Props {
   question: Question;
   /** Options in the order they are on screen right now (numbers 1 to 4). */
   options: readonly QuizOption[];
-  kind: "correct" | "revealed";
+  kind: "correct" | "wrong" | "revealed";
+  /** The option the user picked, when it was wrong. */
+  pickedId?: OptionId;
   firstTry: boolean;
 }
 
@@ -23,18 +25,25 @@ function Section({ n, title, children, id }: { n: number; title: string; childre
 }
 
 /** The full 6-part explanation. Shown when the answer is right, or when the user taps "Show answer". */
-export function ExplanationPanel({ question: q, options, kind, firstTry }: Props) {
+export function ExplanationPanel({ question: q, options, kind, firstTry, pickedId }: Props) {
   const e = q.explanation;
   const right = options.findIndex((o) => o.id === q.correctOptionId) + 1;
   const wrong = options.map((o, i) => ({ o, n: i + 1 })).filter(({ o }) => o.id !== q.correctOptionId);
   return (
     <article className="iq-card iq-expl" aria-label="Explanation">
       <div className="iq-expl-banner" data-kind={kind}>
-        <span aria-hidden="true">{kind === "correct" ? "✔" : "👀"}</span>
+        <span aria-hidden="true">{kind === "correct" ? "✔" : kind === "wrong" ? "✘" : "👀"}</span>
         <span>
-          {kind === "correct" ? (firstTry ? "Correct on the first try" : "Correct") : `Answer: option ${right}`}
+          {kind === "correct" ? (firstTry ? "Correct on the first try" : "Correct") : kind === "wrong" ? `Wrong. The answer is option ${right}` : `Answer: option ${right}`}
         </span>
       </div>
+
+      {kind === "wrong" && pickedId && e.wrongReasons[pickedId] && (
+        <div className="iq-trap">
+          <span className="iq-sublabel">Why your pick is wrong</span>
+          <p><RichText text={e.wrongReasons[pickedId] ?? ""} /></p>
+        </div>
+      )}
 
       <Section n={1} title="Short answer" id={`${q.id}-s1`}>
         <p className="iq-short"><RichText text={e.shortAnswer} /></p>

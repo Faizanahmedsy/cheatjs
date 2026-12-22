@@ -10,6 +10,7 @@ import { loadSetup, loadStats, saveSetup } from "@/lib/interview-quiz/storage";
 import { MOCK_TRACKS, type MockTrack } from "@/data/interview-quiz/mock-prompts";
 import { ROLES, type Role } from "@/data/interview-quiz/types";
 import { MOCK_QUESTIONS, MOCK_SECONDS, OPEN_PROMPTS, loadMocks, type MockResult } from "@/lib/interview-quiz/mock";
+import { InstantToggle } from "./InstantToggle";
 import { MockInterview } from "./MockInterview";
 import { QuizApp } from "./QuizApp";
 import Link from "next/link";
@@ -19,6 +20,7 @@ export function QuizHub() {
   const [started, setStarted] = useState(false);
   const [mock, setMock] = useState<{ track: MockTrack; run: number } | null>(null);
   const [role, setRole] = useState<Role>("3yr-product");
+  const [instant, setInstant] = useState(false);
   const [mocks, setMocks] = useState<MockResult[]>([]);
   const [counts, setCounts] = useState<Partial<Record<Topic, number>>>({});
   const [done, setDone] = useState<Partial<Record<Topic, number>>>({});
@@ -42,8 +44,9 @@ export function QuizHub() {
 
   useEffect(() => {
     setRole(loadSetup().role);
+    setInstant(loadSetup().instant);
     setMocks(loadMocks());
-  }, [mock]);
+  }, [mock, started]);
 
   const pickRole = (r: Role) => {
     setRole(r);
@@ -97,6 +100,9 @@ export function QuizHub() {
           <h1 style={{ fontFamily: "var(--iq-font-head)", fontSize: "2.2rem", margin: "0 0 .3rem" }}>Quiz</h1>
           <p style={{ margin: "0 0 1.2rem", color: "var(--iq-muted)" }}>Pick a subject and practise as many questions as you like. Every answer comes with a plain-words explanation and a line to say in the interview. Free, no sign up.</p>
         </CatHeader>
+        <div style={{ marginBottom: "1.4rem" }}>
+          <InstantToggle on={instant} onChange={(v) => { setInstant(v); saveSetup({ ...loadSetup(), instant: v }); }} />
+        </div>
         <section aria-labelledby="iq-mock-h" style={{ marginBottom: "1.8rem" }}>
           <h2 id="iq-mock-h" style={{ fontSize: "1.5rem" }}>Mock interview</h2>
           <p style={{ color: "var(--iq-muted)", margin: ".2rem 0 .8rem" }}>{MOCK_QUESTIONS} questions in {MOCK_SECONDS / 60} minutes, then {OPEN_PROMPTS} questions to answer aloud. At the end you get a report with your weak topics.</p>

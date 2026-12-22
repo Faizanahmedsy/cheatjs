@@ -8,8 +8,10 @@ import { recordResult, shuffleOptions } from "@/lib/interview-quiz/engine";
 import { loadTopics } from "@/lib/interview-quiz/loader";
 import { MOCK_SECONDS, OPEN_PROMPTS, OPEN_SECONDS, buildMock, saveMock } from "@/lib/interview-quiz/mock";
 import { shuffle } from "@/lib/interview-quiz/rng";
-import { loadStats, saveStats } from "@/lib/interview-quiz/storage";
+import { loadSetup, loadStats, saveSetup, saveStats } from "@/lib/interview-quiz/storage";
 import { CodeSnippet } from "./CodeSnippet";
+import { ExplanationPanel } from "./ExplanationPanel";
+import { InstantToggle } from "./InstantToggle";
 import { RichText } from "./RichText";
 
 interface Item {
@@ -57,6 +59,12 @@ export function MockInterview({ track, role, onExit, onAgain }: { track: MockTra
   const [shown, setShown] = useState(false);
   const [ticks, setTicks] = useState<Record<string, number[]>>({});
   const top = useRef<HTMLDivElement | null>(null);
+  const why = useRef<HTMLDivElement | null>(null);
+  const [instant, setInstant] = useState(() => loadSetup().instant);
+  /** Questions whose answer has been shown. They stay closed, also after the toggle is turned off. */
+  const [shownIds, setShownIds] = useState<readonly string[]>([]);
+  /** Milliseconds left while the clock is stopped for reading an explanation. */
+  const [paused, setPaused] = useState<number | null>(null);
 
   useEffect(() => {
     let live = true;
@@ -84,6 +92,30 @@ export function MockInterview({ track, role, onExit, onAgain }: { track: MockTra
     top.current?.scrollIntoView({ block: "start" });
   }, [phase, i, pi]);
 
+  const curId = phase === "mcq" ? items[i]?.q.id : undefined;
+  const curShown = !!curId && shownIds.includes(curId);
+
+  // Close the question and show why, as soon as it has an answer.
+  useEffect(() => {
+    if (instant && curId && picked[curId] && !curShown) setShownIds((s) => [...s, curId]);
+  }, [instant, curId, picked, curShown]);
+
+  // Reading an explanation does not cost interview time.
+  useEffect(() => {
+    if (phase !== "mcq") return;
+    if (curShown && end !== null) {
+      setPaused(Math.max(0, end - Date.now()));
+      setEnd(null);
+    } else if (!curShown && end === null && paused !== null) {
+      setEnd(Date.now() + paused);
+      setPaused(null);
+    }
+  }, [phase, curShown, end, paused]);
+
+  useEffect(() => {
+    if (curShown) why.current?.scrollIntoView({ block: "nearest" });
+  }, [curShown, curId]);
+
   const finishMcq = useCallback(() => {
     if (phase !== "mcq") return;
     let stats = loadStats();
@@ -92,7 +124,8 @@ export function MockInterview({ track, role, onExit, onAgain }: { track: MockTra
     setEnd(null);
     setPhase("open");
   }, [phase, items, picked, role]);
-  const left = useCountdown(end, finishMcq);
+  const running = useCountdown(end, finishMcq);
+  const left = paused !== null ? Math.ceil(paused / 1000) : running;
   const talkLeft = useCountdown(talkEnd, () => { setTalkEnd(null); setShown(true); });
 
   const correct = items.filter(({ q }) => picked[q.id] === q.correctOptionId).length;
@@ -120,33 +153,39 @@ export function MockInterview({ track, role, onExit, onAgain }: { track: MockTra
 
   if (phase === "mcq") {
     const { q, options } = items[i];
+    const mine = picked[q.id];
+    const stateOf = (id: OptionId) => (!curShown ? (mine === id ? "picked" : "idle") : id === q.correctOptionId ? "right" : mine === id ? "wrong" : "dim");
     return (
       <div className="iq-wrap" ref={top} style={{ scrollMarginTop: 70 }}>
         <div className="iq-stats">
           <span className="iq-stat"><b>{i + 1}</b>of {items.length}</span>
           <div className="iq-meter" role="progressbar" aria-label="Questions answered" aria-valuemin={0} aria-valuemax={items.length} aria-valuenow={answered}><span style={{ width: `${(answered / items.length) * 100}%` }} /></div>
-          <span className="iq-timer" data-late={left < 120} role="timer" aria-label="Time left">{mmss(left)}</span>
+          <span className="iq-timer" data-late={left < 120} role="timer" aria-label={paused !== null ? "Time left, clock stopped" : "Time left"}>{mmss(left)}{paused !== null ? " paused" : ""}</span>
         </div>
+        <InstantToggle on={instant} onChange={(v) => { setInstant(v); saveSetup({ ...loadSetup(), instant: v }); }} />
         <section className="iq-card" aria-labelledby="iq-mq">
           <div className="iq-qmeta"><span className="iq-tag">{short(q.topic)}</span><span className="iq-tag" data-d={q.difficulty}>{q.difficulty}</span></div>
           <h2 id="iq-mq" className="iq-question"><RichText text={q.question} /></h2>
           {q.questionCode && <CodeSnippet example={q.questionCode} />}
           <div className="iq-options" role="radiogroup" aria-labelledby="iq-mq">
             {options.map((o, n) => (
-              <button key={o.id} type="button" role="radio" aria-checked={picked[q.id] === o.id} className="iq-opt" data-state={picked[q.id] === o.id ? "picked" : "idle"} onClick={() => setPicked((p) => ({ ...p, [q.id]: o.id }))}>
+              <button key={o.id} type="button" role="radio" aria-checked={picked[q.id] === o.id} className="iq-opt" aria-disabled={curShown} data-state={stateOf(o.id)} onClick={() => { if (!curShown) setPicked((p) => ({ ...p, [q.id]: o.id })); }}>
                 <span className="iq-num" aria-hidden="true">{n + 1}</span>
                 <span className="iq-opt-text"><RichText text={o.text} /></span>
+                {curShown && o.id === q.correctOptionId && <span className="iq-mark"><span aria-hidden="true">✔ </span>{mine === o.id ? "Correct" : "Answer"}</span>}
+                {curShown && mine === o.id && o.id !== q.correctOptionId && <span className="iq-mark"><span aria-hidden="true">✘ </span>Wrong</span>}
               </button>
             ))}
           </div>
-          <div className="iq-qactions">
+          <div className="iq-qactions" ref={why}>
             <button type="button" className="iq-btn" onClick={() => setI(i - 1)} disabled={i === 0}>← Back</button>
             {i < items.length - 1
               ? <button type="button" className="iq-btn iq-btn-primary" onClick={() => setI(i + 1)}>{picked[q.id] ? "Next" : "Skip for now"} →</button>
               : <button type="button" className="iq-btn iq-btn-primary" onClick={() => (answered < items.length ? setConfirm(true) : finishMcq())}>Finish part 1</button>}
           </div>
-          <p className="iq-hintline">No right or wrong is shown until the end, like a real interview. You can go back and change an answer.</p>
+          {!instant && !curShown && <p className="iq-hintline">No right or wrong is shown until the end, like a real interview. You can go back and change an answer.</p>}
         </section>
+        {curShown && <div role="status"><ExplanationPanel question={q} options={options} kind={mine === q.correctOptionId ? "correct" : "wrong"} firstTry pickedId={mine} /></div>}
         {confirm && (
           <div className="iq-confirm" role="alertdialog" aria-labelledby="iq-mc">
             <p id="iq-mc"><b>{items.length - answered} {items.length - answered === 1 ? "question is" : "questions are"} still empty.</b> Empty ones count as wrong.</p>

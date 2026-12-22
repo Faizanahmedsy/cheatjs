@@ -211,3 +211,8 @@
 .iq-review { border-top: 2px solid var(--iq-soft); padding: 0.7rem 0; }
 .iq-review summary { cursor: pointer; font-weight: 700; min-height: 32px; }
 .iq-review > p, .iq-review > div { margin-top: 0.6rem; }
+
+.iq-expl-banner[data-kind="wrong"] { border-color: var(--iq-red); background: var(--iq-red-bg); color: #5b1d10; }
+/* Long code must scroll inside its box, not widen the whole page on phones. */
+.iq-wrap, .iq-expl { grid-template-columns: minmax(0, 1fr); }
+.iq-expl > *, .iq-code-wrap { min-width: 0; }

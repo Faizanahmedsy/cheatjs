@@ -11,6 +11,7 @@ import { loadTopics } from "@/lib/interview-quiz/loader";
 import { DEFAULT_SETUP, loadSetup, loadStats, resetStats, saveSetup, saveStats, type Setup } from "@/lib/interview-quiz/storage";
 import { CodeSnippet } from "./CodeSnippet";
 import { ExplanationPanel } from "./ExplanationPanel";
+import { InstantToggle } from "./InstantToggle";
 import { ProgressView } from "./ProgressView";
 import { RichText } from "./RichText";
 import { SetupPanel } from "./SetupPanel";
@@ -23,7 +24,7 @@ interface Current {
   options: QuizOption[];
   /** Option ids the user tried and got wrong. They stay red and disabled. */
   wrong: OptionId[];
-  status: "open" | "correct" | "revealed";
+  status: "open" | "correct" | "wrong" | "revealed";
   hintShown: boolean;
   /** The first-try result for this showing has been recorded. */
   counted: boolean;
@@ -205,12 +206,17 @@ export function QuizApp() {
         setFeedback({ kind: "ok", text: c.firstTry ? "Correct on the first try. Read the explanation below." : "Correct. Read the explanation below, then go on." });
       } else {
         const c = countFirstTry(current, "wrong");
+        if (setup.instant) {
+          setCurrent({ ...c, wrong: [...c.wrong, id], status: "wrong" });
+          setFeedback({ kind: "wrong", text: "Wrong. See why below." });
+          return;
+        }
         setCurrent({ ...c, wrong: [...c.wrong, id] });
         setShake({ id, tick: Date.now() });
         setFeedback({ kind: "wrong", text: NUDGES[nudgeIdx.current++ % NUDGES.length] });
       }
     },
-    [current, countFirstTry],
+    [current, countFirstTry, setup.instant],
   );
 
   const reveal = useCallback(() => {
@@ -370,6 +376,8 @@ export function QuizApp() {
                   </div>
                 </div>
 
+                <InstantToggle on={setup.instant} onChange={(v) => updateSetup({ ...setup, instant: v })} />
+
                 <section className="iq-card" aria-labelledby="iq-q">
                   <div className="iq-qmeta">
                     <span className="iq-tag">{TOPICS.find((t) => t.id === q.topic)?.short}</span>
@@ -448,7 +456,7 @@ export function QuizApp() {
 
                 {current.status !== "open" && (
                   <>
-                    <ExplanationPanel question={q} options={current.options} kind={current.status === "correct" ? "correct" : "revealed"} firstTry={current.firstTry} />
+                    <ExplanationPanel question={q} options={current.options} kind={current.status} pickedId={current.wrong[current.wrong.length - 1]} firstTry={current.firstTry} />
                     <div className="iq-actions">
                       <button type="button" className="iq-btn iq-btn-primary" onClick={next}>
                         {session.shown >= limit ? "Finish round" : "Next question"} <span aria-hidden="true">→</span>

@@ -14,6 +14,8 @@ export interface Setup {
   length: SessionLength;
   weakOnly: boolean;
   interviewMode: boolean;
+  /** Show right or wrong, and why, as soon as an option is picked. */
+  instant: boolean;
   /** Setup panel folded (phones). */
   folded: boolean;
 }
@@ -25,6 +27,7 @@ export const DEFAULT_SETUP: Setup = {
   length: 20,
   weakOnly: false,
   interviewMode: false,
+  instant: false,
   folded: false,
 };
 
@@ -69,6 +72,7 @@ export function loadSetup(): Setup {
     length,
     weakOnly: raw.weakOnly === true,
     interviewMode: raw.interviewMode === true,
+    instant: raw.instant === true,
     folded: raw.folded === true,
   };
 }
