@@ -59,7 +59,7 @@ export const MOCK_TRACKS: readonly MockTrack[] = [
     id: "cs-core",
     title: "CS core round",
     blurb: "Operating systems, networks, databases and OOP.",
-    icon: "learn",
+    icon: "cs-core",
     topics: ["os", "networks", "databases", "oop"],
     prompts: [
       { id: "cs-process-thread", q: "Explain the difference between a process and a thread. When do you use each?", points: ["Process: own address space", "Thread: shares heap, code and files", "Own stack and registers for each thread", "Trade-off: isolation against speed and easy sharing", "A real example, such as browser tabs or a web server"] },

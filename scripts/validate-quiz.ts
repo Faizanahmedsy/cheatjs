@@ -56,6 +56,18 @@ const texts = new Map<string, string>();
 const optionTexts = new Set<string>();
 const all: Question[] = [];
 
+/** The right answer must not stand out by its length. One in four is pure chance, so 45% is the limit per topic. */
+for (const [topic, list] of Object.entries(FILES) as Array<[Topic, readonly Question[]]>) {
+  let longest = 0;
+  for (const q of list) {
+    const right = q.options.find((o) => o.id === q.correctOptionId)?.text.length ?? 0;
+    const top = Math.max(...q.options.filter((o) => o.id !== q.correctOptionId).map((o) => o.text.length));
+    if (right > top) longest++;
+    if (right > top * 1.2 + 6) errors.push(`${q.id}: right answer is much longer than every wrong option (${right} vs ${top})`);
+  }
+  if (longest > list.length * 0.45) errors.push(`${topic}: right answer is the longest option too often (${longest} of ${list.length})`);
+}
+
 for (const [topic, list] of Object.entries(FILES) as Array<[Topic, readonly Question[]]>) {
   for (const q of list) {
     all.push(q);
