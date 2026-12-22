@@ -10,6 +10,9 @@ const LOADERS: Record<Topic, () => Promise<{ default: readonly Question[] }>> = 
   databases: () => import("@/data/interview-quiz/databases"),
   "system-design": () => import("@/data/interview-quiz/system-design"),
   web: () => import("@/data/interview-quiz/web"),
+  "ai-ml": () => import("@/data/interview-quiz/ai-ml"),
+  dsa: () => import("@/data/interview-quiz/dsa"),
+  aws: () => import("@/data/interview-quiz/aws"),
 };
 
 const cache = new Map<Topic, readonly Question[]>();

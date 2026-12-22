@@ -78,3 +78,14 @@ export function topicQ(topic: Topic) {
     };
   };
 }
+
+/** Positional version of `topicQ` for long lists: same fields, less repetition. The topic is added to the id. */
+export function listQ(topic: Topic) {
+  const make = topicQ(topic);
+  return (
+    id: string, sub: string, roles: readonly Role[], d: Difficulty, q: string,
+    o: readonly [string, string, string, string], ok: OptionId, hint: string,
+    short: string, simple: string, tech: string, why: readonly [string, string, string],
+    say: string, trap: string, tags: string, code?: CodeExample, qc?: CodeExample,
+  ): Question => make({ id: `${topic}-${id}-001`, sub, roles, d, q, o, ok, hint, short, simple, tech, why, say, trap, tags, ...(code ? { code } : {}), ...(qc ? { qc } : {}) });
+}

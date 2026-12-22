@@ -204,3 +204,10 @@
   .iq-say p { font-size: 0.95rem; }
   .iq-code { font-size: 0.85rem; border-width: 2px; }
 }
+
+/* mock interview */
+.iq-opt[data-state="picked"], .iq-opt[data-state="picked"]:hover:not([aria-disabled="true"]) { background: var(--iq-peach); }
+.iq-opt[data-state="picked"] .iq-num { background: var(--iq-ink); color: var(--iq-paper); }
+.iq-review { border-top: 2px solid var(--iq-soft); padding: 0.7rem 0; }
+.iq-review summary { cursor: pointer; font-weight: 700; min-height: 32px; }
+.iq-review > p, .iq-review > div { margin-top: 0.6rem; }

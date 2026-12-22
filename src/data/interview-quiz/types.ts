@@ -12,6 +12,9 @@ export const TOPIC_IDS = [
   "databases",
   "system-design",
   "web",
+  "ai-ml",
+  "dsa",
+  "aws",
 ] as const;
 export type Topic = (typeof TOPIC_IDS)[number];
 
@@ -91,6 +94,9 @@ export const TOPICS: readonly TopicMeta[] = [
   { id: "databases", label: "Databases", short: "DB" },
   { id: "system-design", label: "System design", short: "Design" },
   { id: "web", label: "Web fundamentals (HTTP, browser, security, performance)", short: "Web" },
+  { id: "ai-ml", label: "AI and ML", short: "AI & ML" },
+  { id: "dsa", label: "DSA", short: "DSA" },
+  { id: "aws", label: "AWS", short: "AWS" },
 ];
 
 export const ROLES: readonly RoleMeta[] = [

@@ -16,6 +16,9 @@ import backend from "../src/data/interview-quiz/backend";
 import databases from "../src/data/interview-quiz/databases";
 import systemDesign from "../src/data/interview-quiz/system-design";
 import web from "../src/data/interview-quiz/web";
+import aiMl from "../src/data/interview-quiz/ai-ml";
+import dsa from "../src/data/interview-quiz/dsa";
+import aws from "../src/data/interview-quiz/aws";
 
 const FILES: Record<Topic, readonly Question[]> = {
   "js-core": jsCore,
@@ -26,6 +29,9 @@ const FILES: Record<Topic, readonly Question[]> = {
   databases,
   "system-design": systemDesign,
   web,
+  "ai-ml": aiMl,
+  dsa,
+  aws,
 };
 
 /** First release target: questions available per topic for each role. */
