@@ -6,6 +6,8 @@
  * a right answer that is not an option, a missing reason for any option, "(Choose two.)" text that does
  * not match the number of right answers, an unknown task statement, and a domain mix per level that is
  * not the planned one (close to the official 30 / 26 / 24 / 20 weighting).
+ * Also fails when option length gives the answer away: a right answer clearly longer than every wrong one,
+ * or a level where the right answer is the longest (or the shortest) option too often.
  */
 import { SAA_C03 } from "../src/data/exam-papers/saa-c03";
 
@@ -52,6 +54,25 @@ for (const q of SAA_C03.questions) {
     if (n === 1) positions[`${q.level}:${c}`] = (positions[`${q.level}:${c}`] ?? 0) + 1;
   }
   counts[q.level][q.domain - 1]++;
+}
+
+/** One in four is pure chance. Above this share, "always pick the longest" starts to pay off. */
+const MAX_SHARE = 0.45;
+for (const level of Object.keys(PLAN)) {
+  const single = SAA_C03.questions.filter((q) => q.level === level && q.correct.length === 1);
+  let longest = 0;
+  let shortest = 0;
+  for (const q of SAA_C03.questions.filter((x) => x.level === level)) {
+    const right = q.options.filter((o) => q.correct.includes(o.id)).map((o) => o.text.length);
+    const wrong = q.options.filter((o) => !q.correct.includes(o.id)).map((o) => o.text.length);
+    const top = Math.max(...wrong);
+    if (Math.min(...right) > top * 1.15 + 3) errors.push(`${q.id}: right answer is much longer than every wrong option (${Math.min(...right)} vs ${top})`);
+    if (q.correct.length === 1 && right[0] > top) longest++;
+    if (q.correct.length === 1 && right[0] < Math.min(...wrong)) shortest++;
+  }
+  console.log(`${level}: right answer is the longest in ${longest} and the shortest in ${shortest} of ${single.length} single-answer questions`);
+  if (longest > single.length * MAX_SHARE) errors.push(`${level}: right answer is the longest option too often (${longest} of ${single.length})`);
+  if (shortest > single.length * MAX_SHARE) errors.push(`${level}: right answer is the shortest option too often (${shortest} of ${single.length})`);
 }
 
 const topicSeen = new Map<string, string>();
