@@ -111,7 +111,7 @@ const medium: readonly PaperQuestion[] = [
     tip: "The setting is per Region, so it must be turned on in every Region you use.",
   }),
   q({
-    id: "006", d: 1, t: "1.2", topic: "VPC endpoints",
+    id: "006", d: 1, t: "1.2", topic: "Private S3 access",
     q: "Applications in a VPC upload sensitive files to an S3 bucket. The traffic must not go over the internet, and the bucket must reject any request that does not come through the company's VPC. Which TWO steps meet these requirements? (Choose two.)",
     o: [
       "Create a gateway VPC endpoint for S3 and add it to the private subnets' route tables",

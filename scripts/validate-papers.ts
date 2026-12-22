@@ -13,6 +13,8 @@ const PLAN: Record<string, [number, number, number, number]> = {
   easy: [6, 5, 5, 4],
   medium: [8, 6, 6, 5],
   hard: [20, 17, 15, 13],
+  mock2: [20, 17, 15, 13],
+  mock3: [20, 17, 15, 13],
 };
 const TASKS = new Set(["1.1", "1.2", "1.3", "2.1", "2.2", "3.1", "3.2", "3.3", "3.4", "3.5", "4.1", "4.2", "4.3", "4.4"]);
 const WORDS = ["", "", "two", "three", "four"];
@@ -20,7 +22,7 @@ const WORDS = ["", "", "two", "three", "four"];
 const errors: string[] = [];
 const ids = new Set<string>();
 const texts = new Set<string>();
-const counts: Record<string, number[]> = { easy: [0, 0, 0, 0], medium: [0, 0, 0, 0], hard: [0, 0, 0, 0] };
+const counts: Record<string, number[]> = Object.fromEntries(Object.keys(PLAN).map((k) => [k, [0, 0, 0, 0]]));
 const positions: Record<string, number> = {};
 
 for (const q of SAA_C03.questions) {
@@ -50,6 +52,13 @@ for (const q of SAA_C03.questions) {
     if (n === 1) positions[`${q.level}:${c}`] = (positions[`${q.level}:${c}`] ?? 0) + 1;
   }
   counts[q.level][q.domain - 1]++;
+}
+
+const topicSeen = new Map<string, string>();
+for (const q of SAA_C03.questions) {
+  const k = q.topic.toLowerCase();
+  if (topicSeen.has(k)) errors.push(`${q.id}: topic "${q.topic}" already used by ${topicSeen.get(k)}`);
+  else topicSeen.set(k, q.id);
 }
 
 for (const [level, plan] of Object.entries(PLAN)) {

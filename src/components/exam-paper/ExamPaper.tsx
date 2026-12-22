@@ -94,11 +94,14 @@ function Home({ paper, store, setStore, open }: { paper: Paper; store: Store; se
       <main className="mx-auto max-w-4xl">
         <CatHeader cat="quiz" size={140}>
           <h1 style={{ fontFamily: "var(--iq-font-head)", fontSize: "2.1rem", margin: "0 0 .3rem", lineHeight: 1.15 }}>{paper.title}</h1>
-          <p style={{ margin: "0 0 1.2rem", color: "var(--iq-muted)" }}>Three levels for the {paper.code} exam. After every answer you see why the right option is right and why each other option is wrong.</p>
+          <p style={{ margin: "0 0 1.2rem", color: "var(--iq-muted)" }}>Practice sets and full mock exams for {paper.code}. After every answer you see why the right option is right and why each other option is wrong.</p>
         </CatHeader>
 
-        <div className="xp-levels">
-          {paper.levels.map((l) => {
+        {[paper.levels.filter((l) => !l.full), paper.levels.filter((l) => l.full)].map((group, gi) => (
+        <section key={gi} aria-label={gi ? "Full exams" : "Practice levels"}>
+        {gi === 1 && <h2 className="xp-group">Full exams</h2>}
+        <div className="xp-levels" data-n={group.length}>
+          {group.map((l) => {
             const at = store.attempts[l.id];
             const going = at && !at.finishedAt && at.idx + at.locked.length > 0;
             const best = store.best[l.id];
@@ -120,6 +123,8 @@ function Home({ paper, store, setStore, open }: { paper: Paper; store: Store; se
             );
           })}
         </div>
+        </section>
+        ))}
 
         <details className="xp-more">
           <summary>Options</summary>
@@ -367,7 +372,7 @@ function Result({ paper, attempt, best, again, leave }: { paper: Paper; attempt:
         <article className="iq-card">
           <h1 className="iq-title">{level.label}: {s.right} of {s.total} right</h1>
           <p className="iq-sub">{pct}% in {fmt(took)}{best ? ` · best ${best.right}/${best.total}` : ""}</p>
-          {attempt.level === "hard" && (
+          {level.full && (
             <p style={{ marginTop: ".7rem" }}>
               {pct >= 80 ? "This is a strong score at real exam level." : pct >= 72 ? "Close to the line. Review the wrong ones and try again." : "Not yet at the pass line. Review each wrong answer and its tip, then take the paper again."}{" "}
               AWS does not say how many right answers equal the 720 pass mark, so treat 72 percent as a rough line and aim higher.
@@ -433,7 +438,8 @@ export function ExamPaper({ paper }: { paper: Paper }) {
   useEffect(() => {
     if (!store) return;
     const l = new URLSearchParams(window.location.search).get("level");
-    if (l === "easy" || l === "medium" || l === "hard") open(l, !(store.attempts[l] && !store.attempts[l]!.finishedAt));
+    const lv = paper.levels.find((x) => x.id === l)?.id;
+    if (lv) open(lv, !(store.attempts[lv] && !store.attempts[lv]!.finishedAt));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [store === null]);
 

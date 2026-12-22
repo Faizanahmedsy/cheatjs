@@ -1,6 +1,6 @@
 /** Exam practice papers (AWS SAA-C03 first). Data only, no UI. */
 
-export type Level = "easy" | "medium" | "hard";
+export type Level = "easy" | "medium" | "hard" | "mock2" | "mock3";
 export type Domain = 1 | 2 | 3 | 4;
 
 export interface PaperOption {
@@ -44,6 +44,8 @@ export interface PaperLevel {
   blurb: string;
   /** Minutes for the optional exam timer. */
   minutes: number;
+  /** A full-length paper at real exam level (65 questions, official domain mix). */
+  full?: boolean;
 }
 
 export interface Paper {
