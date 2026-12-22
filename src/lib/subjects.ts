@@ -96,6 +96,7 @@ export const SUBJECTS: Subject[] = [
       { kind: "see", label: "Bird's Eye", href: "/explainers/aws" },
       { kind: "learn", label: "Visual Lab", href: "/aws-lab", match: ["/aws-lab/"] },
       { kind: "learn", label: "SAA notes", href: "/aws-saa-v2", match: ["/aws-saa-v2/"] },
+      { kind: "practice", label: "Practice paper", href: "/aws-saa-practice" },
       { kind: "practice", label: "Quiz", href: "/interview-quiz?topic=aws" },
       { kind: "revise", label: "Flashcards", href: "/flashcards?track=aws" },
     ],

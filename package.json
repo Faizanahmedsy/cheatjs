@@ -7,12 +7,13 @@
     "genkit:dev": "genkit start -- tsx src/ai/dev.ts",
     "genkit:watch": "genkit start -- tsx --watch src/ai/dev.ts",
     "build:birdseye": "node scripts/birdseye/build.mjs",
-    "build": "node scripts/birdseye/build.mjs && tsx scripts/check-lab-flow.ts && tsx scripts/validate-quiz.ts && NODE_ENV=production next build",
+    "build": "node scripts/birdseye/build.mjs && tsx scripts/check-lab-flow.ts && tsx scripts/validate-quiz.ts && tsx scripts/validate-papers.ts && NODE_ENV=production next build",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "check:lab": "tsx scripts/check-lab-flow.ts",
     "validate:quiz": "tsx scripts/validate-quiz.ts",
+    "validate:papers": "tsx scripts/validate-papers.ts",
     "test:quiz": "tsx --test scripts/test-quiz.ts"
   },
   "dependencies": {

@@ -12,6 +12,7 @@ import { ROLES, type Role } from "@/data/interview-quiz/types";
 import { MOCK_QUESTIONS, MOCK_SECONDS, OPEN_PROMPTS, loadMocks, type MockResult } from "@/lib/interview-quiz/mock";
 import { MockInterview } from "./MockInterview";
 import { QuizApp } from "./QuizApp";
+import Link from "next/link";
 
 /** The Quiz front door: pick a subject (or everything), then the existing round screen opens. */
 export function QuizHub() {
@@ -116,6 +117,18 @@ export function QuizHub() {
                 </button>
               );
             })}
+          </div>
+        </section>
+        <section aria-labelledby="iq-paper-h" style={{ marginBottom: "1.8rem" }}>
+          <h2 id="iq-paper-h" style={{ fontSize: "1.5rem", margin: "0 0 .7rem" }}>Exam practice papers</h2>
+          <div style={{ display: "grid", gap: ".8rem", gridTemplateColumns: "repeat(auto-fit,minmax(230px,1fr))" }}>
+            <Link href="/aws-saa-practice" className="iq-card" style={{ textAlign: "left", padding: "1rem 1.1rem", display: "flex", gap: 12, alignItems: "flex-start", color: "inherit", textDecoration: "none" }}>
+              <Icon3D name="aws" size={44} />
+              <span>
+                <b style={{ fontFamily: "var(--iq-font-head)", fontSize: "1.15rem", display: "block" }}>AWS Solutions Architect Associate</b>
+                <span style={{ color: "var(--iq-muted)", fontSize: ".92rem", display: "block" }}>SAA-C03 in Easy, Medium and Hard. Hard is a full 65-question paper at real exam level.</span>
+              </span>
+            </Link>
           </div>
         </section>
         <h2 style={{ fontSize: "1.5rem", margin: "0 0 .7rem" }}>Practise by subject</h2>
