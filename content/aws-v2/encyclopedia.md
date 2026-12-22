@@ -171,7 +171,7 @@ Every service listed in the official SAA-C03 exam guide. <b>Priority stars:</b> 
 | --- | --- | --- | --- |
 | ⭐⭐ AWS DMS | Shifting a shop's stock while the shop stays open | Migrate databases with minimal downtime; with Schema Conversion Tool for different engines | "migrate database", "Oracle to Aurora" |
 | ⭐⭐ AWS DataSync | Fast online movers for files | Moves/syncs files from NFS/SMB to S3, EFS, FSx | "online transfer", "scheduled sync" |
-| ⭐⭐ AWS Snow Family | AWS sends a rugged hard-disk box by courier | Offline data transfer devices (Snowball Edge) | "TBs/PBs", "slow internet", "offline" |
+| ⭐⭐ AWS Snow Family | AWS sends a rugged hard-disk box by courier | Offline data transfer devices (Snowball Edge). No longer offered to new customers, use Data Transfer Terminal or DataSync | "TBs/PBs", "slow internet", "offline" |
 | ⭐ AWS Transfer Family | A managed SFTP door into S3 | Managed SFTP/FTPS/FTP into S3 or EFS | "SFTP", "partners upload files" |
 | ⭐ AWS Application Migration Service | Lift the whole server and drop it in AWS | Lift-and-shift server migration | "rehost", "lift and shift servers" |
 | ⭐ AWS Application Discovery Service | Surveying your house before shifting | Discovers on-prem servers and dependencies | "plan migration" |

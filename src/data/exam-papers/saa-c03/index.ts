@@ -16,7 +16,7 @@ export const SAA_C03_FILES: Partial<Record<Level, PaperFile>> = {
   exam1: () => import("./exam-1"),
   exam2: () => import("./exam-2"),
   exam3: () => import("./exam-3"),
-  // exam4: () => import("./exam-4"),
+  exam4: () => import("./exam-4"),
   // exam5: () => import("./exam-5"),
   // exam6: () => import("./exam-6"),
 };

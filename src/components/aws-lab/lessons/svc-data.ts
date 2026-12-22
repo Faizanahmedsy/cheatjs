@@ -89,12 +89,12 @@ export const snow = service({
   id: "snow", num: 29, title: "Snow Family", short: "Snow Family", category: "Storage",
   tagline: "Rugged boxes you fill with data and ship to AWS.",
   imagine: "Imagine sending a huge pile of files by truck instead of the internet because the internet would take months. Snowball is that truck for data.",
-  what: ["Snow devices are physical boxes for moving huge data to AWS.", "Uploading 100 TB over a slow link can take months. AWS ships you a rugged box. You copy data onto it and send it back, and AWS loads it into S3.", "**Snowcone** (8–14 TB), **Snowball Edge** (storage 80 TB, compute-optimised), **Snowmobile** (up to 100 PB truck, being retired). Also run EC2 / Lambda at the edge."],
+  what: ["Snow devices are physical boxes for moving huge data to AWS.", "Uploading 100 TB over a slow link can take months. AWS ships you a rugged box. You copy data onto it and send it back, and AWS loads it into S3. **Good to know:** AWS no longer offers Snow devices to new customers. New projects use DataSync online or bring their own disks to an AWS Data Transfer Terminal. Exam questions can still mention Snowball.", "**Snowcone** (8–14 TB), **Snowball Edge** (storage 80 TB, compute-optimised), **Snowmobile** (up to 100 PB truck, being retired). Also run EC2 / Lambda at the edge."],
   nodes: "o:server:Your site@0,1 | s:disk:Snowball:rugged box@3,1* | a:bucket:S3 in AWS@6,1",
   links: "o>s:copy data, s>a:shipped back",
   how: ["Copy to the box, ship it, AWS imports it into S3.", "The data is encrypted on the box. Once AWS gets it back, the data appears in your S3 bucket and the box is wiped.", "Rule of thumb: if the transfer takes over a week on your link, use Snow. DataSync suits online transfers. Edge compute for disconnected sites."],
   use: ["Use it for huge one-time moves or sites with poor internet.", "If you have good bandwidth, use DataSync or Direct Connect.", "'Petabytes, limited bandwidth' → Snowball / Snowmobile."],
-  quiz: [["Move 80 TB with a slow link?", ["Snowball Edge", "VPN", "CloudFront", "EFS"], 0, "**Snowball Edge** ships data physically."], ["Is data on a Snow device encrypted?", ["Yes", "No", "Only Snowcone", "Only Snowmobile"], 0, "Always **encrypted**."], ["Process data at a remote site with no internet?", ["Snowball Edge compute", "Route 53", "CloudFront", "SES"], 0, "Edge devices run **EC2 / Lambda**."]],
+  quiz: [["Exam question with Snow devices: move 80 TB with a slow link?", ["Snowball Edge", "VPN", "CloudFront", "EFS"], 0, "**Snowball Edge** ships data physically."], ["Is data on a Snow device encrypted?", ["Yes", "No", "Only Snowcone", "Only Snowmobile"], 0, "Always **encrypted**."], ["Which of these processes data at a remote site with no internet?", ["Snowball Edge compute", "Route 53", "CloudFront", "SES"], 0, "Edge devices run **EC2 / Lambda**."]],
 });
 
 export const backup = service({

@@ -53,7 +53,7 @@ The exam is not a memory test. Almost every question is a short story: a company
 | Connect many VPCs + on-prem | Transit Gateway |
 | Consistent, private, high bandwidth to on-prem | Direct Connect |
 | Quick encrypted link to on-prem | Site-to-Site VPN |
-| Move 100s of TB, internet too slow | Snowball Edge (Snow Family) |
+| Move 100s of TB, internet too slow | Own disks at an AWS Data Transfer Terminal (older questions: Snowball Edge, no longer sold to new customers) |
 | Online, scheduled file transfer to AWS | DataSync |
 | On-prem apps using cloud storage with local cache | Storage Gateway |
 | Database migration (same or different engine) | DMS (+ Schema Conversion Tool if engines differ) |
