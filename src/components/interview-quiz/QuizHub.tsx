@@ -14,6 +14,7 @@ import { InstantToggle } from "./InstantToggle";
 import { MockInterview } from "./MockInterview";
 import { QuizApp } from "./QuizApp";
 import Link from "next/link";
+import { useBackStep } from "@/hooks/use-back-step";
 
 /** The Quiz front door: pick a subject (or everything), then the existing round screen opens. */
 export function QuizHub() {
@@ -47,6 +48,13 @@ export function QuizHub() {
     setInstant(loadSetup().instant);
     setMocks(loadMocks());
   }, [mock, started]);
+
+  // The phone's Back button returns to this hub instead of leaving the quiz
+  useBackStep(started, () => setStarted(false));
+  useBackStep(!!mock, () => {
+    if (!window.confirm("Leave this interview? Your answers will be lost.")) return false;
+    setMock(null);
+  });
 
   const pickRole = (r: Role) => {
     setRole(r);

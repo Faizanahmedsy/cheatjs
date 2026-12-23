@@ -12,7 +12,7 @@ import { absolute } from "@/lib/seo";
  * build teaches search engines to ignore the field.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const main = ["/", "/visualizer", "/dsa", "/gen-ai", "/system-design", "/dsa-course", "/cs-core", "/ai-engineering/visual-lab", "/aws-saa-v2", "/aws-lab", "/aws-saa-practice", "/deep-dive", "/javascript", "/interview-quiz", "/flashcards", "/explainers", "/explainers/ai-ml", "/explainers/backend", "/explainers/dsa", "/explainers/aws", "/explainers/cs-core"];
+  const main = ["/", "/visualizer", "/dsa", "/gen-ai", "/system-design", "/dsa-course", "/cs-core", "/ai-engineering/visual-lab", "/aws-saa-v2", "/aws-lab", "/aws-saa-practice", "/deep-dive", "/javascript", "/interview-quiz", "/flashcards", "/explainers", "/explainers/ai-ml", "/explainers/backend", "/explainers/dsa", "/explainers/aws", "/explainers/cs-core", "/app"];
   const visuals = ["aiml-a-foundations", "aiml-b-classic", "aiml-c-deep", "aiml-d-language", "aiml-e-shipping", "backend-1-request", "backend-2-8", "backend-9-12", "how-ai-learns", "dsa-birds-eye", "aws-birds-eye", "cs-birds-eye"].map((v) => `/visual/${v}`);
   const articles = [
     ...AWS_TRACK.pages.filter((p) => p.slug !== "home").map((p) => `/aws-saa-v2/${p.slug}`),

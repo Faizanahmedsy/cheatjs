@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { X, Download, Check } from 'lucide-react';
 import { cheatsheets } from '@/lib/cheatsheets';
 import { allDSATopics } from '@/lib/dsa';
@@ -30,6 +30,13 @@ export function PDFDownloadModal({ isOpen, onClose }: PDFDownloadModalProps) {
   const [isGenerating, setIsGenerating] = useState(false);
   const [customTitle, setCustomTitle] = useState('');
   const [customSubtitle, setCustomSubtitle] = useState('');
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -221,7 +228,7 @@ export function PDFDownloadModal({ isOpen, onClose }: PDFDownloadModalProps) {
   }, {} as Record<string, Record<string, SelectedTopic[]>>);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+    <div role="dialog" aria-modal="true" aria-label="Download PDF" className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
       <div className="bg-slate-900 rounded-lg shadow-2xl w-full max-w-4xl max-h-[80vh] flex flex-col border border-slate-700">
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-slate-700">

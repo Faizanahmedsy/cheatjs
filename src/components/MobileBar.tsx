@@ -4,10 +4,11 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Archive, ArrowUpRight, BarChart3, ChevronUp, Download, Layers, Maximize2, Menu, Moon, Search, Share2, Sun, X, Youtube } from "lucide-react";
+import { Archive, ArrowUpRight, BarChart3, ChevronUp, Download, Layers, Maximize2, Menu, Moon, Search, Share2, Smartphone, Sun, X, Youtube } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ARCHIVED, BILLU, SUBJECTS, type Subject } from "@/lib/subjects";
 import { setReadingFocus } from "@/lib/reading-focus";
+import { Icon3D, SUBJECT_ICON } from "@/components/ui/Icon3D";
 
 interface MobileBarProps {
   current: Subject | null;
@@ -82,7 +83,7 @@ export function MobileBar({ current, onSearch, onPdf }: MobileBarProps) {
       <div data-chrome className="mobile-bar fixed inset-x-3 bottom-3 z-50 md:hidden">
         {/* Subjects pop-up */}
         {subjects && (
-          <nav aria-label="Subjects" className="fx-in absolute inset-x-0 bottom-full mb-2 flex justify-around rounded-full border border-slate-700 bg-slate-900 p-1.5 shadow-xl shadow-black/40">
+          <nav aria-label="Subjects" className="fx-in absolute inset-x-0 bottom-full mb-2 grid grid-cols-4 gap-1 rounded-3xl border border-slate-700 bg-slate-900 p-2 shadow-xl shadow-black/40">
             {SUBJECTS.map((s) => {
               const on = current?.id === s.id;
               return (
@@ -92,12 +93,12 @@ export function MobileBar({ current, onSearch, onPdf }: MobileBarProps) {
                   onClick={() => setSubjects(false)}
                   aria-current={on ? "page" : undefined}
                   className={cn(
-                    "flex flex-1 flex-col items-center rounded-full py-1.5 text-[11px] font-semibold leading-tight",
+                    "flex flex-col items-center justify-start gap-1 rounded-2xl px-1 py-2 text-center text-xs font-semibold leading-tight",
                     on ? "bg-cyan-500 text-white" : "text-slate-300 hover:bg-slate-800",
                   )}
                 >
-                  <span aria-hidden="true" className="text-xl leading-none">{s.emoji}</span>
-                  {s.label === "JavaScript" ? "JS" : s.label}
+                  <Icon3D name={SUBJECT_ICON[s.id]} size={30} />
+                  {s.label}
                 </Link>
               );
             })}
@@ -153,6 +154,9 @@ export function MobileBar({ current, onSearch, onPdf }: MobileBarProps) {
               <Link href="/flashcards" className="flex items-center gap-2.5 rounded-2xl bg-slate-800 px-3 py-3 text-sm font-medium text-slate-100">
                 <Layers className="h-4 w-4 text-cyan-300" aria-hidden="true" /> Flashcards
               </Link>
+              <Link href="/app" data-install className="col-span-2 flex items-center gap-2.5 rounded-2xl bg-orange-400 px-3 py-3 text-sm font-semibold text-slate-900">
+                <Smartphone className="h-4 w-4" aria-hidden="true" /> Get the Android app
+              </Link>
               {onPdf && (
                 <button
                   type="button"
@@ -197,7 +201,7 @@ export function MobileBar({ current, onSearch, onPdf }: MobileBarProps) {
             aria-label="Choose a subject"
             className="flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-full border border-slate-700 bg-slate-900/95 px-4 text-sm font-semibold text-slate-100 shadow-lg shadow-black/30 backdrop-blur"
           >
-            <span aria-hidden="true" className="text-lg leading-none">{current?.emoji ?? ""}</span>
+            {current && <Icon3D name={SUBJECT_ICON[current.id]} size={24} />}
             <span className="truncate">{current?.label ?? "Subjects"}</span>
             <ChevronUp className={cn("h-4 w-4 shrink-0 text-slate-400 transition-transform", subjects ? "" : "rotate-180")} aria-hidden="true" />
           </button>

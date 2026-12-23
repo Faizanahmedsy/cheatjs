@@ -59,6 +59,10 @@ export default function Home() {
             <li key={t} className="rounded-xl border border-emerald-400/40 bg-emerald-400/10 px-4 py-2 text-emerald-300">{t}</li>
           ))}
         </ul>
+        <Link href="/app" data-install className="mt-6 inline-flex min-h-[48px] items-center gap-3 rounded-full border border-orange-400/40 bg-orange-400/10 py-1.5 pl-1.5 pr-5 font-semibold text-orange-200 hover:bg-orange-400/20">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`${BASE_PATH}/app-icon.png`} width={40} height={40} alt="" className="h-10 w-10" /> Get the Android app
+        </Link>
         <ContinueCard />
       </section>
 

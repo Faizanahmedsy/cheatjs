@@ -79,7 +79,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   // Search index: network first, saved copy offline
-  if (url.pathname === "/search-index.json") {
+  if (url.pathname.endsWith("/search-index.json")) {
     event.respondWith(
       (async () => {
         const cache = await caches.open(PAGES);

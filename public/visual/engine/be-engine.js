@@ -5,6 +5,7 @@ const qaClick = e => { const b = e.target.closest('.qa button'); if (!b) return;
 document.getElementById('deck').addEventListener('click', qaClick);
 const libs = window.gsap && window.ScrollTrigger && window.MorphSVGPlugin && window.DrawSVGPlugin && window.MotionPathPlugin;
 if (!libs) { ROOT.classList.add('fail'); return; }
+if (window.__beText) return;
 try { ROOT.classList.add('ok'); init(); }
 catch (err) { console.error(err); ROOT.classList.remove('ok'); ROOT.classList.add('fail'); }
 

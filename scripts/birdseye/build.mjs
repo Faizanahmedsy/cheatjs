@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import { withLoader } from "./loader.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
@@ -48,7 +49,7 @@ for (const s of SERIES) {
   fs.writeFileSync(path.join(outDir, "chapters.js"), code);
   const desc = `${s.series}. ${s.about} Free, no sign up.`;
   const V = Math.max(...["public/visual/engine/be-kit.js", "public/visual/engine/be-engine.js", "public/visual/engine/be.css"].map((f) => fs.readFileSync(path.join(root, f)).length)) + code.length;
-  fs.writeFileSync(path.join(outDir, "index.html"), `<!DOCTYPE html>
+  fs.writeFileSync(path.join(outDir, "index.html"), withLoader(`<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -94,6 +95,6 @@ ${["gsap", "ScrollTrigger", "MorphSVGPlugin", "DrawSVGPlugin", "MotionPathPlugin
 <script src="/class/visual/billu-bar.js" data-series="${esc(s.series)}" data-key="${s.key}" data-n="1-${total}" data-total="${total}"></script>
 </body>
 </html>
-`);
+`));
   console.log(`${s.slug}: ${total} chapters, ${chapters.reduce((n, c) => n + c.scenes.length + 2, 0)} scenes`);
 }

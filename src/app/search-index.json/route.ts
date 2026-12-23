@@ -13,9 +13,9 @@ type Entry = { t: string; s: string; h: string; k: string; x?: string };
 export async function GET() {
   const entries: Entry[] = [];
 
-  // Cheatsheets on the home page
+  // Cheatsheets
   for (const cat of cheatsheets) {
-    const base = `/?category=${encodeURIComponent(cat.name)}`;
+    const base = `/javascript?category=${encodeURIComponent(cat.name)}`;
     const add = (sn: Snippet, sub?: string, href = base) =>
       entries.push({
         t: sn.title,

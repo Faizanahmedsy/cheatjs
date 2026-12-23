@@ -651,3 +651,8 @@ html[data-reading-focus="1"][data-own-exit="1"] .chrome-h { height: 100dvh !impo
 .ai-lab .lab-toy .toy-iso text { font-family: "Baloo 2", system-ui, sans-serif !important; font-weight: 800; }
 .ai-lab .lab-toy { --toy-lane-text: #ffffff; }
 .ai-lab[data-theme="dark"] .lab-toy { --toy-lane-text: #10190f; }
+
+/* Inside the Android app nobody needs the link to install it. */
+html.in-app [data-install] {
+  display: none !important;
+}

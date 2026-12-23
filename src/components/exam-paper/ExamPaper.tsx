@@ -6,6 +6,7 @@ import "@fontsource/baloo-2/800.css";
 import "../interview-quiz/quiz.css";
 import "./exam.css";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useBackStep } from "@/hooks/use-back-step";
 import type { Level, Paper, PaperLevel, PaperQuestion } from "@/data/exam-papers/types";
 import { CatHeader } from "@/components/ui/CatArt";
 import { loadQuestions, loadedQuestions } from "@/lib/exam-papers/loader";
@@ -537,6 +538,9 @@ export function ExamPaper({ paper }: { paper: Paper }) {
     job.current++;
     setView({ kind: "home" });
   };
+
+  // The phone's Back button returns to the papers. The attempt is saved, so nothing is lost.
+  useBackStep(view.kind !== "home", leave);
 
   // Read the saved progress once, then follow a deep link: ?level=hard opens that paper straight away
   useEffect(() => {

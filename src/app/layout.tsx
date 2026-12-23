@@ -9,6 +9,7 @@ import { FooterGate } from "@/components/FooterGate";
 import { BilluPeek } from "@/components/BilluPeek";
 import { KeyboardShortcuts } from "@/components/KeyboardShortcuts";
 import { MODE_SCRIPT } from "@/components/ModeToggle";
+import { APP_SCRIPT } from "@/lib/android-app";
 import { BASE_PATH } from "@/lib/base-path";
 import { JsonLd, ORGANIZATION_LD, SITE_ORIGIN, WEBSITE_LD, pageMeta } from "@/lib/seo";
 import { PwaRegister } from "@/components/PwaRegister";
@@ -56,6 +57,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: APP_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: MODE_SCRIPT }} />
         <meta
           name="viewport"

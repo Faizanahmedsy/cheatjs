@@ -3,7 +3,9 @@
    Needs /class/billu-audio.js (the shared engine) and the page's window.BilluVisual. */
 (function () {
   var A = window.BilluAudio, BV = window.BilluVisual;
-  if (!A || !BV || !A.can() || !BV.ready) return;
+  /* tells the loading screen that the audio question is on screen, or that there is none */
+  function settled() { window.__bbSettled = true; }
+  if (!A || !BV || !A.can() || !BV.ready) { settled(); return; }
   var RATE_KEY = "listen-rate";
   var on = false, paused = false, cur = { g: -1, bi: 0 }, blocks = [], stopFn = null, tracker = null, poll = 0, runId = 0, animDone = false, speechDone = false, off = 0;
 
@@ -137,9 +139,8 @@
     setTimeout(function () {
       addPill();
       var ch = A.getChoice();
-      if (ch === "off") return;
-      BV.pause();
-      gate(ch === "on");
+      if (ch !== "off") { BV.pause(); gate(ch === "on"); }
+      settled();
     }, 80);
   });
 })();

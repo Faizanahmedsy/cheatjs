@@ -74,7 +74,7 @@ BE.chapter({
     {
       name: "Step Functions", h2: "Step Functions: a plan with steps",
       simple: "Buying a trip has steps: pay, book the flight, book the hotel. If the hotel is full, cancel the flight and give the money back. Someone must hold the plan.",
-      tech: "**Step Functions** runs a **state machine**: steps in order or in parallel, with waiting, retries and error paths, and you can see where each run is. For work over several services there is no single database transaction, so use a **saga**: each step has a **compensating action** that undoes it. It can wait for hours or days, for example for a person to approve. This also gets around the 15 minute limit of a single Lambda.",
+      tech: "**Step Functions** runs a **state machine**: steps in order or in parallel, with waiting, retries and error paths, and you can see where each run is. For work over several services there is no single database transaction, so use a **saga**: each step has a **compensating action** that undoes it. It can wait for hours or days, for example for a person to approve. This also gets around the 30 minute limit of a single Lambda.",
       say: "For a multi-step flow I use Step Functions as a saga: each step has a compensating action, with retries and a clear history of every run.",
       draw: k => `
         ${['pay', 'book flight', 'book hotel'].map((s, i) => k.box('b' + i, -430 + i * 300, -250, 240, 110, k.in(-310 + i * 300, -182, s, 's36'), k.C.card)).join('')}

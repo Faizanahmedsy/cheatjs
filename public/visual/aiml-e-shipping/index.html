@@ -4,11 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI and ML: Bird&#x27;s Eye, Part E: Shipping and interviews (chapters 21 and 22)</title>
+<!--load--><script>try{if(window.BilluApp&&BilluApp.js)(0,eval)(BilluApp.js())}catch(e){}document.documentElement.classList.add('js')</script>
+<style>#bb-load{display:none}
+html.js #bb-load{position:fixed;inset:0;z-index:2147483600;display:grid;visibility:visible;place-content:center;justify-items:center;gap:20px;background:#FFF6E5;transition:opacity .28s ease}
+html.js #bb-load.bye{opacity:0;pointer-events:none}
+#bb-load img{display:block;width:112px;height:112px;object-fit:contain;animation:bbBob 1.1s cubic-bezier(.45,0,.55,1) infinite alternate}
+#bb-load i{display:block;width:148px;height:12px;border:3px solid #1B2A22;border-radius:99px;background:#FFFBF2;overflow:hidden}
+#bb-load i::after{content:"";display:block;width:45%;height:100%;border-radius:99px;background:#E8A33D;animation:bbRun 1.15s cubic-bezier(.5,0,.5,1) infinite alternate}
+#bb-load b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#bb-load button{position:absolute;left:50%;bottom:max(32px,env(safe-area-inset-bottom));transform:translateX(-50%);min-height:44px;padding:0 20px;border:2px solid #1B2A22;border-radius:99px;background:none;color:#1B2A22;font:600 15px system-ui,sans-serif;white-space:nowrap}
+#bb-load button[hidden]{display:none}
+@keyframes bbBob{to{transform:translateY(-12px)}}
+@keyframes bbRun{to{transform:translateX(124%)}}
+@media(prefers-reduced-motion:reduce){#bb-load img,#bb-load i::after{animation-duration:3s}#bb-load img{animation:none}}</style><!--/load-->
 <meta name="claude:search" content="Part E of AI and ML: Bird&#x27;s Eye, a 22-chapter scroll-driven visual course that explains machine learning from zero through Billu&#x27;s chai stall. Chapter 21 covers MLOps: model serving, API endpoints, batch and real-time inference, latency budgets, experiment tracking, model registry, feature store, shadow deployment, A/B tests, monitoring, data drift, concept drift, retraining, fairness and explainability. Chapter 22 is the interview capstone: the full pipeline map with all 22 chapters, how to walk an interviewer through training a model end to end, 30 rapid-fire interview questions with short answers, and a searchable glossary of every term.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js');setTimeout(function(){var h=document.documentElement;if(!h.classList.contains('ok'))h.classList.add('fail')},6000);</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" media="print" id="bb-font" onload="this.media='all';this.dataset.done=1" onerror="this.dataset.done=1"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap"></noscript>
 <style>
 :root{color-scheme:light;--paper:#FFF6E5;--card:#FFFBF2;--ink:#1B2A22;--depth:#C9B48D;--focus:#FFC98F;--focusD:#C77F3F;--amber:#E8A33D;--terra:#B8432A;--green:#1E6B45;--red:#F2B5AB;--mute:#5b5a45}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
@@ -238,6 +250,32 @@ pre.code{font-size:.78em}
 </style>
 </head>
 <body>
+<!--loader--><div id="bb-load" role="status"><img src="/class/billu-load.webp" alt="" width="112" height="112" fetchpriority="high"><i></i><b>Loading</b><button type="button" hidden>Read as text</button></div>
+<script>(function(){
+var R=document.documentElement,L=document.getElementById('bb-load'),B=L.querySelector('button'),gone=0,fontsOk=0,fitted=0,barAt=0;
+function out(){if(gone)return;gone=1;clearInterval(t);L.classList.add('bye');setTimeout(function(){L.remove()},320)}
+B.onclick=function(){window.__beText=1;R.classList.add('fail');out()};
+setTimeout(function(){if(!gone)B.hidden=false},12000);
+/* wait for the fonts, but never longer than 4 seconds after the visual itself is there */
+(function f(){var l=document.getElementById('bb-font');if(l&&!l.dataset.done)return setTimeout(f,60);
+var F=document.fonts;if(!F||!F.load){fontsOk=1;return}
+Promise.all(["700 20px 'Baloo 2'","400 16px Inter","700 16px Inter"].map(function(x){return F.load(x)})).then(function(){fontsOk=1},function(){fontsOk=1})})();
+/* everything is downloaded and the visual still did not start: show the text lesson */
+addEventListener('load',function(){setTimeout(function(){if(!R.classList.contains('ok'))R.classList.add('fail')},300)});
+function show(){var V=window.BilluVisual;
+/* the first scene already ran behind this screen, so start it again from its beginning */
+if(V&&V.goTo&&!document.getElementById('bb-gate')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var s=V.scenes,n=0,T=V.time(),i;for(i=0;i<s.length;i++)if(T>=s[i].start-.05)n=i;V.goTo(n);V.play(s[n].end)}
+out()}
+var t=setInterval(function(){
+if(R.classList.contains('fail'))return out();
+if(!R.classList.contains('ok')||!window.BilluVisual||!document.getElementById('billu-bar'))return;
+var now=Date.now();barAt=barAt||now;
+if(!fontsOk&&now-barAt<4000)return;
+if(!fitted){fitted=now;dispatchEvent(new Event('resize'));if(window.BilluVisual.refit)window.BilluVisual.refit();return}
+if(now-fitted<260)return;
+if(!window.__bbSettled&&now-barAt<5000)return;
+show()},60);
+})()</script><!--/loader-->
 <div id="scroller" aria-hidden="true"></div>
 
 <div id="stage">
@@ -1721,6 +1759,7 @@ document.addEventListener('click', e => {
 addEventListener('keydown', e => { if (e.key === 'Escape' && popFor) { const f = popFor; closePop(); f.focus(); } });
 const libs = window.gsap && window.ScrollTrigger && window.MorphSVGPlugin && window.DrawSVGPlugin && window.MotionPathPlugin;
 if (!libs) { ROOT.classList.add('fail'); return; }
+if (window.__beText) return;
 try { ROOT.classList.add('ok'); init(); }
 catch (err) { console.error(err); ROOT.classList.remove('ok'); ROOT.classList.add('fail'); }
 

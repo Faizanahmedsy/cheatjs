@@ -50,14 +50,14 @@ BE.chapter({
     {
       name: "Lambda", h2: "Lambda: code without a server",
       simple: "You take a taxi. You pay for the ride, not for the car. No ride, no cost. But for a journey of two days, a taxi is the wrong choice.",
-      tech: "**Lambda** runs a function when an **event** arrives: an HTTP call through API Gateway, a file in S3, a message in SQS, or a schedule. It scales by itself and costs nothing when idle. Limits: **15 minutes** per run and up to **10 GB** of memory. A **cold start** adds delay after a quiet time. Many copies at once can use up **database connections**, so use **RDS Proxy**. Keep it stateless.",
-      say: "Lambda suits short, event-driven work with uneven traffic. I watch the 15 minute limit, cold starts and database connections.",
+      tech: "**Lambda** runs a function when an **event** arrives: an HTTP call through API Gateway, a file in S3, a message in SQS, or a schedule. It scales by itself and costs nothing when idle. Limits: **30 minutes** per run and up to **10 GB** of memory. A **cold start** adds delay after a quiet time. Many copies at once can use up **database connections**, so use **RDS Proxy**. Keep it stateless.",
+      say: "Lambda suits short, event-driven work with uneven traffic. I watch the 30 minute limit, cold starts and database connections.",
       draw: k => `
         ${k.sym('e0', 'bucket', -360, -250, 90, 100, '')}${k.t('l0', -300, -245, 'new photo', 's28 st')}${k.sym('e1', 'queue', -350, -110, 150, 50, '')}${k.t('l1', -265, -102, 'message', 's28 st')}${k.sym('e2', 'bell', -360, 30, 80, 86, '')}${k.t('l2', -300, 40, 'every night', 's28 st')}
         ${[-230, -110, 10].map((y, i) => k.box('f' + i, 120, y - 45, 260, 90, k.in(250, y + 12, 'function', 's34'), k.C.focus)).join('')}
         ${k.arrow('a0', -140, -250, 110, -230)}${k.arrow('a1', -130, -110, 110, -110)}${k.arrow('a2', -120, 30, 110, 10)}
         ${k.t('z', 250, 110, 'no events: no cost', 's32 cg')}
-        ${k.pill('p1', -270, 200, 'max 15 minutes', k.C.lterra, 30)}${k.pill('p2', 20, 200, 'cold start', k.C.lamber, 30)}${k.pill('p3', 285, 200, 'scales alone', k.C.lgreen, 30)}
+        ${k.pill('p1', -270, 200, 'max 30 minutes', k.C.lterra, 30)}${k.pill('p2', 20, 200, 'cold start', k.C.lamber, 30)}${k.pill('p3', 285, 200, 'scales alone', k.C.lgreen, 30)}
         ${k.t('q', 0, 310, 'short jobs and uneven traffic: a great fit', 's34')}`,
       anim: a => { for (let i = 0; i < 3; i++) { const t = 0.5 + i * 1.5; a.pop('e' + i, t); a.fin('l' + i, t + 0.1); a.arr('a' + i, t + 0.5, 0.5); a.pop('f' + i, t + 1); } a.dim('f0 f1 f2', 5.6, 0.2); a.fin('z', 5.9); a.pop('p1', 7); a.pop('p2', 7.5); a.pop('p3', 8); a.fin('q', 8.9); }
     },
@@ -91,7 +91,7 @@ BE.chapter({
   qa: [
     ["What does a health check do?", "It finds broken targets, so the load balancer stops sending them traffic."],
     ["Why must Auto Scaling servers be stateless?", "Any of them can be removed, so sessions and files must live somewhere else."],
-    ["A job runs for 1 hour. Lambda?", "No, the limit is 15 minutes. Use Fargate or AWS Batch."],
+    ["A job runs for 1 hour. Lambda?", "No, the limit is 30 minutes. Use Fargate or AWS Batch."],
     ["What is Fargate?", "A way to run containers on ECS or EKS without managing servers."],
     ["What suits Spot Instances?", "Work that can stop and start again, such as batch jobs and CI."]
   ]

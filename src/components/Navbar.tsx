@@ -1,18 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import { ArrowDown01Icon, Clock01Icon, GridViewIcon, Home01Icon, InstagramIcon, Search01Icon, YoutubeIcon } from "hugeicons-react";
-import { motion } from "framer-motion";
+import { ArrowDown01Icon, Clock01Icon, GridViewIcon, Home01Icon, InstagramIcon, Search01Icon, SmartPhone01Icon, YoutubeIcon } from "hugeicons-react";
 import { Icon3D, STEP_COLOR, STEP_ICON, SUBJECT_ICON } from "@/components/ui/Icon3D";
 import { ARCHIVED, BILLU, SITE_NAME, STEP_LABEL, SUBJECTS, findSubject } from "@/lib/subjects";
 import { SearchDialog } from "./SearchDialog";
 import { MobileBar } from "./MobileBar";
 import { ModeToggle } from "./ModeToggle";
 import { cn } from "@/lib/utils";
-import { PDFDownloadModal } from "./PDFDownloadModal";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import {
@@ -23,6 +22,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+
+// The PDF maker is large, so it is loaded only when somebody opens it.
+const PDFDownloadModal = dynamic(() => import("./PDFDownloadModal").then((m) => m.PDFDownloadModal), { ssr: false });
 
 const archivedLinks = ARCHIVED;
 const SIDE_IDS = ["explainers", "quiz"];
@@ -171,6 +173,9 @@ export function Navbar() {
                     Download PDF
                   </DropdownMenuItem>
                 )}
+                <DropdownMenuItem asChild data-install className="cursor-pointer focus:bg-slate-800">
+                  <Link href="/app" className="gap-2"><SmartPhone01Icon size={16} /> Android app</Link>
+                </DropdownMenuItem>
                 <DropdownMenuItem asChild className="cursor-pointer focus:bg-slate-800">
                   <a href={BILLU.site} className="gap-2"><Home01Icon size={16} /> Ustad Billu home</a>
                 </DropdownMenuItem>
@@ -233,10 +238,7 @@ export function Navbar() {
 
       <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
       {/* PDF Download Modal */}
-      <PDFDownloadModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-      />
+      {isModalOpen && <PDFDownloadModal isOpen onClose={() => setIsModalOpen(false)} />}
     </>
   );
 }

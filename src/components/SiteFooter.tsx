@@ -70,6 +70,7 @@ export function SiteFooter() {
             <ul className="space-y-2">
               <li><Link href="/study" className={LINK}>My progress</Link></li>
               <li><Link href="/flashcards" className={LINK}>All flashcards</Link></li>
+              <li data-install><Link href="/app" className={LINK}>Android app</Link></li>
             </ul>
           </div>
 
