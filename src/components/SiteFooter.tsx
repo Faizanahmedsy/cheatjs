@@ -18,7 +18,7 @@ export function SiteFooter() {
             <img src={`${BASE_PATH}/cats/billu-books.webp`} alt="" aria-hidden="true" width={84} height={84} loading="lazy" className="h-[84px] w-[84px] shrink-0 object-contain" />
             <div>
               <p className="text-lg font-semibold text-slate-50">New here? Start with the big picture.</p>
-              <p className="mt-1 text-slate-300">Visuals explain DSA, AI, backend and AWS with simple pictures. Free, no sign up.</p>
+              <p className="mt-1 text-slate-300">Visuals explain DSA, AI, backend, AWS, React and CS subjects with simple pictures. Free, no sign up.</p>
             </div>
           </div>
           <Link href="/explainers" className="shrink-0 rounded-full bg-orange-400 px-5 py-2.5 text-sm font-semibold text-slate-900 hover:bg-orange-300">Open Visuals</Link>

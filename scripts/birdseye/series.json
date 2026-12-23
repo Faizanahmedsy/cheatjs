@@ -4,13 +4,14 @@
     "series": "JavaScript Visuals", "short": "JavaScript", "name": "JavaScript",
     "intro": "What happens inside the browser when your code runs: the call stack, closures, this, the event loop, prototypes and TypeScript.",
     "about": "How JavaScript works, explained with moving pictures: the call stack and memory, hoisting, scope and closures, this, the event loop, promises, prototypes, copies and TypeScript. Simple first, then technical, then what to say in the interview.",
-    "lessonBase": "/class/javascript"
+    "lessonBase": "/class/interview-questions/"
   },
   {
     "key": "fe", "slug": "react-visuals", "page": "react-frontend", "group": "javascript", "cat": "billu-books",
     "series": "React and Frontend Visuals", "short": "React and Frontend", "name": "React and Frontend",
     "intro": "From HTML to pixels, how React renders, hooks, Next.js, fast pages and the frontend system design round.",
-    "about": "React, Next.js and the browser explained with moving pictures: the rendering path, reconciliation, keys, hooks, memo, server components, hydration, caching, Core Web Vitals and frontend system design. Simple first, then technical, then what to say in the interview."
+    "about": "React, Next.js and the browser explained with moving pictures: the rendering path, reconciliation, keys, hooks, memo, server components, hydration, caching, Core Web Vitals and frontend system design. Simple first, then technical, then what to say in the interview.",
+    "lessonBase": "/class/interview-questions/"
   },
   {
     "key": "dsa", "slug": "dsa-birds-eye", "page": "dsa", "group": "dsa", "cat": "billu-books",

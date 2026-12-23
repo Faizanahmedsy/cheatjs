@@ -104,5 +104,9 @@ export const TOPIC_LESSON: Partial<Record<Topic, { label: string; href: string }
   os: { label: "Operating Systems Visuals", href: "/explainers/operating-systems" },
   networks: { label: "Computer Networks Visuals", href: "/explainers/computer-networks" },
   oop: { label: "OOP Visuals", href: "/explainers/oop-design" },
-  "js-core": { label: "JavaScript cheatsheets", href: "/javascript" },
+  "js-core": { label: "JavaScript Visuals", href: "/explainers/javascript-core" },
+  typescript: { label: "JavaScript Visuals", href: "/explainers/javascript-core" },
+  react: { label: "React Visuals", href: "/explainers/react-frontend" },
+  nextjs: { label: "React and Next.js Visuals", href: "/explainers/react-frontend" },
+  web: { label: "Frontend Visuals", href: "/explainers/react-frontend" },
 };

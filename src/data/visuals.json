@@ -241,6 +241,92 @@
   "bonus": true
  },
  {
+  "key": "js",
+  "page": "javascript-core",
+  "group": "javascript",
+  "name": "JavaScript",
+  "cat": "billu-books",
+  "intro": "What happens inside the browser when your code runs: the call stack, closures, this, the event loop, prototypes and TypeScript.",
+  "chapters": [
+   {
+    "n": 1,
+    "title": "How JavaScript runs",
+    "blurb": "The engine, the call stack, hoisting and the dead zone, values and references, == against ===, and garbage collection.",
+    "href": "javascript-visuals#chapter-1"
+   },
+   {
+    "n": 2,
+    "title": "Scope, closures and this",
+    "blurb": "The scope chain, closures as a backpack, the var loop bug, debounce and once, the four rules of this, and arrow functions.",
+    "href": "javascript-visuals#chapter-2"
+   },
+   {
+    "n": 3,
+    "title": "The event loop and promises",
+    "blurb": "One thread, the event loop, why promises run before timers, async and await, Promise.all, and what to do with long tasks.",
+    "href": "javascript-visuals#chapter-3"
+   },
+   {
+    "n": 4,
+    "title": "Objects, copies and events",
+    "blurb": "The prototype chain, what class really does, shallow and deep copies, array methods that change the original, event bubbling, and modules.",
+    "href": "javascript-visuals#chapter-4"
+   },
+   {
+    "n": 5,
+    "title": "TypeScript, the useful parts",
+    "blurb": "Types disappear at run time, any against unknown, narrowing and tagged unions, generics, utility types, and checking real data.",
+    "href": "javascript-visuals#chapter-5"
+   }
+  ]
+ },
+ {
+  "key": "fe",
+  "page": "react-frontend",
+  "group": "javascript",
+  "name": "React and Frontend",
+  "cat": "billu-books",
+  "intro": "From HTML to pixels, how React renders, hooks, Next.js, fast pages and the frontend system design round.",
+  "chapters": [
+   {
+    "n": 1,
+    "title": "From HTML to pixels",
+    "blurb": "How the browser builds a page, why a script can block it, reflow and layout thrashing, specificity, and flexbox against grid.",
+    "href": "react-visuals#chapter-1"
+   },
+   {
+    "n": 2,
+    "title": "How React renders",
+    "blurb": "UI as a function of state, the render and the commit step, keys, what causes a new render, state as a snapshot, and transitions.",
+    "href": "react-visuals#chapter-2"
+   },
+   {
+    "n": 3,
+    "title": "Hooks and performance",
+    "blurb": "Why hooks have rules, useEffect and its cleanup, refs, memo and the React Compiler, context against a store, and lists with 10,000 rows.",
+    "href": "react-visuals#chapter-3"
+   },
+   {
+    "n": 4,
+    "title": "Next.js: server and browser",
+    "blurb": "CSR, SSR, SSG and ISR, server and client components, hydration errors, streaming with Suspense, caching, and server actions.",
+    "href": "react-visuals#chapter-4"
+   },
+   {
+    "n": 5,
+    "title": "Fast pages",
+    "blurb": "LCP, INP and CLS with their limits, how to fix each one, smaller bundles, and the difference between lab and field data.",
+    "href": "react-visuals#chapter-5"
+   },
+   {
+    "n": 6,
+    "title": "The frontend design round",
+    "blurb": "A plan for the round, then autocomplete, an endless feed, a live chat, security in the browser, and accessibility.",
+    "href": "react-visuals#chapter-6"
+   }
+  ]
+ },
+ {
   "key": "dsa",
   "page": "dsa",
   "group": "dsa",

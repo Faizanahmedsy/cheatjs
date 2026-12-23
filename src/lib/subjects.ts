@@ -139,6 +139,7 @@ export const SUBJECTS: Subject[] = [
     blurb: "JavaScript, React and Next.js: what happens inside, cheatsheets and interview questions.",
     accent: "from-cyan-400/20 border-cyan-400/40 text-cyan-200",
     tabs: [
+      { kind: "see", label: "Visuals", href: "/explainers/javascript", match: ["/explainers/javascript-core", "/explainers/react-frontend"] },
       { kind: "learn", label: "Cheatsheets", href: "/javascript" },
       { kind: "practice", label: "Quiz", href: "/interview-quiz?topic=javascript" },
       { kind: "revise", label: "Flashcards", href: "/flashcards?track=javascript" },

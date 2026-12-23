@@ -39,7 +39,8 @@ const varColors = Object.fromEntries(
 );
 
 const paletteVars = plugin(({ addBase }) => {
-  const palette = { ...(twColors as unknown as Record<string, Record<string, string>>), ...BILLU_OVERRIDES };
+  // Read only the scales we use: Tailwind warns about old names when the whole object is copied.
+  const palette = Object.fromEntries(PALETTES.map((name) => [name, BILLU_OVERRIDES[name] ?? (twColors as unknown as Record<string, Record<string, string>>)[name]]));
   const dark: Record<string, string> = {};
   const light: Record<string, string> = {};
   for (const name of PALETTES) {
