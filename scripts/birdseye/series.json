@@ -2,21 +2,21 @@
   {
     "key": "dsa",
     "slug": "dsa-birds-eye",
-    "series": "DSA: Bird's Eye",
+    "series": "DSA Visuals",
     "short": "DSA",
     "about": "Data structures and algorithms explained with moving pictures: Big O, arrays, linked lists, hash maps, trees, graphs, sorting and dynamic programming. Simple first, then technical, then what to say in the interview."
   },
   {
     "key": "aws",
     "slug": "aws-birds-eye",
-    "series": "AWS: Bird's Eye",
+    "series": "AWS Visuals",
     "short": "AWS",
     "about": "The main AWS services explained with moving pictures: regions, IAM, VPC, EC2, Lambda, S3, databases, queues, deploys and a complete web app. Simple first, then technical, then what to say in the interview."
   },
   {
     "key": "cs",
     "slug": "cs-birds-eye",
-    "series": "CS Core: Bird's Eye",
+    "series": "CS Core Visuals",
     "short": "CS Core",
     "about": "Operating systems, computer networks, DBMS and OOP explained with moving pictures: processes, scheduling, deadlocks, virtual memory, TCP, subnets, B+ trees, isolation levels and SOLID. Simple first, then technical, then what to say in the interview."
   }

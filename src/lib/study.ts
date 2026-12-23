@@ -7,7 +7,7 @@ export type Study = {
   done: Record<string, number>;
   marks: Record<string, { title: string; href: string; t: number }>;
   last?: { href: string; title: string; pct: number; t: number; track: string };
-  /** Last place reached in a Bird's Eye visual (written by public/visual/billu-progress.js). */
+  /** Last place reached in a Visuals visual (written by public/visual/billu-progress.js). */
   bird?: { href: string; title: string; t: number };
   cards: Record<string, CardState>;
 };

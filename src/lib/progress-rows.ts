@@ -23,11 +23,11 @@ const pagesOf = (t: { pages: { slug: string }[] }) => t.pages.filter((p) => p.sl
 export const DSA_PROBLEM_TOTAL = 174;
 
 export const PROGRESS_ROWS: ProgressRow[] = [
-  { id: "be-aiml", group: "Bird's Eye", label: "AI and ML chapters", href: "/explainers/ai-ml", total: 22, prefix: "be:aiml:" },
-  { id: "be-backend", group: "Bird's Eye", label: "Backend and system design chapters", href: "/explainers/backend", total: 12, prefix: "be:backend:" },
-  { id: "be-dsa", group: "Bird's Eye", label: "DSA chapters", href: "/explainers/dsa", total: 8, prefix: "be:dsa:" },
-  { id: "be-aws", group: "Bird's Eye", label: "AWS chapters", href: "/explainers/aws", total: 6, prefix: "be:aws:" },
-  { id: "be-cs", group: "Bird's Eye", label: "CS Core chapters", href: "/explainers/cs-core", total: 8, prefix: "be:cs:" },
+  { id: "be-aiml", group: "Visuals", label: "AI and ML chapters", href: "/explainers/ai-ml", total: 22, prefix: "be:aiml:" },
+  { id: "be-backend", group: "Visuals", label: "Backend and system design chapters", href: "/explainers/backend", total: 12, prefix: "be:backend:" },
+  { id: "be-dsa", group: "Visuals", label: "DSA chapters", href: "/explainers/dsa", total: 8, prefix: "be:dsa:" },
+  { id: "be-aws", group: "Visuals", label: "AWS chapters", href: "/explainers/aws", total: 6, prefix: "be:aws:" },
+  { id: "be-cs", group: "Visuals", label: "CS Core chapters", href: "/explainers/cs-core", total: 8, prefix: "be:cs:" },
   { id: "lab-genai", group: "AI & ML", label: "Visual Lab topics", href: "/ai-engineering/visual-lab", total: SCENARIOS.length, prefix: "lab:" },
   { id: "notes-genai", group: "AI & ML", label: "Notes", href: GENAI_TRACK.base, total: pagesOf(GENAI_TRACK), prefix: `${GENAI_TRACK.id}:` },
   { id: "dsa-course", group: "DSA", label: "Course lessons", href: DSA_COURSE_TRACK.base, total: pagesOf(DSA_COURSE_TRACK), prefix: `${DSA_COURSE_TRACK.id}:` },

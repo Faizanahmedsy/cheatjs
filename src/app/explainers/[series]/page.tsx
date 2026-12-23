@@ -35,7 +35,7 @@ export default async function SeriesPage({ params }: { params: Promise<{ series:
         <ExplainerGrid series={s.series} />
       </div>
       <p className="mt-10 text-sm opacity-70">
-        <Link href="/explainers">All Bird's Eye series</Link>
+        <Link href="/explainers">All visuals</Link>
       </p>
     </main>
   );

@@ -1,4 +1,4 @@
-/* Billu Class read-aloud engine. One voice system for every page: text notes, Visual Lab and Bird's Eye.
+/* Billu Class read-aloud engine. One voice system for every page: text notes, Visual Lab and Visuals.
    Uses the browser's own speech engine (free, no server). Exposes window.BilluAudio.
    - speak(text, rate, onDone, {onWord})  speaks sentence by sentence, returns a stop function
    - Tracker(root)                        highlights the word being spoken inside root (CSS Custom Highlight API)

@@ -1,7 +1,7 @@
 /* Per-chapter data for the top-bar buttons (detailed lesson link and the ChatGPT prompt). */
 window.BILLU_CHAPTERS = {
   dsa: {
-    series: "DSA: Bird's Eye",
+    series: "DSA Visuals",
     lessonBase: "/class/dsa-course/",
     list: [
       {"n": 1, "title": "Big O: how fast is your code?", "lesson": "big-o", "topics": "counting steps, O(1), O(n), O(log n), O(n log n), O(n^2), dropping constants, space complexity", "example": "finding one student in a school register"},
@@ -15,7 +15,7 @@ window.BILLU_CHAPTERS = {
     ]
   },
   aws: {
-    series: "AWS: Bird's Eye",
+    series: "AWS Visuals",
     lessonBase: "/class/aws-lab/",
     list: [
       {"n": 1, "title": "The AWS world and who may enter", "lesson": "iam", "topics": "regions, Availability Zones, edge locations, shared responsibility, IAM users, groups, roles, policy evaluation", "example": "Billu opens an online shop on AWS"},
@@ -27,7 +27,7 @@ window.BILLU_CHAPTERS = {
     ]
   },
   cs: {
-    series: "CS Core: Bird's Eye",
+    series: "CS Core Visuals",
     lessonBase: "/class/cs-core/",
     list: [
       {"n": 1, "title": "Processes and threads", "lesson": "processes-and-threads", "topics": "process and thread, PCB, process states, context switch, system calls, IPC, zombie and orphan", "example": "a restaurant kitchen"},
@@ -83,7 +83,7 @@ window.BILLU_CHAPTERS = {
     ]
   },
   aiml: {
-    series: "AI and ML: Bird's Eye",
+    series: "AI and ML Visuals",
     list: [
       { n: 1, title: "What machine learning is", topics: "rules versus learning, feature and label, model, training, supervised learning, classification versus regression, where deep learning sits", example: "Billu's chai stall guessing tomorrow's cups from temperature" },
       { n: 2, title: "Everything becomes numbers", topics: "scalars, vectors, matrices, tensors, dot product, how photos, categories and sentences become numbers", example: "chai stall data as lists and grids" },

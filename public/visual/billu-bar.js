@@ -19,7 +19,7 @@
     s1.onload = function () { var s2 = document.createElement("script"); s2.src = "/class/visual/billu-terms-ui.js"; document.body.appendChild(s2); };
     document.body.appendChild(s1);
   }
-  // Read-aloud: shared engine first, then the Bird's Eye controller (only on pages that have the scene engine).
+  // Read-aloud: shared engine first, then the Visuals controller (only on pages that have the scene engine).
   if (window.BilluVisual) {
     var ae = document.createElement("script");
     ae.src = "/class/billu-audio.js";

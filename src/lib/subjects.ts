@@ -2,7 +2,7 @@ import { BASE_PATH } from "./base-path";
 
 /**
  * The four "doors" of Billu Class and the pages behind each one.
- * Every subject follows the same steps: See (Bird's Eye), Learn (visual or
+ * Every subject follows the same steps: See (Visuals), Learn (visual or
  * text), Practice and Revise. The navbar, the subject tabs and the home page
  * all read from here, so a new page only needs adding once.
  */
@@ -49,7 +49,7 @@ export interface Subject {
 export const SUBJECTS: Subject[] = [
   {
     id: "explainers",
-    label: "Bird's Eye",
+    label: "Visuals",
     emoji: "",
     blurb: "Moving picture stories for DSA, AI and ML, backend, system design, AWS and CS core. Simple first, then technical, then the interview line.",
     accent: "from-orange-400/20 border-orange-400/40 text-orange-200",
@@ -63,7 +63,7 @@ export const SUBJECTS: Subject[] = [
     blurb: "A full course from Big-O to dynamic programming, plus 174 problems that run line by line.",
     accent: "from-emerald-400/20 border-emerald-400/40 text-emerald-200",
     tabs: [
-      { kind: "see", label: "Bird's Eye", href: "/explainers/dsa" },
+      { kind: "see", label: "Visuals", href: "/explainers/dsa" },
       { kind: "practice", label: "Problems", href: "/visualizer" },
       { kind: "learn", label: "Course", href: "/dsa-course", match: ["/dsa-course/"] },
       { kind: "learn", label: "Deep Dive", href: "/deep-dive", match: ["/deep-dive/"] },
@@ -78,7 +78,7 @@ export const SUBJECTS: Subject[] = [
     blurb: "How AI and machine learning work, from data to LLMs, RAG and agents, in plain words and pictures.",
     accent: "from-violet-400/20 border-violet-400/40 text-violet-200",
     tabs: [
-      { kind: "see", label: "Bird's Eye", href: "/explainers/ai-ml" },
+      { kind: "see", label: "Visuals", href: "/explainers/ai-ml" },
       { kind: "learn", label: "Visual Lab", href: "/ai-engineering/visual-lab" },
       { kind: "learn", label: "Notes", href: "/gen-ai", match: ["/gen-ai/"] },
       { kind: "practice", label: "Quiz", href: "/interview-quiz?topic=ai-ml" },
@@ -93,7 +93,7 @@ export const SUBJECTS: Subject[] = [
     blurb: "SAA exam notes plus 49 services you can break and watch recover.",
     accent: "from-amber-400/20 border-amber-400/40 text-amber-200",
     tabs: [
-      { kind: "see", label: "Bird's Eye", href: "/explainers/aws" },
+      { kind: "see", label: "Visuals", href: "/explainers/aws" },
       { kind: "learn", label: "Visual Lab", href: "/aws-lab", match: ["/aws-lab/"] },
       { kind: "learn", label: "SAA notes", href: "/aws-saa-v2", match: ["/aws-saa-v2/"] },
       { kind: "practice", label: "Practice papers", href: "/aws-saa-practice" },
@@ -109,7 +109,7 @@ export const SUBJECTS: Subject[] = [
     blurb: "Backend from first principles: servers, databases, scaling, deploys, interview answers.",
     accent: "from-rose-400/20 border-rose-400/40 text-rose-200",
     tabs: [
-      { kind: "see", label: "Bird's Eye", href: "/explainers/backend" },
+      { kind: "see", label: "Visuals", href: "/explainers/backend" },
       { kind: "learn", label: "Lessons", href: "/system-design", match: ["/system-design/"] },
       { kind: "practice", label: "Quiz", href: "/interview-quiz?topic=system-design" },
     ],
@@ -122,7 +122,7 @@ export const SUBJECTS: Subject[] = [
     blurb: "Operating systems, networks, DBMS and OOP: the theory product companies ask, with answers to say aloud.",
     accent: "from-teal-400/20 border-teal-400/40 text-teal-200",
     tabs: [
-      { kind: "see", label: "Bird's Eye", href: "/explainers/cs-core" },
+      { kind: "see", label: "Visuals", href: "/explainers/cs-core" },
       { kind: "learn", label: "Lessons", href: "/cs-core", match: ["/cs-core/"] },
       { kind: "practice", label: "Quiz", href: "/interview-quiz?topic=cs-core" },
       { kind: "revise", label: "Revision sheets", href: "/cs-core/revision-os", match: ["/cs-core/revision-"] },

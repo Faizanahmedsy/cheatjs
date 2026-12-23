@@ -111,7 +111,7 @@ export const CS_CORE_TRACK: Track = {
   groups: ["Start here", "Operating systems", "Computer networks", "DBMS", "OOP and design", "Revision sheets"],
   unitName: "Lesson",
   backHref: "/",
-  lab: { label: "See the Bird's Eye", href: "/explainers/cs-core" },
+  lab: { label: "See the Visuals", href: "/explainers/cs-core" },
   backLabel: "← Billu Class home",
   plain: true,
   pages: csCorePagesJson as V2Page[],

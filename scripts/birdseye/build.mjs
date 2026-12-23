@@ -1,4 +1,4 @@
-/* Builds public/visual/<slug>/index.html for the kit-based Bird's Eye series.
+/* Builds public/visual/<slug>/index.html for the kit-based Visuals series.
    Run: node scripts/birdseye/build.mjs
    Text cards are written into the HTML, so search engines, screen readers and read-aloud get real text. */
 import fs from "node:fs";

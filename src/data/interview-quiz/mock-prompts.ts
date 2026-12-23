@@ -96,11 +96,11 @@ export const MOCK_TRACKS: readonly MockTrack[] = [
 /** Where to study a topic when it comes out weak. */
 export const TOPIC_LESSON: Partial<Record<Topic, { label: string; href: string }>> = {
   "system-design": { label: "System Design lessons", href: "/system-design" },
-  backend: { label: "Backend Bird's Eye", href: "/explainers/backend" },
+  backend: { label: "Backend Visuals", href: "/explainers/backend" },
   databases: { label: "DBMS lessons", href: "/cs-core/database-design" },
-  "ai-ml": { label: "AI & ML Bird's Eye", href: "/explainers/ai-ml" },
-  dsa: { label: "DSA Bird's Eye", href: "/explainers/dsa" },
-  aws: { label: "AWS Bird's Eye", href: "/explainers/aws" },
+  "ai-ml": { label: "AI & ML Visuals", href: "/explainers/ai-ml" },
+  dsa: { label: "DSA Visuals", href: "/explainers/dsa" },
+  aws: { label: "AWS Visuals", href: "/explainers/aws" },
   os: { label: "Operating systems lessons", href: "/cs-core/processes-and-threads" },
   networks: { label: "Network lessons", href: "/cs-core/network-layers" },
   oop: { label: "OOP and design lessons", href: "/cs-core/oop-basics" },

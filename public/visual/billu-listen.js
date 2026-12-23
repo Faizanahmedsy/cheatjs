@@ -1,4 +1,4 @@
-/* Read-aloud for Bird's Eye pages. Asks "with audio or without", then reads each scene's card aloud,
+/* Read-aloud for Visuals pages. Asks "with audio or without", then reads each scene's card aloud,
    highlights the word being spoken, and moves to the next scene when both the voice and the animation are done.
    Needs /class/billu-audio.js (the shared engine) and the page's window.BilluVisual. */
 (function () {

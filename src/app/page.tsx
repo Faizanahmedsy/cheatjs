@@ -59,23 +59,25 @@ export default function Home() {
             <li key={t} className="rounded-xl border border-emerald-400/40 bg-emerald-400/10 px-4 py-2 text-emerald-300">{t}</li>
           ))}
         </ul>
-        <Link href="/app" data-install className="mt-6 inline-flex min-h-[48px] items-center gap-3 rounded-full border border-orange-400/40 bg-orange-400/10 py-1.5 pl-1.5 pr-5 font-semibold text-orange-200 hover:bg-orange-400/20">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${BASE_PATH}/app-icon.png`} width={40} height={40} alt="" className="h-10 w-10" /> Get the Android app
-        </Link>
-        <ContinueCard />
+        <div className="mt-3 flex flex-wrap items-center gap-x-3">
+          <ContinueCard />
+          <Link href="/app" data-install className="mt-3 inline-flex h-12 items-center gap-2.5 rounded-full border border-orange-400/40 bg-orange-400/10 pl-1 pr-5 font-semibold text-orange-200 hover:bg-orange-400/20">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${BASE_PATH}/app-icon.png`} width={38} height={38} alt="" className="h-[38px] w-[38px] rounded-full" /> Get the Android app
+          </Link>
+        </div>
       </section>
 
       <section aria-labelledby="start-here" className="mt-10">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 id="start-here" className="text-sm font-medium uppercase tracking-wide text-orange-300">Start here: Bird&apos;s Eye</h2>
+          <h2 id="start-here" className="text-sm font-medium uppercase tracking-wide text-orange-300">Start here: Visuals</h2>
           <Link href="/explainers" className="text-sm text-slate-400 hover:text-slate-100">All chapters</Link>
         </div>
         <ul className="mt-3 grid gap-3 sm:grid-cols-2">
           {EXPLAINER_SERIES.map((s) => (
             <li key={s.slug} className="flex flex-col justify-between gap-5 rounded-3xl border border-orange-400/30 bg-orange-400/10 p-6">
               <div>
-                <h3 className="text-xl font-semibold text-slate-50">{s.title.replace(": Bird's Eye", "")}</h3>
+                <h3 className="text-xl font-semibold text-slate-50">{s.title.replace(/ Visuals$/, "")}</h3>
                 <p className="mt-1 text-sm text-slate-300">{s.intro}</p>
                 <SeriesProgress series={s.key} total={s.chapters} className="mt-2 block" />
               </div>

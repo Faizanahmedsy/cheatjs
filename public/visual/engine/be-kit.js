@@ -1,4 +1,4 @@
-/* Scene kit for Bird's Eye chapters. A scene is { name, h2, simple, tech, say, draw(k), anim(a) }.
+/* Scene kit for Visuals chapters. A scene is { name, h2, simple, tech, say, draw(k), anim(a) }.
    Ids are private to each scene, times count from the start of the scene, and the scene length is worked out from its animation. */
 (function () {
   var BE = window.BE = window.BE || {};

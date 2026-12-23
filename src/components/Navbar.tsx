@@ -96,10 +96,8 @@ export function Navbar() {
                 </button>
                 {mega && (
                   // The header is the frame for this layer (backdrop-blur), so its height is set here and not with bottom-0
-                  <div className="fixed inset-x-0 top-14 z-50 h-[calc(100dvh-3.5rem)] bg-black/60" onClick={(e) => e.target === e.currentTarget && setMega(false)}>
-                    <div className="fx-in max-h-full overflow-y-auto border-b border-slate-800 bg-slate-900 px-4 pb-6 pt-3 shadow-2xl sm:px-6 lg:px-8">
-                      <SubjectsMenu here={current?.tab.href} onPick={() => setMega(false)} />
-                    </div>
+                  <div className="fx-in fixed inset-x-0 top-14 z-50 h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain bg-slate-900 px-4 pb-4 pt-2 sm:px-6 lg:px-8">
+                    <SubjectsMenu here={current?.tab.href} onPick={() => { clearTimeout(wait.current); setMega(false); }} />
                   </div>
                 )}
               </div>

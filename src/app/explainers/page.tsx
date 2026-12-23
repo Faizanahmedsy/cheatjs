@@ -7,7 +7,7 @@ import { SeriesProgress } from "@/components/progress/SeriesProgress";
 import { ExplainerGrid } from "@/components/explainers/ExplainerGrid";
 
 export const metadata: Metadata = {
-  title: "Simple visual explainers for DSA, AI, ML, backend and AWS (Bird's Eye)",
+  title: "Simple visual explainers for DSA, AI, ML, backend and AWS",
   description: "Free, simple visual explainers for DSA, AI and ML, backend, system design and AWS, shown with moving pictures. Simple first, then technical, then what to say in the interview. No sign up.",
 };
 
@@ -15,7 +15,7 @@ export default function ExplainersPage() {
   return (
     <main className="mx-auto max-w-4xl px-4 py-8">
       <CatHeader cat="billu-books">
-        <h1 className="text-3xl font-bold">Bird's Eye</h1>
+        <h1 className="text-3xl font-bold">Visuals</h1>
         <p className="mt-2 text-sm opacity-80">
           Start here. Scroll to learn: each chapter begins with a simple picture and analogy, then gives the technical version and a line to say in the interview.
         </p>

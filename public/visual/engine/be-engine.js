@@ -1,4 +1,4 @@
-/* Shared Bird's Eye engine: scenes, scroll, play, layout. Taken from the Backend series, made generic with window.BE. */
+/* Shared Visuals engine: scenes, scroll, play, layout. Taken from the Backend series, made generic with window.BE. */
 (function () {
 const ROOT = document.documentElement;
 const qaClick = e => { const b = e.target.closest('.qa button'); if (!b) return; const q = b.parentElement, o = q.classList.toggle('open'); b.setAttribute('aria-expanded', o); if (window.BilluVisual && window.BilluVisual.refit) window.BilluVisual.refit(); };

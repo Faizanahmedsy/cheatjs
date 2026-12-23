@@ -19,6 +19,8 @@ export function SubjectBar() {
   const current = findSubject(pathname, track);
   if (!current) return null;
   const { subject, tab } = current;
+  // Visuals and Quiz cover every subject, so there are no steps to move between.
+  if (subject.id === "explainers" || subject.id === "quiz") return null;
 
   const steps = STEP_ORDER;
   const siblings = subject.tabs.filter((t) => t.kind === tab.kind);

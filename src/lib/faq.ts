@@ -2,11 +2,11 @@
 export const HOME_FAQ: { q: string; a: string }[] = [
   {
     q: "Is there a simple visual explainer for AI and ML?",
-    a: "Yes. AI and ML: Bird's Eye is a free 22-chapter series that explains AI and machine learning with pictures and one running story, a chai stall. Each chapter gives a simple explanation, the technical version, and a line you can say in an interview. It needs no maths background.",
+    a: "Yes. AI and ML Visuals is a free 22-chapter series that explains AI and machine learning with pictures and one running story, a chai stall. Each chapter gives a simple explanation, the technical version, and a line you can say in an interview. It needs no maths background.",
   },
   {
     q: "What is the easiest way to learn AI and ML?",
-    a: "Start with the big picture, then go deeper. In Billu Class, begin with the AI and ML Bird's Eye series, which shows how data, a model, a loss and training fit together. Then use the Learn and Practice steps to go further. Everything is free and needs no sign up.",
+    a: "Start with the big picture, then go deeper. In Billu Class, begin with the AI and ML Visuals series, which shows how data, a model, a loss and training fit together. Then use the Learn and Practice steps to go further. Everything is free and needs no sign up.",
   },
   {
     q: "Is there a simple visual way to learn DSA?",

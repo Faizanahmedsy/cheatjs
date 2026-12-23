@@ -1,4 +1,4 @@
-/* Shared look of the Bird's Eye pages built by scripts/birdseye/build.mjs */
+/* Shared look of the Visuals pages built by scripts/birdseye/build.mjs */
 :root{color-scheme:light;--paper:#FFF6E5;--card:#FFFBF2;--ink:#1B2A22;--depth:#C9B48D;--focus:#FFC98F;--focusD:#C77F3F;--amber:#E8A33D;--terra:#B8432A;--green:#1E6B45;--red:#F2B5AB;--mute:#5b5a45}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
