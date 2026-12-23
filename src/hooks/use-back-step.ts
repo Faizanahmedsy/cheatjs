@@ -16,7 +16,6 @@ export function useBackStep(active: boolean, onBack: () => boolean | void) {
     const add = () => window.history.pushState({ ...window.history.state, billuStep: true }, "");
     if (!window.history.state?.billuStep) add();
     const pop = () => {
-      if (window.history.state?.billuStep) return;
       if (latest.current() === false) add();
       else mine = false;
     };

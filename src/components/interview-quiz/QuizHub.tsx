@@ -3,7 +3,7 @@
 import { CatHeader } from "@/components/ui/CatArt";
 import { Icon3D } from "@/components/ui/Icon3D";
 import "./quiz.css";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { TOPICS, type Topic } from "@/data/interview-quiz/types";
 import { loadTopic } from "@/lib/interview-quiz/loader";
 import { loadSetup, loadStats, saveSetup } from "@/lib/interview-quiz/storage";
@@ -14,11 +14,27 @@ import { InstantToggle } from "./InstantToggle";
 import { MockInterview } from "./MockInterview";
 import { QuizApp } from "./QuizApp";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useBackStep } from "@/hooks/use-back-step";
 
 /** The Quiz front door: pick a subject (or everything), then the existing round screen opens. */
+/** Reads ?topic= also when a menu link changes it while the quiz is open. On its own, so that the rest of the page stays in the HTML. */
+function TopicFromUrl({ onTopic }: { onTopic: (topic: string) => void }) {
+  const topic = useSearchParams().get("topic");
+  const latest = useRef(onTopic);
+  latest.current = onTopic;
+  useEffect(() => {
+    if (!topic) return;
+    latest.current(topic);
+    // Taken out of the address, so that the same link works again later
+    window.history.replaceState(window.history.state, "", window.location.pathname);
+  }, [topic]);
+  return null;
+}
+
 export function QuizHub() {
   const [started, setStarted] = useState(false);
+  const [run, setRun] = useState(0);
   const [mock, setMock] = useState<{ track: MockTrack; run: number } | null>(null);
   const [role, setRole] = useState<Role>("3yr-product");
   const [instant, setInstant] = useState(false);
@@ -64,27 +80,30 @@ export function QuizHub() {
   const start = (topics: Topic[]) => {
     saveSetup({ ...loadSetup(), topics, folded: true });
     setStarted(true);
+    setRun((n) => n + 1);
     window.scrollTo({ top: 0 });
   };
 
   // A subject page can link straight to its questions: /interview-quiz?topic=aws
-  useEffect(() => {
-    const want = new URLSearchParams(window.location.search).get("topic");
+  const fromUrl = (want: string) => {
+    setMock(null);
     const t = TOPICS.find((x) => x.id === want);
     if (t) start([t.id]);
     else if (want === "cs-core") start(["os", "networks", "databases", "oop"]);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    else if (want === "javascript") start(["js-core", "typescript", "react", "nextjs", "web"]);
+  };
+  const reader = <Suspense fallback={null}><TopicFromUrl onTopic={fromUrl} /></Suspense>;
 
   if (started) {
     return (
       <div>
+        {reader}
         <div className="iq" style={{ minHeight: 0, paddingBottom: 0 }}>
           <div className="iq-wrap">
             <button type="button" onClick={() => setStarted(false)} className="iq-btn" style={{ justifySelf: "start" }}>← All subjects</button>
           </div>
         </div>
-        <QuizApp />
+        <QuizApp key={run} />
       </div>
     );
   }
@@ -92,6 +111,7 @@ export function QuizHub() {
   if (mock) {
     return (
       <main className="iq">
+        {reader}
         <div className="iq-wrap" style={{ marginBottom: "1rem" }}>
           <button type="button" onClick={() => setMock(null)} className="iq-btn" style={{ justifySelf: "start" }}>← Leave interview</button>
           <h1 className="iq-title">Mock interview: {mock.track.title}</h1>
@@ -105,6 +125,7 @@ export function QuizHub() {
   const total = ready.reduce((n, t) => n + (counts[t.id] ?? 0), 0);
   return (
     <div className="iq">
+      {reader}
       <main className="mx-auto max-w-4xl">
         <CatHeader cat="quiz" size={140}>
           <h1 style={{ fontFamily: "var(--iq-font-head)", fontSize: "2.2rem", margin: "0 0 .3rem" }}>Quiz</h1>

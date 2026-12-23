@@ -137,6 +137,7 @@ export const SUBJECTS: Subject[] = [
     accent: "from-cyan-400/20 border-cyan-400/40 text-cyan-200",
     tabs: [
       { kind: "learn", label: "Cheatsheets", href: "/javascript" },
+      { kind: "practice", label: "Quiz", href: "/interview-quiz?topic=javascript" },
     ],
     video: { label: "Billu on Instagram", href: BILLU.instagram },
   },
