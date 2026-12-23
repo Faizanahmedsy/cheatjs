@@ -549,6 +549,52 @@
   ]
  },
  {
+  "key": "genai",
+  "page": "ai-engineering",
+  "group": "ai-ml",
+  "name": "AI Engineering",
+  "cat": "ai-ml",
+  "intro": "Build with AI models: search over your own documents, agents, speed and cost, images and sound, and the AI design round.",
+  "chapters": [
+   {
+    "n": 1,
+    "title": "Search in your own papers",
+    "blurb": "RAG that really works: chunk size and overlap, fast vector search with HNSW, words and meaning together, reranking, who may see what, and how to measure each half.",
+    "href": "ai-engineering-visuals#chapter-1"
+   },
+   {
+    "n": 2,
+    "title": "Agents that use tools",
+    "blurb": "The loop behind every agent, how to write a tool that a model can use, MCP and why it saves cables, memory, why ten good steps are not good, and the attack that hides in a mail.",
+    "href": "ai-engineering-visuals#chapter-2"
+   },
+   {
+    "n": 3,
+    "title": "Fast and cheap",
+    "blurb": "What a token costs, the two clocks a user feels, prompt caching, continuous batching, how much memory a model needs, and why the small model should try first.",
+    "href": "ai-engineering-visuals#chapter-3"
+   },
+   {
+    "n": 4,
+    "title": "Pictures and sound",
+    "blurb": "How a picture grows out of noise, how words steer it, why it is painted in a small room, how a model reads a photo as 196 words, speech to text and back, and searching with a picture.",
+    "href": "ai-engineering-visuals#chapter-4"
+   },
+   {
+    "n": 5,
+    "title": "You may also like",
+    "blurb": "How a feed or a shop chooses for you: similar people, hidden taste in numbers, the funnel from 10 million to 10, new guests and new goods, measuring it, and the loop that feeds itself.",
+    "href": "ai-engineering-visuals#chapter-5"
+   },
+   {
+    "n": 6,
+    "title": "The AI design round",
+    "blurb": "One full AI system design from the first question to the last minute: what to ask, calls per second and money, the picture, tests before each release, plan B for bad days, and a 45 minute plan.",
+    "href": "ai-engineering-visuals#chapter-6"
+   }
+  ]
+ },
+ {
   "key": "os",
   "page": "operating-systems",
   "group": "cs-core",

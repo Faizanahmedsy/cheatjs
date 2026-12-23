@@ -40,7 +40,7 @@ export const VISUAL_GROUPS: VisualGroup[] = [
   { slug: "ai-ml", name: "AI and ML", cat: "ai-ml", intro: "From zero to LLMs with Billu's chai stall, then how to build real products with AI." },
   { slug: "backend", name: "Backend and System Design", cat: "system-design", intro: "From a request leaving the browser to scaling and deploys, then full designs for the interview." },
   { slug: "dsa", name: "DSA", cat: "billu-books", intro: "Watch pointers, trees and graphs move, then learn what to say in the interview." },
-  { slug: "aws", name: "AWS", cat: "aws", intro: "Follow one online shop through AWS, up to the full design you can draw in an interview." },
+  { slug: "aws", name: "AWS", cat: "aws", intro: "Follow one online shop through AWS: from the first server to serverless, security, disaster recovery, data and AI." },
   { slug: "javascript", name: "JavaScript and React", cat: "billu-books", intro: "What happens inside the browser when your code runs, and how React and Next.js put pages on the screen.", wide: true },
   { slug: "cs-core", name: "CS Core", cat: "billu-books", intro: "Operating systems, networks, databases, OOP and the computer itself: the theory product companies ask.", wide: true },
 ].filter((g) => VISUAL_SERIES.some((s) => s.group === g.slug));

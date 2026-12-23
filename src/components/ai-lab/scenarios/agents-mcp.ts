@@ -227,7 +227,7 @@ const scenario: Scenario = {
       simple: "MCP is a standard socket. Write a tool server once and any MCP app can use it.",
       easy: "Without a standard, every AI app needs its own custom code for every tool: 10 apps × 10 tools = 100 integrations. **MCP is like USB-C for AI tools.** You write one **MCP server** (here, rail tickets), and Claude, an IDE or your own app can plug in and **discover** its tools automatically.",
       explain:
-        "In {{mcp|MCP}}, a **host** (the AI app) runs a **client** per connection to a **server**. Servers expose **tools** (actions), **resources** (readable data like files) and **prompts** (templates). Local servers talk over stdio; remote ones over Streamable HTTP with OAuth. Clients list tools at start-up, so new tools appear without changing the app.",
+        "In {{mcp|MCP}}, a **host** (the AI app) runs a **client** per connection to a **server**. Servers expose **tools** (actions), **resources** (readable data like files) and **prompts** (templates). Local servers talk over stdio; remote ones over Streamable HTTP with OAuth. Since the July 2026 version every request stands alone, without a session, so many copies of a remote server can sit behind a normal load balancer. Clients list tools at start-up, so new tools appear without changing the app.",
       stage: {
         kind: "cards",
         zones: [

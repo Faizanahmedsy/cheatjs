@@ -427,12 +427,12 @@ BE.chapter({
       tech: "A **union** `string | number` can be one or the other. A check makes it smaller: `typeof`, `in`, `instanceof`, `=== null`, or your own **type guard** `function isUser(x): x is User`. The strongest tool is the **discriminated union**: every variant has a common field with a fixed text, such as `status`. Then you cannot read `data` while it is loading. Compare it with three booleans `isLoading`, `isError`, `data?`: they allow nonsense such as loading **and** error at the same time.",
       say: "I model state as a discriminated union with a literal status field, so TypeScript narrows each branch and impossible combinations cannot be expressed.",
       draw: k => `
-        ${k.code('c', -460, -315, ['type State =', '  | { status: "loading" }', '  | { status: "error", message: string }', '  | { status: "done", data: Order[] }'], 650, 26)}
+        ${k.code('c', -460, -315, ['type State =', '  | { status: "loading" }', '  | { status: "error", message: string }', '  | { status: "done", data: Order[] }'], 650, 25)}
         ${[['loading', 'nothing more', 'lamber'], ['error', 'message', 'lterra'], ['done', 'data', 'lgreen']].map(([n, d, c], i) => k.box('s' + i, 210, -315 + i * 72, 250, 62, k.in(275, -274 + i * 72, n, 's28') + k.in(395, -274 + i * 72, d, i ? 's25 m' : 's20 cd'), k.C[c], 31)).join('')}
         ${k.code('d', -460, -70, ['if (s.status === "done") {', '  show(s.data)       // it is there', '}'], 760, 28)}${k.ok('o', 300, -70, 26)}
         ${k.box('b', -460, 125, 920, 90, k.in(-180, 181, 'isLoading, isError, data?', 's32 m') + k.in(260, 180, 'loading and error together?', 's28 ct'), k.C.lterra)}${k.no('x', 450, 125, 26)}
         ${k.t('e', 0, 290, 'make impossible states impossible', 's40 cg')}`,
-      anim: a => { a.pop('c', 0.4); a.hl('c', 1, 1.4, 26); a.pop('s0', 1.6); a.hl('c', 2, 2.4, 26); a.pop('s1', 2.6); a.hl('c', 3, 3.4, 26); a.pop('s2', 3.6); a.pop('d', 4.8); a.hl('d', 1, 5.8, 28); a.bump('s2', 6); a.pop('o', 6.2); a.pop('b', 7.4); a.pop('x', 8); a.fin('e', 9); }
+      anim: a => { a.pop('c', 0.4); a.hl('c', 1, 1.4, 25); a.pop('s0', 1.6); a.hl('c', 2, 2.4, 25); a.pop('s1', 2.6); a.hl('c', 3, 3.4, 25); a.pop('s2', 3.6); a.pop('d', 4.8); a.hl('d', 1, 5.8, 28); a.bump('s2', 6); a.pop('o', 6.2); a.pop('b', 7.4); a.pop('x', 8); a.fin('e', 9); }
     },
     {
       name: "Generics", h2: "Generics: a box with a label",

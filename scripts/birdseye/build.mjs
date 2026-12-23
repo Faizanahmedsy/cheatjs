@@ -49,6 +49,7 @@ const story = (c) => c.example.replace(/^Running example: /, "");
 const plain = (h) => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, " ").trim();
 
 for (const [key, l] of Object.entries(legacy)) {
+  for (const c of l.list) ok(!c.lesson || lessonExists(l.lessonBase, c.lesson), `${key} ch ${c.n}: there is no lesson "${c.lesson}"`);
   bar[key] = { series: l.series, back: `/class/explainers/${l.back}`, ...(l.lessonBase ? { lessonBase: l.lessonBase } : {}), list: l.list.map(({ n, title, page, lesson, anchor, covers, example }) => ({ n, title, page, lesson, anchor, topics: covers, example })) };
   site.push({ key, page: l.back, group: l.group, name: l.name, cat: l.cat, intro: l.intro, chapters: l.list.map((c) => ({ n: c.n, title: c.title, blurb: c.blurb, href: l.list.length > 1 && c.page !== "backend-1-request" ? `${c.page}#chapter-${c.n}` : c.page })), ...(l.bonus ? { bonus: true } : {}) });
   // The quick questions of the hand-made pages are read from their HTML

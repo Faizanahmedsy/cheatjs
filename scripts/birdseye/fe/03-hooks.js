@@ -43,10 +43,10 @@ BE.chapter({
         ${k.t('n0', -455, -255, '"te"', 's34 st m')}${k.box('r0', -360, -285, 640, 56, k.in(-40, -248, 'slow answer', 's26'), k.C.lterra, 8)}${k.t('n1', -455, -165, '"tea"', 's34 st m')}${k.box('r1', -280, -195, 300, 56, k.in(-130, -158, 'quick answer', 's26'), k.C.lgreen, 8)}
         ${k.line('z0', 25, -140, 25, -100, k.C.green, 5)}${k.line('z1', 285, -228, 285, -100, k.C.terra, 5)}
         ${k.box('s', 130, -95, 330, 110, k.in(295, -55, 'the box says: tea', 's26 cd'), k.C.card)}${k.seq('sv', 295, -10, ['results for tea', 'results for te'], 's30 ns')}${k.no('x', 460, -95, 28)}
-        ${k.code('c', -460, -70, ['const ac = new AbortController()', 'fetch(url, { signal: ac.signal })', 'return () => ac.abort()'], 560, 27)}
+        ${k.code('c', -460, -70, ['const ac = new AbortController()', 'fetch(url, { signal: ac.signal })', 'return () => ac.abort()'], 560, 26)}
         ${[['debounce', 'ask less often', 'lblue'], ['abort', 'cancel the old one', 'lgreen'], ['TanStack Query', 'does it for you', 'lpurple']].map(([n, d, c], i) => k.box('k' + i, -460 + i * 310, 115, 296, 110, k.in(-312 + i * 310, 163, n, 's34') + k.in(-312 + i * 310, 205, d, 's27 cd'), k.C[c])).join('')}
         ${k.t('e', 0, 295, 'the last question wins, not the last answer', 's36 cg')}`,
-      anim: a => { a.fin('n0', 0.4); a.pop('r0', 0.6); a.fin('n1', 1.4); a.pop('r1', 1.6); a.draw('z0', 2.8, 0.3); a.pop('s', 3); a.seq('sv', 0, 3.1); a.draw('z1', 4.2, 0.3); a.seq('sv', 1, 4.5); a.shake('s', 4.6); a.pop('x', 5); a.pop('c', 6); a.hl('c', 2, 7, 27); a.pop('k0', 7.8); a.pop('k1', 8.3); a.pop('k2', 8.8); a.fin('e', 9.8); }
+      anim: a => { a.fin('n0', 0.4); a.pop('r0', 0.6); a.fin('n1', 1.4); a.pop('r1', 1.6); a.draw('z0', 2.8, 0.3); a.pop('s', 3); a.seq('sv', 0, 3.1); a.draw('z1', 4.2, 0.3); a.seq('sv', 1, 4.5); a.shake('s', 4.6); a.pop('x', 5); a.pop('c', 6); a.hl('c', 2, 7, 26); a.pop('k0', 7.8); a.pop('k1', 8.3); a.pop('k2', 8.8); a.fin('e', 9.8); }
     },
     {
       name: "useRef", h2: "useRef: a drawer that nobody watches",

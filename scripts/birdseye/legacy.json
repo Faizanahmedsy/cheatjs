@@ -126,12 +126,14 @@
   "group": "ai-ml",
   "cat": "ai-ml",
   "intro": "From zero to LLMs in one story: Billu's chai stall.",
+  "lessonBase": "/class/ai-engineering/visual-lab?topic=",
   "list": [
    {
     "n": 1,
     "title": "What machine learning is",
     "blurb": "Rules versus learning, feature and label, model, training, supervised learning, classification versus regression, where deep learning sits.",
     "page": "aiml-a-foundations",
+    "lesson": "how-machines-learn",
     "covers": "rules versus learning, feature and label, model, training, supervised learning, classification versus regression, where deep learning sits",
     "example": "Billu's chai stall guessing tomorrow's cups from temperature"
    },
@@ -140,6 +142,7 @@
     "title": "Everything becomes numbers",
     "blurb": "Scalars, vectors, matrices, tensors, dot product, how photos, categories and sentences become numbers.",
     "page": "aiml-a-foundations",
+    "lesson": "numbers-everywhere",
     "covers": "scalars, vectors, matrices, tensors, dot product, how photos, categories and sentences become numbers",
     "example": "chai stall data as lists and grids"
    },
@@ -148,6 +151,7 @@
     "title": "Slope and gradient",
     "blurb": "Function, slope, derivative, partial derivative, gradient, chain rule, checking it in code.",
     "page": "aiml-a-foundations",
+    "lesson": "dial-to-formula",
     "covers": "function, slope, derivative, partial derivative, gradient, chain rule, checking it in code",
     "example": "how the chai guess changes when one knob is turned"
    },
@@ -164,6 +168,7 @@
     "title": "Loss and gradient descent",
     "blurb": "Error, loss and mean squared error, loss landscape, gradient descent, learning rate, epoch, mini-batch and SGD, local and global minimum, momentum and Adam.",
     "page": "aiml-b-classic",
+    "lesson": "how-ai-learns",
     "covers": "error, loss and mean squared error, loss landscape, gradient descent, learning rate, epoch, mini-batch and SGD, local and global minimum, momentum and Adam",
     "example": "training the chai line from w=0, b=0 step by step with real numbers"
    },
@@ -172,6 +177,7 @@
     "title": "Linear and logistic regression",
     "blurb": "Linear regression, line of best fit, logistic regression, sigmoid, decision boundary, probability threshold, log loss, multi-class, scikit-learn fit and predict.",
     "page": "aiml-b-classic",
+    "lesson": "classic-ml",
     "covers": "linear regression, line of best fit, logistic regression, sigmoid, decision boundary, probability threshold, log loss, multi-class, scikit-learn fit and predict",
     "example": "chai cups (regression) and fake reviews (classification)"
    },
@@ -180,6 +186,7 @@
     "title": "The classic models",
     "blurb": "Decision tree, Gini impurity, random forest, bagging and boosting, XGBoost, k-nearest neighbours, SVM, Naive Bayes, k-means clustering, PCA.",
     "page": "aiml-b-classic",
+    "lesson": "classic-ml",
     "covers": "decision tree, Gini impurity, random forest, bagging and boosting, XGBoost, k-nearest neighbours, SVM, Naive Bayes, k-means clustering, PCA",
     "example": "the same fake-review data through each model"
    },
@@ -188,6 +195,7 @@
     "title": "Data work",
     "blurb": "Cleaning, missing values and imputation, outliers, encoding, normalization and standardization, feature engineering, train, validation and test sets, data leakage, class imbalance, cross-validation.",
     "page": "aiml-b-classic",
+    "lesson": "data-fuel",
     "covers": "cleaning, missing values and imputation, outliers, encoding, normalization and standardization, feature engineering, train, validation and test sets, data leakage, class imbalance, cross-validation",
     "example": "Billu's messy notebook becomes a clean dataset"
    },
@@ -196,6 +204,7 @@
     "title": "Evaluation",
     "blurb": "Baseline, accuracy, confusion matrix, precision, recall, F1, threshold tuning, ROC and AUC, MAE, RMSE, R-squared.",
     "page": "aiml-b-classic",
+    "lesson": "model-metrics",
     "covers": "baseline, accuracy, confusion matrix, precision, recall, F1, threshold tuning, ROC and AUC, MAE, RMSE, R-squared",
     "example": "is the fake-review detector any good?"
    },
@@ -204,6 +213,7 @@
     "title": "Overfitting",
     "blurb": "Generalization, underfitting and overfitting, bias-variance tradeoff, regularization (L1, L2), weight decay, early stopping, learning curves, hyperparameters, grid and random search.",
     "page": "aiml-b-classic",
+    "lesson": "how-machines-learn",
     "covers": "generalization, underfitting and overfitting, bias-variance tradeoff, regularization (L1, L2), weight decay, early stopping, learning curves, hyperparameters, grid and random search",
     "example": "a model that memorises Billu's 8 days"
    },
@@ -212,6 +222,7 @@
     "title": "Neuron to network",
     "blurb": "Neuron and perceptron, activation functions (ReLU, tanh, GELU), layers, forward pass, logits, deep networks, universal approximation.",
     "page": "aiml-c-deep",
+    "lesson": "neural-networks",
     "covers": "neuron and perceptron, activation functions (ReLU, tanh, GELU), layers, forward pass, logits, deep networks, universal approximation",
     "example": "cup photos need curves, a line is not enough"
    },
@@ -220,6 +231,7 @@
     "title": "Backpropagation",
     "blurb": "Computational graph, backward pass, vanishing and exploding gradients, weight initialization, dropout, batch and layer normalization, residual connections, gradient clipping.",
     "page": "aiml-c-deep",
+    "lesson": "training-deep-nets",
     "covers": "computational graph, backward pass, vanishing and exploding gradients, weight initialization, dropout, batch and layer normalization, residual connections, gradient clipping",
     "example": "how every weight learns its share of the blame"
    },
@@ -228,6 +240,7 @@
     "title": "PyTorch end to end",
     "blurb": "Tensors, autograd, nn.Module, Dataset and DataLoader, the training loop, optimizer.step and zero_grad, train and eval modes, no_grad, GPU and CUDA, checkpoints.",
     "page": "aiml-c-deep",
+    "lesson": "training-deep-nets",
     "covers": "tensors, autograd, nn.Module, Dataset and DataLoader, the training loop, optimizer.step and zero_grad, train and eval modes, no_grad, GPU and CUDA, checkpoints",
     "example": "training the cup detector in about 30 lines, line by line"
    },
@@ -236,6 +249,7 @@
     "title": "CNNs: seeing a cup in a photo",
     "blurb": "Convolution, filters and feature maps, stride and padding, pooling, channels, receptive field, data augmentation, transfer learning, fine-tuning, ResNet.",
     "page": "aiml-c-deep",
+    "lesson": "architectures",
     "covers": "convolution, filters and feature maps, stride and padding, pooling, channels, receptive field, data augmentation, transfer learning, fine-tuning, ResNet",
     "example": "finding a cup in a photo"
    },
@@ -244,6 +258,7 @@
     "title": "Sequences: reading in order",
     "blurb": "Sequences and time steps, RNN and hidden state, LSTM and gates, long-range dependency, encoder and decoder, the bottleneck problem.",
     "page": "aiml-c-deep",
+    "lesson": "architectures",
     "covers": "sequences and time steps, RNN and hidden state, LSTM and gates, long-range dependency, encoder and decoder, the bottleneck problem",
     "example": "Billu Bot must read a whole sentence in order"
    },
@@ -252,6 +267,7 @@
     "title": "Text to numbers",
     "blurb": "Tokens and tokenizers, vocabulary, byte-pair encoding, token IDs, embeddings and the embedding table, embedding space, cosine similarity, word2vec.",
     "page": "aiml-d-language",
+    "lesson": "embeddings",
     "covers": "tokens and tokenizers, vocabulary, byte-pair encoding, token IDs, embeddings and the embedding table, embedding space, cosine similarity, word2vec",
     "example": "\"Ek masala chai\" becomes numbers"
    },
@@ -260,6 +276,7 @@
     "title": "The transformer",
     "blurb": "Attention and self-attention, query, key and value, attention weights, scaled dot-product, multi-head attention, positional encoding, transformer block, encoder-only and decoder-only, causal mask.",
     "page": "aiml-d-language",
+    "lesson": "transformers",
     "covers": "attention and self-attention, query, key and value, attention weights, scaled dot-product, multi-head attention, positional encoding, transformer block, encoder-only and decoder-only, causal mask",
     "example": "a 4-token sentence with real numbers"
    },
@@ -268,6 +285,7 @@
     "title": "Training LLMs",
     "blurb": "Next-token prediction, pretraining, perplexity, scaling laws, distributed training, base model, supervised fine-tuning, RLHF and DPO, alignment, LoRA, quantization, distillation.",
     "page": "aiml-d-language",
+    "lesson": "llm-building",
     "covers": "next-token prediction, pretraining, perplexity, scaling laws, distributed training, base model, supervised fine-tuning, RLHF and DPO, alignment, LoRA, quantization, distillation",
     "example": "from the whole internet to a helpful bot"
    },
@@ -276,6 +294,7 @@
     "title": "Generation",
     "blurb": "Autoregressive generation, logits to probabilities, greedy decoding, temperature, top-k and top-p, beam search, stop token, context window, KV cache, latency, hallucination.",
     "page": "aiml-d-language",
+    "lesson": "llm-inference",
     "covers": "autoregressive generation, logits to probabilities, greedy decoding, temperature, top-k and top-p, beam search, stop token, context window, KV cache, latency, hallucination",
     "example": "how Billu Bot picks its next word"
    },
@@ -284,6 +303,7 @@
     "title": "LLMs in products",
     "blurb": "Prompts and system prompts, few-shot, chain-of-thought, RAG, chunking and vector databases, reranking, agents, tool calling, structured output, LLM evaluation, guardrails, prompt injection.",
     "page": "aiml-d-language",
+    "lesson": "rag",
     "covers": "prompts and system prompts, few-shot, chain-of-thought, RAG, chunking and vector databases, reranking, agents, tool calling, structured output, LLM evaluation, guardrails, prompt injection",
     "example": "Billu Bot answers from the real menu and takes orders"
    },
@@ -292,6 +312,7 @@
     "title": "MLOps: shipping Billu Bot",
     "blurb": "Model serving, batch and real-time inference, latency budget, model registry, experiment tracking, monitoring, data and concept drift, retraining, A/B and shadow tests, feature store, fairness, explainability.",
     "page": "aiml-e-shipping",
+    "lesson": "mlops",
     "covers": "model serving, batch and real-time inference, latency budget, model registry, experiment tracking, monitoring, data and concept drift, retraining, A/B and shadow tests, feature store, fairness, explainability",
     "example": "Billu Bot goes live for 2,000 customers a day"
    },
@@ -300,6 +321,7 @@
     "title": "Interview capstone",
     "blurb": "The full map of all 22 chapters, walking through training a model end to end, 30 rapid-fire interview questions, full glossary.",
     "page": "aiml-e-shipping",
+    "lesson": "ml-system-design",
     "covers": "the full map of all 22 chapters, walking through training a model end to end, 30 rapid-fire interview questions, full glossary",
     "example": "the whole chai stall story on one map"
    }

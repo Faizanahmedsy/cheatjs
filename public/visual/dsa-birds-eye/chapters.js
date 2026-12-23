@@ -1443,7 +1443,7 @@ BE.chapter({
         ${k.box('f', -460, -315, 624, 234, '', k.C.card, 4)}${[0, 1].map(i => k.box('a' + i, -460 + i * 234, -315, 234, 234, k.in(-343 + i * 234, -185, 18, 's48 m'), k.C.lblue, 4)).join('')}${k.box('b0', 8, -315, 156, 156, k.in(86, -222, 12, 's40 m'), k.C.lamber, 4)}${[0, 1].map(i => k.box('c' + i, 8 + i * 78, -159, 78, 78, k.in(47 + i * 78, -108, 6, 's34 m'), k.C.lgreen, 4)).join('')}
         ${k.t('w', -148, -40, '48', 's30 m cd')}${k.t('h', 190, -190, '18', 's30 m cd')}
         ${['48 % 18 = 12', '18 % 12 = 6', '12 % 6 = 0'].map((s, i) => k.t('s' + i, 350, -270 + i * 62, s, 's32 m')).join('')}${k.pill('r', 350, -75, 'gcd = 6', k.C.focus, 34, true)}
-        ${k.code('q', -460, 0, ['const gcd = (a, b) => b ? gcd(b, a % b) : a', 'const lcm = (a, b) => a / gcd(a, b) * b'], 800, 30)}
+        ${k.code('q', -460, 0, ['const gcd = (a, b) => b ? gcd(b, a % b) : a', 'const lcm = (a, b) => a / gcd(a, b) * b'], 800, 29)}
         ${[['fractions', '18/48 = 3/8'], ['jugs', '3 l and 5 l: 4 l?'], ['same line', 'dx, dy / gcd']].map(([n, d], i) => k.box('k' + i, -460 + i * 310, 145, 296, 96, k.in(-312 + i * 310, 188, n, 's32') + k.in(-312 + i * 310, 226, d, 's25 m cd'), k.C.lpurple)).join('')}
         ${k.t('e', 0, 305, 'the rest does the work', 's38 cg')}`,
       anim: a => { a.pop('f', 0.4); a.fin('w h', 0.6); a.pop('a0', 1.2); a.pop('a1', 1.7); a.fin('s0', 2.2); a.pop('b0', 3); a.fin('s1', 3.5); a.pop('c0', 4.3); a.pop('c1', 4.7); a.fin('s2', 5.1); a.pop('r', 5.8); a.pop('q', 6.8); a.pop('k0', 7.9); a.pop('k1', 8.3); a.pop('k2', 8.7); a.fin('e', 9.6); }

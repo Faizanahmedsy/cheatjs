@@ -82,11 +82,11 @@ BE.chapter({
       say: "Server Actions are RPC-style mutations, but they are public endpoints, so I authorise and validate inside. External clients use route handlers. The proxy or middleware is for redirects, not the only place for auth.",
       draw: k => `
         ${k.sym('u', 'user', -400, -240, 60, 72, '')}${k.box('b', -330, -280, 170, 80, k.in(-245, -229, 'Buy', 's34'), k.C.focus, 40)}${k.arrow('a', -152, -240, -60, -240, k.C.ink, 6)}
-        ${k.code('c', -50, -315, ['"use server"', 'const user = await auth()', 'const data = Input.parse(form)', 'await db.order.create(data)', 'revalidatePath("/orders")'], 510, 27)}
+        ${k.code('c', -50, -315, ['"use server"', 'const user = await auth()', 'const data = Input.parse(form)', 'await db.order.create(data)', 'revalidatePath("/orders")'], 510, 26)}
         ${['who?', 'valid?', 'save', 'fresh'].map((s, i) => k.pill('k' + i, -390 + (i % 2) * 160, -120 + ((i / 2) | 0) * 65, s, [k.C.lterra, k.C.lamber, k.C.lgreen, k.C.lblue][i], 28)).join('')}
         ${[['page', 'the screen'], ['layout', 'stays'], ['loading', 'while waiting'], ['error', 'if it breaks'], ['route', 'for other apps'], ['proxy', 'comes first']].map(([n, d], i) => k.box('f' + i, -460 + (i % 3) * 310, 20 + ((i / 3) | 0) * 100, 296, 84, k.in(-385 + (i % 3) * 310, 72 + ((i / 3) | 0) * 100, n, 's30 m') + k.in(-240 + (i % 3) * 310, 72 + ((i / 3) | 0) * 100, d, 's22 cd'), k.C.lblue, 12)).join('')}
         ${k.t('e', 0, 290, 'an action is a public door: check who comes in', 's36 ct')}`,
-      anim: a => { a.pop('u b', 0.4, 0.2); a.arr('a', 1.2, 0.3); a.pop('c', 1.5); a.hl('c', 1, 2.4, 27); a.pop('k0', 2.6); a.hl('c', 2, 3.2, 27); a.pop('k1', 3.4); a.hl('c', 3, 4, 27); a.pop('k2', 4.2); a.hl('c', 4, 4.8, 27); a.pop('k3', 5); a.pop('f0 f1 f2 f3 f4 f5', 6.2, 0.3); a.fin('e', 9.2); }
+      anim: a => { a.pop('u b', 0.4, 0.2); a.arr('a', 1.2, 0.3); a.pop('c', 1.5); a.hl('c', 1, 2.4, 26); a.pop('k0', 2.6); a.hl('c', 2, 3.2, 26); a.pop('k1', 3.4); a.hl('c', 3, 4, 26); a.pop('k2', 4.2); a.hl('c', 4, 4.8, 26); a.pop('k3', 5); a.pop('f0 f1 f2 f3 f4 f5', 6.2, 0.3); a.fin('e', 9.2); }
     }
   ],
   qa: [
