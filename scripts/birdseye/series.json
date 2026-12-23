@@ -30,15 +30,16 @@
   {
     "key": "aws", "slug": "aws-birds-eye", "page": "aws", "group": "aws", "cat": "aws",
     "series": "AWS Visuals", "short": "AWS", "name": "AWS",
-    "intro": "Follow one online shop through AWS: IAM, networking, compute, storage, queues, and the full design you can draw in an interview.",
-    "about": "The main AWS services explained with moving pictures: regions, IAM, VPC, EC2, Lambda, S3, databases, queues, deploys and a complete web app. Simple first, then technical, then what to say in the interview.",
+    "intro": "Follow one online shop through AWS: from the first server to serverless, security, databases, joined networks, disaster recovery, data and AI.",
+    "about": "The main AWS services explained with moving pictures: IAM, VPC, EC2, Lambda, S3, databases, queues, deploys, KMS, serverless, Transit Gateway, disaster recovery, data lakes and Bedrock. Simple first, then technical, then what to say in the interview.",
     "lessonBase": "/class/aws-lab/"
   },
   {
     "key": "genai", "slug": "ai-engineering-visuals", "page": "ai-engineering", "group": "ai-ml", "cat": "ai-ml",
     "series": "AI Engineering Visuals", "short": "AI Engineering", "name": "AI Engineering",
     "intro": "Build with AI models: search over your own documents, agents, speed and cost, images and sound, and the AI design round.",
-    "about": "AI engineering explained with moving pictures: RAG, chunking, reranking, agents and tools, prompt caching, batching, diffusion, recommendation systems and AI system design. Simple first, then technical, then what to say in the interview."
+    "about": "AI engineering explained with moving pictures: RAG, chunking, reranking, agents and tools, prompt caching, batching, diffusion, recommendation systems and AI system design. Simple first, then technical, then what to say in the interview.",
+    "lessonBase": "/class/ai-engineering/visual-lab?topic="
   },
   {
     "key": "os", "slug": "os-visuals", "page": "operating-systems", "group": "cs-core", "cat": "billu-books",

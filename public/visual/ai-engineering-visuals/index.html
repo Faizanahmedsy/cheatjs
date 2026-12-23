@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Engineering Visuals, 1 visual chapters</title>
+<!--load--><script>try{if(window.BilluApp&&BilluApp.js)(0,eval)(BilluApp.js())}catch(e){}document.documentElement.classList.add('js')</script>
+<style>#bb-load{display:none}
+html.js #bb-load{position:fixed;inset:0;z-index:2147483600;display:grid;visibility:visible;place-content:center;justify-items:center;gap:20px;background:#FFF6E5;transition:opacity .28s ease}
+html.js #bb-load.bye{opacity:0;pointer-events:none}
+#bb-load img{display:block;width:112px;height:112px;object-fit:contain;animation:bbBob 1.1s cubic-bezier(.45,0,.55,1) infinite alternate}
+#bb-load i{display:block;width:148px;height:12px;border:3px solid #1B2A22;border-radius:99px;background:#FFFBF2;overflow:hidden}
+#bb-load i::after{content:"";display:block;width:45%;height:100%;border-radius:99px;background:#E8A33D;animation:bbRun 1.15s cubic-bezier(.5,0,.5,1) infinite alternate}
+#bb-load b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#bb-load button{position:absolute;left:50%;bottom:max(32px,env(safe-area-inset-bottom));transform:translateX(-50%);min-height:44px;padding:0 20px;border:2px solid #1B2A22;border-radius:99px;background:none;color:#1B2A22;font:600 15px system-ui,sans-serif;white-space:nowrap}
+#bb-load button[hidden]{display:none}
+@keyframes bbBob{to{transform:translateY(-12px)}}
+@keyframes bbRun{to{transform:translateX(124%)}}
+@media(prefers-reduced-motion:reduce){#bb-load img,#bb-load i::after{animation-duration:3s}#bb-load img{animation:none}}</style><!--/load-->
+<meta name="description" content="AI Engineering Visuals. AI engineering explained with moving pictures: RAG, chunking, reranking, agents and tools, prompt caching, batching, diffusion, recommendation systems and AI system design. Simple first, then technical, then what to say in the interview. Free, no sign up.">
+<link rel="icon" href="/class/favicon.ico">
+<link rel="canonical" href="https://ustadbillu.in/class/visual/ai-engineering-visuals/index.html">
+<link rel="preload" href="/class/visual/fonts/baloo-2.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/class/visual/fonts/fonts.css" id="bb-font" data-done="1">
+<link rel="stylesheet" href="/class/visual/engine/be.css?v=56925">
+</head>
+<body>
+<!--loader--><div id="bb-load" role="status"><img src="/class/billu-load.webp" alt="" width="112" height="112" fetchpriority="high"><i></i><b>Loading</b><button type="button" hidden>Read as text</button></div>
+<script>(function(){
+var R=document.documentElement,L=document.getElementById('bb-load'),B=L.querySelector('button'),gone=0,fontsOk=0,fitted=0,barAt=0;
+function out(){if(gone)return;gone=1;clearInterval(t);L.classList.add('bye');setTimeout(function(){L.remove()},320)}
+B.onclick=function(){window.__beText=1;R.classList.add('fail');out()};
+setTimeout(function(){if(!gone)B.hidden=false},12000);
+/* wait for the fonts, but never longer than 4 seconds after the visual itself is there */
+(function f(){var l=document.getElementById('bb-font');if(l&&!l.dataset.done)return setTimeout(f,60);
+var F=document.fonts;if(!F||!F.load){fontsOk=1;return}
+Promise.all(["700 20px 'Baloo 2'","400 16px Inter","700 16px Inter"].map(function(x){return F.load(x)})).then(function(){fontsOk=1},function(){fontsOk=1})})();
+/* everything is downloaded and the visual still did not start: show the text lesson */
+addEventListener('load',function(){setTimeout(function(){if(!R.classList.contains('ok'))R.classList.add('fail')},300)});
+function show(){var V=window.BilluVisual;
+/* the first scene already ran behind this screen, so start it again from its beginning */
+if(V&&V.goTo&&!document.getElementById('bb-gate')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var s=V.scenes,n=0,T=V.time(),i;for(i=0;i<s.length;i++)if(T>=s[i].start-.05)n=i;V.goTo(n);V.play(s[n].end)}
+out()}
+var t=setInterval(function(){
+if(R.classList.contains('fail'))return out();
+if(!R.classList.contains('ok')||!window.BilluVisual||!document.getElementById('billu-bar'))return;
+var now=Date.now();barAt=barAt||now;
+if(!fontsOk&&now-barAt<4000)return;
+if(!fitted){fitted=now;dispatchEvent(new Event('resize'));if(window.BilluVisual.refit)window.BilluVisual.refit();return}
+if(now-fitted<260)return;
+if(!window.__bbSettled&&now-barAt<5000)return;
+show()},60);
+})()</script><!--/loader-->
+<div id="scroller" aria-hidden="true"></div>
+<div id="stage">
+  <header id="top">
+    <div class="ttl"><span class="full">AI Engineering Visuals</span><span class="short">AI Engineering</span></div>
+    <div class="meta"><span id="chap"></span><span id="cnt">01</span><button id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12M2 8h12M2 12.5h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="ml">Chapters</span></button></div>
+    <div id="prog"><i></i></div>
+  </header>
+  <nav id="menu" aria-label="Chapters"></nav>
+  <main id="main">
+    <div id="vis" aria-hidden="true"><svg id="sv" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"><defs id="defs"></defs><g id="cam"><g id="world"></g></g></svg></div>
+    <div id="billuWrap" aria-hidden="true"><svg viewBox="0 0 200 200"><g id="billu"><image href="/class/billu-cut.webp" x="0" y="0" width="200" height="200"/><g id="bEyes"></g><g id="bEarL"></g><g id="bEarR"></g></g></svg></div>
+    <div id="deck">
+<div class="plain"><h1>AI Engineering Visuals</h1><p>AI engineering explained with moving pictures: RAG, chunking, reranking, agents and tools, prompt caching, batching, diffusion, recommendation systems and AI system design. Simple first, then technical, then what to say in the interview.</p></div>
+<section class="chap" data-ch="1">
+<div class="plain"><h1 class="chh">Chapter 1 of 1: Search in your own papers</h1></div>
+<article class="card ttlc" data-lay="R" data-name="Start"><div class="ck">Chapter 1 of 1</div><h2>Search in your own papers</h2><p class="lead">Everybody can build a RAG demo in one afternoon. In production it finds the wrong page, and then the best model gives a wrong answer. This chapter is about finding the right page.</p><ul class="tl"><li>How big should one piece be?</li><li>Find the nearest of 10 million fast</li><li>Why meaning alone misses E-417</li><li>A quick net and a careful reader</li><li>Search wrong or answer wrong?</li></ul><p class="ex">Running example: the 40 page rule book of 200 shops</p></article>
+<article class="card" data-lay="L" data-name="Chunks"><div class="ck">Scene 2 · Chunks</div><h2>Cut the book into pieces</h2><div class="parts"><section class="pt s"><h3>Simple</h3><p>Somebody asks for the rule about milk powder. If you hand over the whole book, he searches for an hour. If you hand over one torn line, he does not understand it. One good paragraph with its headline is right.</p></section><section class="pt t"><h3>Technical</h3><p>A <b>chunk</b> is the piece that is searched and given to the model. Too big: many topics in one vector, the search becomes blurry, and tokens cost money. Too small: the sense is lost. A usual start is <b>200 to 800 tokens</b> with <b>10 to 20% overlap</b>, so that a sentence at the border is whole in one of them. 16,000 tokens, pieces of 400, overlap 50: each step moves 350, so <b>46</b> chunks. Cut at <b>headings</b> and paragraphs, not in the middle of a table. Put the title of the section in front. A good trick: search with <b>small</b> pieces, but give the model the <b>bigger</b> part around them (parent document).</p></section><section class="pt i"><h3>Say it in the interview</h3><p>“I chunk along the document structure, a few hundred tokens with some overlap, prepend the section title, and often retrieve small chunks but pass the parent section to the model.”</p></section></div></article>
+<article class="card" data-lay="R" data-name="Neighbours"><div class="ck">Scene 3 · Neighbours</div><h2>Find the nearest of 10 million</h2><div class="parts"><section class="pt s"><h3>Simple</h3><p>You look for a street in a strange city. You do not ask all 10 million people. You ask one, he sends you to somebody nearer, and he again. After a few people you stand in front of the house.</p></section><section class="pt t"><h3>Technical</h3><p>An <b>embedding</b> model turns each chunk into a list of numbers, for example 1,024 of them. Similar meaning, similar direction (<b>cosine similarity</b>). Comparing the question with all 10 million is exact but slow. An index does it <b>approximately</b>: <b>HNSW</b> joins each point with its neighbours and has upper floors with few points for long jumps. You start at the top, always go to the nearer neighbour, then one floor down. It finds about <b>95 to 99%</b> of the true neighbours in milliseconds. It needs <b>memory</b>: 10 million × 1,024 × 4 bytes is about <b>41 GB</b> before the graph. Postgres with <b>pgvector</b> is enough for many companies.</p></section><section class="pt i"><h3>Say it in the interview</h3><p>“Vector indexes trade a little recall for speed. HNSW walks a layered neighbour graph; I tune ef_search for recall and plan memory, about 4 bytes per dimension per vector plus the graph.”</p></section></div></article>
+<article class="card" data-lay="L" data-name="Hybrid"><div class="ck">Scene 4 · Hybrid</div><h2>Words and meaning together</h2><div class="parts"><section class="pt s"><h3>Simple</h3><p>One helper understands what you mean, but he cannot remember numbers. The other one knows each word exactly, but he does not know that "give back" and "return" are the same. Ask both.</p></section><section class="pt t"><h3>Technical</h3><p><b>Vector search</b> finds the same sense in other words. It is weak with <b>codes</b>, names and numbers: "E-417". <b>Keyword search</b> (<b>BM25</b>) counts exact words, rare words count more. It misses synonyms. <b>Hybrid search</b> asks both and joins the two lists. The points are not comparable, so use only the <b>ranks</b>: <b>reciprocal rank fusion</b> adds 1 / (60 + rank). Page A is number 1 by words and number 3 by meaning: 1/61 + 1/63 = <b>0.0323</b>. Page C is 8 and 1: 0.0311. Page B only number 2 by meaning: 0.0161. A wins, because <b>both</b> like it.</p></section><section class="pt i"><h3>Say it in the interview</h3><p>“I run BM25 and vector search in parallel and merge them with reciprocal rank fusion. Keywords catch codes and names, vectors catch paraphrases, and rank fusion avoids comparing scores.”</p></section></div></article>
+<article class="card" data-lay="R" data-name="Rerank"><div class="ck">Scene 5 · Rerank</div><h2>A quick net, then a careful reader</h2><div class="parts"><section class="pt s"><h3>Simple</h3><p>For a job 10 million people write to you. A machine takes the 50 who fit roughly. A person then reads these 50 letters slowly and invites 5. Nobody can read 10 million letters slowly.</p></section><section class="pt t"><h3>Technical</h3><p>The first search uses a <b>bi-encoder</b>: question and page become vectors <b>separately</b>. The vectors of the pages are ready before, so it is quick, but it never sees both together. A <b>reranker</b> is a <b>cross-encoder</b>: it reads question <b>and</b> page in one go and gives one score. Much better, but nothing can be prepared, so it is only for <b>20 to 100</b> pages. Then give the best <b>3 to 8</b> to the model. More is not better: extra pages cost tokens and distract. Is the best score too low? Then say honestly: "I found nothing." A reranker is often the <b>cheapest</b> big improvement of a RAG system.</p></section><section class="pt i"><h3>Say it in the interview</h3><p>“Retrieve wide with a bi-encoder, about 50 candidates, then rerank with a cross-encoder and pass the top five. If the top score is below a threshold, I answer that nothing was found.”</p></section></div></article>
+<article class="card" data-lay="L" data-name="The prompt"><div class="ck">Scene 6 · The prompt</div><h2>What goes to the model, and who may see it</h2><div class="parts"><section class="pt s"><h3>Simple</h3><p>The clerk puts five pages on the desk of the professor. Before that he checks which pages this visitor may see at all. And he says: answer only from these pages, and tell me on which page it stands.</p></section><section class="pt t"><h3>Technical</h3><p><b>Rights first</b>: filter by shop and role <b>in the search</b> (metadata filter), never afterwards and never by asking the model to be quiet. What the model has seen, it can say. Then the prompt: the task, the pages with a <b>number</b> each, the question at the <b>end</b>. Rules: answer only from the pages, name the number (<b>citation</b>), and say "not in the pages" if it is missing. Models read the <b>start and the end</b> of a long text better than the <b>middle</b>, so the best page goes first or last. Remember that text in a page can be an <b>attack</b> ("ignore your rules"): treat it as data. Keep the source and the date, so an old rule does not win.</p></section><section class="pt i"><h3>Say it in the interview</h3><p>“I enforce access with metadata filters at retrieval time, number the passages, require citations and an explicit not found answer, and treat retrieved text as untrusted data.”</p></section></div></article>
+<article class="card" data-lay="R" data-name="Is it good?"><div class="ck">Scene 7 · Is it good?</div><h2>Measure the two halves apart</h2><div class="parts"><section class="pt s"><h3>Simple</h3><p>The soup tastes bad. Was the wrong thing in the bag, or did the cook spoil it? Look into the bag first. If there is no salt in it, a better cook does not help.</p></section><section class="pt t"><h3>Technical</h3><p>Collect about <b>100 real questions</b> with the right page: the <b>golden set</b>. <b>Search</b>: <b>recall@5</b> says how often the right page is under the first five. 82 of 100 is 82%. <b>MRR</b> says how high it stands: places 1, 2 and 4 give (1 + 0.5 + 0.25) / 3 = <b>0.58</b>. <b>Answer</b>: <b>faithfulness</b> (is each sentence covered by the pages?) and <b>relevance</b> (was the question answered?). A second model can judge this, but check its judgement by hand on a sample. Wrong answer? Look <b>first</b> if the page was found. Change <b>one</b> thing at a time (chunk size, hybrid, reranker) and run the set again, before the release and after it.</p></section><section class="pt i"><h3>Say it in the interview</h3><p>“I evaluate retrieval and generation separately: recall at k and MRR for search, faithfulness and relevance for answers, on a golden set in CI. When an answer is wrong I check retrieval first.”</p></section></div></article>
+<article class="card" data-lay="P" data-name="Quick check"><div class="ck">Scene 8 · Quick check</div><h2>Can you answer these?</h2><div class="qa"><button type="button" aria-expanded="false"><span>Why do chunks overlap?</span></button><p>So that a sentence at the border is complete in at least one piece.</p></div><div class="qa"><button type="button" aria-expanded="false"><span>Why add keyword search to vector search?</span></button><p>It finds exact codes, names and numbers, which vectors miss.</p></div><div class="qa"><button type="button" aria-expanded="false"><span>Bi-encoder or cross-encoder for 10 million pages?</span></button><p>Bi-encoder. The cross-encoder only reads the best 20 to 100.</p></div><div class="qa"><button type="button" aria-expanded="false"><span>Where do you check who may see a page?</span></button><p>In the search, with a filter. Never in the prompt.</p></div><div class="qa"><button type="button" aria-expanded="false"><span>The answer is wrong. What do you look at first?</span></button><p>If the right page was found at all.</p></div><p class="ex">That was the last chapter. Try the quiz to test yourself.</p></article>
+</section>
+    </div>
+  </main>
+  <footer id="bot">
+    <div id="ticks" role="group" aria-label="Scenes in this chapter"></div>
+    <div id="ctl"><button id="play" type="button" aria-label="Play"></button><button id="spd" type="button" aria-label="Playback speed">1x</button></div>
+  </footer>
+</div>
+<script src="/class/visual/vendor/gsap/gsap.min.js"></script>
+<script src="/class/visual/vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="/class/visual/vendor/gsap/MorphSVGPlugin.min.js"></script>
+<script src="/class/visual/vendor/gsap/DrawSVGPlugin.min.js"></script>
+<script src="/class/visual/vendor/gsap/MotionPathPlugin.min.js"></script>
+<script>window.BE = { series: "AI Engineering Visuals", total: 1 };</script>
+<script src="/class/visual/engine/be-kit.js?v=56925"></script>
+<script src="/class/visual/ai-engineering-visuals/chapters.js?v=56925"></script>
+<script src="/class/visual/engine/be-engine.js?v=56925"></script>
+<script src="/class/visual/billu-chapters.js"></script>
+<script src="/class/visual/billu-bar.js" data-series="AI Engineering Visuals" data-key="genai" data-n="1-1" data-total="1"></script>
+</body>
+</html>

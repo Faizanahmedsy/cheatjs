@@ -445,7 +445,7 @@ const hardSecureResilient: readonly PaperQuestion[] = [
     simple: "Every new job gets a token in the queue, and more workers are called in when the line gets long.",
     detail: "SQS stores every event durably, so bursts do not drop jobs. Workers set a visibility timeout longer than the processing time (or extend it while working) so messages are not handed to two workers. A backlog-per-instance metric drives scaling, and a dead-letter queue catches files that fail repeatedly.",
     why: [
-      "Lambda has no GPUs, and jobs longer than its 30-minute limit would be cut off.",
+      "A standard Lambda function has no GPU, and jobs longer than its 30-minute limit would be cut off.",
       "Right. Durable buffering with elastic GPU workers.",
       "One instance is a single point of failure, and push delivery to a busy or down endpoint can lose work.",
       "Firehose delivers streaming records to destinations. It does not run video processing.",

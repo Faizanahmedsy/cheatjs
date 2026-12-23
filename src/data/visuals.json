@@ -472,7 +472,7 @@
   "group": "aws",
   "name": "AWS",
   "cat": "aws",
-  "intro": "Follow one online shop through AWS: IAM, networking, compute, storage, queues, and the full design you can draw in an interview.",
+  "intro": "Follow one online shop through AWS: from the first server to serverless, security, databases, joined networks, disaster recovery, data and AI.",
   "chapters": [
    {
     "n": 1,
@@ -509,6 +509,42 @@
     "title": "Ship it, watch it, put it together",
     "blurb": "CI/CD, blue/green, CloudWatch and CloudTrail, secrets, cost, and the full design.",
     "href": "aws-birds-eye#chapter-6"
+   },
+   {
+    "n": 7,
+    "title": "Keep the wrong people out",
+    "blurb": "Temporary keys instead of passwords, KMS and envelope encryption, WAF and Shield, Cognito, many accounts with SCPs, and the services that find problems.",
+    "href": "aws-birds-eye#chapter-7"
+   },
+   {
+    "n": 8,
+    "title": "A shop without servers",
+    "blurb": "One serverless order app from the phone to the table: API Gateway, Lambda and its limits, SQS and S3 events, DynamoDB Streams, and the four places where it hurts.",
+    "href": "aws-birds-eye#chapter-8"
+   },
+   {
+    "n": 9,
+    "title": "Databases up close",
+    "blurb": "Eight databases and the one sentence for each, three kinds of standby, the six copies of Aurora, DynamoDB capacity with real numbers, indexes, and moving a database while the shop is open.",
+    "href": "aws-birds-eye#chapter-9"
+   },
+   {
+    "n": 10,
+    "title": "Joining networks",
+    "blurb": "Peering and why it does not go through, Transit Gateway, gateway and interface endpoints, PrivateLink, VPN against Direct Connect, and Route 53 against CloudFront against Global Accelerator.",
+    "href": "aws-birds-eye#chapter-10"
+   },
+   {
+    "n": 11,
+    "title": "When a whole region is gone",
+    "blurb": "RPO and RTO on a clock, the four recovery plans and their price, what runs in a pilot light and a warm standby, the switch with Route 53, backups that nobody can delete, and how to count nines.",
+    "href": "aws-birds-eye#chapter-11"
+   },
+   {
+    "n": 12,
+    "title": "Data and AI on AWS",
+    "blurb": "Kinesis shards with real numbers, a data lake with S3, Glue and Athena, why Parquet and partitions save money, Redshift, the tools with one word each, eight ready AI services, and Bedrock against SageMaker.",
+    "href": "aws-birds-eye#chapter-12"
    }
   ]
  },

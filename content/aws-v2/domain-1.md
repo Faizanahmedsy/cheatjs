@@ -603,7 +603,7 @@ Topics to cover, in this order:
 - Managed Microsoft AD can establish trust with an existing on-premises AD forest. Users can access resources across trusted directories.
 - <b>AD Connector:</b> A directory gateway forwarding requests to existing on-premises AD. It does not store user credentials in AWS or act as a standalone directory.
 - AD Connector requires private network connectivity to on-premises domain controllers. VPN or Direct Connect can provide this.
-- <b>Simple AD:</b> A standalone Samba-based directory for basic needs. It is not a full Microsoft AD replacement.
+- <b>Simple AD:</b> A standalone Samba-based directory for basic needs. It is not a full Microsoft AD replacement. Since 30 July 2026 it is no longer open to new customers, so new projects choose Managed Microsoft AD or AD Connector. Exam questions can still mention it.
 - Choose Managed Microsoft AD when you need AWS-hosted AD features. Choose AD Connector when on-premises AD must remain authoritative.
 - Choose Simple AD only when its limited feature set is sufficient.
 - Use Directory Service for legacy Windows applications, domain-joined EC2 instances, and directory-aware applications.
@@ -2987,7 +2987,7 @@ A. User Pool plus Identity Pool with a scoped IAM role<br />B. Root access key e
 - For ongoing records, create a trail that delivers logs to S3. You can also send events to CloudWatch Logs for monitoring and alerts.
 - <b>Organization trail:</b> Records activity across member accounts when configured through Organizations.
 - <b>CloudTrail Insights:</b> Identifies unusual patterns in supported API activity, such as unexpected spikes in API calls.
-- <b>CloudTrail Lake:</b> Stores event data in event data stores and supports SQL-based queries across configured data.
+- <b>CloudTrail Lake:</b> Stores event data in event data stores and supports SQL-based queries across configured data. Since 31 May 2026 it is no longer open to new customers. The usual way for new projects: send the trail to S3 and query it with Athena.
 - Use CloudTrail to answer who did what, when, from where, and through which API.
 - Use CloudTrail for auditing. Use CloudWatch for metrics, logs, alarms, and operational health.
 - CloudTrail records activity. It does not prevent a dangerous API call by itself.

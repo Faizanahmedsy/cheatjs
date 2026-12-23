@@ -35,6 +35,11 @@ const lessonExists = (base, slug) => {
   const dir = { "/class/cs-core/": "content/cs-core", "/class/dsa-course/": "content/dsa-course", "/class/system-design/": "content/system-design" }[base];
   if (dir) return fs.existsSync(path.join(root, dir, `${slug}.md`)) || fs.existsSync(path.join(root, dir, `${slug}.mdx`));
   if (base === "/class/interview-questions/") return slug in JSON.parse(fs.readFileSync(path.join(root, "src/data/interview-quiz/counts.json"), "utf8"));
+  if (base === "/class/ai-engineering/visual-lab?topic=") return fs.readFileSync(path.join(root, "src/components/ai-lab/scenarios/index.ts"), "utf8").includes(`id: "${slug}"`);
+  if (base === "/class/aws-lab/") {
+    const lessons = path.join(root, "src/components/aws-lab/lessons");
+    return fs.readdirSync(lessons).some((f) => fs.readFileSync(path.join(lessons, f), "utf8").includes(`id: "${slug}"`));
+  }
   return true;
 };
 /** Every series for the site: the two hand-made ones first read from legacy.json, then the kit ones. */
