@@ -421,6 +421,52 @@
   ]
  },
  {
+  "key": "sd",
+  "page": "system-design-interviews",
+  "group": "backend",
+  "name": "System Design Interviews",
+  "cat": "system-design",
+  "intro": "What happens when machines disagree, microservice patterns, and full designs you can draw on a whiteboard.",
+  "chapters": [
+   {
+    "n": 1,
+    "title": "When machines disagree",
+    "blurb": "CAP in plain words, levels of consistency, quorums, leader election with Raft, why clocks cannot be trusted, and split brain.",
+    "href": "system-design-visuals#chapter-1"
+   },
+   {
+    "n": 2,
+    "title": "Patterns for many services",
+    "blurb": "Where to cut a system, the saga instead of one big transaction, the outbox, event sourcing and CQRS, gateways, and moving away from a monolith.",
+    "href": "system-design-visuals#chapter-2"
+   },
+   {
+    "n": 3,
+    "title": "Design a payment system",
+    "blurb": "The parts of a payment, idempotency keys, a double-entry ledger, webhooks and states, reconciliation, and what to do when nobody answers.",
+    "href": "system-design-visuals#chapter-3"
+   },
+   {
+    "n": 4,
+    "title": "Design a ticket shop",
+    "blurb": "Browsing against buying, holding a seat for ten minutes, a waiting room for the rush, a live seat map, and tickets that are never sold twice.",
+    "href": "system-design-visuals#chapter-4"
+   },
+   {
+    "n": 5,
+    "title": "Design a ride app",
+    "blurb": "A flood of positions, finding drivers with cells on the map, matching without giving one driver twice, arrival times, the states of a trip, and surge prices.",
+    "href": "system-design-visuals#chapter-5"
+   },
+   {
+    "n": 6,
+    "title": "Live documents, alerts and rankings",
+    "blurb": "Editing one text together, OT against CRDT, showing who is online, saving a document, sending notifications, and a live leaderboard.",
+    "href": "system-design-visuals#chapter-6"
+   }
+  ]
+ },
+ {
   "key": "aws",
   "page": "aws",
   "group": "aws",
