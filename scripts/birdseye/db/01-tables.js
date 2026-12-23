@@ -2,7 +2,7 @@ BE.chapter({
   n: 1, title: "Tables, keys and ER diagrams", lines: ["Tables, keys", "and diagrams"],
   topics: [["why a DBMS", "keys", "relations"], ["ER diagrams", "constraints", "SQL or NoSQL"]],
   example: "Running example: a school that kept everything in one Excel file",
-  blurb: "Why not a file, all kinds of keys, one to many and many to many, ER diagrams, constraints, and SQL against NoSQL.", lesson: "transactions",
+  blurb: "Why not a file, all kinds of keys, one to many and many to many, ER diagrams, constraints, and SQL against NoSQL.", lesson: "database-design",
   covers: "DBMS against files, tables and rows, super key, candidate key, primary key, foreign key, composite and surrogate keys, one to one, one to many, many to many, ER diagrams, weak entities, constraints, cascades, SQL and NoSQL",
   intro: "Almost every database round starts with drawing tables. If the tables are right, the queries are easy. If they are wrong, no index can save you.",
   points: ["What a file cannot do", "Five words about keys", "How two tables are connected", "How to read an ER diagram", "Which rules the database can watch for you"],

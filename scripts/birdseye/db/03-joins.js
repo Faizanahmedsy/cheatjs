@@ -2,7 +2,7 @@ BE.chapter({
   n: 3, title: "Joins and window functions", lines: ["Joins and", "windows"],
   topics: [["inner, left", "full, cross, self", "missing rows"], ["ROW_NUMBER", "RANK", "running total"]],
   example: "Running example: three guests and four orders",
-  blurb: "Inner, left, full, cross and self joins, finding rows with no match, ROW_NUMBER, RANK, running totals and LAG.", lesson: "transactions",
+  blurb: "Inner, left, full, cross and self joins, finding rows with no match, ROW_NUMBER, RANK, running totals and LAG.", lesson: "sql-for-interviews",
   covers: "inner join, left join, right join, full join, cross join, self join, anti join, join that multiplies rows, window functions, PARTITION BY, ROW_NUMBER, RANK, DENSE_RANK, second highest salary, running total, LAG and LEAD",
   intro: "In almost every SQL round you get two tables and one question about people who did, or did not, do something. Then a question with \"top 2 of each group\". Both are here.",
   points: ["Which rows survive in each join", "How to find people without orders", "Why a sum is suddenly too big", "Top 2 in each group", "The second highest salary, the safe way"],

@@ -2,7 +2,7 @@ BE.chapter({
   n: 2, title: "Design patterns that are asked", lines: ["Design", "patterns"],
   topics: [["factory, builder", "singleton", "strategy"], ["observer", "decorator, adapter", "state"]],
   example: "Running example: the ordering app of Billu's tea stall",
-  blurb: "Factory and builder, singleton, strategy, observer, decorator, adapter and facade, and state machines, each with the problem it solves.", lesson: "solid-and-patterns",
+  blurb: "Factory and builder, singleton, strategy, observer, decorator, adapter and facade, and state machines, each with the problem it solves.", lesson: "design-patterns",
   covers: "design patterns, factory method, abstract factory, builder, singleton with double-checked locking, strategy, observer and publish-subscribe, decorator, adapter, facade, proxy, state pattern, creational, structural and behavioural patterns",
   intro: "A pattern is a famous answer to a problem that comes back again and again. Do not learn 23 names. Learn six problems, and the names come by themselves.",
   points: ["Who creates the objects?", "One object for the whole app", "How to delete a long if-else", "Tell many people about one change", "Add a feature without touching the class"],

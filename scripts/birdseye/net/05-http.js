@@ -2,7 +2,7 @@ BE.chapter({
   n: 5, title: "Sockets, DNS records and HTTP", lines: ["Sockets,", "DNS, HTTP"],
   topics: [["ports and sockets", "DNS records", "methods"], ["cookies", "browser cache", "proxies, CDN"]],
   example: "Running example: one browser and Billu's shop",
-  blurb: "Ports and sockets, DNS records, HTTP methods, cookies, cache headers, and forward and reverse proxies.", lesson: "tcp-and-udp",
+  blurb: "Ports and sockets, DNS records, HTTP methods, cookies, cache headers, and forward and reverse proxies.", lesson: "url-to-page",
   covers: "ports, sockets and the four-tuple, listening and connected sockets, epoll, DNS record types A, AAAA, CNAME, MX, TXT, NS and TTL, HTTP request and response, safe and idempotent methods, cookies with HttpOnly, Secure and SameSite, Cache-Control, ETag and 304, forward proxy, reverse proxy and CDN",
   intro: "This is the part of networking that you use every day as a web developer. Interviewers like small, exact questions here: what is a socket, which method is idempotent, what does 304 mean.",
   points: ["How one port serves thousands of people", "Six DNS records to know", "Safe and idempotent methods", "Cookie flags that stop attacks", "How the browser avoids a download"],

@@ -2,7 +2,7 @@ BE.chapter({
   n: 7, title: "Files and disks", lines: ["Files", "and disks"],
   topics: [["HDD and SSD", "disk scheduling", "inodes"], ["links", "journal", "RAID"]],
   example: "Running example: a library with shelves and a card box",
-  blurb: "HDD and SSD, the elevator algorithm, inodes, hard and soft links, the page cache, journaling and RAID.",
+  blurb: "HDD and SSD, the elevator algorithm, inodes, hard and soft links, the page cache, journaling and RAID.", lesson: "files-and-disks",
   covers: "hard disks and SSDs, seek time, sequential and random access, disk scheduling with FCFS, SSTF, SCAN and C-SCAN, inodes, directories, hard links and symbolic links, page cache, fsync, journaling, RAID 0, 1, 5 and 10",
   intro: "Memory forgets everything when the power goes off. Files stay. Between a file name and the bits on a disk there are a few simple ideas, and they are asked in OS rounds and in database rounds.",
   points: ["Why random reads are slow on a hard disk", "The elevator algorithm", "What a file name really is", "Hard link and soft link", "How data survives a power cut"],

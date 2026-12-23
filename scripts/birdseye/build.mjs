@@ -30,6 +30,13 @@ function cards(c, total, next) {
 }
 
 const ok = (v, m) => { if (!v) throw new Error(m); };
+/** The "Detailed info" link of a chapter must lead to a page that exists. */
+const lessonExists = (base, slug) => {
+  const dir = { "/class/cs-core/": "content/cs-core", "/class/dsa-course/": "content/dsa-course", "/class/system-design/": "content/system-design" }[base];
+  if (dir) return fs.existsSync(path.join(root, dir, `${slug}.md`)) || fs.existsSync(path.join(root, dir, `${slug}.mdx`));
+  if (base === "/class/interview-questions/") return slug in JSON.parse(fs.readFileSync(path.join(root, "src/data/interview-quiz/counts.json"), "utf8"));
+  return true;
+};
 /** Every series for the site: the two hand-made ones first read from legacy.json, then the kit ones. */
 const legacy = JSON.parse(fs.readFileSync(path.join(here, "legacy.json"), "utf8"));
 const bar = {}, site = [], deck = [];
@@ -63,6 +70,7 @@ for (const s of SERIES) {
     ["title", "lines", "topics", "example", "blurb", "covers", "intro", "points"].forEach((k) => ok(c[k], `${s.key} ch ${c.n}: ${k} missing`));
     c.scenes.forEach((x) => ["name", "h2", "simple", "tech", "say", "draw", "anim"].forEach((k) => ok(x[k], `${s.key} ch ${c.n} "${x.name}": ${k} missing`)));
     ok(c.qa.length >= 3, `${s.key} ch ${c.n}: needs 3 or more quick questions`);
+    ok(!c.lesson || !s.lessonBase || lessonExists(s.lessonBase, c.lesson), `${s.key} ch ${c.n}: there is no lesson "${c.lesson}"`);
     c.qa.forEach(([q, a]) => deck.push({ s: s.key, n: c.n, q: plain(q).replace(/`/g, ""), a: plain(a).replace(/[`*]/g, "") }));
   });
   bar[s.key] = { series: s.series, back: `/class/explainers/${s.page}`, ...(s.lessonBase ? { lessonBase: s.lessonBase } : {}), list: chapters.map((c) => ({ n: c.n, title: c.title, page: s.slug, lesson: c.lesson, topics: c.covers, example: story(c) })) };

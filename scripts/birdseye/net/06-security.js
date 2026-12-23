@@ -2,7 +2,7 @@ BE.chapter({
   n: 6, title: "Network security", lines: ["Network", "security"],
   topics: [["encryption", "hash, signature", "certificates"], ["man in the middle", "DDoS", "firewall, VPN"]],
   example: "Running example: Meena pays in Billu's shop from a cafe",
-  blurb: "Shared and public keys, hashes and signatures, certificates, man in the middle, DDoS, firewalls and VPN.", lesson: "tcp-and-udp",
+  blurb: "Shared and public keys, hashes and signatures, certificates, man in the middle, DDoS, firewalls and VPN.", lesson: "url-to-page",
   covers: "symmetric and asymmetric encryption, AES, RSA and elliptic curves, key exchange, hashing, digital signatures, certificates and certificate authorities, man in the middle, DNS spoofing, DDoS and SYN flood, stateful firewalls, WAF and VPN",
   intro: "Meena uses the free Wi-Fi of a cafe and pays with her card. Anybody in that room can receive her packets. Here is why they still cannot read or change them.",
   points: ["Two kinds of keys", "What a hash can prove", "Why you trust a site you never saw", "How an attacker sits in the middle", "What a firewall and a VPN really do"],

@@ -1001,3 +1001,596 @@ BE.chapter({
     ["How do you test a greedy idea?", "Look for a small counterexample, for example coins 1, 3, 4 and amount 6."]
   ]
 });
+
+BE.chapter({
+  n: 9, title: "Windows, pairs and intervals", lines: ["Windows, pairs", "and intervals"],
+  topics: [["growing window", "three numbers", "merge intervals"], ["meeting rooms", "monotonic stack", "window maximum"]],
+  example: "Running example: the calendar and the bills of Billu's shop",
+  blurb: "A window that grows and shrinks, 3Sum, merging intervals, meeting rooms, the monotonic stack, and the maximum of each window.", lesson: "sliding-window",
+  covers: "variable size sliding window, longest substring without repeating characters, three sum, sorting and two pointers, merge intervals, insert interval, meeting rooms with a sweep line, monotonic stack, next greater element, daily temperatures, monotonic deque and sliding window maximum",
+  intro: "These six patterns answer a large part of the medium questions. Each one replaces a double loop by one walk, because it remembers just the right thing.",
+  points: ["When a window grows and when it shrinks", "Three numbers with the sum zero", "Sort by start, then look only at the last one", "How many rooms do we need?", "Who is the next taller person?"],
+  scenes: [
+    {
+      name: "Growing window", h2: "Longest part without a repeat",
+      simple: "You collect different stamps in a row. As long as each one is new, the row gets longer. When one comes twice, you throw away from the left until it is unique again.",
+      tech: "**Longest substring without repeating characters.** Two borders, `left` and `right`. `right` always moves on. If the new letter is already inside, move `left` until it is gone. Keep the best length. With a map \"letter to its last place\" you can jump: `left = max(left, last + 1)`. Each border moves only forward, so it is **O(n)**. The general shape: **grow** with right, while the window is **broken**, **shrink** with left, then update the answer. For \"the **shortest** window that contains ...\" it is the other way: shrink while it is still **good**.",
+      say: "Right expands, left shrinks while the window is invalid, and I update the best after each step. Both pointers only move forward, so it is O(n), with a map or set for what is inside.",
+      draw: k => {
+        const S = 'abcabd'.split('');
+        return k.cells('c', S, -330, -250, 104, { h: 96, fs: 44, gap: 6 }) + k.ring('w1', -338, -260, 334, 116, k.C.green, 8) + k.ring('w2', -228, -260, 334, 116, k.C.green, 8) + k.ring('w3', -118, -260, 334, 116, k.C.green, 8) + k.ring('w4', -118, -260, 444, 116, k.C.green, 8) +
+          k.seq('t', 0, -90, ['a b c: length 3', 'a again: drop the first a', 'b again: drop the first b', 'c a b d: length 4'], 's36') +
+          k.seq('b', 380, -190, ['3', '3', '3', '4'], 's64 cg') + k.t('bt', 380, -140, 'best', 's28 cd') +
+          k.code('q', -460, -45, ['for (let r = 0; r < s.length; r++) {', '  while (seen.has(s[r])) seen.delete(s[l++])', '  seen.add(s[r])', '  best = Math.max(best, r - l + 1)', '}'], 780, 28) + k.t('e', 0, 285, 'right grows, left repairs', 's40 cg');
+      },
+      anim: a => { a.pop('c_0 c_1 c_2 c_3 c_4 c_5', 0.4, 0.08); a.draw('w1', 1.4, 0.4); a.seq('t', 0, 1.6); a.fin('bt', 1.8); a.seq('b', 0, 1.8); a.out('w1', 3); a.draw('w2', 3, 0.3); a.seq('t', 1, 3); a.seq('b', 1, 3); a.dim('c_0', 3.1); a.out('w2', 4.4); a.draw('w3', 4.4, 0.3); a.seq('t', 2, 4.4); a.seq('b', 2, 4.4); a.dim('c_1', 4.5); a.out('w3', 5.8); a.draw('w4', 5.8, 0.3); a.seq('t', 3, 5.8); a.seq('b', 3, 5.8); a.pop('q', 7); a.hl('q', 1, 7.8, 28); a.hl('q', 3, 8.6, 28); a.fin('e', 9.4); }
+    },
+    {
+      name: "Three numbers", h2: "3Sum: hold one, search two",
+      simple: "Three friends must weigh exactly zero together (some have balloons). You choose the first one. Then two searchers walk towards each other: too light, the left one moves. Too heavy, the right one moves.",
+      tech: "**Sort** first: O(n log n). Take each number as `a`. In the rest use **two pointers** for `b + c = -a`. Sum too small: `left++`. Too big: `right--`. Found: save it and move both. **Duplicates**: skip `a` if it is the same as the number before, and skip equal `b` after a hit. This detail is where most people lose the point. Total **O(n²)** instead of O(n³), with O(1) extra memory. If `a > 0` you can stop. \"Closest to a target\" and \"4Sum\" work the same way.",
+      say: "I sort, fix one number and use two pointers for the rest, so O(n squared). To avoid duplicate triples I skip equal values for the fixed element and after each match.",
+      draw: k => `
+        ${k.cells('c', [-4, -1, -1, 0, 1, 2], -330, -270, 104, { h: 92, fs: 40, gap: 6 })}
+        ${k.ptr('a', -168, -160, 'a', false, k.C.green)}${k.ptr('l', -58, -160, 'left', false)}${k.ptr('r', 272, -160, 'right', false)}
+        ${k.seq('s', 0, -30, ['-1 + -1 + 2 = 0', '-1 + 0 + 1 = 0'], 's48 m')}${k.ok('o0', 270, -46, 28)}
+        ${[['too small', 'left goes right', 'lblue'], ['too big', 'right goes left', 'lamber'], ['zero', 'save, move both', 'lgreen']].map(([n, d, c], i) => k.box('k' + i, -460 + i * 310, 20, 296, 110, k.in(-312 + i * 310, 68, n, 's34') + k.in(-312 + i * 310, 110, d, 's28 cd'), k.C[c])).join('')}
+        ${k.box('d', -460, 160, 920, 80, k.in(0, 211, 'the same a again? skip it, or you get doubles', 's34'), k.C.lterra, 14)}
+        ${k.t('e', 0, 305, 'sorting makes both pointers clever', 's38 cg')}`,
+      anim: a => { a.pop('c_0 c_1 c_2 c_3 c_4 c_5', 0.4, 0.08); a.fin('a', 1.4); a.fill('c_1', 1.5, 'lgreen'); a.fin('l r', 1.9); a.seq('s', 0, 2.6); a.pop('o0', 3); a.mv('l', 4, 110, 0, 0.5); a.mv('r', 4, -110, 0, 0.5); a.seq('s', 1, 4.6); a.bump('o0', 4.7); a.pop('k0', 5.8); a.pop('k1', 6.3); a.pop('k2', 6.8); a.pop('d', 7.8); a.flash('c_2', 8, 'terra', 3); a.fin('e', 9.2); }
+    },
+    {
+      name: "Merge intervals", h2: "Merge intervals: look at the last one",
+      simple: "You paint times on a wall. First sort them by the start. Then, for each new one: does it touch the last painted piece? Make it longer. If not, start a new piece.",
+      tech: "Sort by **start**. Keep a result list. If `cur.start <= last.end`, they overlap: `last.end = max(last.end, cur.end)`. Otherwise push `cur`. The `max` is important: `[1, 10]` and `[2, 3]` give `[1, 10]`. Time O(n log n) for the sort. Two intervals overlap when `a.start < b.end` **and** `b.start < a.end`. Ask if **touching** ones (`[1,2]` and `[2,3]`) count as an overlap. **Insert interval** into a sorted list needs no sort: O(n). For \"remove as few as possible so that none overlap\", sort by the **end** (greedy).",
+      say: "I sort by start and compare each interval only with the last merged one, extending its end with max. Sorting dominates, O(n log n). For the maximum number of non-overlapping intervals I sort by end instead.",
+      draw: k => {
+        const I = [[1, 4], [3, 6], [8, 10], [9, 12]], X = t => -420 + t * 66;
+        return Array.from({ length: 13 }, (_, i) => k.t('n' + i, X(i), -290, i, 's22 cd m')).join('') + I.map(([a, b], i) => k.box('i' + i, X(a), -265 + i * 58, (b - a) * 66, 46, k.in(X((a + b) / 2), -232 + i * 58, a + ' to ' + b, 's25'), [k.C.lblue, k.C.lamber, k.C.lblue, k.C.lamber][i], 8)).join('') +
+          k.box('m0', X(1), 0, 330, 60, k.in(X(3.5), 41, '1 to 6', 's30'), k.C.lgreen, 8) + k.box('m1', X(8), 0, 264, 60, k.in(X(10), 41, '8 to 12', 's30'), k.C.lgreen, 8) +
+          k.code('c', -460, 90, ['if (cur.start <= last.end)', '  last.end = Math.max(last.end, cur.end)', 'else out.push(cur)'], 720, 28) + k.box('w', 285, 100, 175, 130, k.in(372, 142, '1 to 10,', 's27') + k.in(372, 177, '2 to 3?', 's27') + k.in(372, 215, 'max!', 's30 ct'), k.C.focus) + k.t('e', 0, 300, 'sorted by start, only the last one matters', 's36 cg');
+      },
+      anim: a => { a.fin(Array.from({ length: 13 }, (_, i) => 'n' + i).join(' '), 0.3); a.pop('i0', 0.8); a.pop('i1', 1.4); a.pop('i2', 2); a.pop('i3', 2.6); a.flash('i0 i1', 3.6, 'green', 1); a.pop('m0', 4); a.flash('i2 i3', 5, 'green', 1); a.pop('m1', 5.4); a.pop('c', 6.4); a.hl('c', 1, 7.2, 28); a.pop('w', 7.8); a.fin('e', 9); }
+    },
+    {
+      name: "Meeting rooms", h2: "How many meeting rooms?",
+      simple: "Stand at the door with a counter. Somebody goes in: plus one. Somebody goes out: minus one. The highest number you ever saw is the number of rooms you need.",
+      tech: "Make two sorted lists: all **starts** and all **ends**. Walk with two pointers. If the next start is before the next end: `rooms++`. Otherwise one room is free again: move the end. The **maximum** is the answer. This is a **sweep line**: turn intervals into events +1 and -1, sort by time, and add them up. When an end and a start have the same time, handle the **end first**, if a room can be used again at once. The other way: a **min heap** of end times. Both are O(n log n). The same idea finds the busiest hour or the needed servers.",
+      say: "I turn each interval into plus one at the start and minus one at the end, sort the events and track the running maximum. Equivalent is a min heap of end times. Both O(n log n).",
+      draw: k => {
+        const I = [[0, 6], [1, 3], [2, 5], [7, 9]], X = t => -420 + t * 88;
+        return I.map(([a, b], i) => k.box('i' + i, X(a), -300 + i * 50, (b - a) * 88, 40, '', [k.C.lblue, k.C.lamber, k.C.lpurple, k.C.lblue][i], 8)).join('') + k.line('s', X(0), -315, X(0), 70, k.C.terra, 6) +
+          [1, 2, 3, 2, 1, 0, 1, 0].map((v, i) => { const t = [0, 1, 2, 3, 5, 6, 7, 9][i], n = [1, 2, 3, 5, 6, 7, 9, 9.6][i]; return k.box('b' + i, X(t), 40 - v * 34, (n - t) * 88, v * 34 + 4, '', v === 3 ? k.C.focus : k.C.lgreen, 0) + (v ? k.t('v' + i, X((t + n) / 2), 30 - v * 34, v, 's28') : ''); }).join('') +
+          [['start', '+1', 'lgreen'], ['end', '-1', 'lterra'], ['same time', 'end first', 'lamber']].map(([n, d, c], i) => k.box('k' + i, -460 + i * 310, 95, 296, 90, k.in(-385 + i * 310, 150, n, i === 2 ? 's25' : 's30') + k.in(-240 + i * 310, 151, d, i === 2 ? 's25' : 's32'), k.C[c])).join('') + k.t('e', 0, 270, 'the highest point is the answer: 3 rooms', 's38 cg');
+      },
+      anim: a => { a.pop('i0 i1 i2 i3', 0.4, 0.12); a.draw('s', 1.4, 0.3); a.mv('s', 1.9, 792, 0, 5); [0, 1, 2, 3, 5, 6, 7, 9].forEach((t, i) => { a.fin('b' + i, 1.9 + t * 0.55); if (![5, 7].includes(i)) a.fin('v' + i, 2 + t * 0.55); }); a.pop('k0', 7.4); a.pop('k1', 7.8); a.pop('k2', 8.2); a.fin('e', 9.2); }
+    },
+    {
+      name: "Monotonic stack", h2: "Who is the next taller one?",
+      simple: "People stand in a row. Each one asks: who in front of me is the first taller person? The short ones wait in a line. When a tall man comes, he answers all the shorter ones at once, and they leave.",
+      tech: "**Next greater element**, **daily temperatures**, the largest rectangle in a histogram. Keep a stack of **indexes** whose answer is still open. Their values go **down** from bottom to top. For a new value: while it is bigger than the top, pop, and the new one is the answer for it. Then push. Each index goes in once and out once: **O(n)**, although there is a loop inside a loop. What stays at the end has no answer. For \"next smaller\" turn the comparison around. For a **circle**, walk through the array twice.",
+      say: "I keep a stack of unresolved indices with decreasing values. A larger element pops and resolves them. Every index is pushed and popped at most once, so it is O(n).",
+      draw: k => {
+        const T = [73, 71, 69, 72, 76];
+        return T.map((v, i) => k.box('t' + i, -450 + i * 112, -60 - (v - 60) * 14, 96, (v - 60) * 14, k.in(-402 + i * 112, -76, v, 's32 m'), k.C.lblue, 6)).join('') + [4, 2, 1, 1, '-'].map((v, i) => k.pill('a' + i, -402 + i * 112, 5, v, k.C.lgreen, 30, true)).join('') + k.t('at', -170, 65, 'how many days until it is warmer', 's28 cd') +
+          k.box('s', 190, -310, 180, 330, '', k.C.card) + k.t('st', 280, 55, 'stack: still open', 's28 cd') + [[73, 0], [71, 1], [69, 2]].map(([v, i]) => k.box('p' + i, 205, -55 - i * 72, 150, 62, k.in(280, -14 - i * 72, v, 's34 m'), k.C.focus, 8)).join('') + k.box('p3', 205, -127, 150, 62, k.in(280, -86, 72, 's34 m'), k.C.focus, 8) + k.box('p4', 205, -55, 150, 62, k.in(280, -14, 76, 's34 m'), k.C.focus, 8) +
+          k.code('c', -460, 100, ['while (stack.length && T[top()] < T[i])', '  ans[top()] = i - stack.pop()', 'stack.push(i)'], 720, 28) + k.t('e', 0, 305, 'in once, out once: O(n)', 's38 cg');
+      },
+      anim: a => { a.pop('t0 t1 t2 t3 t4', 0.4, 0.1); a.pop('s', 1); a.fin('st at', 1.2); a.pop('p0', 1.8); a.pop('p1', 2.4); a.pop('p2', 3); a.flash('t3', 3.8, 'terra', 1); a.out('p2', 4.1); a.pop('a2', 4.2); a.out('p1', 4.6); a.pop('a1', 4.7); a.pop('p3', 5.1); a.flash('t4', 5.9, 'terra', 1); a.out('p3', 6.2); a.pop('a3', 6.3); a.out('p0', 6.7); a.pop('a0', 6.8); a.pop('p4', 7.2); a.pop('a4', 7.4); a.pop('c', 8); a.fin('e', 9.4); }
+    },
+    {
+      name: "Window maximum", h2: "The maximum of each window",
+      simple: "A team always needs its strongest player. If a younger and stronger one joins, the older weaker ones will never be the best again. So send them home at once.",
+      tech: "**Sliding window maximum.** Looking through each window costs O(n·k). A heap costs O(n log n). The best: a **deque** of indexes with falling values. Before you add a new one, remove all **smaller** ones from the back: they are older and weaker, so they can never win. Remove the front if it has left the window. The **front** is always the maximum. O(n) in total. The same trick helps for \"shortest subarray with a sum of at least K\" and speeds up some DP. In JavaScript do not use `shift()` on a big array: keep a head index.",
+      say: "I use a deque with decreasing values. New elements remove smaller ones from the back, the front leaves when it is out of the window, and the front is the maximum. Amortised O(n).",
+      draw: k => {
+        const V = [1, 3, -1, -3, 5, 3];
+        return k.cells('c', V, -400, -290, 100, { h: 88, fs: 38, gap: 6 }) + k.ring('w', -408, -298, 328, 104, k.C.green, 8) + k.t('d', 330, -290, 'deque', 's30 cd') + k.box('dq', 250, -270, 210, 80, '', k.C.card, 12) + k.seq('dv', 355, -216, ['3, -1', '3, -1, -3', '5', '5, 3'], 's36 m ns') +
+          k.t('mt', -430, -110, 'max', 's30 st cd') + [3, 3, 5, 5].map((v, i) => k.pill('m' + i, -290 + i * 130, -120, v, k.C.focus, 40, true)).join('') +
+          [['new one comes', 'throw out all smaller ones at the back', 'lblue'], ['window moves', 'throw out the front if it is too old', 'lamber'], ['the answer', 'is always the front', 'lgreen']].map(([n, d, c], i) => k.box('k' + i, -460, -50 + i * 92, 920, 78, k.in(-310, 0 + i * 92, n, 's32') + k.in(120, -1 + i * 92, d, 's29 cd'), k.C[c], 12)).join('') + k.t('e', 0, 290, 'older and weaker: never the best again', 's38 cg');
+      },
+      anim: a => { a.pop('c_0 c_1 c_2 c_3 c_4 c_5', 0.4, 0.08); a.draw('w', 1.2, 0.4); a.fin('d', 1.3); a.pop('dq', 1.4); a.seq('dv', 0, 1.8); a.fin('mt', 2); a.pop('m0', 2.2); a.mv('w', 3, 106, 0, 0.4); a.seq('dv', 1, 3.4); a.pop('m1', 3.6); a.mv('w', 4.4, 212, 0, 0.4); a.seq('dv', 2, 4.8); a.pop('m2', 5); a.mv('w', 5.8, 318, 0, 0.4); a.seq('dv', 3, 6.2); a.pop('m3', 6.4); a.pop('k0', 7.2); a.pop('k1', 7.8); a.pop('k2', 8.4); a.fin('e', 9.4); }
+    }
+  ],
+  qa: [
+    ["Why is the sliding window O(n) with a while inside a for?", "Both borders only move forward, so each element enters once and leaves once."],
+    ["How does 3Sum avoid double answers?", "Sort, then skip a value that is the same as the one before."],
+    ["By what do you sort to merge intervals?", "By the start. Then compare only with the last merged one."],
+    ["What does the stack hold in \"next greater element\"?", "Indexes that still wait for a bigger value, with falling values."],
+    ["Why may the deque drop smaller older values?", "They leave the window earlier and are smaller, so they can never be the maximum."]
+  ]
+});
+
+BE.chapter({
+  n: 10, title: "Strings and tries", lines: ["Strings", "and tries"],
+  topics: [["palindromes", "anagrams", "trie"], ["autocomplete", "KMP", "rolling hash"]],
+  example: "Running example: the search box and the name list of Billu's shop",
+  blurb: "Palindromes from the middle, anagrams by counting, the trie for prefixes, autocomplete, and two ways to find a word in a long text.", lesson: "tries",
+  covers: "strings are immutable, palindrome check and longest palindromic substring, expand around center, anagrams, frequency arrays, trie insert and search, prefix search and autocomplete, KMP prefix function, Rabin-Karp rolling hash",
+  intro: "A string is an array of letters, so everything you know still works. But strings have their own classics: read it backwards, mix the letters, find all words with this start.",
+  points: ["Why adding letters in a loop is slow", "Start a palindrome in the middle", "Two words, the same letters", "A tree where words share their beginning", "Search without ever stepping back"],
+  scenes: [
+    {
+      name: "Palindromes", h2: "Palindrome: grow from the middle",
+      simple: "Throw a stone into water: the circle grows to both sides at the same speed. Start at a letter and grow while the left and the right letter are the same.",
+      tech: "**Check** a palindrome: two pointers from both ends, O(n), O(1) memory. **Longest palindromic substring**: every letter can be the middle, and every gap between two letters too: **2n - 1** centres. Grow from each one: **O(n²)** time, O(1) memory. That is what interviewers expect. **Manacher** needs O(n), but nobody asks for it in full. In most languages strings are **immutable**: `s += c` in a loop can copy everything again, O(n²) in Java or Python. Collect in a list and `join` at the end. JavaScript engines often optimise this.",
+      say: "I expand around each of the 2n minus 1 centres, O(n squared) time and constant space. For building strings I collect parts and join them, because strings are immutable.",
+      draw: k => `
+        ${k.cells('c', 'xracecary'.split(''), -432, -260, 92, { h: 92, fs: 44, gap: 4 })}
+        ${k.ring('r0', -56, -268, 112, 108, k.C.green, 8)}${k.ring('r1', -152, -268, 304, 108, k.C.green, 8)}${k.ring('r2', -248, -268, 496, 108, k.C.green, 8)}${k.ring('r3', -344, -268, 688, 108, k.C.green, 8)}
+        ${k.seq('t', 0, -100, ['start: e', 'c = c', 'a = a', 'r = r', 'x and y: stop'], 's38')}
+        ${[['a letter', 'racecar', 'lgreen'], ['a gap', 'ab|ba', 'lblue']].map(([n, d, c], i) => k.box('k' + i, -460 + i * 470, -55, 450, 100, k.in(-350 + i * 470, 5, n, 's34') + k.in(-140 + i * 470, 7, d, 's38 m'), k.C[c])).join('')}
+        ${k.code('q', -460, 75, ['let l = i, r = i    // gap: r = i + 1', 'while (s[l] && s[l] === s[r]) { l--; r++ }'], 800, 29)}
+        ${k.t('e', 0, 275, 'two kinds of middle: a letter and a gap', 's38 cg')}`,
+      anim: a => { a.pop('c_0 c_1 c_2 c_3 c_4 c_5 c_6 c_7 c_8', 0.4, 0.06); a.draw('r0', 1.4, 0.3); a.seq('t', 0, 1.5); a.out('r0', 2.4); a.draw('r1', 2.4, 0.3); a.seq('t', 1, 2.4); a.out('r1', 3.4); a.draw('r2', 3.4, 0.3); a.seq('t', 2, 3.4); a.out('r2', 4.4); a.draw('r3', 4.4, 0.3); a.seq('t', 3, 4.4); a.flash('c_0 c_8', 5.4, 'terra', 3); a.seq('t', 4, 5.4); a.pop('k0', 6.6); a.pop('k1', 7.2); a.pop('q', 8); a.fin('e', 9.4); }
+    },
+    {
+      name: "Anagrams", h2: "Anagrams: count the letters",
+      simple: "Two boxes of letter tiles. Do not try all orders. Count: how many A, how many B? The same numbers mean the same box.",
+      tech: "\"listen\" and \"silent\" are **anagrams**. Sorting both costs O(n log n). Counting costs **O(n)**: an array of 26 numbers for a to z, or a map for all characters. Trick: plus one for the first word, minus one for the second. All zero means yes. **Group anagrams**: use the sorted word, or the 26 counts, as the **key** of a map. **Find all anagrams** of `p` in a long text: a window with the fixed length of `p` that slides, one letter in, one out. Compare the counters: O(26·n), or keep the number of matching letters: O(n).",
+      say: "I compare letter counts with an array of 26, O(n). To group anagrams the count or the sorted word is the map key. To find them in a text I slide a fixed window and update two counters per step.",
+      draw: k => {
+        const W = ['listen', 'silent'], L = ['e', 'i', 'l', 'n', 's', 't'];
+        return W.map((w, r) => k.cells('w' + r, w.split(''), -440, -300 + r * 100, 72, { h: 72, fs: 38, fill: r ? k.C.lamber : k.C.lblue })).join('') + L.map((l, i) => k.t('l' + i, 90 + i * 66, -265, l, 's34 m cd') + k.box('b' + i, 62 + i * 66, -240, 56, 60, '', k.C.card, 8) + k.seq('n' + i, 90 + i * 66, -197, ['1', '0'], 's34 m ns')).join('') + k.t('z', 255, -130, 'all zero: yes', 's32 cg') +
+          k.box('g', -460, -60, 920, 130, k.in(-345, -10, 'group them:', 's32') + k.in(-345, 36, 'key = sorted word', 's26 cd') + k.in(120, 12, '"eilnst": listen, silent, enlist', 's31 m'), k.C.lgreen) +
+          k.t('h', -455, 130, 'in a long text:', 's28 st') + k.cells('x', 'cbaebabacd'.split(''), -210, 95, 62, { h: 60, fs: 32 }) + k.ring('f', -216, 87, 198, 76, k.C.terra, 7) + k.t('f1', 0, 220, 'one letter in, one letter out', 's32 cd') + k.t('e', 0, 295, 'do not sort, count', 's40 cg');
+      },
+      anim: a => { a.pop('w0_0 w0_1 w0_2 w0_3 w0_4 w0_5', 0.4, 0.06); a.fin('l0 l1 l2 l3 l4 l5', 1.2); a.pop('b0 b1 b2 b3 b4 b5', 1.2, 0.05); for (let i = 0; i < 6; i++) a.seq('n' + i, 0, 1.9); a.pop('w1_0 w1_1 w1_2 w1_3 w1_4 w1_5', 3, 0.06); for (let i = 0; i < 6; i++) a.seq('n' + i, 1, 3.8); a.fin('z', 4.4); a.pop('g', 5.4); a.fin('h', 6.6); a.pop('x_0 x_1 x_2 x_3 x_4 x_5 x_6 x_7 x_8 x_9', 6.7, 0.04); a.draw('f', 7.3, 0.4); a.fin('f1', 7.8); a.mv('f', 8, 62, 0, 0.4); a.mv('f', 8.6, 124, 0, 0.4); a.mv('f', 9.2, 372, 0, 0.6); a.fin('e', 10); }
+    },
+    {
+      name: "Trie", h2: "A trie: words share their beginning",
+      simple: "In a phone book all names with \"Sh\" stand together. In a trie, \"tea\", \"team\" and \"ten\" walk the same first steps and part only where they are different.",
+      tech: "Each node has up to 26 children, one per letter, and a flag **\"a word ends here\"**. Insert, search and `startsWith` cost **O(length of the word)**, no matter how many words are stored. A hash map also finds a whole word in O(L), but it cannot answer \"**all words that start with** te\". Price: memory, since each node has pointers. Fixes: a map for the children instead of 26 places, or a **compressed** trie (radix tree). Without the flag you could not see the difference between the word \"tea\" and the start of \"team\".",
+      say: "A trie gives insert, search and prefix lookup in O(word length), independent of the number of words. The end flag separates full words from prefixes. The cost is memory.",
+      draw: k => {
+        const P = { r: [0, -290, ''], t: [0, -200, 't'], e: [0, -110, 'e'], a: [-120, -20, 'a'], n: [120, -20, 'n'], m: [-120, 70, 'm'] };
+        return [['r', 't'], ['t', 'e'], ['e', 'a'], ['e', 'n'], ['a', 'm']].map(([x, y]) => k.line(x + y, P[x][0], P[x][1] + 34, P[y][0], P[y][1] - 34, k.C.ink, 5)).join('') + Object.entries(P).map(([n, [x, y, l]]) => k.node('n' + n, x, y, l, 36, k.C.lblue, 40)).join('') +
+          [['a', -80], ['n', 160], ['m', -80]].map(([n, x]) => k.ok('o' + n, x - 10 + (n === 'n' ? 8 : 0), P[n][1] - 30, 18)).join('') +
+          [['tea', 'lgreen'], ['team', 'lgreen'], ['ten', 'lgreen']].map(([w, c], i) => k.pill('w' + i, -370, -260 + i * 80, w, k.C[c], 36, true)).join('') + k.t('wn', -370, 0, 'three words,', 's28 cd') + k.t('wn2', -370, 38, '5 letters stored', 's28 cg') +
+          k.box('q', 220, -290, 240, 120, k.in(340, -240, 'startsWith', 's28 m') + k.in(340, -196, '"te": yes', 's32 cg'), k.C.lamber) + k.box('q2', 220, -150, 240, 120, k.in(340, -100, 'search', 's28 m') + k.in(340, -56, '"te": no flag', 's30 ct'), k.C.lamber) +
+          k.t('t', 0, 180, 'a million words? still only the length of your word', 's32') + k.t('e', 0, 260, 'a map finds words, a trie finds beginnings', 's38 cg');
+      },
+      anim: a => { a.pop('nr', 0.4); a.pop('w0', 0.8); a.draw('rt', 1.2, 0.2); a.pop('nt', 1.3); a.draw('te', 1.6, 0.2); a.pop('ne', 1.7); a.draw('ea', 2, 0.2); a.pop('na', 2.1); a.pop('oa', 2.5); a.pop('w1', 3.2); a.flash('nt ne na', 3.5, 'green', 1); a.draw('am', 4, 0.2); a.pop('nm', 4.1); a.pop('om', 4.5); a.pop('w2', 5.2); a.flash('nt ne', 5.5, 'green', 1); a.draw('en', 6, 0.2); a.pop('nn', 6.1); a.pop('on', 6.5); a.fin('wn wn2', 7); a.pop('q', 7.6); a.pop('q2', 8.2); a.fin('t', 9); a.fin('e', 9.8); }
+    },
+    {
+      name: "Autocomplete", h2: "Autocomplete: the best five",
+      simple: "You say \"pho\". The shopkeeper does not list every word he knows. He says the three that most people wanted today.",
+      tech: "Walk to the node of the prefix: O(L). Then collect the words below with **DFS**. That can be many, so store the **top 5** of each subtree **in the node**: reading is then O(L), and only the update costs more. Real systems build this list offline from the search logs, every few minutes or hours, and keep it in memory or Redis. **Word search in a grid**: put all words into a trie and walk through the grid with DFS. The trie tells you early that no word starts like this: **pruning**. For typing mistakes use the **edit distance**.",
+      say: "I walk to the prefix node and return a precomputed top five stored at the node, so a lookup is O(prefix length). The rankings are rebuilt offline from search logs.",
+      draw: k => `
+        ${k.box('i', -460, -310, 330, 74, k.in(-370, -262, 'pho', 's38 m'), k.C.card, 37)}
+        ${[['phone', '9,100'], ['phone case', '7,400'], ['photo frame', '2,300']].map(([w, n], i) => k.box('r' + i, -460, -220 + i * 74, 330, 64, k.in(-335, -178 + i * 74, w, 's28') + k.in(-190, -178 + i * 74, n, 's24 m cd'), k.C.lgreen, 10)).join('')}
+        ${[['p', 60, -270], ['h', 160, -270], ['o', 260, -270]].map(([l, x, y], i) => k.node('n' + i, x, y, l, 36, k.C.lblue, 36) + (i ? k.line('l' + i, x - 64, y, x - 36, y, k.C.ink, 5) : '')).join('')}
+        ${k.box('t', 130, -205, 330, 130, k.in(295, -160, 'the node knows', 's28 cd') + k.in(295, -110, 'its best five', 's36'), k.C.focus)}${k.arrow('a', 122, -140, -122, -140, k.C.green, 6)}
+        ${[['grid of letters', 'trie + DFS: stop early', 'lblue'], ['typing mistake', 'edit distance', 'lamber'], ['new numbers', 'built again offline', 'lpurple']].map(([n, d, c], i) => k.box('k' + i, -460 + i * 310, 35, 296, 115, k.in(-312 + i * 310, 84, n, 's32') + k.in(-312 + i * 310, 128, d, 's25 cd'), k.C[c])).join('')}
+        ${k.t('q', 0, 205, 'reading a million times, writing once an hour', 's32')}${k.t('e', 0, 285, 'do the work before the question comes', 's38 cg')}`,
+      anim: a => { a.pop('i', 0.4); a.pop('n0', 1); a.draw('l1', 1.4, 0.2); a.pop('n1', 1.5); a.draw('l2', 1.9, 0.2); a.pop('n2', 2); a.fill('n2', 2.6, 'focus'); a.pop('t', 3); a.arr('a', 3.8, 0.4); a.pop('r0', 4.2); a.pop('r1', 4.5); a.pop('r2', 4.8); a.pop('k0', 6); a.pop('k1', 6.6); a.pop('k2', 7.2); a.fin('q', 8.2); a.fin('e', 9.2); }
+    },
+    {
+      name: "KMP", h2: "KMP: never step back in the text",
+      simple: "You look for \"abab\". You have seen \"aba\", and then the wrong letter. Do not start from zero: the last \"a\" can already be the first letter of the next try.",
+      tech: "The simple search tries every start: O(n·m) in the worst case. **KMP** first makes a table for the **pattern**: for each place, how long is the longest **prefix that is also a suffix**. For `ababc`: 0, 0, 1, 2, 0. If a letter does not match after `j` letters, do not go back in the text. Set `j = table[j - 1]` and go on. The text pointer only moves forward: **O(n + m)**. Good to know for: \"is `t` a repeated pattern?\", and the shortest palindrome. In real code just write `text.indexOf(p)`.",
+      say: "KMP precomputes the longest proper prefix that is also a suffix for each position. On a mismatch the pattern index falls back, the text index never does, so the search is O(n plus m).",
+      draw: k => `
+        ${k.t('l0', -455, -240, 'text', 's28 st cd')}${k.cells('t', 'abababc'.split(''), -340, -290, 82, { h: 76, fs: 38 })}
+        ${k.t('l1', -455, -140, 'word', 's28 st cd')}${k.cells('p', 'ababc'.split(''), -340, -190, 82, { h: 76, fs: 38, fill: k.C.lamber })}
+        ${k.t('l2', -455, -52, 'table', 's28 st cd')}${k.cells('n', [0, 0, 1, 2, 0], -340, -95, 82, { h: 64, fs: 34, fill: k.C.lblue })}
+        ${k.no('x', 28, -200, 24)}${k.seq('s', 330, -170, ['abab fits', 'c is not a', 'keep "ab"', 'go on'], 's32')}${k.pill('j', 330, -80, 'j: 4 to 2', k.C.focus, 34, true)}
+        ${k.box('a', -460, 5, 450, 110, k.in(-235, 52, 'simple way', 's32') + k.in(-235, 96, 'back to the start: n x m', 's28 ct'), k.C.lterra)}${k.box('b', 10, 5, 450, 110, k.in(235, 52, 'KMP', 's32') + k.in(235, 96, 'never back: n + m', 's28 cg'), k.C.lgreen)}
+        ${k.t('q', 0, 180, 'the table: longest start that is also an end', 's34')}${k.t('q2', 0, 230, 'abab: "ab" is both, so 2', 's32 m cd')}
+        ${k.t('e', 0, 305, 'use what you already know', 's40 cg')}`,
+      anim: a => { a.fin('l0', 0.4); a.pop('t_0 t_1 t_2 t_3 t_4 t_5 t_6', 0.5, 0.05); a.fin('l1', 1.2); a.pop('p_0 p_1 p_2 p_3 p_4', 1.3, 0.05); a.fin('l2', 2); a.pop('n_0 n_1 n_2 n_3 n_4', 2.1, 0.05); for (let i = 0; i < 4; i++) a.fill(`t_${i} p_${i}`, 3 + i * 0.3, 'lgreen'); a.seq('s', 0, 4.1); a.pop('x', 4.7); a.seq('s', 1, 4.7); a.flash('n_3', 5.4, 'terra', 3); a.pop('j', 5.7); a.seq('s', 2, 5.7); a.out('x', 6.3); a.mv('p_0 p_1 p_2 p_3 p_4', 6.4, 164, 0, 0.6); a.seq('s', 3, 7); a.fill('p_2 t_4 p_3 t_5 p_4 t_6', 7.2, 'lgreen'); a.pop('a', 7.9); a.pop('b', 8.4); a.fin('q', 9.2); a.fin('q2', 9.6); a.fin('e', 10.4); }
+    },
+    {
+      name: "Rolling hash", h2: "Rolling hash: one number for a word",
+      simple: "Instead of comparing whole number plates, you compare only their sum. When a car leaves and another comes, you subtract one and add one, and you do not count everything again.",
+      tech: "**Rabin-Karp** gives each piece of text one number, for example `h = (h · B + letter) mod M`. When the window moves, the new number costs only **O(1)**: take away the first letter times `Bᵐ⁻¹`, multiply by `B`, add the new letter. Only if the numbers are the same, compare the letters, because two different texts can have the same number (**collision**). On average O(n + m). It shines when you look for **many** patterns of the same length, or for repeated parts: plagiarism, duplicate DNA pieces, `rsync`. Use a big prime for `M`.",
+      say: "Rabin-Karp keeps a polynomial hash of the window and updates it in O(1) per step. Equal hashes are verified by comparing characters. It is ideal for many patterns or for duplicate substrings.",
+      draw: k => `
+        ${k.cells('c', [3, 1, 4, 1, 5, 9, 2], -400, -290, 100, { h: 86, fs: 42, gap: 6, fill: k.C.lblue })}${k.ring('w', -408, -298, 328, 102, k.C.green, 8)}
+        ${k.seq('h', 0, -120, ['3 1 4  =  314', '1 4 1  =  (314 - 300) x 10 + 1  =  141', '4 1 5  =  (141 - 100) x 10 + 5  =  415'], 's38 m')}
+        ${k.box('s', -460, -70, 296, 110, k.in(-312, -22, 'take away', 's32') + k.in(-312, 22, 'the first one', 's27 cd'), k.C.lterra)}${k.box('m', -150, -70, 296, 110, k.in(-2, -22, 'shift', 's32') + k.in(-2, 22, 'x 10', 's27 cd m'), k.C.lamber)}${k.box('p', 160, -70, 300, 110, k.in(310, -22, 'add', 's32') + k.in(310, 22, 'the new one', 's27 cd'), k.C.lgreen)}
+        ${k.t('t', 0, 105, 'three small steps, no matter how long the word is', 's32')}
+        ${k.box('q', -460, 135, 920, 90, k.in(0, 191, 'same number? now compare the letters: it can be chance', 's32'), k.C.focus)}
+        ${k.t('e', 0, 295, 'good for many words at once', 's38 cg')}`,
+      anim: a => { a.pop('c_0 c_1 c_2 c_3 c_4 c_5 c_6', 0.4, 0.07); a.draw('w', 1.3, 0.4); a.seq('h', 0, 1.8); a.pop('s', 3); a.pop('m', 3.4); a.pop('p', 3.8); a.mv('w', 4.4, 106, 0, 0.5); a.dim('c_0', 4.4); a.seq('h', 1, 4.9); a.mv('w', 6.2, 212, 0, 0.5); a.dim('c_1', 6.2); a.seq('h', 2, 6.7); a.fin('t', 7.6); a.pop('q', 8.4); a.fin('e', 9.6); }
+    }
+  ],
+  qa: [
+    ["How many centres does a string of n letters have?", "2n - 1: each letter and each gap."],
+    ["Best way to test if two words are anagrams?", "Count the letters: O(n)."],
+    ["What can a trie do that a hash map cannot?", "Find all words with a given beginning."],
+    ["Why does KMP not go back in the text?", "Its table says how much of the match can be kept."],
+    ["Two hashes are the same in Rabin-Karp. Is it a match?", "Not for sure. Compare the letters."]
+  ]
+});
+
+BE.chapter({
+  n: 11, title: "More graphs", lines: ["More", "graphs"],
+  topics: [["grid as a graph", "two colours", "union find"], ["cheapest network", "negative roads", "which algorithm"]],
+  example: "Running example: villages, roads and water pipes",
+  blurb: "Grids and many starting points, two colours and cycles, union find, the cheapest network, negative weights, and a table for choosing.", lesson: "union-find",
+  covers: "grid BFS and DFS, number of islands, multi-source BFS, rotting oranges, bipartite graph, cycle detection, union find with path compression and union by size, minimum spanning tree, Kruskal and Prim, Bellman-Ford, negative cycles, Floyd-Warshall, 0-1 BFS, A star",
+  intro: "You already know BFS, DFS and Dijkstra. Interviewers now hide the graph: in a grid, in a list of friends, in currency prices. Finding the graph is half of the answer.",
+  points: ["A grid is a graph without drawing it", "Fire that starts in three places", "Are these two in the same family?", "Connect all villages for the least money", "When Dijkstra gives a wrong answer"],
+  scenes: [
+    {
+      name: "Islands", h2: "A grid is a graph: islands",
+      simple: "You fly over a map. You see land, drop water colour on it, and it flows to all land that touches. Then you look for the next dry piece. Each time you pour, count one island.",
+      tech: "Each cell is a node, the four neighbours are its edges. **Number of islands**: walk over all cells. If it is land and not visited, `count++` and mark the whole piece with **DFS** or **BFS**. Every cell is visited a constant number of times: **O(rows · cols)**. Mark a cell when you **put it in** the queue, not when you take it out, or it is added twice. A direction list `[[0,1],[1,0],[0,-1],[-1,0]]` keeps the code short. Ask if **diagonal** counts, and if you may **change** the input. A huge grid with DFS can overflow the call stack.",
+      say: "I treat cells as nodes with four neighbours, scan the grid, and flood fill from each unvisited land cell. O(rows times columns). I mark a cell when it is enqueued, not when it is dequeued.",
+      draw: k => {
+        const G = ['11000', '11001', '00100', '00011'], isl = { '0,0': 0, '0,1': 0, '1,0': 0, '1,1': 0, '1,4': 1, '2,2': 2, '3,3': 3, '3,4': 3 };
+        return G.map((r, y) => r.split('').map((c, x) => k.box(`c${y}${x}`, -450 + x * 88, -300 + y * 88, 82, 82, '', c === '1' ? k.C.depth : k.C.lblue, 8)).join('')).join('') + k.seq('n', 260, -190, ['1', '2', '3', '4'], 's64 cg') + k.t('nt', 260, -130, 'islands', 's32 cd') +
+          k.box('d', 110, -90, 340, 130, k.in(280, -42, 'mark it when it goes', 's28') + k.in(280, 0, 'into the queue', 's28'), k.C.lamber) +
+          k.code('q', -460, 80, ['for (const [dy, dx] of [[0,1],[1,0],[0,-1],[-1,0]])', '  if (grid[y + dy]?.[x + dx] === "1") visit(y + dy, x + dx)'], 920, 25) + k.t('t', 0, 228, 'does a corner count? ask', 's32 ct') + k.t('e', 0, 295, 'each new piece of land: one more island', 's36 cg');
+      },
+      anim: a => { a.pop([0, 1, 2, 3].flatMap(y => [0, 1, 2, 3, 4].map(x => `c${y}${x}`)).join(' '), 0.4, 0.03); a.fin('nt', 1.6); a.fill('c00', 1.8, 'lgreen'); a.fill('c01 c10', 2.1, 'lgreen'); a.fill('c11', 2.4, 'lgreen'); a.seq('n', 0, 2.4); a.fill('c14', 3.4, 'focus'); a.seq('n', 1, 3.4); a.fill('c22', 4.4, 'lpurple'); a.seq('n', 2, 4.4); a.fill('c33', 5.4, 'lterra'); a.fill('c34', 5.7, 'lterra'); a.seq('n', 3, 5.7); a.pop('d', 6.6); a.pop('q', 7.4); a.fin('t', 8.6); a.fin('e', 9.5); }
+    },
+    {
+      name: "Many starts", h2: "Start in many places at once",
+      simple: "Three fires start in a field at the same time. You do not calculate each fire alone. You look minute by minute: everything next to a fire burns now.",
+      tech: "**Multi-source BFS**: put **all** starting cells into the queue at the beginning with distance 0. Then it is a normal BFS, level by level. Each cell gets the distance to its **nearest** start. **Rotting oranges**: the number of levels is the number of minutes. If something fresh is left, answer -1. **Walls and gates**, \"distance to the nearest zero\", \"how far is the nearest hospital\" are the same question. The slow way, one BFS for each start, costs O(starts · cells). This one costs **O(cells)**. Often it helps to turn the question around: start from the **goals**.",
+      say: "I push all sources into the queue at distance zero and run a single BFS. Every cell gets the distance to its nearest source in O(cells) instead of one search per source.",
+      draw: k => {
+        const S = [[0, 0], [3, 4], [0, 5]], R = 4, C = 7, D = {}; for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) D[`${y}${x}`] = Math.min(...S.map(([a, b]) => Math.abs(a - y) + Math.abs(b - x)));
+        return Object.entries(D).map(([p, d]) => k.box('c' + p, -455 + p[1] * 86, -310 + p[0] * 86, 80, 80, k.in(-415 + p[1] * 86, -258 + p[0] * 86, d, 's34 m'), k.C.card, 8)).join('') + k.seq('m', 320, -200, ['minute 0', 'minute 1', 'minute 2', 'minute 3'], 's40') + k.t('mt', 320, -140, 'three starts,', 's28 cd') + k.t('mt2', 320, -100, 'one search', 's28 cg') +
+          [['oranges', 'levels = minutes'], ['gates', 'nearest zero'], ['hospitals', 'start from the goals']].map(([n, d], i) => k.box('k' + i, -460 + i * 310, 65, 296, 110, k.in(-312 + i * 310, 113, n, 's34') + k.in(-312 + i * 310, 155, d, 's27 cd'), k.C.lblue)).join('') + k.t('e', 0, 255, 'all starts into the queue, distance 0', 's40 cg');
+      },
+      anim: a => { const S = [[0, 0], [3, 4], [0, 5]], D = {}; for (let y = 0; y < 4; y++) for (let x = 0; x < 7; x++) (D[Math.min(...S.map(([q, w]) => Math.abs(q - y) + Math.abs(w - x)))] ||= []).push(`c${y}${x}`); a.fin(Object.values(D).flat().join(' '), 0.4, 0.45); a.fin('mt mt2', 1); [['0', 'focus'], ['1', 'lterra'], ['2', 'lamber'], ['3', 'lgreen']].forEach(([d, c], i) => { if (!D[d]) return; a.seq('m', i, 1.6 + i * 1.2); a.pop(D[d].join(' '), 1.6 + i * 1.2); a.fill(D[d].join(' '), 1.6 + i * 1.2, c); }); a.pop('k0', 6.6); a.pop('k1', 7.2); a.pop('k2', 7.8); a.fin('e', 9); }
+    },
+    {
+      name: "Two colours", h2: "Two colours, and cycles",
+      simple: "You must seat guests at two tables, and enemies must not sit together. Put the first one left, all his enemies right, their enemies left. If two enemies land at one table, it is impossible.",
+      tech: "**Bipartite**: can you colour the graph with **two** colours, so that neighbours differ? BFS or DFS: give each neighbour the other colour. A conflict means no. It fails exactly when there is a cycle with an **odd** length. **Cycle, undirected**: you meet a visited node that is **not the parent**. **Cycle, directed**: that is not enough. You need three states: not visited, **on the current path**, finished. Meeting a node on the current path is a cycle. That is \"course schedule\" and a circular import. Start again for each part of the graph, because it may not be connected.",
+      say: "I two-colour with BFS; an odd cycle causes a conflict. For cycles in directed graphs I use three states, and an edge to a node on the current path is a cycle. In undirected graphs I ignore the parent.",
+      draw: k => {
+        const P = [[-400, -230], [-240, -300], [-240, -130], [-80, -215]], Q = [[130, -250], [290, -300], [420, -190], [250, -120]];
+        return [[0, 1], [0, 2], [1, 3], [2, 3]].map(([a, b], i) => k.line('l' + i, ...P[a], ...P[b], k.C.ink, 5)).join('') + P.map(([x, y], i) => k.node('p' + i, x, y, 'ABCD'[i], 38, k.C.card, 34)).join('') + k.t('pt', -240, -40, 'even circle: works', 's30 cg') +
+          [[0, 1], [1, 2], [2, 3], [3, 1]].map(([a, b], i) => { const [x1, y1] = Q[a], [x2, y2] = Q[b], L = Math.hypot(x2 - x1, y2 - y1), u = (x2 - x1) / L, v = (y2 - y1) / L; return k.arrow('m' + i, x1 + u * 44, y1 + v * 44, x2 - u * 46, y2 - v * 46, k.C.ink, 5, 16); }).join('') + Q.map(([x, y], i) => k.node('q' + i, x, y, i + 1, 38, k.C.card, 34)).join('') + k.t('qt', 280, -40, 'arrow back to the path: a cycle', 's28 ct') +
+          [['not visited', 'card'], ['on the path', 'focus'], ['finished', 'lgreen']].map(([s, c], i) => k.box('s' + i, -440 + i * 300, 15, 270, 76, k.in(-305 + i * 300, 64, s, 's32'), k.C[c], 38)).join('') +
+          k.box('u', -460, 125, 450, 100, k.in(-235, 168, 'undirected', 's32') + k.in(-235, 207, 'visited, and not my parent', 's26 cd'), k.C.lblue) + k.box('d', 10, 125, 450, 100, k.in(235, 168, 'directed', 's32') + k.in(235, 207, 'still on the current path', 's26 cd'), k.C.lblue) + k.t('e', 0, 295, 'two tables work, unless a circle is odd', 's38 cg');
+      },
+      anim: a => { a.pop('p0 p1 p2 p3', 0.4, 0.1); a.draw('l0 l1 l2 l3', 0.8, 0.3); a.fill('p0', 1.6, 'lgreen'); a.fill('p1 p2', 2.2, 'focus'); a.fill('p3', 2.8, 'lgreen'); a.fin('pt', 3.2); a.pop('q0 q1 q2 q3', 4, 0.1); a.arr('m0 m1 m2 m3', 4.4, 0.2); a.pop('s0 s1 s2', 5.2, 0.15); a.fill('q0', 5.8, 'focus'); a.fill('q1', 6.2, 'focus'); a.fill('q2', 6.6, 'focus'); a.fill('q3', 7, 'focus'); a.flash('q1', 7.4, 'terra', 5); a.fin('qt', 7.6); a.pop('u', 8.4); a.pop('d', 8.9); a.fin('e', 9.8); }
+    },
+    {
+      name: "Union find", h2: "Union find: the same family?",
+      simple: "Everybody knows only his father. To see if two people are from one family, both go up to the oldest one. If it is the same man, they are family. To join two families, one old man gets the other as his father.",
+      tech: "An array `parent`. `find(x)` goes up to the root. `union(a, b)` connects the two roots. Two tricks make it nearly **O(1)** per step: **path compression** (on the way hang everybody directly under the root) and **union by size** (the small tree under the big one). The exact name is the inverse Ackermann function, in practice below 5. Use it when edges **arrive one by one**: friend groups, \"is it connected now?\", an edge that makes a **cycle** (both ends already have the same root), merging accounts, Kruskal. It cannot **remove** an edge.",
+      say: "Union find keeps a forest of parents. With path compression and union by size, find and union are almost constant. If both ends of an edge have the same root, that edge closes a cycle.",
+      draw: k => {
+        const A = { a: [-330, -270], b: [-410, -160], c: [-250, -160], d: [-250, -50] }, B = { x: [-20, -270], y: [-20, -160] };
+        return k.line('ab', -330, -236, -410, -194, k.C.ink, 5) + k.line('ac', -330, -236, -250, -194, k.C.ink, 5) + k.line('cd', -250, -126, -250, -84, k.C.ink, 5) + k.line('xy', -20, -236, -20, -194, k.C.ink, 5) + k.path('ax', 'M-292,-280 Q-180,-330 -58,-280', k.C.green, 6) + k.path('ad', 'M-296,-248 Q-180,-160 -222,-76', k.C.green, 5) +
+          Object.entries(A).map(([n, [x, y]]) => k.node('n' + n, x, y, n.toUpperCase(), 36, k.C.lblue, 32)).join('') + Object.entries(B).map(([n, [x, y]]) => k.node('n' + n, x, y, n.toUpperCase(), 36, k.C.lamber, 32)).join('') +
+          k.box('q0', 110, -310, 350, 92, k.in(285, -253, 'find(D) = A', 's32 m'), k.C.lblue, 12) + k.box('q1', 110, -205, 350, 92, k.in(285, -148, 'union(D, Y)', 's32 m'), k.C.lgreen, 12) + k.box('q2', 110, -100, 350, 92, k.in(285, -43, 'edge B-X? a cycle', 's29'), k.C.lterra, 12) +
+          k.code('c', -460, 25, ['const find = x => p[x] === x ? x : (p[x] = find(p[x]))', 'const union = (a, b) => { p[find(b)] = find(a) }'], 920, 27) +
+          [['compress', 'hang under the root', 'lgreen'], ['by size', 'small under big', 'lgreen']].map(([n, d, c], i) => k.box('k' + i, -460 + i * 470, 155, 450, 80, k.in(-370 + i * 470, 206, n, 's30') + k.in(-140 + i * 470, 206, d, 's25 cd'), k.C[c], 12)).join('') + k.t('e', 0, 300, 'the same root: the same family', 's38 cg');
+      },
+      anim: a => { a.pop('na nb nc nd', 0.4, 0.08); a.draw('ab ac cd', 0.8, 0.2); a.pop('nx ny', 1.2, 0.08); a.draw('xy', 1.5, 0.2); a.pop('q0', 2.2); a.flash('nd', 2.6, 'green', 1); a.flash('nc', 3, 'green', 1); a.flash('na', 3.4, 'green', 1); a.out('cd', 4); a.draw('ad', 4, 0.4); a.pop('q1', 5); a.draw('ax', 5.5, 0.5); a.fill('nx ny', 6, 'lblue'); a.pop('q2', 6.8); a.pop('c', 7.6); a.pop('k0', 8.4); a.pop('k1', 8.9); a.fin('e', 9.8); }
+    },
+    {
+      name: "Cheapest network", h2: "Connect all villages for the least money",
+      simple: "Five villages need water. You have a price for each possible pipe. Take the cheapest pipe first. Skip a pipe if both villages are already connected. Stop when all are connected.",
+      tech: "A **minimum spanning tree** connects all `n` nodes with **n - 1** edges and the smallest sum. **Kruskal**: sort the edges, take each one if union find says \"two different groups\". O(E log E), good for few edges. **Prim**: start anywhere and always add the cheapest edge that leaves the group, with a **heap**: O(E log V), good for many edges. Both are **greedy** and still right. Careful: an MST is **not** a shortest path tree. The way between two villages can be longer than Dijkstra's way. Typical: \"min cost to connect all points\", and clusters.",
+      say: "Kruskal sorts edges and uses union find to skip those that close a cycle; Prim grows one tree with a heap. An MST minimises the total weight, not the distance between two nodes.",
+      draw: k => {
+        const P = { A: [-400, -210], B: [-240, -300], C: [-90, -200], D: [-190, -70], E: [-360, -60] }, E = [['A', 'B', 2], ['B', 'C', 3], ['C', 'D', 4], ['D', 'E', 1], ['A', 'E', 5], ['B', 'D', 7]];
+        return E.map(([a, b, w]) => k.line(a + b, ...P[a], ...P[b], k.C.depth, 5) + k.line('g' + a + b, ...P[a], ...P[b], k.C.green, 10)).join('') + E.map(([a, b, w]) => k.pill('w' + a + b, (P[a][0] + P[b][0]) / 2, (P[a][1] + P[b][1]) / 2, w, k.C.card, 26)).join('') + Object.entries(P).map(([n, [x, y]]) => k.node('n' + n, x, y, n, 34, k.C.lblue, 32)).join('') +
+          [['D-E', 1, 1], ['A-B', 2, 1], ['B-C', 3, 1], ['C-D', 4, 1], ['A-E', 5, 0]].map(([s, w, o], i) => k.box('r' + i, 60, -315 + i * 66, 330, 56, k.in(150, -276 + i * 66, s, 's29 m') + k.in(280, -276 + i * 66, w, 's30 m'), o ? k.C.lgreen : k.C.lterra, 10) + (o ? k.ok('o' + i, 425, -287 + i * 66, 22) : k.no('o' + i, 425, -287 + i * 66, 22))).join('') + k.t('s', 225, 60, 'sum: 10', 's38 cg') +
+          [['Kruskal', 'sort, then union find', 'lblue'], ['Prim', 'grow one group, heap', 'lamber']].map(([n, d, c], i) => k.box('k' + i, -460 + i * 470, 95, 450, 100, k.in(-375 + i * 470, 156, n, 's34') + k.in(-145 + i * 470, 155, d, 's24 cd'), k.C[c])).join('') + k.t('t', 0, 245, 'n villages: n - 1 pipes', 's32') + k.t('e', 0, 312, 'the smallest sum, not the shortest way', 's36 ct');
+      },
+      anim: a => { a.pop('nA nB nC nD nE', 0.4, 0.08); a.draw('AB BC CD DE AE BD', 0.9, 0.3); a.pop('wAB wBC wCD wDE wAE wBD', 1.2, 0.05); ['DE', 'AB', 'BC', 'CD'].forEach((e, i) => { a.pop('r' + i, 2.2 + i * 1); a.draw('g' + e, 2.5 + i * 1, 0.4); a.pop('o' + i, 2.7 + i * 1); }); a.pop('r4', 6.3); a.pop('o4', 6.8); a.fin('s', 7.2); a.pop('k0', 7.9); a.pop('k1', 8.4); a.fin('t', 9); a.fin('e', 9.8); }
+    },
+    {
+      name: "Which one", h2: "Negative roads, and a table to choose",
+      simple: "A road where you earn money: walk it! Dijkstra thinks that a finished village is finished. A road with a prize later can make the way cheaper, and he does not look back.",
+      tech: "**Bellman-Ford**: relax **all** edges `n - 1` times: O(V·E). It allows negative weights, and if something still improves in round `n`, there is a **negative cycle**. That is also how you find **arbitrage** in currency prices (with logarithms). With \"**at most K stops**\", do only K + 1 rounds. **Floyd-Warshall**: all pairs, O(V³), three short loops, for up to about 400 nodes. **0-1 BFS**: weights only 0 and 1, use a deque: O(V + E). **A***: Dijkstra plus a guess of the remaining way, used in maps and games.",
+      say: "BFS for equal weights, 0-1 BFS for zero and one, Dijkstra for non-negative weights, Bellman-Ford for negative weights or a limit on edges, and Floyd-Warshall for all pairs in small graphs.",
+      draw: k => [['all roads the same', 'BFS', 'V + E', 'lgreen'], ['only 0 and 1', '0-1 BFS', 'V + E', 'lgreen'], ['prices, not negative', 'Dijkstra', 'E log V', 'lblue'], ['negative prices', 'Bellman-Ford', 'V x E', 'lterra'], ['at most K stops', 'Bellman-Ford', 'K x E', 'lamber'], ['every pair', 'Floyd-Warshall', 'V x V x V', 'lpurple'], ['a map with a goal', 'A*', 'guess helps', 'lblue']].map(([q, n, o, c], i) => k.box('q' + i, -460, -325 + i * 78, 400, 64, k.in(-260, -283 + i * 78, q, 's29'), k.C.card, 10) + k.arrow('a' + i, -52, -293 + i * 78, -8, -293 + i * 78, k.C.ink, 4, 14) + k.box('n' + i, 0, -325 + i * 78, 260, 64, k.in(130, -283 + i * 78, n, 's28'), k.C[c], 10) + k.t('o' + i, 370, -283 + i * 78, o, 's27 m cd')).join('') + k.t('e', 0, 285, 'look at the prices of the roads first', 's38 cg'),
+      anim: a => { for (let i = 0; i < 7; i++) { a.pop('q' + i, 0.4 + i * 1.15); a.arr('a' + i, 0.7 + i * 1.15, 0.2); a.pop('n' + i, 0.9 + i * 1.15); a.fin('o' + i, 1.1 + i * 1.15); } a.fin('e', 9); }
+    }
+  ],
+  qa: [
+    ["When do you mark a cell as visited in BFS?", "When you put it into the queue, so it is not added twice."],
+    ["How do you find the distance to the nearest of many starts?", "One BFS with all starts in the queue at distance 0."],
+    ["How does union find see a cycle?", "Both ends of the new edge already have the same root."],
+    ["Does an MST give the shortest way between two nodes?", "No. It gives the smallest total weight."],
+    ["Which algorithm works with negative weights?", "Bellman-Ford. Dijkstra can be wrong there."]
+  ]
+});
+
+BE.chapter({
+  n: 12, title: "Dynamic programming patterns", lines: ["Dynamic", "programming"],
+  topics: [["take it or leave it", "paths in a grid", "knapsack"], ["coins", "edit distance", "rising line"]],
+  example: "Running example: a thief, a bag, some coins and two words",
+  blurb: "Four questions for every DP, then house robber, grid paths, knapsack, coin change, edit distance and the longest rising line.", lesson: "dp-1d",
+  covers: "dynamic programming patterns, state, transition, base case and order, house robber, climbing stairs, unique paths, minimum path sum, 0/1 knapsack, partition equal subset sum, unbounded knapsack, coin change, longest common subsequence, edit distance, longest increasing subsequence with binary search",
+  intro: "Dynamic programming feels like a trick until you ask the same four questions each time: what is the state, what are the choices, where does it start, in which order do I fill it?",
+  points: ["The four questions", "Rob houses, but never two neighbours", "One line of code decides 0/1 or endless", "Change one word into another", "The longest rising line in n log n"],
+  scenes: [
+    {
+      name: "House robber", h2: "Take it, or leave it",
+      simple: "A thief walks along a street. He may never rob two neighbours. At each house he asks: take this one plus the best of two houses before, or skip it and keep the best of the last house?",
+      tech: "The four questions. **State**: `dp[i]` = the best sum from the first `i` houses. **Choice**: `dp[i] = max(dp[i-1], dp[i-2] + money[i])`. **Start**: `dp[0] = 0`. **Order**: left to right. Only the last two values are needed, so two variables are enough: **O(n)** time, **O(1)** memory. **Climbing stairs** has the same shape with a plus: the number of ways is `dp[i-1] + dp[i-2]`. Houses in a **circle**: solve it twice, once without the first and once without the last. In the interview write the recursion first, then add a memo, then the table.",
+      say: "I define the state, the transition, the base case and the order. For house robber: dp of i is the max of skipping it or taking it plus dp of i minus two, with two variables for constant space.",
+      draw: k => `
+        ${[2, 7, 9, 3, 1].map((v, i) => k.box('h' + i, -440 + i * 130, -270, 114, 100, k.in(-383 + i * 130, -205, v, 's44 m'), k.C.lblue, 8) + k.line('r' + i + 'a', -445 + i * 130, -270, -383 + i * 130, -318, k.C.ink, 6) + k.line('r' + i + 'b', -383 + i * 130, -318, -321 + i * 130, -270, k.C.ink, 6)).join('')}
+        ${k.t('dt', 345, -103, 'best until here', 's28 cd')}${k.cells('d', [2, 7, 11, 11, 12], -440, -150, 130, { h: 74, fs: 38, fill: k.C.lgreen })}
+        ${k.seq('c', 0, -20, ['7: max(2, 0 + 7) = 7', '9: max(7, 2 + 9) = 11', '3: max(11, 7 + 3) = 11', '1: max(11, 11 + 1) = 12'], 's40 m')}
+        ${[['state', 'best of the first i'], ['choice', 'take or skip'], ['start', '0 houses: 0'], ['order', 'left to right']].map(([n, d], i) => k.box('k' + i, -460 + i * 232, 30, 220, 115, k.in(-350 + i * 232, 80, n, 's34') + k.in(-350 + i * 232, 122, d, 's23 cd'), k.C.lamber)).join('')}
+        ${k.t('t', 0, 205, 'only the last two numbers are needed', 's32')}${k.t('e', 0, 285, 'max(skip it, take it + two back)', 's40 m cg')}`,
+      anim: a => { for (let i = 0; i < 5; i++) { a.pop('h' + i, 0.4 + i * 0.12); a.draw(`r${i}a r${i}b`, 0.7 + i * 0.12, 0.2); } a.fin('dt', 1.6); a.pop('d_0', 1.8); [1, 2, 3, 4].forEach((i, n) => { a.seq('c', n, 2.6 + n * 1.1); a.pop('d_' + i, 2.9 + n * 1.1); }); a.fill('h0 h2 h4', 7, 'focus'); a.pop('k0 k1 k2 k3', 7.4, 0.2); a.fin('t', 8.8); a.fin('e', 9.6); }
+    },
+    {
+      name: "Grid paths", h2: "How many ways through the grid?",
+      simple: "You may only go right or down. To stand on a square, you came from above or from the left. So the number of ways is just these two numbers added.",
+      tech: "`dp[r][c] = dp[r-1][c] + dp[r][c-1]`. The first row and column are all 1. **Minimum path sum**: the same, with `min(up, left) + grid[r][c]`. A **wall** gets 0. Time O(rows · cols), and one row is enough memory: `row[c] += row[c-1]`. If you may go in **all four** directions, DP does not work, because there is no order: use BFS or Dijkstra. To print the way, go back from the end. **Triangle**, **maximal square** (`min` of three neighbours + 1) and dungeon games are the same family.",
+      say: "Each cell depends on the one above and the one on the left, so I fill row by row and keep a single row. With moves in all directions there is no fill order, so I use BFS or Dijkstra.",
+      draw: k => {
+        const D = Array.from({ length: 4 }, () => Array(5).fill(1)); for (let r = 1; r < 4; r++) for (let c = 1; c < 5; c++) D[r][c] = D[r - 1][c] + D[r][c - 1];
+        return D.map((row, r) => row.map((v, c) => k.box(`g${r}${c}`, -450 + c * 100, -310 + r * 92, 94, 86, k.in(-403 + c * 100, -254 + r * 92, v, 's36 m'), k.C.card, 8)).join('')).join('') +
+          k.box('f', 90, -310, 370, 170, k.in(275, -262, 'from above', 's32') + k.in(275, -215, '+ from the left', 's32') + k.in(275, -165, '10 = 4 + 6', 's36 m cg'), k.C.lgreen) + k.box('m', 90, -125, 370, 170, k.in(275, -77, 'cheapest way:', 's32') + k.in(275, -30, 'min(up, left)', 's32 m') + k.in(275, 18, '+ this square', 's30'), k.C.lblue) +
+          k.box('w', -460, 95, 920, 84, k.in(-190, 149, 'four directions?', 's34') + k.in(210, 149, 'no order: BFS or Dijkstra', 's32 ct'), k.C.lterra) + k.t('e', 0, 270, 'where can I come from? add them up', 's38 cg');
+      },
+      anim: a => { a.pop([0, 1, 2, 3, 4].map(c => 'g0' + c).join(' '), 0.4, 0.06); a.pop('g10 g20 g30', 0.9, 0.06); let t = 1.6; for (let r = 1; r < 4; r++) for (let c = 1; c < 5; c++) { a.pop(`g${r}${c}`, t); t += 0.28; } a.fill('g12 g21', 3, 'lamber'); a.pop('f', 5.4); a.fill('g34', 6, 'lgreen'); a.pop('m', 7); a.pop('w', 8.2); a.fin('e', 9.4); }
+    },
+    {
+      name: "Knapsack", h2: "The bag: 0/1 knapsack",
+      simple: "A bag holds 5 kilos. For each thing there is one question: do I put it in or not? For every size of the bag you remember the best value.",
+      tech: "`dp[w]` = best value with weight `w`. For each item: `dp[w] = max(dp[w], dp[w - weight] + value)`. With **one** array you must go through the weights **backwards**, otherwise you take the same thing twice. O(items · capacity). Many questions hide it: **partition equal subset sum** (can I reach half of the sum?), **target sum**, \"last stone weight\". There the value is only true or false. This is **pseudo-polynomial**: with a capacity of a billion it is too slow. **Greedy** by value per kilo is wrong here, only right if you may cut the things.",
+      say: "0/1 knapsack: for each item iterate capacity downwards so each item is used at most once. Subset sum and partition are the boolean version. Greedy by ratio only works for the fractional case.",
+      draw: k => `
+        ${[['tea', 1, 1], ['pot', 3, 4], ['cake', 4, 5]].map(([n, w, v], i) => k.box('i' + i, -460, -310 + i * 82, 290, 70, k.in(-400, -264 + i * 82, n, 's30') + k.in(-315, -264 + i * 82, w + ' kg', 's27 cd') + k.in(-215, -264 + i * 82, v, 's34 m cg'), k.C.lblue, 10)).join('')}
+        ${[0, 1, 2, 3, 4, 5].map((w, c) => k.t('w' + c, -92 + c * 96, -325, w + ' kg', 's23 cd')).join('')}
+        ${[[0, 1, 1, 1, 1, 1], [0, 1, 1, 4, 5, 5], [0, 1, 1, 4, 5, 6]].map((row, r) => k.cells('r' + r, row, -140, -310 + r * 82, 96, { h: 70, fs: 34, fill: r === 2 ? k.C.lgreen : k.C.card })).join('')}
+        ${k.box('b', -460, -40, 450, 110, k.in(-235, 8, 'backwards: 5, 4, 3 ...', 's32') + k.in(-235, 52, 'each thing once', 's28 cg'), k.C.lgreen)}${k.box('f', 10, -40, 450, 110, k.in(235, 8, 'forwards: 1, 2, 3 ...', 's32') + k.in(235, 52, 'as often as you like', 's28 ca'), k.C.lamber)}
+        ${k.t('g', 0, 125, 'pot + tea = 5 in 4 kg, cake + tea = 6 in 5 kg', 's32')}
+        ${k.box('h', -460, 155, 920, 80, k.in(0, 206, 'can I split the numbers into two equal halves? the same table', 's31'), k.C.lpurple, 14)}
+        ${k.t('e', 0, 305, 'in or out, for every size of the bag', 's38 cg')}`,
+      anim: a => { a.fin('w0 w1 w2 w3 w4 w5', 0.4); for (let r = 0; r < 3; r++) { a.pop('i' + r, 0.8 + r * 1.6); a.pop([0, 1, 2, 3, 4, 5].map(c => `r${r}_${c}`).join(' '), 1.2 + r * 1.6, 0.08); } a.flash('r2_5', 5.6, 'terra', 3); a.fin('g', 6); a.pop('b', 7); a.pop('f', 7.6); a.pop('h', 8.6); a.fin('e', 9.8); }
+    },
+    {
+      name: "Coins", h2: "Coins: use them as often as you like",
+      simple: "How do you pay 6 with coins of 1, 3 and 4? The greedy seller gives 4, 1, 1. That is three coins. But 3 and 3 are only two.",
+      tech: "**Coin change**: `dp[a] = min(dp[a - coin] + 1)` over all coins, `dp[0] = 0`, all others start at infinity. O(amount · coins). Now go **forwards**, because each coin may be used again: **unbounded** knapsack. **Count the ways**: `dp[a] += dp[a - coin]`. Here the order of the loops matters. Coins **outside**: 1+3 and 3+1 count as **one** way (combinations). Amount outside: they count as two (permutations). Many people fail at this detail. Greedy works for the usual coins of a country, but not for every set.",
+      say: "dp of amount is the minimum over coins of dp of amount minus coin, plus one. For counting combinations the coin loop is the outer one, for permutations the amount loop.",
+      draw: k => `
+        ${[0, 1, 2, 3, 4, 5, 6].map(i => k.t('a' + i, -390 + i * 110, -290, i, 's28 cd m')).join('')}${k.cells('d', [0, 1, 2, 1, 1, 2, 2], -440, -270, 100, { h: 84, fs: 42, gap: 10, fill: k.C.lgreen })}
+        ${k.path('p0', 'M270,-180 C250,-110 -20,-110 -50,-178', k.C.green, 6)}${k.t('p0t', 110, -98, '+ one coin of 3', 's28 cg')}
+        ${k.box('g', -460, -65, 450, 100, k.in(-235, -20, 'greedy: 4 + 1 + 1', 's34') + k.in(-235, 20, 'three coins', 's28 ct'), k.C.lterra)}${k.box('b', 10, -65, 450, 100, k.in(235, -20, 'table: 3 + 3', 's34') + k.in(235, 20, 'two coins', 's28 cg'), k.C.lgreen)}
+        ${k.code('c', -460, 60, ['for (const coin of coins)            // coins outside', '  for (let a = coin; a <= n; a++)    // forwards', '    ways[a] += ways[a - coin]        // 1+3 and 3+1: one way'], 920, 24)}
+        ${k.t('t', 0, 245, 'amount outside: 1+3 and 3+1 are two ways', 's32 ca')}${k.t('e', 0, 315, 'the order of the loops changes the question', 's36 cg')}`,
+      anim: a => { a.fin('a0 a1 a2 a3 a4 a5 a6', 0.4); a.pop('d_0', 0.7); for (let i = 1; i < 7; i++) a.pop('d_' + i, 1.1 + i * 0.45); a.draw('p0', 4.4, 0.6); a.fin('p0t', 4.9); a.flash('d_3', 5, 'green', 1); a.pop('g', 6); a.pop('b', 6.6); a.pop('c', 7.6); a.hl('c', 0, 8, 24); a.hl('c', 1, 8.5, 24); a.hl('c', 2, 9, 24); a.fin('t', 9.5); a.fin('e', 10.2); }
+    },
+    {
+      name: "Two words", h2: "Change one word into another",
+      simple: "From \"cat\" to \"cart\": put one letter in. Each step costs one. You compare the beginnings of both words, and ask only about the last letter.",
+      tech: "**Edit distance**: `dp[i][j]` = steps to change the first `i` letters into the first `j`. Same last letter: `dp[i-1][j-1]`. Different: `1 + min(` delete `dp[i-1][j]`, insert `dp[i][j-1]`, replace `dp[i-1][j-1] )`. First row and column: 0, 1, 2, 3. O(n·m). The **longest common subsequence** is the sister: same letter `1 + dp[i-1][j-1]`, otherwise `max(up, left)`. That is how `git diff` shows changes. When you see **two strings** and \"minimum\" or \"longest\", think of a table with both words on the sides.",
+      say: "With two strings I use a 2D table over prefixes. Equal last characters take the diagonal, otherwise one plus the minimum of insert, delete and replace. LCS is the same table with max.",
+      draw: k => {
+        const A = 'cat', B = 'cart', D = [[0, 1, 2, 3, 4], [1, 0, 1, 2, 3], [2, 1, 0, 1, 2], [3, 2, 1, 1, 1]];
+        return ['', ...B].map((l, c) => k.t('b' + c, -302 + c * 88, -290, l, 's38 m ca')).join('') + ['', ...A].map((l, r) => k.t('a' + r, -400, -218 + r * 82, l, 's38 m ca')).join('') + D.map((row, r) => row.map((v, c) => k.box(`d${r}${c}`, -345 + c * 88, -270 + r * 82, 82, 76, k.in(-304 + c * 88, -220 + r * 82, v, 's36 m'), k.C.card, 8)).join('')).join('') +
+          [['same letter', 'take the diagonal', 'lgreen'], ['delete', '1 + above', 'lterra'], ['insert', '1 + left', 'lblue'], ['replace', '1 + diagonal', 'lamber']].map(([n, d, c], i) => k.box('k' + i, 130, -310 + i * 92, 330, 78, k.in(215, -262 + i * 92, n, i ? 's29' : 's25') + k.in(370, -262 + i * 92, d, i ? 's25 cd' : 's20 cd'), k.C[c], 12)).join('') +
+          k.t('r', -130, 110, 'cat to cart: 1 step', 's34 cg') + k.t('t', 0, 190, 'git diff uses its sister: longest common part', 's32') + k.t('e', 0, 275, 'two words: put them on the sides of a table', 's38 cg');
+      },
+      anim: a => { a.fin('b1 b2 b3 b4 a1 a2 a3', 0.4); a.pop('d00 d01 d02 d03 d04 d10 d20 d30', 0.8, 0.05); let t = 1.8; for (let r = 1; r < 4; r++) for (let c = 1; c < 5; c++) { a.pop(`d${r}${c}`, t); t += 0.25; } a.pop('k0', 5.2); a.fill('d11 d22', 5.4, 'lgreen'); a.pop('k2', 6); a.fill('d23', 6.2, 'lblue'); a.pop('k1', 6.8); a.pop('k3', 7.3); a.fill('d34', 7.8, 'lgreen'); a.fin('r', 8); a.fin('t', 8.8); a.fin('e', 9.6); }
+    },
+    {
+      name: "Rising line", h2: "The longest rising line",
+      simple: "People stand in a row. How many can stay so that each one is taller than the one before? For each new person: put him on the first pile whose top is not smaller. Count the piles.",
+      tech: "**Longest increasing subsequence.** Simple DP: `dp[i]` = 1 + the best `dp[j]` with `j < i` and a smaller value: **O(n²)**. Faster: keep `tails`, where `tails[k]` is the **smallest** possible end of a rising line with length k + 1. For each number use **binary search**: replace the first tail that is `>=` it, or add it at the end. The number of tails is the answer: **O(n log n)**. Careful: `tails` itself is **not** the line. Other questions with it: Russian doll envelopes (sort by width, then height falling), longest chain.",
+      say: "The quadratic DP looks at all smaller earlier elements. With a tails array and binary search it becomes O(n log n). tails gives the length, but it is not the actual subsequence.",
+      draw: k => `
+        ${k.cells('c', [4, 2, 5, 3, 7], -300, -300, 116, { h: 84, fs: 42, gap: 6 })}
+        ${k.t('t', -430, -110, 'tails', 's30 cd')}${k.seq('v', -60, -100, ['4', '2', '2   5', '2   3', '2   3   7'], 's56 m')}
+        ${k.box('l', 200, -180, 260, 120, k.in(330, -132, 'longest', 's28 cd') + k.in(330, -80, '3', 's52 cg'), k.C.lgreen)}
+        ${[['4', 'first pile'], ['2', 'replaces 4'], ['5', 'new pile'], ['3', 'replaces 5'], ['7', 'new pile']].map(([n, d], i) => k.box('k' + i, -460 + i * 186, -25, 174, 96, k.in(-373 + i * 186, 18, n, 's36 m') + k.in(-373 + i * 186, 55, d, 's23 cd'), i % 2 && i < 4 ? k.C.lamber : k.C.lblue, 12)).join('')}
+        ${k.box('a', -460, 100, 450, 90, k.in(-330, 156, 'n²', 's40 m') + k.in(-140, 155, 'look at all before', 's27 cd'), k.C.lterra)}${k.box('b', 10, 100, 450, 90, k.in(130, 156, 'n log n', 's36 m') + k.in(335, 155, 'binary search', 's28 cd'), k.C.lgreen)}
+        ${k.t('q', 0, 240, 'tails is only the length, not always the line itself', 's30 ct')}${k.t('e', 0, 310, 'keep each end as small as possible', 's38 cg')}`,
+      anim: a => { a.pop('c_0 c_1 c_2 c_3 c_4', 0.4, 0.08); a.fin('t', 1.2); for (let i = 0; i < 5; i++) { a.flash('c_' + i, 1.6 + i * 1.1, 'terra', 1); a.seq('v', i, 1.9 + i * 1.1); a.pop('k' + i, 1.9 + i * 1.1); } a.pop('l', 7.2); a.fill('c_1 c_3 c_4', 7.4, 'lgreen'); a.pop('a', 8.2); a.pop('b', 8.7); a.fin('q', 9.4); a.fin('e', 10.1); }
+    }
+  ],
+  qa: [
+    ["Which four questions do you ask for a DP?", "State, choices, start values, and the order of filling."],
+    ["Why does 0/1 knapsack go backwards with one array?", "So the same thing is not taken twice."],
+    ["Coins outside or amount outside: what is the difference?", "Coins outside counts combinations. Amount outside counts orders too."],
+    ["What are the three steps in edit distance?", "Insert, delete and replace. Each costs one."],
+    ["How do you find the LIS length in O(n log n)?", "Keep the smallest tail for each length and use binary search."]
+  ]
+});
+
+BE.chapter({
+  n: 13, title: "Bits, numbers and chance", lines: ["Bits, numbers", "and chance"],
+  topics: [["subsets with bits", "count the ones", "GCD"], ["primes", "fast power", "fair shuffle"]],
+  example: "Running example: party guests, tiles and a deck of cards",
+  blurb: "All subsets with a counter, counting ones, the greatest common divisor, primes with a sieve, fast powers with modulo, and a fair shuffle.", lesson: "bits-and-math",
+  covers: "bitmask subsets, counting set bits, Brian Kernighan's trick, single number with XOR, greatest common divisor with Euclid, least common multiple, sieve of Eratosthenes, primality test, fast exponentiation, modular arithmetic and 1e9+7, Fisher-Yates shuffle, reservoir sampling",
+  intro: "Not every question is about arrays and trees. Some are about numbers, and there one small idea replaces a loop of a billion steps.",
+  points: ["All groups of friends, with a counter", "A rule that is 2,300 years old", "All primes up to a million in a blink", "3 to the power of a billion in 30 steps", "Why the simple shuffle is unfair"],
+  scenes: [
+    {
+      name: "All subsets", h2: "All subsets with a counter",
+      simple: "Three friends, each comes or does not come. That is 000, 001, 010 and so on up to 111. Just count from 0 to 7, and each number is one party.",
+      tech: "`n` things have **2ⁿ** subsets. The number `mask` from 0 to 2ⁿ - 1 says who is in: bit `i` is on. Test with `mask & (1 << i)`. O(n · 2ⁿ). It works up to about **n = 20** (a million masks). Backtracking gives the same result and is easier to change, for example when the numbers repeat. **Bitmask DP** uses the mask as the state: \"which cities have I visited?\" The travelling salesman with `dp[mask][last]` needs O(n² · 2ⁿ) instead of n!. See `n <= 20` in the question? That is a hint for bitmasks.",
+      say: "Each subset maps to an n-bit number, so I iterate masks from zero to two to the n minus one. It is feasible up to about twenty elements, and the mask can also be a DP state.",
+      draw: k => `
+        ${['Asha', 'Ravi', 'Sana'].map((n, i) => k.sym('u' + i, 'user', -390 + i * 140, -265, 62, 74, n, 's28')).join('')}
+        ${Array.from({ length: 8 }, (_, m) => { const x = 40 + (m % 2) * 215, y = -315 + (m >> 1) * 78; return k.box('m' + m, x, y, 205, 66, k.in(x + 50, y + 44, m.toString(2).padStart(3, '0'), 's30 m ca') + k.in(x + 140, y + 43, ['nobody', 'S', 'R', 'R S', 'A', 'A S', 'A R', 'A R S'][m], m ? 's28' : 's24 cd'), k.C.lblue, 10); }).join('')}
+        ${k.t('t', -250, -110, '3 friends: 8 parties', 's34')}${k.t('t2', -250, -60, 'n friends: 2 to the n', 's30 cd')}
+        ${k.code('c', -460, 20, ['for (let mask = 0; mask < 1 << n; mask++)', '  if (mask & (1 << i))   // friend i is in'], 800, 29)}
+        ${k.box('h', -460, 155, 920, 84, k.in(0, 209, 'n is at most 20? think of bitmasks', 's34'), k.C.focus)}${k.t('e', 0, 305, 'counting is choosing', 's40 cg')}`,
+      anim: a => { a.pop('u0 u1 u2', 0.4, 0.12); for (let m = 0; m < 8; m++) a.pop('m' + m, 1.4 + m * 0.5); a.fin('t', 5.8); a.fin('t2', 6.4); a.pop('c', 7.2); a.hl('c', 1, 8, 29); a.pop('h', 8.8); a.fin('e', 9.7); }
+    },
+    {
+      name: "Count the ones", h2: "Counting ones, and the lonely number",
+      simple: "Take one lamp out at a time and count how often you must do it. You do not look at the dark ones at all.",
+      tech: "`x & (x - 1)` removes the **lowest one**. Repeat until zero: as many steps as there are ones (**Kernighan**). For all numbers up to n: `ones[i] = ones[i >> 1] + (i & 1)`: O(n) DP. **XOR**: `a ^ a = 0` and `a ^ 0 = a`, so XOR over an array where each number comes twice leaves the **lonely** one: O(n), O(1) memory. Missing number from 0 to n: XOR all numbers and all indexes. If all others come **three** times: count each bit and take modulo 3. In JavaScript bit operators work with **32-bit** signed integers, so big numbers need `BigInt`.",
+      say: "x AND x minus one clears the lowest set bit, so the loop runs once per one. XOR cancels pairs, which finds the single number in O(n) time and constant space.",
+      draw: k => `
+        ${[['1 0 1 1 0 0', '44'], ['1 0 1 0 0 0', '40'], ['1 0 0 0 0 0', '32'], ['0 0 0 0 0 0', '0']].map(([b, n], i) => k.box('r' + i, -460, -315 + i * 84, 420, 70, k.in(-290, -269 + i * 84, b, 's34 m') + k.in(-90, -269 + i * 84, n, 's28 m cd'), i === 3 ? k.C.lgreen : k.C.lblue, 10)).join('')}
+        ${[0, 1, 2].map(i => k.t('a' + i, 100, -228 + i * 84, 'x & (x - 1)', 's30 m ca') + k.pill('n' + i, 290, -238 + i * 84, i + 1, k.C.focus, 30)).join('')}${k.t('z', 390, -60, '3 ones', 's32 cg')}
+        ${k.cells('c', [5, 9, 5, 2, 9], -460, 50, 92, { h: 80, fs: 38, gap: 8, fill: k.C.lamber })}${k.t('x', 205, 100, '5 ^ 9 ^ 5 ^ 2 ^ 9', 's30 m')}${k.t('x2', 412, 102, '= 2', 's40 m cg')}
+        ${k.t('t', 0, 190, 'pairs disappear, the lonely one stays', 's32')}
+        ${k.t('q', 0, 240, 'JavaScript: bit operators know only 32 bits', 's28 ct')}${k.t('e', 0, 310, 'as many steps as there are ones', 's38 cg')}`,
+      anim: a => { a.pop('r0', 0.4); for (let i = 0; i < 3; i++) { a.fin('a' + i, 1.2 + i * 1.3); a.pop('r' + (i + 1), 1.6 + i * 1.3); a.pop('n' + i, 1.8 + i * 1.3); } a.fin('z', 5.2); a.pop('c_0 c_1 c_2 c_3 c_4', 6, 0.1); a.fin('x', 6.8); a.dim('c_0 c_2', 7.4, 0.25); a.dim('c_1 c_4', 7.8, 0.25); a.fill('c_3', 8, 'lgreen'); a.fin('x2', 8); a.fin('t', 8.6); a.fin('q', 9.2); a.fin('e', 9.9); }
+    },
+    {
+      name: "GCD", h2: "The biggest common divisor",
+      simple: "A floor of 48 by 18 must be filled with the biggest square tiles. Put in two squares of 18. A strip of 12 is left. Then squares of 12, a strip of 6. Two squares of 6 fit exactly. The answer is 6.",
+      tech: "**Euclid**: `gcd(a, b) = gcd(b, a % b)` until `b` is 0. It needs only about **O(log)** steps, because the numbers shrink quickly. **LCM**: `a / gcd(a, b) * b`. Divide **first**, or the product can overflow. For many numbers do it in a chain. Uses: shorten a fraction, turn an array by k places in cycles, the water jugs puzzle (can I measure 4 litres with 3 and 5? yes, if the gcd divides it), points on the same line (divide dx and dy by their gcd and use it as the key of a map).",
+      say: "Euclid's algorithm replaces a pair by b and a mod b until b is zero, which takes logarithmic steps. For the LCM I divide by the GCD before multiplying to avoid overflow.",
+      draw: k => `
+        ${k.box('f', -460, -315, 624, 234, '', k.C.card, 4)}${[0, 1].map(i => k.box('a' + i, -460 + i * 234, -315, 234, 234, k.in(-343 + i * 234, -185, 18, 's48 m'), k.C.lblue, 4)).join('')}${k.box('b0', 8, -315, 156, 156, k.in(86, -222, 12, 's40 m'), k.C.lamber, 4)}${[0, 1].map(i => k.box('c' + i, 8 + i * 78, -159, 78, 78, k.in(47 + i * 78, -108, 6, 's34 m'), k.C.lgreen, 4)).join('')}
+        ${k.t('w', -148, -40, '48', 's30 m cd')}${k.t('h', 190, -190, '18', 's30 m cd')}
+        ${['48 % 18 = 12', '18 % 12 = 6', '12 % 6 = 0'].map((s, i) => k.t('s' + i, 350, -270 + i * 62, s, 's32 m')).join('')}${k.pill('r', 350, -75, 'gcd = 6', k.C.focus, 34, true)}
+        ${k.code('q', -460, 0, ['const gcd = (a, b) => b ? gcd(b, a % b) : a', 'const lcm = (a, b) => a / gcd(a, b) * b'], 800, 30)}
+        ${[['fractions', '18/48 = 3/8'], ['jugs', '3 l and 5 l: 4 l?'], ['same line', 'dx, dy / gcd']].map(([n, d], i) => k.box('k' + i, -460 + i * 310, 145, 296, 96, k.in(-312 + i * 310, 188, n, 's32') + k.in(-312 + i * 310, 226, d, 's25 m cd'), k.C.lpurple)).join('')}
+        ${k.t('e', 0, 305, 'the rest does the work', 's38 cg')}`,
+      anim: a => { a.pop('f', 0.4); a.fin('w h', 0.6); a.pop('a0', 1.2); a.pop('a1', 1.7); a.fin('s0', 2.2); a.pop('b0', 3); a.fin('s1', 3.5); a.pop('c0', 4.3); a.pop('c1', 4.7); a.fin('s2', 5.1); a.pop('r', 5.8); a.pop('q', 6.8); a.pop('k0', 7.9); a.pop('k1', 8.3); a.pop('k2', 8.7); a.fin('e', 9.6); }
+    },
+    {
+      name: "Primes", h2: "Primes: cross out the rest",
+      simple: "Write all numbers on a wall. Circle 2, cross out all its multiples. The next number that is not crossed out is 3: circle it, cross out its multiples. Go on. What stays is prime.",
+      tech: "**Sieve of Eratosthenes**: an array of booleans up to `n`. For each prime `p` with `p · p <= n`, cross out `p·p, p·p + p, ...`. Start at **p·p**, because smaller multiples are gone already. O(n log log n), nearly linear: ten million in less than a second. **One** number: test divisors only up to **√n**, because one of two factors is always at most the root. For very big numbers (cryptography) people use the **Miller-Rabin** test, which is right with a tiny chance of error. All primes above 3 look like 6k ± 1.",
+      say: "For many primes I use the sieve, starting at p squared, O(n log log n). For a single number I try divisors up to the square root.",
+      draw: k => {
+        const prime = n => n > 1 && ![2, 3, 5].some(p => n !== p && n % p === 0);
+        return Array.from({ length: 29 }, (_, i) => { const n = i + 2, x = -455 + (i % 10) * 74, y = -310 + ((i / 10) | 0) * 74; return k.box('n' + n, x, y, 66, 64, k.in(x + 33, y + 43, n, 's28 m'), k.C.card, 8); }).join('') +
+          k.seq('s', 380, -240, ['2, 4, 6 ...', '3, 9, 15 ...', '5, 25'], 's30 m') + k.t('st', 380, -190, 'crossed out', 's27 cd') + k.t('sq', 380, -115, 'start at p x p', 's28 cg') +
+          k.box('a', -460, -60, 450, 120, k.in(-235, -10, 'all up to n: sieve', 's32') + k.in(-235, 36, 'n log log n', 's28 m cd'), k.C.lgreen) + k.box('b', 10, -60, 450, 120, k.in(235, -10, 'one number', 's32') + k.in(235, 36, 'divisors up to the root', 's28 cd'), k.C.lblue) +
+          k.code('c', -460, 90, ['for (let p = 2; p * p <= n; p++)', '  if (isPrime[p])', '    for (let m = p * p; m <= n; m += p) isPrime[m] = false'], 920, 25) + k.t('e', 0, 305, 'do not search primes, cross out the others', 's38 cg');
+      },
+      anim: a => { a.pop(Array.from({ length: 29 }, (_, i) => 'n' + (i + 2)).join(' '), 0.4, 0.02); a.fin('st', 1.4); [2, 3, 5].forEach((p, i) => { const t = 1.6 + i * 1.6; a.seq('s', i, t); a.fill('n' + p, t, 'lgreen'); a.bump('n' + p, t); const M = []; for (let m = p * p; m <= 30; m += p) M.push('n' + m); a.dim(M.join(' '), t + 0.5, 0.18); }); a.fin('sq', 5.6); a.fill('n7 n11 n13 n17 n19 n23 n29', 6.2, 'lgreen'); a.pop('a', 7); a.pop('b', 7.5); a.pop('c', 8.2); a.fin('e', 9.6); }
+    },
+    {
+      name: "Fast power", h2: "A big power in few steps",
+      simple: "To get 3 to the power of 16 you do not multiply 15 times. 3, 9, 81, 6561, and once more: every step doubles the power. Four steps, not fifteen.",
+      tech: "**Fast exponentiation**: `x^n = (x²)^(n/2)`, and if `n` is odd, multiply by `x` once. **O(log n)**: a billion needs about 30 steps. With **modulo** take the rest after each multiplication: `(a · b) % m = ((a % m) · (b % m)) % m`. This is how RSA works. \"Return the answer modulo **1e9 + 7**\": a prime that fits into 32 bits. In JavaScript two such numbers multiplied are bigger than 2⁵³, so use `BigInt`. Division needs the **inverse**: `a^(m-2)`, if `m` is prime. The same trick with a matrix gives Fibonacci in O(log n).",
+      say: "I square the base and halve the exponent, multiplying the result when the exponent is odd, so O(log n). I reduce modulo m after every step, with BigInt in JavaScript to avoid precision loss.",
+      draw: k => `
+        ${[['3¹', '3'], ['3²', '9'], ['3⁴', '81'], ['3⁸', '6561'], ['3¹⁶', '43046721']].map(([p, v], i) => k.box('p' + i, -460 + i * 188, -300, 164, 130, k.in(-378 + i * 188, -245, p, 's42') + k.in(-378 + i * 188, -195, v, i > 3 ? 's27 m cd' : 's32 m cd'), k.C.lblue, 14) + (i ? k.arrow('a' + i, -294 + (i - 1) * 188, -235, -276 + (i - 1) * 188, -235, k.C.ink, 4, 12) + k.t('q' + i, -284 + (i - 1) * 188, -315, 'x itself', 's20 ca') : '')).join('')}
+        ${k.t('o', 0, -115, 'odd power? 3¹³ = 3⁸ x 3⁴ x 3¹   (13 = 1101)', 's34')}
+        ${k.code('c', -460, -75, ['while (n > 0n) {', '  if (n & 1n) result = result * x % m', '  x = x * x % m', '  n >>= 1n', '}'], 630, 26)}
+        ${k.box('s', 190, -75, 270, 110, k.in(325, -27, 'one billion', 's30') + k.in(325, 17, '30 steps', 's34 cg'), k.C.lgreen)}${k.box('m', 190, 50, 270, 130, k.in(325, 98, '1e9 + 7', 's34 m') + k.in(325, 145, 'a prime', 's28 cd'), k.C.lamber)}
+        ${k.t('t', 0, 230, 'take the rest after every step, not at the end', 's32')}${k.t('e', 0, 300, 'square it, and half of the work is gone', 's38 cg')}`,
+      anim: a => { a.pop('p0', 0.4); for (let i = 1; i < 5; i++) { a.arr('a' + i, 1 + i * 0.6, 0.2); a.pop('p' + i, 1.2 + i * 0.6); } a.fin('o', 4.6); a.flash('p0 p2 p3', 5, 'green', 3); a.pop('c', 6.2); a.hl('c', 1, 7, 26); a.hl('c', 2, 7.5, 26); a.hl('c', 3, 8, 26); a.pop('s', 7.2); a.pop('m', 8.2); a.fin('t', 9); a.fin('e', 9.8); }
+    },
+    {
+      name: "Fair chance", h2: "A fair shuffle, and one from a stream",
+      simple: "Put all cards into a hat, draw one, put it down, draw the next from the rest. Everybody sees that this is fair. Swapping random cards a few times is not.",
+      tech: "**Fisher-Yates**: from the end to the start, swap `a[i]` with `a[j]`, where `j` is random from **0 to i**. O(n), and each of the n! orders is equally likely. The usual mistake: `j` from 0 to n - 1 each time. That gives nⁿ ways, which cannot be divided evenly by n!. `arr.sort(() => Math.random() - 0.5)` is unfair too. **Reservoir sampling**: pick one item from a stream of **unknown** length. Keep item number `i` with the chance **1 / i**. In the end each one has the chance 1/n, with only one item in memory. For secrets use `crypto.getRandomValues`.",
+      say: "Fisher-Yates swaps each position with a random index from zero to i, which gives every permutation the same probability. For a stream of unknown size I use reservoir sampling: replace with probability one over i.",
+      draw: k => `
+        ${k.cells('c', ['A', 'B', 'C', 'D', 'E'], -440, -290, 110, { h: 96, fs: 44, gap: 10 })}${k.ptr('i', 95, -180, 'i', false, k.C.green)}${k.ptr('j', -265, -180, 'j', false)}
+        ${k.t('n', 330, -230, 'j: from 0 to i', 's32 m')}
+        ${k.box('g', -460, -95, 450, 100, k.in(-235, -50, 'swap with 0 to i', 's32') + k.in(-235, -10, 'every order: the same chance', 's26 cg'), k.C.lgreen)}${k.box('b', 10, -95, 450, 100, k.in(235, -50, 'sort(() => random - 0.5)', 's27 m') + k.in(235, -10, 'some orders come more often', 's26 ct'), k.C.lterra)}
+        ${k.t('s', -455, 65, 'a stream', 's30 st cd')}${[1, 2, 3, 4, 5].map((n, i) => k.node('r' + i, -220 + i * 135, 60, n, 34, k.C.lblue, 32) + k.t('p' + i, -220 + i * 135, 130, ['1/1', '1/2', '1/3', '1/4', '1/5'][i], 's28 m cd')).join('')}
+        ${k.box('k', -330, 160, 660, 80, k.in(0, 211, 'keep number i with the chance 1 / i', 's34'), k.C.lpurple, 14)}
+        ${k.t('e', 0, 305, 'you never need to know how long it is', 's38 cg')}`,
+      anim: a => { a.pop('c_0 c_1 c_2 c_3 c_4', 0.4, 0.08); a.fin('i', 1.2); a.fin('n', 1.4); a.fin('j', 1.8); a.hop('c_4', 2.4, -360, 0, 60, 0.7); a.hop('c_1', 2.4, 360, 0, 60, 0.7); a.fill('c_1', 3.2, 'lgreen'); a.mv('i', 3.8, -120, 0, 0.4); a.mv('j', 3.8, 120, 0, 0.4); a.hop('c_3', 4.4, -120, 0, 50, 0.6); a.hop('c_2', 4.4, 120, 0, 50, 0.6); a.fill('c_2', 5.1, 'lgreen'); a.pop('g', 5.8); a.pop('b', 6.4); a.fin('s', 7.2); a.pop('r0 r1 r2 r3 r4', 7.4, 0.15); a.fin('p0 p1 p2 p3 p4', 8.2); a.pop('k', 8.8); a.fin('e', 9.8); }
+    }
+  ],
+  qa: [
+    ["What does n <= 20 in a question hint at?", "A bitmask over all subsets: about a million."],
+    ["How many steps does x & (x - 1) need to reach zero?", "As many as there are ones in x."],
+    ["Up to which divisor do you test one number for prime?", "Up to its square root."],
+    ["Why do you start crossing out at p times p?", "Smaller multiples have a smaller prime factor and are gone already."],
+    ["What is the bug in most home-made shuffles?", "The random index must come from 0 to i, not from the whole array."]
+  ]
+});
+
+BE.chapter({
+  n: 14, title: "Build your own data structure", lines: ["Build your own", "structure"],
+  topics: [["LRU cache", "min stack", "the median"], ["random in O(1)", "range sums", "which structure?"]],
+  example: "Running example: the memory of a small browser",
+  blurb: "LRU cache, a stack that knows its minimum, the median of a stream, random access in O(1), range sums with updates, and a table for choosing.", lesson: "advanced-structures",
+  covers: "LRU cache with hash map and doubly linked list, min stack, median from a data stream with two heaps, insert delete get random in O(1), Fenwick tree, segment tree, range sum queries with updates, monotonic queue, choosing a data structure by the operations",
+  intro: "\"Design a structure where get and put are both O(1).\" These questions are about combining two simple things you already know, so that each one covers the weakness of the other.",
+  points: ["A map and a list, hand in hand", "The minimum without searching", "The middle of a list that grows", "Delete from the middle of an array in O(1)", "Sum of a range, while the numbers change"],
+  scenes: [
+    {
+      name: "LRU cache", h2: "LRU: throw out what was forgotten longest",
+      simple: "A small table with room for three books. Every book you use goes to the front. When a fourth one comes, the one at the back leaves: nobody has touched it for the longest time.",
+      tech: "`get` and `put` in **O(1)**. A **hash map** finds the node by its key. A **doubly linked list** keeps the order: front is new, back is old. On each use: cut the node out and put it at the front, four pointers. Full: remove the last node **and** its key from the map, so the node must know its key. Two dummy nodes, head and tail, save many `if`s. In JavaScript a `Map` keeps the order of insertion: delete and set again moves a key to the end, and `map.keys().next().value` is the oldest. Say this, then offer the list version. **LFU** counts uses instead.",
+      say: "A hash map gives O(1) lookup and a doubly linked list gives O(1) reordering and eviction. On access I move the node to the front, and at capacity I evict the tail and delete its key from the map.",
+      draw: k => `
+        ${k.t('mt', -455, -285, 'map', 's30 st cd')}${['A', 'B', 'C', 'D'].map((c, i) => k.box('m' + i, -360 + i * 110, -320, 96, 60, k.in(-312 + i * 110, -278, c, 's32 m'), i === 3 ? k.C.lgreen : k.C.lblue, 8)).join('')}
+        ${k.t('lt', -455, -140, 'list', 's30 st cd')}${k.t('f', -300, -205, 'new', 's27 cg')}${k.t('b', 80, -205, 'old', 's27 ct')}${[0, 1].map(i => k.line('l' + i, -235 + i * 190, -150, -175 + i * 190, -150, k.C.ink, 5)).join('')}
+        ${k.box('nC', -365, -190, 130, 80, k.in(-300, -138, 'C', 's40 m'), k.C.focus, 12)}${k.box('nB', -175, -190, 130, 80, k.in(-110, -138, 'B', 's40 m'), k.C.focus, 12)}${k.box('nA', 15, -190, 130, 80, k.in(80, -138, 'A', 's40 m'), k.C.focus, 12)}${k.box('nD', -365, -190, 130, 80, k.in(-300, -138, 'D', 's40 m'), k.C.lgreen, 12)}
+        ${k.seq('s', 330, -180, ['put A, B, C', 'get A: to the front', 'put D: full', 'B leaves'], 's32')}
+        ${k.box('w0', -460, -50, 450, 110, k.in(-235, -2, 'map', 's34') + k.in(-235, 40, 'finds it, but knows no order', 's26 cd'), k.C.lblue)}${k.box('w1', 10, -50, 450, 110, k.in(235, -2, 'linked list', 's34') + k.in(235, 40, 'knows the order, cannot find', 's26 cd'), k.C.lamber)}
+        ${k.code('c', -460, 85, ['const v = map.get(k); map.delete(k); map.set(k, v)', 'oldest = map.keys().next().value    // Map keeps the order'], 920, 25)}
+        ${k.t('e', 0, 285, 'one finds, one sorts: together O(1)', 's38 cg')}`,
+      anim: a => { a.fin('mt lt', 0.4); a.pop('m0 m1 m2', 0.6, 0.12); a.seq('s', 0, 0.8); a.draw('l0 l1', 1.1, 0.2); a.pop('nA', 1); a.pop('nB', 1.2); a.pop('nC', 1.4); a.fin('f b', 1.8); a.seq('s', 1, 3); a.mv('nA', 3.2, 0, -90, 0.4); a.mv('nC nB', 3.5, 190, 0, 0.5); a.mv('nA', 3.9, -380, 0, 0.5); a.seq('s', 2, 5.2); a.flash('nB', 5.5, 'terra', 3); a.seq('s', 3, 6.2); a.out('nB', 6.3); a.dim('m1', 6.3, 0.15); a.mv('nC', 6.7, 380, 0, 0.4); a.mv('nA', 6.7, -190, 0, 0.4); a.pop('nD', 7.1); a.pop('m3', 7.1); a.pop('w0', 8); a.pop('w1', 8.5); a.pop('c', 9.3); a.fin('e', 10.3); }
+    },
+    {
+      name: "Min stack", h2: "A stack that knows its minimum",
+      simple: "On every plate you write a small note: \"the smallest until here is 2\". When you take the plate away, the note goes away with it, and the plate below still has its own note.",
+      tech: "`push`, `pop`, `top` and `getMin`, all in **O(1)**. One variable for the minimum is not enough: after a `pop` you would not know the last one. So save a **pair** for each element: the value, and the minimum of everything below including it. Or a second stack that takes a new value only if it is **less than or equal** to its top. Forgetting the \"equal\" is the typical bug: with 2, 2 and one pop the minimum would be lost. A **queue with a maximum** can be made from two such stacks, and a queue from two stacks costs O(1) on average.",
+      say: "I store with each element the minimum so far, so getMin reads the top and pop needs no extra work. With a second stack I must push on less than or equal, otherwise duplicates break it.",
+      draw: k => `
+        ${[[5, 5], [2, 2], [7, 2], [1, 1]].map(([v, m], i) => k.box('p' + i, -420, 40 - i * 88, 380, 76, k.in(-320, 92 - i * 88, v, 's44 m') + k.in(-150, 90 - i * 88, 'min ' + m, 's32 m cg'), k.C.lblue, 12)).join('')}${k.line('b', -440, 126, -20, 126, k.C.ink, 7)}
+        ${k.box('g', 60, -300, 400, 110, k.in(260, -254, 'getMin', 's32 m cd'), k.C.lgreen)}${k.seq('gv', 260, -208, ['5', '2', '2', '1', '2'], 's42 m ns')}
+        ${k.box('x', 60, -165, 400, 130, k.in(260, -115, 'only one variable?', 's32') + k.in(260, -68, 'after a pop it is lost', 's28 ct'), k.C.lterra)}${k.box('y', 60, -10, 400, 130, k.in(260, 40, 'second stack?', 's32') + k.in(260, 87, 'push if x <= top', 's30 m cg'), k.C.lamber)}
+        ${k.t('q', 0, 195, '2 and 2 again: without "equal" the minimum is lost', 's32 ct')}${k.t('e', 0, 275, 'every plate carries its own note', 's38 cg')}`,
+      anim: a => { a.draw('b', 0.3, 0.3); a.pop('g', 0.5); for (let i = 0; i < 4; i++) { a.pop('p' + i, 0.9 + i * 1.1); a.seq('gv', i, 1.2 + i * 1.1); } a.mv('p3', 5.4, 0, -90, 0.4); a.out('p3', 5.7); a.seq('gv', 4, 5.9); a.pop('x', 7); a.pop('y', 7.9); a.fin('q', 8.8); a.fin('e', 9.7); }
+    },
+    {
+      name: "The median", h2: "The middle of a growing list",
+      simple: "People come into a room one by one. You make two groups: the small ones and the tall ones, equal in size. The tallest of the small and the smallest of the tall stand at the door. The middle is always right there.",
+      tech: "**Median of a stream** with **two heaps**. A **max heap** holds the smaller half, a **min heap** the bigger half. Add: put it into the max heap, move its top to the min heap, and if that one is bigger now, move one back. So the sizes differ by at most one. The median is the top of the bigger heap, or the mean of both tops. Add costs **O(log n)**, reading **O(1)**. A sorted array would need O(n) for each insert. JavaScript has **no heap** built in: say so, and write a small one or use a library if it is allowed. For a **window** you must also remove old ones: lazy deletion.",
+      say: "A max heap for the lower half and a min heap for the upper half, balanced to differ by at most one. Insert is O(log n) and the median is at the tops, O(1).",
+      draw: k => `
+        ${k.t('l', -235, -285, 'smaller half', 's32')}${k.t('r', 235, -285, 'bigger half', 's32')}
+        ${k.path('t0', 'M-440,-240 L-30,-140 L-440,-40 Z', k.C.blue, 6)}${k.path('t1', 'M440,-240 L30,-140 L440,-40 Z', k.C.amber, 6)}
+        ${[[1, -370, -140], [3, -250, -140], [4, -110, -140]].map(([v, x, y], i) => k.node('a' + i, x, y, v, i === 2 ? 44 : 34, i === 2 ? k.C.focus : k.C.lblue, 36)).join('')}${[[6, 110, -140], [8, 250, -140], [9, 370, -140]].map(([v, x, y], i) => k.node('b' + i, x, y, v, i ? 34 : 44, i ? k.C.lamber : k.C.focus, 36)).join('')}
+        ${k.t('m0', -235, 10, 'max heap: the biggest is in front', 's26 cd')}${k.t('m1', 235, 10, 'min heap: the smallest is in front', 's26 cd')}
+        ${k.box('q', -330, 40, 660, 90, k.in(0, 98, 'median = (4 + 6) / 2 = 5', 's42 m'), k.C.lgreen)}
+        ${[['add', 'log n', 'lblue'], ['read', '1', 'lgreen'], ['sorted array: add', 'n', 'lterra']].map(([n, d, c], i) => k.box('k' + i, -460 + i * 310, 155, 296, 90, k.in(-375 + i * 310 + (i === 2 ? 25 : 0), 210, n, i === 2 ? 's25' : 's32') + k.in(-235 + i * 310 + (i === 2 ? 22 : 0), 210, d, 's34 m'), k.C[c], 12)).join('')}
+        ${k.t('e', 0, 312, 'the middle always stands at the door', 's38 cg')}`,
+      anim: a => { a.fin('l r', 0.4); a.draw('t0 t1', 0.6, 0.5); a.pop('a2', 1.4); a.pop('b0', 1.9); a.pop('a1', 2.5); a.pop('b1', 3); a.pop('a0', 3.6); a.pop('b2', 4.1); a.fin('m0 m1', 4.8); a.flash('a2 b0', 5.6, 'green', 3); a.pop('q', 6); a.pop('k0', 7.4); a.pop('k1', 7.8); a.pop('k2', 8.2); a.fin('e', 9.4); }
+    },
+    {
+      name: "Random in O(1)", h2: "Insert, delete and random, all O(1)",
+      simple: "A row of chairs without gaps. If somebody in the middle leaves, do not let everybody move up. The last person in the row simply takes the empty chair.",
+      tech: "A **set** can insert and delete in O(1), but cannot give the \"5th\" element. An **array** can, but deleting in the middle costs O(n). Together: the array holds the values, a **map** holds value to index. Delete: copy the **last** element into the hole, change its index in the map, and `pop()` the end. The order gets lost, and that is fine here. `getRandom` picks a random index, and each element has the same chance. If **duplicates** are allowed, the map holds a set of indexes. This \"swap with the last\" trick is useful everywhere, for example in games with thousands of bullets.",
+      say: "An array for O(1) random access plus a map from value to index. To delete I overwrite the element with the last one, update the map and pop, so nothing has to shift.",
+      draw: k => `
+        ${k.cells('c', ['tea', 'milk', 'cake', 'rice', 'dal'], -455, -290, 118, { h: 90, fs: 30, gap: 8, fill: k.C.lblue })}${[0, 1, 2, 3, 4].map(i => k.t('x' + i, -396 + i * 126, -170, i, 's22 cd m')).join('')}${k.box('m', 200, -310, 260, 230, k.in(330, -270, 'map', 's28 cd'), k.C.card)}${k.t('m0', 330, -220, 'milk: 1', 's30 m ns')}${k.seq('m1', 330, -170, ['dal: 4', 'dal: 1'], 's30 m ns')}${k.t('m2', 330, -120, '...', 's30 m ns')}
+        ${k.seq('s', -150, -110, ['delete milk', 'dal takes the place', 'pop the end'], 's36')}
+        ${k.box('a', -460, -50, 450, 110, k.in(-235, -2, 'array', 's34') + k.in(-235, 40, 'random: a quick index', 's27 cg'), k.C.lblue)}${k.box('b', 10, -50, 450, 110, k.in(235, -2, 'map', 's34') + k.in(235, 40, 'where does milk sit?', 's27 cg'), k.C.lamber)}
+        ${k.code('q', -460, 85, ['const i = at.get(x), last = list.at(-1)', 'list[i] = last; at.set(last, i)', 'list.pop(); at.delete(x)'], 780, 28)}
+        ${k.t('e', 0, 305, 'swap with the last, then cut the end', 's38 cg')}`,
+      anim: a => { a.pop('c_0 c_1 c_2 c_3 c_4', 0.4, 0.08); a.fin('x0 x1 x2 x3 x4', 0.7); a.pop('m', 1.2); a.fin('m0 m2', 1.4); a.seq('m1', 0, 1.4); a.seq('s', 0, 2.4); a.flash('c_1', 2.6, 'terra', 3); a.out('c_1', 3.8); a.seq('s', 1, 4); a.hop('c_4', 4.2, -378, 0, 80, 0.9); a.seq('m1', 1, 5.1); a.seq('s', 2, 5.6); a.dim('m0', 5.7, 0.15); a.out('x4', 5.7); a.pop('a', 6.4); a.pop('b', 6.9); a.pop('q', 7.7); a.hl('q', 1, 8.4, 28); a.fin('e', 9.6); }
+    },
+    {
+      name: "Range sums", h2: "Range sums while the numbers change",
+      simple: "A company has bosses over two people, over four, over eight. For the sum of a department you ask one or two bosses, not all people. If one salary changes, only the bosses above him must write a new number.",
+      tech: "**Prefix sums** answer in O(1), but one change costs O(n). A **segment tree** does both in **O(log n)**: each node holds the sum of its part. It also works for minimum, maximum and gcd, and with **lazy propagation** you can add to a whole range at once. A **Fenwick tree** (BIT) is shorter, only for sums and similar: `i += i & -i` to update, `i -= i & -i` to read. Typical question: **count smaller numbers after self**. In most interviews it is enough to know when you need it. If nothing changes, prefix sums are the right answer.",
+      say: "Static data: prefix sums. With point updates and range queries: a Fenwick tree for sums or a segment tree for min, max and range updates, both O(log n) per operation.",
+      draw: k => {
+        const L = [3, 1, 4, 2], X = [-390, -230, -70, 90];
+        return X.map((x, i) => k.line('e' + i, x, -92, i < 2 ? -310 : 10, -168, k.C.ink, 4)).join('') + k.line('f0', -310, -212, -150, -258, k.C.ink, 4) + k.line('f1', 10, -212, -150, -258, k.C.ink, 4) + L.map((v, i) => k.box('l' + i, X[i] - 55, -92, 110, 70, i === 2 ? '' : k.in(X[i], -44, v, 's36 m'), k.C.lblue, 10)).join('') + k.seq('lv', -70, -44, ['4', '9'], 's36 m ns') +
+          k.box('m0', -370, -218, 120, 56, k.in(-310, -178, 4, 's34 m'), k.C.lamber, 10) + k.box('m1', -50, -218, 120, 56, '', k.C.lamber, 10) + k.seq('mv', 10, -178, ['6', '11'], 's34 m ns') + k.box('r', -215, -314, 130, 60, '', k.C.focus, 10) + k.seq('rv', -150, -271, ['10', '15'], 's36 m ns') +
+          k.t('u', 320, -230, '4 becomes 9', 's32 ct') + k.t('u2', 320, -185, 'only 3 numbers', 's30') + k.t('u3', 320, -145, 'are written', 's30') +
+          [['prefix sums', '1', 'n', 'lblue'], ['segment tree', 'log n', 'log n', 'lgreen'], ['simple loop', 'n', '1', 'lterra']].map(([n, q, u, c], i) => k.box('k' + i, -460, 40 + i * 72, 920, 62, k.in(-310, 82 + i * 72, n, 's31') + k.in(80, 82 + i * 72, 'ask: ' + q, 's29 m') + k.in(320, 82 + i * 72, 'change: ' + u, 's29 m'), k.C[c], 10)).join('') + k.t('e', 0, 310, 'nothing changes? prefix sums are enough', 's36 cg');
+      },
+      anim: a => { a.pop('l0 l1 l2 l3', 0.4, 0.1); a.seq('lv', 0, 0.7); a.draw('e0 e1 e2 e3', 1.1, 0.3); a.pop('m0 m1', 1.4, 0.1); a.seq('mv', 0, 1.7); a.draw('f0 f1', 2.1, 0.3); a.pop('r', 2.4); a.seq('rv', 0, 2.6); a.fin('u', 3.8); a.seq('lv', 1, 4); a.flash('l2', 4, 'terra', 1); a.seq('mv', 1, 4.6); a.flash('m1', 4.6, 'terra', 1); a.seq('rv', 1, 5.2); a.flash('r', 5.2, 'terra', 1); a.fin('u2 u3', 5.7); a.pop('k0', 6.8); a.pop('k1', 7.4); a.pop('k2', 8); a.fin('e', 9.2); }
+    },
+    {
+      name: "Which structure", h2: "What must be quick? Then choose",
+      simple: "Do not ask \"which tool do I like?\". Ask \"what do I do all day?\". Who cuts bread all day needs a knife, not a Swiss army tool.",
+      tech: "Write down the operations and how often each comes. **Find by key**: hash map. **Order, next bigger, range**: balanced tree or sorted array. **Smallest again and again**: heap. **Last in, first out**: stack. **Both ends**: deque. **Beginning of words**: trie. **Same group?**: union find. **Range sum with changes**: Fenwick or segment tree. **Maybe in the set, tiny memory**: Bloom filter. If one structure is not enough, combine **two** and keep them in step, as in the LRU cache. JavaScript has only `Map`, `Set` and arrays, so say what you would use in a real project.",
+      say: "I list the required operations with their frequency and pick the structure that makes the frequent ones cheap. If one is not enough, I combine two, such as a map with a linked list.",
+      draw: k => [['find by key', 'hash map', 'lgreen'], ['next bigger, range', 'balanced tree', 'lblue'], ['the smallest, again', 'heap', 'lamber'], ['both ends', 'deque', 'lpurple'], ['beginning of words', 'trie', 'lgreen'], ['same group?', 'union find', 'lblue'], ['maybe, tiny memory', 'Bloom filter', 'lterra']].map(([q, n, c], i) => k.box('q' + i, -460, -325 + i * 78, 490, 64, k.in(-215, -283 + i * 78, q, 's31'), k.C.card, 10) + k.arrow('a' + i, 38, -293 + i * 78, 92, -293 + i * 78, k.C.ink, 4, 14) + k.box('n' + i, 102, -325 + i * 78, 358, 64, k.in(281, -283 + i * 78, n, 's32'), k.C[c], 10)).join('') + k.t('e', 0, 285, 'one is not enough? take two, and keep them in step', 's36 cg'),
+      anim: a => { for (let i = 0; i < 7; i++) { a.pop('q' + i, 0.4 + i * 1.1); a.arr('a' + i, 0.7 + i * 1.1, 0.2); a.pop('n' + i, 0.9 + i * 1.1); } a.fin('e', 9); }
+    }
+  ],
+  qa: [
+    ["Which two structures make an LRU cache?", "A hash map and a doubly linked list."],
+    ["Why is one variable not enough for a min stack?", "After a pop you do not know the minimum before it."],
+    ["How do two heaps give the median?", "The tops are the biggest of the small half and the smallest of the big half."],
+    ["How do you delete from the middle of an array in O(1)?", "Put the last element into the hole and cut the end, if the order does not matter."],
+    ["When are prefix sums not enough?", "When the numbers change between the questions."]
+  ]
+});

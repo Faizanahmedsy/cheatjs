@@ -2,7 +2,7 @@ BE.chapter({
   n: 2, title: "SQL, step by step", lines: ["SQL, step", "by step"],
   topics: [["order of a query", "GROUP BY", "HAVING"], ["NULL", "subqueries", "DELETE, TRUNCATE"]],
   example: "Running example: the orders of Billu's tea stall",
-  blurb: "The real order of a query, GROUP BY, WHERE or HAVING, the traps of NULL, subqueries with EXISTS, and DELETE against TRUNCATE.", lesson: "transactions",
+  blurb: "The real order of a query, GROUP BY, WHERE or HAVING, the traps of NULL, subqueries with EXISTS, and DELETE against TRUNCATE.", lesson: "sql-for-interviews",
   covers: "logical order of a SQL query, FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY and LIMIT, aggregates, COUNT star against COUNT column, NULL and three-valued logic, NOT IN trap, subqueries, EXISTS, CTE, DDL and DML, DELETE, TRUNCATE and DROP",
   intro: "You write SELECT first, but the database does it almost last. When you know the real order, most confusing SQL errors suddenly make sense.",
   points: ["Why an alias does not work in WHERE", "What GROUP BY really does to the rows", "WHERE or HAVING in one sentence", "Why NULL = NULL is not true", "IN, EXISTS and a query inside a query"],

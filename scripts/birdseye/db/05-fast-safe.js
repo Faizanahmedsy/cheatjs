@@ -2,7 +2,7 @@ BE.chapter({
   n: 5, title: "Fast queries and safe writes", lines: ["Fast queries,", "safe writes"],
   topics: [["EXPLAIN", "composite index", "index not used"], ["N+1, pages", "locks", "replicas, sharding"]],
   example: "Running example: a shop with 10 million orders",
-  blurb: "Reading EXPLAIN, composite and covering indexes, when an index is ignored, N+1 and pagination, locks, and growing to many machines.", lesson: "transactions",
+  blurb: "Reading EXPLAIN, composite and covering indexes, when an index is ignored, N+1 and pagination, locks, and growing to many machines.", lesson: "indexing",
   covers: "EXPLAIN ANALYZE, sequential and index scan, composite index and the leftmost rule, covering index, selectivity, functions on columns, LIKE with a leading wildcard, N+1 queries, offset and keyset pagination, SELECT FOR UPDATE, optimistic locking, deadlock, read replicas, partitioning, sharding and connection pools",
   intro: "The page of the shop needs six seconds. Nobody changed the code. The table just grew to ten million rows. Here is how you find the reason and fix it.",
   points: ["Ask the database for its plan", "The order of columns in an index", "Five ways to make an index useless", "Page 5000 without waiting", "Two people buy the last piece"],

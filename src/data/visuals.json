@@ -332,7 +332,7 @@
   "group": "dsa",
   "name": "DSA",
   "cat": "billu-books",
-  "intro": "From Big O to dynamic programming. Watch pointers, trees and graphs move, then learn what to say in the interview.",
+  "intro": "From Big O to dynamic programming and your own LRU cache. Watch pointers, trees and graphs move, then learn what to say in the interview.",
   "chapters": [
    {
     "n": 1,
@@ -381,6 +381,42 @@
     "title": "Recursion, backtracking and DP",
     "blurb": "Call stack, backtracking, repeated work, filling a table, greedy, and choosing the pattern.",
     "href": "dsa-birds-eye#chapter-8"
+   },
+   {
+    "n": 9,
+    "title": "Windows, pairs and intervals",
+    "blurb": "A window that grows and shrinks, 3Sum, merging intervals, meeting rooms, the monotonic stack, and the maximum of each window.",
+    "href": "dsa-birds-eye#chapter-9"
+   },
+   {
+    "n": 10,
+    "title": "Strings and tries",
+    "blurb": "Palindromes from the middle, anagrams by counting, the trie for prefixes, autocomplete, and two ways to find a word in a long text.",
+    "href": "dsa-birds-eye#chapter-10"
+   },
+   {
+    "n": 11,
+    "title": "More graphs",
+    "blurb": "Grids and many starting points, two colours and cycles, union find, the cheapest network, negative weights, and a table for choosing.",
+    "href": "dsa-birds-eye#chapter-11"
+   },
+   {
+    "n": 12,
+    "title": "Dynamic programming patterns",
+    "blurb": "Four questions for every DP, then house robber, grid paths, knapsack, coin change, edit distance and the longest rising line.",
+    "href": "dsa-birds-eye#chapter-12"
+   },
+   {
+    "n": 13,
+    "title": "Bits, numbers and chance",
+    "blurb": "All subsets with a counter, counting ones, the greatest common divisor, primes with a sieve, fast powers with modulo, and a fair shuffle.",
+    "href": "dsa-birds-eye#chapter-13"
+   },
+   {
+    "n": 14,
+    "title": "Build your own data structure",
+    "blurb": "LRU cache, a stack that knows its minimum, the median of a stream, random access in O(1), range sums with updates, and a table for choosing.",
+    "href": "dsa-birds-eye#chapter-14"
    }
   ]
  },

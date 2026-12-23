@@ -16,8 +16,8 @@
   {
     "key": "dsa", "slug": "dsa-birds-eye", "page": "dsa", "group": "dsa", "cat": "billu-books",
     "series": "DSA Visuals", "short": "DSA", "name": "DSA",
-    "intro": "From Big O to dynamic programming. Watch pointers, trees and graphs move, then learn what to say in the interview.",
-    "about": "Data structures and algorithms explained with moving pictures: Big O, arrays, linked lists, hash maps, trees, graphs, sorting and dynamic programming. Simple first, then technical, then what to say in the interview.",
+    "intro": "From Big O to dynamic programming and your own LRU cache. Watch pointers, trees and graphs move, then learn what to say in the interview.",
+    "about": "Data structures and algorithms explained with moving pictures: Big O, arrays, linked lists, hash maps, trees, graphs, sorting, dynamic programming, strings and tries, intervals, union find and an LRU cache. Simple first, then technical, then what to say in the interview.",
     "lessonBase": "/class/dsa-course/"
   },
   {
