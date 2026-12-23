@@ -14,15 +14,15 @@ export const HOME_FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Where can I learn OS, networks, DBMS and OOP for interviews?",
-    a: "CS Core in Billu Class covers all four: 8 visual chapters, 17 lessons with worked examples, a quiz, a mock interview and a one-page revision sheet for each subject. It is written for product company interviews and is free.",
+    a: "CS Core in Billu Class covers all four, plus computer architecture. Each subject has its own set of visual chapters, and there are lessons with worked examples, a quiz, flashcards, a mock interview and one-page revision sheets. It is written for product company interviews and is free.",
   },
   {
     q: "Is Billu Class really free?",
-    a: "Yes. There is no sign up, no credit card and no third-party ads. Your progress is saved on your own device.",
+    a: "Yes. There is no sign up, no credit card and no third-party ads. Your progress is saved on your own device, and you can move it to another one with a file.",
   },
   {
     q: "What is Billu Class?",
-    a: "Billu Class (formerly Cheat JS) is a free website from Ustad Billu with visual lessons for DSA, AI and ML, AWS and JavaScript. You watch code run line by line instead of only reading about it.",
+    a: "Billu Class (formerly Cheat JS) is a free website from Ustad Billu with visual lessons for DSA, system design, AI and ML, JavaScript, React, operating systems, computer networks, DBMS, OOP and AWS. You watch code run line by line instead of only reading about it.",
   },
   {
     q: "How do I start learning DSA from zero?",
@@ -31,10 +31,6 @@ export const HOME_FAQ: { q: string; a: string }[] = [
   {
     q: "What does the DSA Visualizer show?",
     a: "It runs the solution one line at a time and shows the array boxes with index pointers, map and set lookups, every variable, a dry-run table of each loop pass and a plain-English reason for every step. It has 174 questions, a quiz mode and a JavaScript, Python, Java and C++ view.",
-  },
-  {
-    q: "Is it free, and do I need an account?",
-    a: "Yes, it is completely free and needs no account. Your progress is saved in your own browser.",
   },
   {
     q: "Is it good for the AWS Solutions Architect Associate (SAA-C03) exam?",

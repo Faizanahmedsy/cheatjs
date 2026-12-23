@@ -13,11 +13,14 @@ const nextConfig: NextConfig = {
       { source: `/:path((?!${BASE_PATH.slice(1)}(?:/|$)).*)`, has: host, destination: `https://ustadbillu.in${BASE_PATH}/:path`, basePath: false as const, permanent: true },
     ];
   },
+  // Font files never change, so browsers may keep them.
+  async headers() {
+    return [{ source: '/visual/fonts/:file*.woff2', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] }];
+  },
   // Fully visual explainers are static pages in public/visual/<slug>/index.html.
   async rewrites() {
     return [{ source: '/visual/:slug', destination: '/visual/:slug/index.html' }];
   },
-  /* config options here */
   // The AWS v2 pages read their Notion snapshots from content/aws-v2 at runtime.
   outputFileTracingIncludes: {
     '/aws-saa-v2': ['./content/aws-v2/**/*'],
@@ -27,34 +30,8 @@ const nextConfig: NextConfig = {
     '/search-index.json': ['./content/**/*'],
     '/flashcards': ['./content/**/*'],
   },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'placehold.co',
-        port: '',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
-        port: '',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'picsum.photos',
-        port: '',
-        pathname: '/**',
-      },
-    ],
-  },
+  // Lint is run by hand (pnpm lint). Type errors do stop a build.
+  eslint: { ignoreDuringBuilds: true },
 };
 
 export default nextConfig;

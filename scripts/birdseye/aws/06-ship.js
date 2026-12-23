@@ -2,6 +2,8 @@ BE.chapter({
   n: 6, title: "Ship it, watch it, put it together", lines: ["Ship it,", "watch it, join it"],
   topics: [["CI/CD", "blue and green", "monitoring"], ["secrets", "cost", "full design"]],
   example: "Running example: a new version of Billu's shop on a Friday",
+  blurb: "CI/CD, blue/green, CloudWatch and CloudTrail, secrets, cost, and the full design.", lesson: "cloudwatch",
+  covers: "CodePipeline, CodeBuild, CodeDeploy, blue/green and canary, CloudWatch, CloudTrail, Secrets Manager, cost control, three-tier architecture",
   intro: "You know the parts. Now you release code safely, notice problems early, keep the bill small, and join everything into one design you can draw in an interview.",
   points: ["A pipeline from Git to production", "Releases you can undo", "CloudWatch and CloudTrail", "Secrets and cost", "The full three-tier picture"],
   scenes: [

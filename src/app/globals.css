@@ -148,7 +148,7 @@
 /* AI Visual Lab — theme tokens scoped to the lab so the rest of the site is untouched. */
 .ai-lab,
 .ai-lab-pop {
-  --lab-mono: Inter, ui-sans-serif, system-ui, sans-serif; /* same font as the rest of the app (was a code font) */
+  --lab-mono: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif; /* same font as the rest of the app (was a code font) */
   /* Ustad Billu palette: ink night, paper text, terra accent */
   --lab-bg: #09090b;
   --lab-scene: #101012;
@@ -268,7 +268,7 @@ html[data-mode="light"] .lab-side {
   border-top: 1px solid rgb(var(--c-slate-700) / 0.6);
 }
 .reader-root .reader-article :where(pre, code, pre *) {
-  font-family: "Source Code Pro", ui-monospace, monospace !important;
+  font-family: var(--font-code), "Source Code Pro", ui-monospace, monospace !important;
   text-align: left;
   letter-spacing: normal;
   word-spacing: normal;

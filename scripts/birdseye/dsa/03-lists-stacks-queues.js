@@ -2,6 +2,8 @@ BE.chapter({
   n: 3, title: "Linked lists, stacks and queues", lines: ["Lists, stacks", "and queues"],
   topics: [["nodes", "insert", "reverse"], ["fast and slow", "stack", "queue"]],
   example: "Running example: a treasure hunt, a pile of plates and a ticket line",
+  blurb: "Nodes and arrows, reversing a list, fast and slow pointers, brackets with a stack, and queues.", lesson: "linked-lists",
+  covers: "singly linked lists, insert, reverse, Floyd's cycle detection, stack and valid brackets, queue",
   intro: "An array keeps items side by side. A linked list lets them live anywhere and connects them with arrows. Stacks and queues are simple rules about which item leaves first.",
   points: ["How nodes point to each other", "Insert and delete by changing arrows", "Reversing a list, the classic question", "Fast and slow pointers", "Stack: last in, first out. Queue: first in, first out"],
   scenes: [

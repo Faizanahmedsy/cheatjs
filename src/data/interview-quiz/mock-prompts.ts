@@ -97,12 +97,12 @@ export const MOCK_TRACKS: readonly MockTrack[] = [
 export const TOPIC_LESSON: Partial<Record<Topic, { label: string; href: string }>> = {
   "system-design": { label: "System Design lessons", href: "/system-design" },
   backend: { label: "Backend Visuals", href: "/explainers/backend" },
-  databases: { label: "DBMS lessons", href: "/cs-core/database-design" },
+  databases: { label: "DBMS and SQL Visuals", href: "/explainers/dbms-sql" },
   "ai-ml": { label: "AI & ML Visuals", href: "/explainers/ai-ml" },
   dsa: { label: "DSA Visuals", href: "/explainers/dsa" },
   aws: { label: "AWS Visuals", href: "/explainers/aws" },
-  os: { label: "Operating systems lessons", href: "/cs-core/processes-and-threads" },
-  networks: { label: "Network lessons", href: "/cs-core/network-layers" },
-  oop: { label: "OOP and design lessons", href: "/cs-core/oop-basics" },
+  os: { label: "Operating Systems Visuals", href: "/explainers/operating-systems" },
+  networks: { label: "Computer Networks Visuals", href: "/explainers/computer-networks" },
+  oop: { label: "OOP Visuals", href: "/explainers/oop-design" },
   "js-core": { label: "JavaScript cheatsheets", href: "/javascript" },
 };

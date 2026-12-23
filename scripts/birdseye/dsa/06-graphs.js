@@ -10,6 +10,8 @@
     n: 6, title: "Graphs: things and connections", lines: ["Graphs: things", "and connections"],
     topics: [["nodes and edges", "adjacency list"], ["BFS", "DFS", "topological sort", "Dijkstra"]],
     example: "Running example: a small city with six places",
+  blurb: "Adjacency lists, BFS, DFS, topological sort, Dijkstra, and how to pick one.", lesson: "graph-basics",
+  covers: "adjacency list, BFS, DFS, topological sort with Kahn's algorithm, Dijkstra, union find, choosing the algorithm",
     intro: "Maps, friends, web links, course prerequisites and network cables are all graphs. Once you see the graph inside a question, a few algorithms solve most of it.",
     points: ["How to store a graph", "BFS for the fewest steps", "DFS for exploring everything", "Ordering tasks that depend on each other", "Dijkstra for the cheapest road"],
     scenes: [

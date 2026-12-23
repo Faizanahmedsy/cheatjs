@@ -1,6 +1,6 @@
 /* Billu Class service worker: lets saved pages open offline. */
 const PAGES = "cheatjs-pages-v1";
-const ASSETS = "cheatjs-assets-v2";
+const ASSETS = "cheatjs-assets-v3";
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => {
@@ -51,7 +51,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   // Static files: cache first
-  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/") || /\.(woff2?|png|svg|ico|css|js)$/.test(url.pathname)) {
+  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/") || /\.(woff2?|png|webp|svg|ico|css|js)$/.test(url.pathname)) {
     event.respondWith(
       (async () => {
         const cache = await caches.open(ASSETS);

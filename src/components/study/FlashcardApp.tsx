@@ -1,19 +1,20 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Check, RotateCcw, Shuffle, X } from "lucide-react";
-import type { Card } from "@/lib/flashcards";
+import { Check, ChevronDown, RotateCcw, Shuffle, X } from "lucide-react";
+import type { Card, Unit } from "@/lib/flashcards";
+import { CARD_TRACKS } from "@/lib/card-tracks";
 import { useStudy } from "@/lib/study";
 import { cn } from "@/lib/utils";
 
-type Unit = { track: string; slug: string; title: string; trackLabel: string };
 type Mode = "cards" | "quiz";
 type Scope = "due" | "weak" | "all";
 
 const KIND_LABEL: Record<Card["kind"], string> = {
+  visual: "Interview question",
   term: "Term",
   exam: "Exam clue",
-  qa: "Question",
+  qa: "Exam question",
   topic: "Concept",
   trap: "Traps",
 };
@@ -25,6 +26,14 @@ function shuffle<T>(arr: T[]): T[] {
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
+}
+
+/** Short rounds are easier to finish. Cards that are due come first, then new ones. */
+const ROUND = 20;
+function makeRound(pool: Card[], states: Record<string, { due: number }>): string[] {
+  const seen = pool.filter((c) => states[c.id]).sort((a, b) => states[a.id].due - states[b.id].due);
+  const fresh = shuffle(pool.filter((c) => !states[c.id]));
+  return shuffle([...seen, ...fresh].slice(0, ROUND)).map((c) => c.id);
 }
 
 const chip = (on: boolean) =>
@@ -39,12 +48,12 @@ export function FlashcardApp({ cards, units }: { cards: Card[]; units: Unit[] })
   const [scope, setScope] = useState<Scope>("due");
   const [trackF, setTrackF] = useState<string>("all");
   const [unitF, setUnitF] = useState<string>("all");
-  // ?track=aws or ?track=gen-ai (from a subject's Practice tab) opens on that track.
+  // ?track=dsa (from a subject's Revise tab) opens on that subject.
   useEffect(() => {
     const track = new URLSearchParams(window.location.search).get("track");
-    if (track === "aws" || track === "gen-ai") setTrackF(track);
+    if (CARD_TRACKS.some((t) => t.id === track)) setTrackF(track as string);
   }, []);
-  const [kinds, setKinds] = useState<Set<Card["kind"]>>(new Set(["term", "exam", "topic", "trap", "qa"]));
+  const [kinds, setKinds] = useState<Set<Card["kind"]>>(new Set(["visual", "term", "exam", "topic", "trap", "qa"]));
   const [order, setOrder] = useState<string[]>([]);
   const [idx, setIdx] = useState(0);
   const [flipped, setFlipped] = useState(false);
@@ -73,7 +82,7 @@ export function FlashcardApp({ cards, units }: { cards: Card[]; units: Unit[] })
   const poolKey = pool.map((c) => c.id).join("|");
   const filterKey = `${mode}|${scope}|${trackF}|${unitF}|${[...kinds].sort().join(",")}`;
   useEffect(() => {
-    setOrder(shuffle(pool.map((c) => c.id)));
+    setOrder(makeRound(pool, study.cards));
     setIdx(0);
     setFlipped(false);
     setPicked([]);
@@ -124,67 +133,85 @@ export function FlashcardApp({ cards, units }: { cards: Card[]; units: Unit[] })
     setRevealed(true);
   };
 
-  const all = cards.length;
+  const mine = trackF === "all" ? cards : cards.filter((c) => c.track === trackF);
+  const now = Date.now();
   const stats = {
-    learned: cards.filter((c) => (study.cards[c.id]?.box ?? 0) >= 4).length,
-    weak: cards.filter((c) => study.cards[c.id]?.weak).length,
-    seen: cards.filter((c) => study.cards[c.id]).length,
+    due: mine.filter((c) => (study.cards[c.id]?.due ?? Infinity) <= now).length,
+    learned: mine.filter((c) => (study.cards[c.id]?.box ?? 0) >= 4).length,
+    fresh: mine.filter((c) => !study.cards[c.id]).length,
   };
   const visibleUnits = units.filter((u) => trackF === "all" || u.track === trackF);
+  const pickTrack = (id: string) => {
+    setTrackF(id);
+    setUnitF("all");
+    if (!cards.some((c) => c.kind === "qa" && (id === "all" || c.track === id))) setMode("cards");
+  };
+  const hasQuiz = mine.some((c) => c.kind === "qa");
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-8 text-slate-50">
-      <h1 className="font-headline text-3xl font-bold text-slate-100">Flashcards and quiz</h1>
-      <p className="mt-1 text-sm text-slate-400">
-        Made automatically from your Notion notes: {all} cards. Cards you get wrong come back sooner. Progress is saved in this browser.
-      </p>
-      <p className="mt-2 text-xs text-slate-500">{stats.seen} seen · {stats.learned} learned · {stats.weak} weak</p>
+      <h1 className="font-headline text-3xl font-bold text-slate-100">Flashcards</h1>
+      <p className="mt-1 text-sm text-slate-400">Cards you get wrong come back sooner. Cards you know come back after days or weeks.</p>
 
-      <div className="mt-5 space-y-3">
-        <div className="flex flex-wrap gap-2">
-          <button className={chip(mode === "cards")} onClick={() => setMode("cards")}>Flashcards</button>
-          <button className={chip(mode === "quiz")} onClick={() => setMode("quiz")}>Quiz (multiple choice)</button>
-          <span className="mx-1 text-slate-600">|</span>
-          {(["due", "weak", "all"] as Scope[]).map((s) => (
-            <button key={s} className={chip(scope === s)} onClick={() => setScope(s)}>
-              {s === "due" ? "Due + new" : s === "weak" ? "Weak only" : "Everything"}
-            </button>
-          ))}
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <select aria-label="Track" value={trackF} onChange={(e) => { setTrackF(e.target.value); setUnitF("all"); }} className="rounded-md border border-slate-600 bg-slate-800 px-2 py-1.5 text-sm">
-            <option value="all">All tracks</option>
-            <option value="aws">AWS SAA</option>
-            <option value="gen-ai">Gen AI</option>
-          </select>
-          <select aria-label="Chapter" value={unitF} onChange={(e) => setUnitF(e.target.value)} className="max-w-full rounded-md border border-slate-600 bg-slate-800 px-2 py-1.5 text-sm">
-            <option value="all">All chapters</option>
-            {visibleUnits.map((u) => <option key={`${u.track}:${u.slug}`} value={`${u.track}:${u.slug}`}>{u.trackLabel}: {u.title}</option>)}
-          </select>
-        </div>
-        {mode === "cards" ? (
+      <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Subject">
+        {[{ id: "all", label: "All" }, ...CARD_TRACKS].map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            aria-pressed={trackF === t.id}
+            onClick={() => pickTrack(t.id)}
+            className={cn("min-h-[44px] rounded-full border px-4 text-sm font-semibold transition-colors", trackF === t.id ? "border-orange-400 bg-orange-400 text-slate-900" : "border-slate-600 bg-slate-800 text-slate-100 hover:border-orange-400")}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+      <p className="mt-3 text-sm text-slate-400">{hydrated ? `${stats.due} to repeat today · ${stats.fresh} new · ${stats.learned} learned` : `${mine.length} cards`}</p>
+
+      <details className="mt-3 text-sm">
+        <summary className="inline-flex min-h-[40px] cursor-pointer list-none items-center gap-1.5 rounded-full border border-slate-700 px-4 text-slate-300 hover:border-slate-500 hover:text-slate-50 [&::-webkit-details-marker]:hidden">More options <ChevronDown className="h-4 w-4" aria-hidden="true" /></summary>
+        <div className="mt-2 space-y-3 rounded-2xl border border-slate-700 p-4">
           <div className="flex flex-wrap gap-2">
-            {(Object.keys(KIND_LABEL) as Card["kind"][]).map((k) => (
-              <button key={k} className={chip(kinds.has(k))} onClick={() => setKinds((prev) => { const n = new Set(prev); if (n.has(k)) n.delete(k); else n.add(k); return n; })}>
-                {KIND_LABEL[k]}
+            {(["due", "weak", "all"] as Scope[]).map((s) => (
+              <button key={s} type="button" aria-pressed={scope === s} className={chip(scope === s)} onClick={() => setScope(s)}>
+                {s === "due" ? "To repeat and new" : s === "weak" ? "Only the ones I got wrong" : "Every card"}
               </button>
             ))}
           </div>
-        ) : null}
-      </div>
+          {hasQuiz ? (
+            <div className="flex flex-wrap gap-2">
+              <button type="button" aria-pressed={mode === "cards"} className={chip(mode === "cards")} onClick={() => setMode("cards")}>Flip cards</button>
+              <button type="button" aria-pressed={mode === "quiz"} className={chip(mode === "quiz")} onClick={() => setMode("quiz")}>Multiple choice</button>
+            </div>
+          ) : null}
+          <select aria-label="Chapter" value={unitF} onChange={(e) => setUnitF(e.target.value)} className="min-h-[40px] w-full max-w-full rounded-lg border border-slate-600 bg-slate-800 px-3 text-sm">
+            <option value="all">All chapters</option>
+            {visibleUnits.map((u) => <option key={`${u.track}:${u.slug}`} value={`${u.track}:${u.slug}`}>{u.trackLabel}: {u.title}</option>)}
+          </select>
+          {mode === "cards" ? (
+            <div className="flex flex-wrap gap-2">
+              {(Object.keys(KIND_LABEL) as Card["kind"][]).filter((k) => mine.some((c) => c.kind === k)).map((k) => (
+                <button key={k} type="button" aria-pressed={kinds.has(k)} className={chip(kinds.has(k))} onClick={() => setKinds((prev) => { const n = new Set(prev); if (n.has(k)) n.delete(k); else n.add(k); return n; })}>
+                  {KIND_LABEL[k]}
+                </button>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      </details>
 
       <div className="mt-6">
         {!hydrated ? null : order.length === 0 ? (
           <div className="rounded-xl border border-slate-700 bg-slate-800/40 p-6 text-center text-slate-300">
-            No cards here. {scope !== "all" ? "Try “Everything”, or come back when cards are due." : "Pick other filters, or connect more Notion pages."}
+            {scope !== "all" ? "Nothing to repeat right now. Open More options and pick “Every card” to keep going." : "No cards here. Pick another subject or chapter."}
           </div>
         ) : finished ? (
           <div className="rounded-xl border border-slate-700 bg-slate-800/40 p-6 text-center">
             <p className="text-lg font-bold text-slate-100">Round finished</p>
             <p className="mt-1 text-slate-300">{session.right} right · {session.wrong} to practise again</p>
             <div className="mt-4 flex justify-center gap-2">
-              <button className={chip(true)} onClick={() => { setOrder(shuffle(pool.map((c) => c.id))); setIdx(0); setSession({ right: 0, wrong: 0 }); }}>
-                <Shuffle className="mr-1 inline h-3.5 w-3.5" /> Go again
+              <button className={chip(true)} onClick={() => { setOrder(makeRound(pool, study.cards)); setIdx(0); setSession({ right: 0, wrong: 0 }); }}>
+                <Shuffle className="mr-1 inline h-3.5 w-3.5" /> Next cards
               </button>
               <button className={chip(false)} onClick={() => setScope("weak")}>Practise weak cards</button>
             </div>
@@ -209,11 +236,11 @@ export function FlashcardApp({ cards, units }: { cards: Card[]; units: Unit[] })
                   {!flipped && card.options ? (
                     <span className="mt-3 block space-y-1 text-sm text-slate-300">{card.options.map((o) => <span key={o} className="block">{o}</span>)}</span>
                   ) : null}
-                  {!flipped ? <span className="mt-4 text-xs text-slate-500">Tap or press Space to flip</span> : null}
+                  {!flipped ? <span className="mt-4 text-xs text-slate-500">Tap to see the answer</span> : null}
                 </button>
                 <div className="mt-3 grid grid-cols-2 gap-3">
-                  <button disabled={!flipped} onClick={() => rate(false)} className="flex items-center justify-center gap-2 rounded-lg border border-red-400/50 bg-red-400/10 py-3 text-sm font-semibold text-red-300 disabled:opacity-40"><X className="h-4 w-4" /> Again (←)</button>
-                  <button disabled={!flipped} onClick={() => rate(true)} className="flex items-center justify-center gap-2 rounded-lg border border-emerald-400/50 bg-emerald-400/10 py-3 text-sm font-semibold text-emerald-300 disabled:opacity-40"><Check className="h-4 w-4" /> Got it (→)</button>
+                  <button disabled={!flipped} onClick={() => rate(false)} className="flex items-center justify-center gap-2 rounded-lg border border-red-400/50 bg-red-400/10 py-3 text-sm font-semibold text-red-300 disabled:opacity-40"><X className="h-4 w-4" /> Again <span className="hidden opacity-60 md:inline">←</span></button>
+                  <button disabled={!flipped} onClick={() => rate(true)} className="flex items-center justify-center gap-2 rounded-lg border border-emerald-400/50 bg-emerald-400/10 py-3 text-sm font-semibold text-emerald-300 disabled:opacity-40"><Check className="h-4 w-4" /> Got it <span className="hidden opacity-60 md:inline">→</span></button>
                 </div>
               </>
             ) : (

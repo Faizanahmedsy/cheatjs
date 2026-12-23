@@ -18,6 +18,8 @@
     K.arrow = function (id, x1, y1, x2, y2, col, sw, s) { return h.arrow(p + id, x1, y1, x2, y2, col || C.ink, sw || 5, s || 20); };
     K.line = function (id, x1, y1, x2, y2, col, sw, dash) { return h.line(p + id, x1, y1, x2, y2, col || C.depth, sw || 5, !!dash); };
     K.path = function (id, d, col, sw) { return h.path(p + id, d, col || C.terra, sw || 6); };
+    /* an empty frame around something: a.draw(id) */
+    K.ring = function (id, x, y, w, hh, col, sw) { var r = 12; return h.path(p + id, 'M' + (x + r) + ',' + y + ' H' + (x + w - r) + ' Q' + (x + w) + ',' + y + ' ' + (x + w) + ',' + (y + r) + ' V' + (y + hh - r) + ' Q' + (x + w) + ',' + (y + hh) + ' ' + (x + w - r) + ',' + (y + hh) + ' H' + (x + r) + ' Q' + x + ',' + (y + hh) + ' ' + x + ',' + (y + hh - r) + ' V' + (y + r) + ' Q' + x + ',' + y + ' ' + (x + r) + ',' + y + ' Z', col || C.terra, sw || 6); };
     K.dot = function (id, x, y, col, r) { return h.dot(p + id, x, y, col || C.amber, r || 14); };
     K.ok = function (id, x, y, r) { return h.okB(p + id, x, y, r || 24); };
     K.no = function (id, x, y, r) { return h.noB(p + id, x, y, r || 24); };

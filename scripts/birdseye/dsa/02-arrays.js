@@ -2,6 +2,8 @@ BE.chapter({
   n: 2, title: "Arrays: boxes in a row", lines: ["Arrays:", "boxes in a row"],
   topics: [["memory", "insert", "resize"], ["two pointers", "sliding window", "prefix sums"]],
   example: "Running example: seats in a cinema row",
+  blurb: "Memory, insert and resize, two pointers, sliding window and prefix sums.", lesson: "arrays-strings",
+  covers: "arrays in memory, insert and delete cost, dynamic arrays and amortized cost, two pointers, sliding window, prefix sums",
   intro: "The array is the simplest structure and the one you will use the most. Learn how it sits in memory, then three tricks that solve a big share of array questions.",
   points: ["Why reading by index is instant", "Why inserting in the middle is slow", "How a list grows", "Two pointers, sliding window, prefix sums"],
   scenes: [

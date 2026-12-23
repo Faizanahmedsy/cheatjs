@@ -2,6 +2,8 @@ BE.chapter({
   n: 3, title: "Compute: where your code runs", lines: ["Compute: where", "your code runs"],
   topics: [["EC2", "load balancer", "Auto Scaling"], ["Lambda", "containers", "price", "choose"]],
   example: "Running example: Billu's shop on a normal day and on sale day",
+  blurb: "EC2, load balancers, Auto Scaling, Lambda, containers on Fargate, and price.", lesson: "ec2",
+  covers: "EC2, ALB and NLB, Auto Scaling, Lambda, ECS, Fargate and EKS, On-Demand, Savings Plans and Spot",
   intro: "AWS gives you many ways to run code. They differ in one question: how much do you want to look after yourself?",
   points: ["EC2: a computer you rent", "Load balancer and Auto Scaling", "Lambda: code without servers", "Containers on ECS and Fargate", "Paying less, and choosing well"],
   scenes: [

@@ -29,8 +29,28 @@ function cards(c, total, next) {
   return out.join("\n");
 }
 
+const ok = (v, m) => { if (!v) throw new Error(m); };
+/** Every series for the site: the two hand-made ones first read from legacy.json, then the kit ones. */
+const legacy = JSON.parse(fs.readFileSync(path.join(here, "legacy.json"), "utf8"));
+const bar = {}, site = [], deck = [];
+const story = (c) => c.example.replace(/^Running example: /, "");
+const plain = (h) => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, " ").trim();
+
+for (const [key, l] of Object.entries(legacy)) {
+  bar[key] = { series: l.series, back: `/class/explainers/${l.back}`, ...(l.lessonBase ? { lessonBase: l.lessonBase } : {}), list: l.list.map(({ n, title, page, lesson, anchor, covers, example }) => ({ n, title, page, lesson, anchor, topics: covers, example })) };
+  site.push({ key, page: l.back, group: l.group, name: l.name, cat: l.cat, intro: l.intro, chapters: l.list.map((c) => ({ n: c.n, title: c.title, blurb: c.blurb, href: l.list.length > 1 && c.page !== "backend-1-request" ? `${c.page}#chapter-${c.n}` : c.page })), ...(l.bonus ? { bonus: true } : {}) });
+  // The quick questions of the hand-made pages are read from their HTML
+  for (const page of new Set(l.list.map((c) => c.page))) {
+    const html = fs.readFileSync(path.join(root, "public/visual", page, "index.html"), "utf8");
+    const parts = html.split(/<section class="chap" data-ch="(\d+)"[^>]*>/);
+    const chapters = parts.length > 1 ? parts.slice(1).reduce((a, x, i, all) => (i % 2 ? a : [...a, [Number(x), all[i + 1]]]), []) : [[l.list.find((c) => c.page === page).n, html]];
+    for (const [n, body] of chapters) for (const m of body.matchAll(/<div class="qa"><button type="button"[^>]*>([\s\S]*?)<\/button>\s*<p[^>]*>([\s\S]*?)<\/p>/g)) deck.push({ s: key, n, q: plain(m[1]), a: plain(m[2]) });
+  }
+}
+
 for (const s of SERIES) {
   const dir = path.join(here, s.key);
+  if (!fs.existsSync(dir)) continue;
   const files = fs.readdirSync(dir).filter((f) => f.endsWith(".js")).sort();
   const chapters = [];
   const code = files.map((f) => fs.readFileSync(path.join(dir, f), "utf8")).join("\n");
@@ -38,12 +58,15 @@ for (const s of SERIES) {
   vm.runInNewContext(kit + "\n" + code, { window, BE: window.BE, console });
   chapters.sort((a, b) => a.n - b.n);
   const total = chapters.length;
-  const ok = (v, m) => { if (!v) throw new Error(m); };
   chapters.forEach((c, i) => {
-    ok(c.n === i + 1, `${s.key}: chapter numbers must run 1..n`);
+    ok(c.n === i + 1 || process.env.DRAFT, `${s.key}: chapter numbers must run 1..n`);
+    ["title", "lines", "topics", "example", "blurb", "covers", "intro", "points"].forEach((k) => ok(c[k], `${s.key} ch ${c.n}: ${k} missing`));
     c.scenes.forEach((x) => ["name", "h2", "simple", "tech", "say", "draw", "anim"].forEach((k) => ok(x[k], `${s.key} ch ${c.n} "${x.name}": ${k} missing`)));
     ok(c.qa.length >= 3, `${s.key} ch ${c.n}: needs 3 or more quick questions`);
+    c.qa.forEach(([q, a]) => deck.push({ s: s.key, n: c.n, q: plain(q).replace(/`/g, ""), a: plain(a).replace(/[`*]/g, "") }));
   });
+  bar[s.key] = { series: s.series, back: `/class/explainers/${s.page}`, ...(s.lessonBase ? { lessonBase: s.lessonBase } : {}), list: chapters.map((c) => ({ n: c.n, title: c.title, page: s.slug, lesson: c.lesson, topics: c.covers, example: story(c) })) };
+  site.push({ key: s.key, page: s.page, group: s.group, name: s.name, cat: s.cat, intro: s.intro, chapters: chapters.map((c) => ({ n: c.n, title: c.title, blurb: c.blurb, href: `${s.slug}#chapter-${c.n}` })) });
   const outDir = path.join(root, "public/visual", s.slug);
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, "chapters.js"), code);
@@ -58,8 +81,6 @@ for (const s of SERIES) {
 <meta name="description" content="${esc(desc)}">
 <link rel="icon" href="/class/favicon.ico">
 <link rel="canonical" href="https://ustadbillu.in/class/visual/${s.slug}/index.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');setTimeout(function(){var h=document.documentElement;if(!h.classList.contains('ok'))h.classList.add('fail')},6000);</script>
 <link rel="stylesheet" href="/class/visual/engine/be.css?v=${V}">
@@ -75,7 +96,7 @@ for (const s of SERIES) {
   <nav id="menu" aria-label="Chapters"></nav>
   <main id="main">
     <div id="vis" aria-hidden="true"><svg id="sv" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"><defs id="defs"></defs><g id="cam"><g id="world"></g></g></svg></div>
-    <div id="billuWrap" aria-hidden="true"><svg viewBox="0 0 200 200"><g id="billu"><image href="/class/billu-cut.png" x="0" y="0" width="200" height="200"/><g id="bEyes"></g><g id="bEarL"></g><g id="bEarR"></g></g></svg></div>
+    <div id="billuWrap" aria-hidden="true"><svg viewBox="0 0 200 200"><g id="billu"><image href="/class/billu-cut.webp" x="0" y="0" width="200" height="200"/><g id="bEyes"></g><g id="bEarL"></g><g id="bEarR"></g></g></svg></div>
     <div id="deck">
 <div class="plain"><h1>${esc(s.series)}</h1><p>${esc(s.about)}</p></div>
 ${chapters.map((c, i) => cards(c, total, chapters[i + 1])).join("\n")}
@@ -98,3 +119,9 @@ ${["gsap", "ScrollTrigger", "MorphSVGPlugin", "DrawSVGPlugin", "MotionPathPlugin
 `));
   console.log(`${s.slug}: ${total} chapters, ${chapters.reduce((n, c) => n + c.scenes.length + 2, 0)} scenes`);
 }
+
+/* what the site and the top bar of the visual pages read */
+fs.writeFileSync(path.join(root, "public/visual/billu-chapters.js"), `/* Made by scripts/birdseye/build.mjs: the chapters of every series, for the top bar, the chapter menu and saved progress. */\nwindow.BILLU_CHAPTERS = ${JSON.stringify(bar)};\n`);
+fs.writeFileSync(path.join(root, "src/data/visuals.json"), JSON.stringify(site, null, 1) + "\n");
+fs.writeFileSync(path.join(root, "src/data/visual-cards.json"), JSON.stringify(deck) + "\n");
+console.log(`${site.length} series, ${site.reduce((n, x) => n + x.chapters.length, 0)} chapters, ${deck.length} revision cards`);

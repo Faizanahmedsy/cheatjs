@@ -159,9 +159,9 @@ export function ReaderShell({ children }: { children: React.ReactNode }) {
 
   const widthMap = { narrow: "36rem", medium: "48rem", wide: "64rem", full: "100%" } as const;
   const fontMap = {
-    sans: "Inter, system-ui, sans-serif",
+    sans: "var(--font-inter), Inter, system-ui, sans-serif",
     serif: "Georgia, 'Times New Roman', serif",
-    mono: "'Source Code Pro', ui-monospace, monospace",
+    mono: "var(--font-code), 'Source Code Pro', ui-monospace, monospace",
     readable: "Verdana, Tahoma, 'Trebuchet MS', sans-serif",
   } as const;
   const gapMap = { tight: "0.5rem", normal: "1rem", loose: "1.6rem" } as const;

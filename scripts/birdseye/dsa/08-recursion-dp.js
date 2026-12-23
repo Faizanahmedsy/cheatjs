@@ -2,6 +2,8 @@ BE.chapter({
   n: 8, title: "Recursion, backtracking and DP", lines: ["Recursion,", "backtracking, DP"],
   topics: [["call stack", "backtracking"], ["repeated work", "fill a table", "greedy", "how to choose"]],
   example: "Running example: climbing stairs and paying with coins",
+  blurb: "Call stack, backtracking, repeated work, filling a table, greedy, and choosing the pattern.", lesson: "dp-intro",
+  covers: "recursion and the call stack, backtracking, memoization, bottom-up DP, house robber, greedy and counterexamples, choosing a pattern",
   intro: "Dynamic programming scares many people. It is only recursion with a good memory. Build up to it step by step, and it becomes a method you can repeat.",
   points: ["What the call stack does", "Backtracking: choose, explore, undo", "Where repeated work comes from", "Filling a table from small to big", "When greedy is enough, and when it fails"],
   scenes: [

@@ -226,7 +226,7 @@ Commit after each session. Faizan's latest wording in the earlier run was "only 
 - Text must never overlap in any visual. Check at phone width (390 px). The lab scenes have their own spacing rules in the type comments (AI lab: objects at least 2 columns apart in a row, 3 rows apart vertically).
 - Do not redesign the Visual Lab, the AWS Lab or the Deep Dive. Only add content and the small type extensions listed above.
 - Lessons are not rewritten. Only links are added.
-- Commits are authored by Faizan Ahmed (`saiyed.faizanahmed1@gmail.com`), with no AI attribution, pushed to `main`. Stage only files you changed.
+- Commits are authored by Faizan Ahmed (`119733178+Faizanahmedsy@users.noreply.github.com`), with no AI attribution, pushed to `main`. Stage only files you changed.
 - Reply to Faizan in English.
 
 ## 10. Known traps from the last run

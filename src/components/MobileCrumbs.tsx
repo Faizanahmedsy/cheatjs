@@ -53,8 +53,8 @@ export function MobileCrumbs() {
   const crumbs: Crumb[] = [];
   const found = findSubject(pathname, track);
   if (found) {
-    crumbs.push({ label: `${found.subject.emoji} ${found.subject.label}`, href: found.subject.tabs[0].href });
-    if (found.subject.tabs.length > 1 || current) crumbs.push({ label: found.tab.label, href: found.tab.href });
+    crumbs.push({ label: `${found.subject.emoji} ${found.subject.label}`.trim(), href: found.subject.tabs[0].href });
+    if (found.tab.label !== found.subject.label && (found.subject.tabs.length > 1 || current)) crumbs.push({ label: found.tab.label, href: found.tab.href });
   } else {
     const old = ARCHIVED.find((a) => pathname.startsWith(a.href));
     if (old) {

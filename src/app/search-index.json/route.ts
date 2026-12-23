@@ -4,6 +4,10 @@ import { buildCards, cleanTopic, plain } from "@/lib/flashcards";
 import { extractToc, notionToMarkdown } from "@/lib/aws-v2/convert";
 import { loadPage } from "@/lib/aws-v2/notion";
 import { ALL_TRACKS, hrefFor } from "@/lib/aws-v2/pages";
+import { TOPICS } from "@/data/interview-quiz/types";
+import { loadTopic } from "@/lib/interview-quiz/loader";
+import { VISUAL_SERIES } from "@/lib/visual-explainers";
+import { ALL_PROBLEMS } from "@/lib/visualizer/catalog";
 
 export const revalidate = 3600;
 export const dynamic = "force-static";
@@ -32,6 +36,11 @@ export async function GET() {
       sub.sections?.forEach((sec) => sec.snippets.forEach((sn) => add(sn, `${sub.name} › ${sec.heading}`, href)));
     });
   }
+
+  // Visual chapters, DSA questions and interview question pages
+  for (const v of VISUAL_SERIES) for (const c of v.chapters) entries.push({ t: c.title, s: `${v.name} visuals`, h: `/visual/${c.href}`, k: "Visual", x: c.blurb });
+  for (const p of ALL_PROBLEMS) entries.push({ t: p.title, s: p.group, h: `/visualizer?problem=${p.id}`, k: "DSA question", x: p.statement.replace(/`/g, "") });
+  for (const t of TOPICS) for (const q of await loadTopic(t.id)) entries.push({ t: q.question.replace(/[`*]/g, ""), s: t.label, h: `/interview-questions/${t.id}#${q.id}`, k: "Question", x: q.explanation.shortAnswer.replace(/[`*]/g, "") });
 
   // Notion study pages
   for (const track of ALL_TRACKS) {

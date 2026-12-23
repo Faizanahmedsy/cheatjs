@@ -1,0 +1,16 @@
+{
+ "js-core": 34,
+ "typescript": 39,
+ "react": 46,
+ "nextjs": 37,
+ "backend": 33,
+ "databases": 34,
+ "system-design": 28,
+ "web": 18,
+ "ai-ml": 33,
+ "dsa": 28,
+ "aws": 24,
+ "os": 20,
+ "networks": 14,
+ "oop": 15
+}

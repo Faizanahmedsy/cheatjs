@@ -2,6 +2,8 @@ BE.chapter({
   n: 7, title: "Searching and sorting", lines: ["Searching", "and sorting"],
   topics: [["binary search", "search the answer"], ["bubble sort", "merge sort", "quick sort"]],
   example: "Running example: exam marks on paper cards",
+  blurb: "Binary search, searching for an answer, bubble, merge and quick sort.", lesson: "sorting",
+  covers: "binary search, binary search on the answer, bubble sort, merge sort, quick sort and quickselect, stability",
   intro: "Sorted data is easier for everything: searching, finding pairs, removing duplicates. You will rarely write a sort at work, but interviews use these to see how you think.",
   points: ["Binary search and its borders", "Searching for an answer, not a value", "Why bubble sort is slow", "Merge sort: split, sort, join", "Quick sort: choose a pivot"],
   scenes: [

@@ -2,6 +2,8 @@ BE.chapter({
   n: 1, title: "The AWS world and who may enter", lines: ["The AWS world", "and its keys"],
   topics: [["regions", "zones", "edge"], ["shared duty", "IAM", "roles", "policies"]],
   example: "Running example: Billu opens an online shop on AWS",
+  blurb: "Regions, zones and edge, shared responsibility, IAM roles and policies.", lesson: "iam",
+  covers: "regions, Availability Zones, edge locations, shared responsibility, IAM users, groups, roles, policy evaluation",
   intro: "Before any service, learn two things: where your things run, and who is allowed to touch them. Most AWS interview answers start here.",
   points: ["Regions, Availability Zones and edge locations", "What AWS protects and what you protect", "Users, groups and roles", "How a policy decides yes or no"],
   scenes: [
@@ -91,6 +93,8 @@ BE.chapter({
   n: 2, title: "Networking: your private town", lines: ["Networking:", "your private town"],
   topics: [["VPC", "subnets", "NAT"], ["security groups", "DNS", "CloudFront"]],
   example: "Running example: the streets and gates around Billu's shop",
+  blurb: "VPC, public and private subnets, NAT, security groups, Route 53 and CloudFront.", lesson: "vpc",
+  covers: "VPC, subnets, internet gateway, NAT gateway, security groups and network ACLs, Route 53 routing, CloudFront with a private bucket",
   intro: "The VPC is where many people get lost. Think of it as a small town with a wall: some streets reach the main road, others do not, and every house has a guard.",
   points: ["A VPC and its subnets", "Internet gateway and NAT gateway", "Security groups and network ACLs", "How a name becomes an address"],
   scenes: [
@@ -178,6 +182,8 @@ BE.chapter({
   n: 3, title: "Compute: where your code runs", lines: ["Compute: where", "your code runs"],
   topics: [["EC2", "load balancer", "Auto Scaling"], ["Lambda", "containers", "price", "choose"]],
   example: "Running example: Billu's shop on a normal day and on sale day",
+  blurb: "EC2, load balancers, Auto Scaling, Lambda, containers on Fargate, and price.", lesson: "ec2",
+  covers: "EC2, ALB and NLB, Auto Scaling, Lambda, ECS, Fargate and EKS, On-Demand, Savings Plans and Spot",
   intro: "AWS gives you many ways to run code. They differ in one question: how much do you want to look after yourself?",
   points: ["EC2: a computer you rent", "Load balancer and Auto Scaling", "Lambda: code without servers", "Containers on ECS and Fargate", "Paying less, and choosing well"],
   scenes: [
@@ -277,6 +283,8 @@ BE.chapter({
   n: 4, title: "Storage and databases", lines: ["Storage", "and databases"],
   topics: [["S3", "classes", "presigned URL"], ["EBS and EFS", "RDS", "DynamoDB", "cache"]],
   example: "Running example: photos, orders and carts in Billu's shop",
+  blurb: "S3 classes, presigned uploads, EBS and EFS, RDS, DynamoDB keys and caching.", lesson: "s3",
+  covers: "S3 and storage classes, presigned URLs and multipart upload, EBS, EFS, RDS Multi-AZ and read replicas, DynamoDB keys, ElastiCache",
   intro: "Different things need different places. A photo, an order and a shopping cart should not live in the same store. This chapter shows where each one belongs, and why.",
   points: ["S3 and its price classes", "Uploads that skip your server", "Disk, shared folder or object store", "RDS: standby and read copies", "DynamoDB keys and caching"],
   scenes: [
@@ -378,6 +386,8 @@ BE.chapter({
   n: 5, title: "Messages: services that do not wait", lines: ["Messages:", "nobody waits"],
   topics: [["SQS", "visibility", "dead letters"], ["SNS fan-out", "EventBridge", "Step Functions"]],
   example: "Running example: one order, many jobs",
+  blurb: "SQS, visibility timeout, dead letters, SNS fan-out, EventBridge and Step Functions.", lesson: "messaging",
+  covers: "SQS, visibility timeout and idempotency, dead-letter queues, SNS fan-out, EventBridge, Kinesis, Step Functions and sagas",
   intro: "When a customer pays, the shop must send an email, update stock and create an invoice. If all of that happens while the customer waits, the shop is slow and easy to break. Messages fix this.",
   points: ["A queue between two services", "Why a message can arrive twice", "What to do with messages that always fail", "One event, many listeners", "Long flows with steps"],
   scenes: [
@@ -477,6 +487,8 @@ BE.chapter({
   n: 6, title: "Ship it, watch it, put it together", lines: ["Ship it,", "watch it, join it"],
   topics: [["CI/CD", "blue and green", "monitoring"], ["secrets", "cost", "full design"]],
   example: "Running example: a new version of Billu's shop on a Friday",
+  blurb: "CI/CD, blue/green, CloudWatch and CloudTrail, secrets, cost, and the full design.", lesson: "cloudwatch",
+  covers: "CodePipeline, CodeBuild, CodeDeploy, blue/green and canary, CloudWatch, CloudTrail, Secrets Manager, cost control, three-tier architecture",
   intro: "You know the parts. Now you release code safely, notice problems early, keep the bill small, and join everything into one design you can draw in an interview.",
   points: ["A pipeline from Git to production", "Releases you can undo", "CloudWatch and CloudTrail", "Secrets and cost", "The full three-tier picture"],
   scenes: [

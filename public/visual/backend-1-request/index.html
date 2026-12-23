@@ -18,9 +18,7 @@ html.js #bb-load.bye{opacity:0;pointer-events:none}
 @keyframes bbRun{to{transform:translateX(124%)}}
 @media(prefers-reduced-motion:reduce){#bb-load img,#bb-load i::after{animation-duration:3s}#bb-load img{animation:none}}</style><!--/load-->
 <meta name="claude:search" content="A scroll-driven visual lesson that follows one request to ustadbillu.in from typing the URL to the page loading: client and server, DNS lookup and caching, IP addresses and ports, the TCP handshake and UDP, HTTP requests and status codes, the TLS handshake, REST, GraphQL and gRPC, and polling, WebSockets and SSE. Each scene has a text card beside a moving drawing on warm paper, with a peeking white cat. Ends with a recap picture, a cheat card and interview questions. Also a networking explainer, backend basics, system design primer.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" media="print" id="bb-font" onload="this.media='all';this.dataset.done=1" onerror="this.dataset.done=1"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap"></noscript>
+<link rel="preload" href="/class/visual/fonts/baloo-2.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/class/visual/fonts/fonts.css" id="bb-font" data-done="1">
 <style>
 :root{color-scheme:light;--paper:#FFF6E5;--card:#FFFBF2;--ink:#1B2A22;--depth:#C9B48D;--focus:#FFC98F;--focusD:#C77F3F;--amber:#E8A33D;--terra:#B8432A;--green:#1E6B45;--red:#F2B5AB;--mute:#5b5a45}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
@@ -158,7 +156,7 @@ show()},60);
 
   <main id="main">
     <div id="vis" aria-hidden="true"><svg id="sv" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"><g id="cam"><g id="world"></g></g></svg></div>
-    <div id="billuWrap" aria-hidden="true"><svg viewBox="0 0 200 200"><g id="billu"><image href="/class/billu-cut.png" x="0" y="0" width="200" height="200"/><g id="bEyes"></g><g id="bEarL"></g><g id="bEarR"></g></g></svg></div>
+    <div id="billuWrap" aria-hidden="true"><svg viewBox="0 0 200 200"><g id="billu"><image href="/class/billu-cut.webp" x="0" y="0" width="200" height="200"/><g id="bEyes"></g><g id="bEarL"></g><g id="bEarR"></g></g></svg></div>
 
     <div id="deck">
       <div class="plain"><h1>How a request travels</h1><p>Backend &amp; System Design Visuals, chapter 1 of 12. We follow one request, you opening ustadbillu.in, from the address bar to the finished page.</p></div>

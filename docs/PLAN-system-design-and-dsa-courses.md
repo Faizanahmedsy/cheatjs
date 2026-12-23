@@ -29,7 +29,7 @@ The two courses:
 6. **Every concept gets a picture or a table**: a step-through scene, a table, or a link to a Visual Lab / Deep Dive item.
 7. **No made-up numbers presented as facts.** Use round, clearly-illustrative numbers ("say 1,000 requests a second") and say they are examples. Latency/size figures may use widely known orders of magnitude (RAM ~100 ns, SSD ~100 µs, cross-continent ~150 ms).
 8. **No emoji in lesson text** (tracks are `plain: true`).
-9. **Commit as Faizan Ahmed** `saiyed.faizanahmed1@gmail.com`, no AI attribution lines, push to `main` (auto-deploys).
+9. **Commit as Faizan Ahmed** `119733178+Faizanahmedsy@users.noreply.github.com`, no AI attribution lines, push to `main` (auto-deploys).
 
 ### 0.3 How the code works today (already built, do not rebuild)
 

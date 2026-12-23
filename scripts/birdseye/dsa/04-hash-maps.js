@@ -2,6 +2,8 @@ BE.chapter({
   n: 4, title: "Hash maps: find it at once", lines: ["Hash maps:", "find it at once"],
   topics: [["hash function", "buckets", "collisions"], ["resize", "two sum", "set or map"]],
   example: "Running example: a coat check that gives you a number",
+  blurb: "Hashing, collisions, resizing, Two Sum, counting and grouping.", lesson: "hashing",
+  covers: "hash function, buckets, collisions, load factor and rehashing, two sum, frequency maps, group anagrams",
   intro: "The hash map is the most useful tool in coding interviews. When you think \"have I seen this before?\", the answer is usually a hash map or a set.",
   points: ["How a key becomes a slot number", "What happens when two keys want one slot", "Why the map grows", "Two Sum, counting and grouping"],
   scenes: [

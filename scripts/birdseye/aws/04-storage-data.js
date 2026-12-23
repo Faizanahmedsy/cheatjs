@@ -2,6 +2,8 @@ BE.chapter({
   n: 4, title: "Storage and databases", lines: ["Storage", "and databases"],
   topics: [["S3", "classes", "presigned URL"], ["EBS and EFS", "RDS", "DynamoDB", "cache"]],
   example: "Running example: photos, orders and carts in Billu's shop",
+  blurb: "S3 classes, presigned uploads, EBS and EFS, RDS, DynamoDB keys and caching.", lesson: "s3",
+  covers: "S3 and storage classes, presigned URLs and multipart upload, EBS, EFS, RDS Multi-AZ and read replicas, DynamoDB keys, ElastiCache",
   intro: "Different things need different places. A photo, an order and a shopping cart should not live in the same store. This chapter shows where each one belongs, and why.",
   points: ["S3 and its price classes", "Uploads that skip your server", "Disk, shared folder or object store", "RDS: standby and read copies", "DynamoDB keys and caching"],
   scenes: [

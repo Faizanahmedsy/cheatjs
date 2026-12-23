@@ -10,6 +10,9 @@ import { cn } from "@/lib/utils";
 type Entry = { t: string; s: string; h: string; k: string; x?: string };
 
 const KIND_COLOR: Record<string, string> = {
+  Visual: "text-orange-300 border-orange-400/50",
+  Question: "text-violet-300 border-violet-400/40",
+  "DSA question": "text-sky-300 border-sky-400/40",
   Cheatsheet: "text-cyan-300 border-cyan-400/40",
   Study: "text-emerald-300 border-emerald-400/40",
   Section: "text-slate-300 border-slate-500",
@@ -25,7 +28,8 @@ function score(e: Entry & { _l: string; _t: string }, tokens: string[]): number 
     else if (e._t.includes(tok)) s += 5;
     else s += 1;
   }
-  if (e.k === "Study" || e.k === "Cheatsheet") s += 1;
+  if (e.k === "Visual") s += 3;
+  else if (e.k === "Study" || e.k === "Cheatsheet" || e.k === "DSA question") s += 1;
   return s;
 }
 
@@ -69,7 +73,9 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
   const go = useCallback(
     (e: Entry) => {
       onClose();
-      router.push(e.h);
+      // Visual pages are plain HTML files outside the app
+      if (e.h.startsWith("/visual/")) window.location.href = withBase(e.h);
+      else router.push(e.h);
     },
     [onClose, router]
   );
@@ -90,7 +96,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
               else if (e.key === "ArrowUp") { e.preventDefault(); setSel((s) => Math.max(0, s - 1)); }
               else if (e.key === "Enter" && results[sel]) go(results[sel]);
             }}
-            placeholder="Search cheatsheets, AWS, AI and ML, terms…"
+            placeholder="Search visuals, lessons, questions and terms"
             className="h-12 flex-1 bg-transparent text-base text-slate-100 outline-none placeholder:text-slate-500"
             aria-label="Search"
           />

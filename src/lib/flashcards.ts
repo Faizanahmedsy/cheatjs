@@ -1,8 +1,10 @@
 import type { Track, V2Page } from "./aws-v2/pages";
+import VISUAL_CARDS from "@/data/visual-cards.json";
+import { VISUAL_SERIES } from "./visual-explainers";
 
 export type Card = {
   id: string;
-  kind: "term" | "exam" | "qa" | "topic" | "trap";
+  kind: "term" | "exam" | "qa" | "topic" | "trap" | "visual";
   track: string;
   slug: string;
   unit: string; // page title
@@ -111,4 +113,25 @@ export function buildCards(markdown: string, track: Track, page: V2Page): Card[]
     }
   }
   return cards;
+}
+
+const TRACK_OF_GROUP: Record<string, string> = { "ai-ml": "gen-ai", backend: "system-design" };
+
+export type Unit = { track: string; slug: string; title: string; trackLabel: string };
+
+/** The quick questions at the end of every visual chapter, as cards. */
+export function visualCards(): { cards: Card[]; units: Unit[] } {
+  const units: Unit[] = [];
+  const cards: Card[] = [];
+  for (const s of VISUAL_SERIES) {
+    const track = TRACK_OF_GROUP[s.group] ?? s.group;
+    for (const c of s.chapters) {
+      const mine = VISUAL_CARDS.filter((x) => x.s === s.key && x.n === c.n);
+      if (!mine.length) continue;
+      const slug = `${s.key}-${c.n}`;
+      units.push({ track, slug, title: c.title, trackLabel: s.name });
+      for (const x of mine) cards.push({ id: `vis:${slug}:${hash(x.q)}`, kind: "visual", track, slug, unit: c.title, topic: s.name, front: x.q, back: x.a });
+    }
+  }
+  return { cards, units };
 }

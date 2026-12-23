@@ -2,41 +2,49 @@
 
 import Link from "next/link";
 import { useStudy } from "@/lib/study";
-import type { SeriesKey } from "@/lib/visual-explainers";
 
-/** "3 of 22 chapters done" for one Visuals series, from the shared progress store. */
-export function SeriesProgress({ series, total, className = "" }: { series: SeriesKey; total: number; className?: string }) {
+/** "3 of 8 chapters done" for one series, from the shared progress store. */
+export function SeriesProgress({ series, total, className = "" }: { series: string; total: number; className?: string }) {
   const { study } = useStudy();
   const done = Object.keys(study.done).filter((k) => k.startsWith(`be:${series}:`)).length;
   if (!done) return null;
   return <span className={`text-xs text-emerald-300 ${className}`}>{done} of {total} chapters done</span>;
 }
 
-/** Tick on a chapter card when every chapter inside that file is done. */
-export function ChapterBadge({ series, from, to }: { series: SeriesKey; from: number; to: number }) {
+/** Tick on the card of a finished chapter. */
+export function ChapterBadge({ series, n }: { series: string; n: number }) {
   const { study } = useStudy();
-  let done = 0;
-  for (let n = from; n <= to; n++) if (study.done[`be:${series}:${n}`]) done++;
-  const total = to - from + 1;
-  if (!done) return null;
-  return (
-    <span className={`ml-2 rounded-full border px-2 py-0.5 text-[11px] ${done === total ? "border-emerald-400/60 text-emerald-300" : "border-slate-500 text-slate-300"}`}>
-      {done === total ? "✓ Done" : `${done}/${total} done`}
-    </span>
-  );
+  if (!study.done[`be:${series}:${n}`]) return null;
+  return <span className="rounded-full border border-emerald-400/60 px-2 py-0.5 text-[11px] text-emerald-300">✓ Done</span>;
 }
 
-/** Home page: jump back to where the learner stopped last (text lesson or Visuals chapter). */
-export function ContinueCard() {
+/** Where the learner stopped last: a text lesson or a visual chapter. */
+export function useContinue(): { href: string; title: string; plain: boolean } | null {
   const { study } = useStudy();
   const text = study.last;
   const bird = study.bird;
-  const pick = bird && (!text || bird.t >= text.t) ? { href: bird.href, title: bird.title, bird: true } : text ? { href: `${text.href}?resume=1`, title: text.title, bird: false } : null;
-  if (!pick) return null;
-  const inner = <span>Continue: <span className="font-semibold">{pick.title.replace(/ Bird.s Eye/, " Visuals")}</span> →</span>;
-  return pick.bird ? (
-    <a href={pick.href} className="mt-3 inline-flex min-h-[48px] max-w-full items-center rounded-3xl bg-slate-800 px-5 py-2 text-slate-100 hover:bg-slate-700">{inner}</a>
-  ) : (
-    <Link href={pick.href} className="mt-3 inline-flex min-h-[48px] max-w-full items-center rounded-3xl bg-slate-800 px-5 py-2 text-slate-100 hover:bg-slate-700">{inner}</Link>
+  if (bird && (!text || bird.t >= text.t)) return { href: bird.href, title: bird.title.replace(/ Bird.s Eye/, " Visuals"), plain: true };
+  return text ? { href: `${text.href}?resume=1`, title: text.title, plain: false } : null;
+}
+
+/** Jump back to that place. Visual chapters are plain HTML pages, so they get a plain link. */
+export function ContinueCard({ className = "mt-3" }: { className?: string }) {
+  const last = useContinue();
+  if (!last) return null;
+  const cls = `${className} inline-flex min-h-[48px] max-w-full items-center rounded-3xl bg-slate-800 px-5 py-2 text-slate-100 hover:bg-slate-700`;
+  const inner = <span>Continue: <span className="font-semibold">{last.title}</span> →</span>;
+  return last.plain ? <a href={last.href} className={cls}>{inner}</a> : <Link href={last.href} className={cls}>{inner}</Link>;
+}
+
+/** Home page: only when flashcards are due again today. */
+export function DueToday({ className = "mt-3" }: { className?: string }) {
+  const { study } = useStudy();
+  const now = Date.now();
+  const due = Object.values(study.cards).filter((c) => c.due <= now).length;
+  if (!due) return null;
+  return (
+    <Link href="/flashcards" className={`${className} inline-flex min-h-[48px] items-center rounded-full border border-violet-400/40 bg-violet-400/10 px-5 font-semibold text-violet-200 hover:bg-violet-400/20`}>
+      Repeat {due} {due === 1 ? "flashcard" : "flashcards"} today
+    </Link>
   );
 }

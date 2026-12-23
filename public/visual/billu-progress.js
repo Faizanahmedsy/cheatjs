@@ -3,7 +3,7 @@
 (function () {
   var me = document.currentScript, d = me.dataset, KEY = "cheatjs-study-v1";
   var series = d.key || "backend";
-  var names = { aiml: "AI and ML Visuals", backend: "Backend Visuals", dsa: "DSA Visuals", aws: "AWS Visuals", cs: "CS Core Visuals", ai: "How AI learns" };
+  var name = ((window.BILLU_CHAPTERS || {})[series] || {}).series || "Visuals";
   function read() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
   function write(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* storage blocked */ } }
   var done = {}, lastChap = -1;
@@ -15,7 +15,7 @@
     if (!cur) return;
     var s = null;
     if (cur.chapter !== lastChap) {
-      lastChap = cur.chapter; s = read(); s.bird = { href: location.pathname + "#chapter-" + cur.chapter, title: (names[series] || "Visuals") + ", chapter " + cur.chapter, t: Date.now() };
+      lastChap = cur.chapter; s = read(); s.bird = { href: location.pathname + "#chapter-" + cur.chapter, title: name + ", chapter " + cur.chapter, t: Date.now() };
     }
     var k = "be:" + series + ":" + cur.chapter;
     var last = null;

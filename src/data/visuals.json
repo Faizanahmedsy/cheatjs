@@ -1,0 +1,553 @@
+[
+ {
+  "key": "backend",
+  "page": "backend-basics",
+  "group": "backend",
+  "name": "Backend and System Design",
+  "cat": "system-design",
+  "intro": "From a request leaving the browser to scaling, caching and deploys, with a line to say in the interview.",
+  "chapters": [
+   {
+    "n": 1,
+    "title": "How a request travels",
+    "blurb": "Type a URL and follow one request through DNS, TCP, TLS and HTTP, then REST vs GraphQL vs gRPC and WebSockets.",
+    "href": "backend-1-request"
+   },
+   {
+    "n": 2,
+    "title": "Inside a backend app",
+    "blurb": "Routing, middleware, layers, validation, stateless servers, status codes, idempotency and pagination.",
+    "href": "backend-2-8#chapter-2"
+   },
+   {
+    "n": 3,
+    "title": "Authentication and authorization",
+    "blurb": "Password hashing, sessions, JWT, OAuth2 and OIDC, RBAC, CORS, CSRF and XSS.",
+    "href": "backend-2-8#chapter-3"
+   },
+   {
+    "n": 4,
+    "title": "Relational databases and SQL",
+    "blurb": "Keys, joins, normalization, ACID, isolation levels, indexes and B-trees, query plans.",
+    "href": "backend-2-8#chapter-4"
+   },
+   {
+    "n": 5,
+    "title": "NoSQL and choosing a database",
+    "blurb": "Document, key-value, wide-column and graph stores, CAP, N+1, SQL vs NoSQL.",
+    "href": "backend-2-8#chapter-5"
+   },
+   {
+    "n": 6,
+    "title": "Scaling data",
+    "blurb": "Replication, failover, sharding, consistent hashing and backups.",
+    "href": "backend-2-8#chapter-6"
+   },
+   {
+    "n": 7,
+    "title": "Caching",
+    "blurb": "Cache layers, Redis, write strategies, eviction, invalidation and cache stampede.",
+    "href": "backend-2-8#chapter-7"
+   },
+   {
+    "n": 8,
+    "title": "Queues and async work",
+    "blurb": "Background jobs, queues vs pub/sub, Kafka, retries, dead-letter queues and the outbox pattern.",
+    "href": "backend-2-8#chapter-8"
+   },
+   {
+    "n": 9,
+    "title": "Scaling the service",
+    "blurb": "Load balancers, API gateway, rate limiting, monolith vs microservices and autoscaling.",
+    "href": "backend-9-12#chapter-9"
+   },
+   {
+    "n": 10,
+    "title": "Files, streaming and search",
+    "blurb": "Object storage, presigned and multipart uploads, CDN, video streaming, full-text search and feed fan-out.",
+    "href": "backend-9-12#chapter-10"
+   },
+   {
+    "n": 11,
+    "title": "Reliability and shipping",
+    "blurb": "Logs, metrics and traces, retries, circuit breaker, Docker, Kubernetes basics, CI/CD, canary deploys.",
+    "href": "backend-9-12#chapter-11"
+   },
+   {
+    "n": 12,
+    "title": "The system design interview",
+    "blurb": "The 7-step method, back-of-envelope numbers and four designs: URL shortener, rate limiter, chat app, news feed.",
+    "href": "backend-9-12#chapter-12"
+   }
+  ]
+ },
+ {
+  "key": "aiml",
+  "page": "machine-learning",
+  "group": "ai-ml",
+  "name": "AI and ML",
+  "cat": "ai-ml",
+  "intro": "From zero to LLMs in one story: Billu's chai stall.",
+  "chapters": [
+   {
+    "n": 1,
+    "title": "What machine learning is",
+    "blurb": "Rules versus learning, feature and label, model, training, supervised learning, classification versus regression, where deep learning sits.",
+    "href": "aiml-a-foundations#chapter-1"
+   },
+   {
+    "n": 2,
+    "title": "Everything becomes numbers",
+    "blurb": "Scalars, vectors, matrices, tensors, dot product, how photos, categories and sentences become numbers.",
+    "href": "aiml-a-foundations#chapter-2"
+   },
+   {
+    "n": 3,
+    "title": "Slope and gradient",
+    "blurb": "Function, slope, derivative, partial derivative, gradient, chain rule, checking it in code.",
+    "href": "aiml-a-foundations#chapter-3"
+   },
+   {
+    "n": 4,
+    "title": "The probability you need",
+    "blurb": "Chances from 0 to 1, average, spread and the bell curve, conditional probability and Bayes, likelihood and logs, softmax, entropy and surprise.",
+    "href": "aiml-a-foundations#chapter-4"
+   },
+   {
+    "n": 5,
+    "title": "Loss and gradient descent",
+    "blurb": "Error, loss and mean squared error, loss landscape, gradient descent, learning rate, epoch, mini-batch and SGD, local and global minimum, momentum and Adam.",
+    "href": "aiml-b-classic#chapter-5"
+   },
+   {
+    "n": 6,
+    "title": "Linear and logistic regression",
+    "blurb": "Linear regression, line of best fit, logistic regression, sigmoid, decision boundary, probability threshold, log loss, multi-class, scikit-learn fit and predict.",
+    "href": "aiml-b-classic#chapter-6"
+   },
+   {
+    "n": 7,
+    "title": "The classic models",
+    "blurb": "Decision tree, Gini impurity, random forest, bagging and boosting, XGBoost, k-nearest neighbours, SVM, Naive Bayes, k-means clustering, PCA.",
+    "href": "aiml-b-classic#chapter-7"
+   },
+   {
+    "n": 8,
+    "title": "Data work",
+    "blurb": "Cleaning, missing values and imputation, outliers, encoding, normalization and standardization, feature engineering, train, validation and test sets, data leakage, class imbalance, cross-validation.",
+    "href": "aiml-b-classic#chapter-8"
+   },
+   {
+    "n": 9,
+    "title": "Evaluation",
+    "blurb": "Baseline, accuracy, confusion matrix, precision, recall, F1, threshold tuning, ROC and AUC, MAE, RMSE, R-squared.",
+    "href": "aiml-b-classic#chapter-9"
+   },
+   {
+    "n": 10,
+    "title": "Overfitting",
+    "blurb": "Generalization, underfitting and overfitting, bias-variance tradeoff, regularization (L1, L2), weight decay, early stopping, learning curves, hyperparameters, grid and random search.",
+    "href": "aiml-b-classic#chapter-10"
+   },
+   {
+    "n": 11,
+    "title": "Neuron to network",
+    "blurb": "Neuron and perceptron, activation functions (ReLU, tanh, GELU), layers, forward pass, logits, deep networks, universal approximation.",
+    "href": "aiml-c-deep#chapter-11"
+   },
+   {
+    "n": 12,
+    "title": "Backpropagation",
+    "blurb": "Computational graph, backward pass, vanishing and exploding gradients, weight initialization, dropout, batch and layer normalization, residual connections, gradient clipping.",
+    "href": "aiml-c-deep#chapter-12"
+   },
+   {
+    "n": 13,
+    "title": "PyTorch end to end",
+    "blurb": "Tensors, autograd, nn.Module, Dataset and DataLoader, the training loop, optimizer.step and zero_grad, train and eval modes, no_grad, GPU and CUDA, checkpoints.",
+    "href": "aiml-c-deep#chapter-13"
+   },
+   {
+    "n": 14,
+    "title": "CNNs: seeing a cup in a photo",
+    "blurb": "Convolution, filters and feature maps, stride and padding, pooling, channels, receptive field, data augmentation, transfer learning, fine-tuning, ResNet.",
+    "href": "aiml-c-deep#chapter-14"
+   },
+   {
+    "n": 15,
+    "title": "Sequences: reading in order",
+    "blurb": "Sequences and time steps, RNN and hidden state, LSTM and gates, long-range dependency, encoder and decoder, the bottleneck problem.",
+    "href": "aiml-c-deep#chapter-15"
+   },
+   {
+    "n": 16,
+    "title": "Text to numbers",
+    "blurb": "Tokens and tokenizers, vocabulary, byte-pair encoding, token IDs, embeddings and the embedding table, embedding space, cosine similarity, word2vec.",
+    "href": "aiml-d-language#chapter-16"
+   },
+   {
+    "n": 17,
+    "title": "The transformer",
+    "blurb": "Attention and self-attention, query, key and value, attention weights, scaled dot-product, multi-head attention, positional encoding, transformer block, encoder-only and decoder-only, causal mask.",
+    "href": "aiml-d-language#chapter-17"
+   },
+   {
+    "n": 18,
+    "title": "Training LLMs",
+    "blurb": "Next-token prediction, pretraining, perplexity, scaling laws, distributed training, base model, supervised fine-tuning, RLHF and DPO, alignment, LoRA, quantization, distillation.",
+    "href": "aiml-d-language#chapter-18"
+   },
+   {
+    "n": 19,
+    "title": "Generation",
+    "blurb": "Autoregressive generation, logits to probabilities, greedy decoding, temperature, top-k and top-p, beam search, stop token, context window, KV cache, latency, hallucination.",
+    "href": "aiml-d-language#chapter-19"
+   },
+   {
+    "n": 20,
+    "title": "LLMs in products",
+    "blurb": "Prompts and system prompts, few-shot, chain-of-thought, RAG, chunking and vector databases, reranking, agents, tool calling, structured output, LLM evaluation, guardrails, prompt injection.",
+    "href": "aiml-d-language#chapter-20"
+   },
+   {
+    "n": 21,
+    "title": "MLOps: shipping Billu Bot",
+    "blurb": "Model serving, batch and real-time inference, latency budget, model registry, experiment tracking, monitoring, data and concept drift, retraining, A/B and shadow tests, feature store, fairness, explainability.",
+    "href": "aiml-e-shipping#chapter-21"
+   },
+   {
+    "n": 22,
+    "title": "Interview capstone",
+    "blurb": "The full map of all 22 chapters, walking through training a model end to end, 30 rapid-fire interview questions, full glossary.",
+    "href": "aiml-e-shipping#chapter-22"
+   }
+  ]
+ },
+ {
+  "key": "ai",
+  "page": "ai-ml",
+  "group": "ai-ml",
+  "name": "The maths of training",
+  "cat": "ai-ml",
+  "intro": "Slope and gradient descent from scratch.",
+  "chapters": [
+   {
+    "n": 1,
+    "title": "Slope and gradient descent, from scratch",
+    "blurb": "The maths behind training, from a car's speed to a ball rolling down a valley, with every number shown.",
+    "href": "how-ai-learns"
+   }
+  ],
+  "bonus": true
+ },
+ {
+  "key": "dsa",
+  "page": "dsa",
+  "group": "dsa",
+  "name": "DSA",
+  "cat": "billu-books",
+  "intro": "From Big O to dynamic programming. Watch pointers, trees and graphs move, then learn what to say in the interview.",
+  "chapters": [
+   {
+    "n": 1,
+    "title": "Big O: how fast is your code?",
+    "blurb": "Counting steps, O(1), O(log n), O(n), O(n²), all on one graph, and memory.",
+    "href": "dsa-birds-eye#chapter-1"
+   },
+   {
+    "n": 2,
+    "title": "Arrays: boxes in a row",
+    "blurb": "Memory, insert and resize, two pointers, sliding window and prefix sums.",
+    "href": "dsa-birds-eye#chapter-2"
+   },
+   {
+    "n": 3,
+    "title": "Linked lists, stacks and queues",
+    "blurb": "Nodes and arrows, reversing a list, fast and slow pointers, brackets with a stack, and queues.",
+    "href": "dsa-birds-eye#chapter-3"
+   },
+   {
+    "n": 4,
+    "title": "Hash maps: find it at once",
+    "blurb": "Hashing, collisions, resizing, Two Sum, counting and grouping.",
+    "href": "dsa-birds-eye#chapter-4"
+   },
+   {
+    "n": 5,
+    "title": "Trees and heaps",
+    "blurb": "Search trees, four ways to visit a tree, balance, heaps and top k.",
+    "href": "dsa-birds-eye#chapter-5"
+   },
+   {
+    "n": 6,
+    "title": "Graphs: things and connections",
+    "blurb": "Adjacency lists, BFS, DFS, topological sort, Dijkstra, and how to pick one.",
+    "href": "dsa-birds-eye#chapter-6"
+   },
+   {
+    "n": 7,
+    "title": "Searching and sorting",
+    "blurb": "Binary search, searching for an answer, bubble, merge and quick sort.",
+    "href": "dsa-birds-eye#chapter-7"
+   },
+   {
+    "n": 8,
+    "title": "Recursion, backtracking and DP",
+    "blurb": "Call stack, backtracking, repeated work, filling a table, greedy, and choosing the pattern.",
+    "href": "dsa-birds-eye#chapter-8"
+   }
+  ]
+ },
+ {
+  "key": "aws",
+  "page": "aws",
+  "group": "aws",
+  "name": "AWS",
+  "cat": "aws",
+  "intro": "Follow one online shop through AWS: IAM, networking, compute, storage, queues, and the full design you can draw in an interview.",
+  "chapters": [
+   {
+    "n": 1,
+    "title": "The AWS world and who may enter",
+    "blurb": "Regions, zones and edge, shared responsibility, IAM roles and policies.",
+    "href": "aws-birds-eye#chapter-1"
+   },
+   {
+    "n": 2,
+    "title": "Networking: your private town",
+    "blurb": "VPC, public and private subnets, NAT, security groups, Route 53 and CloudFront.",
+    "href": "aws-birds-eye#chapter-2"
+   },
+   {
+    "n": 3,
+    "title": "Compute: where your code runs",
+    "blurb": "EC2, load balancers, Auto Scaling, Lambda, containers on Fargate, and price.",
+    "href": "aws-birds-eye#chapter-3"
+   },
+   {
+    "n": 4,
+    "title": "Storage and databases",
+    "blurb": "S3 classes, presigned uploads, EBS and EFS, RDS, DynamoDB keys and caching.",
+    "href": "aws-birds-eye#chapter-4"
+   },
+   {
+    "n": 5,
+    "title": "Messages: services that do not wait",
+    "blurb": "SQS, visibility timeout, dead letters, SNS fan-out, EventBridge and Step Functions.",
+    "href": "aws-birds-eye#chapter-5"
+   },
+   {
+    "n": 6,
+    "title": "Ship it, watch it, put it together",
+    "blurb": "CI/CD, blue/green, CloudWatch and CloudTrail, secrets, cost, and the full design.",
+    "href": "aws-birds-eye#chapter-6"
+   }
+  ]
+ },
+ {
+  "key": "os",
+  "page": "operating-systems",
+  "group": "cs-core",
+  "name": "Operating Systems",
+  "cat": "billu-books",
+  "intro": "Processes, threads, scheduling, deadlocks, memory, files and containers.",
+  "chapters": [
+   {
+    "n": 1,
+    "title": "What an operating system does",
+    "blurb": "The kernel, user and kernel mode, interrupts, booting, and four words that sound the same.",
+    "href": "os-visuals#chapter-1"
+   },
+   {
+    "n": 2,
+    "title": "Processes and threads",
+    "blurb": "What a process owns, what threads share, states, context switches, system calls and IPC.",
+    "href": "os-visuals#chapter-2"
+   },
+   {
+    "n": 3,
+    "title": "CPU scheduling",
+    "blurb": "FCFS, shortest job first, round robin, priority, starvation, aging and feedback queues.",
+    "href": "os-visuals#chapter-3"
+   },
+   {
+    "n": 4,
+    "title": "Locks and deadlocks",
+    "blurb": "Race conditions, mutex, semaphore, producer and consumer, the four deadlock conditions and the fix.",
+    "href": "os-visuals#chapter-4"
+   },
+   {
+    "n": 5,
+    "title": "Memory",
+    "blurb": "Virtual memory, paging, the TLB, page faults, page replacement and thrashing.",
+    "href": "os-visuals#chapter-5"
+   },
+   {
+    "n": 6,
+    "title": "How a program runs",
+    "blurb": "Compiler and interpreter, linking, the memory of a program, stack and heap, memory bugs and garbage collection.",
+    "href": "os-visuals#chapter-6"
+   },
+   {
+    "n": 7,
+    "title": "Files and disks",
+    "blurb": "HDD and SSD, the elevator algorithm, inodes, hard and soft links, the page cache, journaling and RAID.",
+    "href": "os-visuals#chapter-7"
+   },
+   {
+    "n": 8,
+    "title": "Virtual machines and containers",
+    "blurb": "Virtual machine against container, hypervisors, namespaces, cgroups, image layers and when to use which.",
+    "href": "os-visuals#chapter-8"
+   }
+  ]
+ },
+ {
+  "key": "net",
+  "page": "computer-networks",
+  "group": "cs-core",
+  "name": "Computer Networks",
+  "cat": "billu-books",
+  "intro": "Layers, IP addresses, Ethernet and Wi-Fi, routing, TCP, DNS, HTTP and network security.",
+  "chapters": [
+   {
+    "n": 1,
+    "title": "Layers and addresses",
+    "blurb": "Layers, IP and MAC, subnets, switches and routers, NAT, DHCP and DNS.",
+    "href": "networks-visuals#chapter-1"
+   },
+   {
+    "n": 2,
+    "title": "On the wire: Ethernet and Wi-Fi",
+    "blurb": "Frames, parity and CRC, collisions on cable and Wi-Fi, how a switch learns, VLANs, and bandwidth against latency.",
+    "href": "networks-visuals#chapter-2"
+   },
+   {
+    "n": 3,
+    "title": "Routing: finding the way",
+    "blurb": "Longest prefix match, hop by hop delivery, ping and traceroute, OSPF and RIP, BGP between companies, and IPv6.",
+    "href": "networks-visuals#chapter-3"
+   },
+   {
+    "n": 4,
+    "title": "TCP and the web",
+    "blurb": "TCP or UDP, the handshake, lost packets, flow and congestion control, TLS and HTTP/3.",
+    "href": "networks-visuals#chapter-4"
+   },
+   {
+    "n": 5,
+    "title": "Sockets, DNS records and HTTP",
+    "blurb": "Ports and sockets, DNS records, HTTP methods, cookies, cache headers, and forward and reverse proxies.",
+    "href": "networks-visuals#chapter-5"
+   },
+   {
+    "n": 6,
+    "title": "Network security",
+    "blurb": "Shared and public keys, hashes and signatures, certificates, man in the middle, DDoS, firewalls and VPN.",
+    "href": "networks-visuals#chapter-6"
+   }
+  ]
+ },
+ {
+  "key": "db",
+  "page": "dbms-sql",
+  "group": "cs-core",
+  "name": "DBMS and SQL",
+  "cat": "billu-books",
+  "intro": "Keys and ER diagrams, SQL step by step, joins, window functions, indexes and transactions.",
+  "chapters": [
+   {
+    "n": 1,
+    "title": "Tables, keys and ER diagrams",
+    "blurb": "Why not a file, all kinds of keys, one to many and many to many, ER diagrams, constraints, and SQL against NoSQL.",
+    "href": "dbms-visuals#chapter-1"
+   },
+   {
+    "n": 2,
+    "title": "SQL, step by step",
+    "blurb": "The real order of a query, GROUP BY, WHERE or HAVING, the traps of NULL, subqueries with EXISTS, and DELETE against TRUNCATE.",
+    "href": "dbms-visuals#chapter-2"
+   },
+   {
+    "n": 3,
+    "title": "Joins and window functions",
+    "blurb": "Inner, left, full, cross and self joins, finding rows with no match, ROW_NUMBER, RANK, running totals and LAG.",
+    "href": "dbms-visuals#chapter-3"
+   },
+   {
+    "n": 4,
+    "title": "How databases work inside",
+    "blurb": "Normal forms, B+ trees, joins, the write-ahead log, isolation levels and MVCC.",
+    "href": "dbms-visuals#chapter-4"
+   },
+   {
+    "n": 5,
+    "title": "Fast queries and safe writes",
+    "blurb": "Reading EXPLAIN, composite and covering indexes, when an index is ignored, N+1 and pagination, locks, and growing to many machines.",
+    "href": "dbms-visuals#chapter-5"
+   }
+  ]
+ },
+ {
+  "key": "oop",
+  "page": "oop-design",
+  "group": "cs-core",
+  "name": "OOP and Low Level Design",
+  "cat": "billu-books",
+  "intro": "The four ideas, SOLID, design patterns, and class designs such as a parking lot.",
+  "chapters": [
+   {
+    "n": 1,
+    "title": "OOP and good design",
+    "blurb": "The four ideas, overriding, interfaces, composition, SOLID and common patterns.",
+    "href": "oop-visuals#chapter-1"
+   },
+   {
+    "n": 2,
+    "title": "Design patterns that are asked",
+    "blurb": "Factory and builder, singleton, strategy, observer, decorator, adapter and facade, and state machines, each with the problem it solves.",
+    "href": "oop-visuals#chapter-2"
+   },
+   {
+    "n": 3,
+    "title": "Design a parking lot",
+    "blurb": "The most asked low level design question, from the first questions to classes, a price rule, and two cars that want the same spot.",
+    "href": "oop-visuals#chapter-3"
+   },
+   {
+    "n": 4,
+    "title": "Four more designs",
+    "blurb": "An elevator, a bill splitter, a vending machine, a board game and a logger, each with the one idea that the interviewer waits for.",
+    "href": "oop-visuals#chapter-4"
+   }
+  ]
+ },
+ {
+  "key": "coa",
+  "page": "computer-architecture",
+  "group": "cs-core",
+  "name": "Computer Architecture",
+  "cat": "billu-books",
+  "intro": "Bits and gates, how a CPU runs your code, and why caches make programs fast.",
+  "chapters": [
+   {
+    "n": 1,
+    "title": "Bits, bytes and numbers",
+    "blurb": "Binary and hex, two's complement and overflow, why 0.1 + 0.2 is not 0.3, logic gates that add, and how text becomes bytes.",
+    "href": "computer-visuals#chapter-1"
+   },
+   {
+    "n": 2,
+    "title": "How a CPU runs your code",
+    "blurb": "Fetch, decode and execute, registers and machine code, the pipeline, branch prediction, cores and Amdahl's law, and CPU against GPU.",
+    "href": "computer-visuals#chapter-2"
+   },
+   {
+    "n": 3,
+    "title": "Caches and speed",
+    "blurb": "The memory pyramid with real times, cache lines and locality, hit rate, write-back and coherence, false sharing, and how a CPU talks to a disk.",
+    "href": "computer-visuals#chapter-3"
+   }
+  ]
+ }
+]

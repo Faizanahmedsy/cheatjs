@@ -5,8 +5,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const FONT = (href) =>
-  `<link rel="stylesheet" href="${href}" media="print" id="bb-font" onload="this.media='all';this.dataset.done=1" onerror="this.dataset.done=1"><noscript><link rel="stylesheet" href="${href}"></noscript>`;
+/* fonts come from this site, not from Google */
+const FONT = `<link rel="preload" href="/class/visual/fonts/baloo-2.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/class/visual/fonts/fonts.css" id="bb-font" data-done="1">`;
 
 export const HEAD = `<!--load--><script>try{if(window.BilluApp&&BilluApp.js)(0,eval)(BilluApp.js())}catch(e){}document.documentElement.classList.add('js')</script>
 <style>#bb-load{display:none}
@@ -52,7 +52,8 @@ show()},60);
 export function withLoader(html) {
   let h = html.replace(/<!--load-->[\s\S]*?<!--\/load-->\n?/g, "").replace(/<!--loader-->[\s\S]*?<!--\/loader-->\n?/g, "");
   h = h.replace(/<script>document\.documentElement\.classList\.add\('js'\);setTimeout[\s\S]*?<\/script>\n?/, "");
-  h = h.replace(/<link href="(https:\/\/fonts\.googleapis\.com\/css2[^"]+)" rel="stylesheet">/, (_, href) => FONT(href));
+  h = h.replace(/<link rel="preconnect" href="https:\/\/fonts\.[^>]+>\n?/g, "");
+  h = h.replace(/<link (?:href="https:\/\/fonts\.googleapis\.com\/css2[^"]+" rel="stylesheet"|rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/css2[^>]+)>(?:<noscript><link rel="stylesheet" href="https:\/\/fonts[^>]+><\/noscript>)?/, () => FONT);
   h = h.replace("</title>", () => `</title>\n${HEAD}`).replace("<body>", () => `<body>\n${BODY}`);
   h = h.replace("try { ROOT.classList.add('ok'); init(); }", "if (window.__beText) return;\ntry { ROOT.classList.add('ok'); init(); }").replace(/(if \(window\.__beText\) return;\n)+/g, "if (window.__beText) return;\n");
   if (!h.includes("<!--load-->") || !h.includes("<!--loader-->")) throw new Error("loader not added");
@@ -63,7 +64,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../public/visual");
   for (const d of fs.readdirSync(dir)) {
     const f = path.join(dir, d, "index.html");
-    if (!fs.existsSync(f)) continue;
+    if (!fs.existsSync(f) || fs.readFileSync(f, "utf8").includes('content="noindex"')) continue;
     fs.writeFileSync(f, withLoader(fs.readFileSync(f, "utf8")));
     console.log("loading screen:", d);
   }

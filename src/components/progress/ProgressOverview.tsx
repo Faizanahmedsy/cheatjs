@@ -3,9 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { resetAllProgress, resetPrefixes, useStudy } from "@/lib/study";
-import { PROGRESS_ROWS as BASE_ROWS, countDone } from "@/lib/progress-rows";
-import { loadTopics } from "@/lib/interview-quiz/loader";
-import { TOPIC_IDS } from "@/data/interview-quiz/types";
+import { PROGRESS_ROWS, countDone } from "@/lib/progress-rows";
 
 /** One place that shows how far the learner is in every part of Billu Class, with reset. */
 export function ProgressOverview() {
@@ -19,15 +17,6 @@ export function ProgressOverview() {
     return () => window.removeEventListener("viz-progress", bump);
   }, []);
   void tick;
-  const [quizTotal, setQuizTotal] = useState(0);
-  useEffect(() => {
-    let live = true;
-    loadTopics(TOPIC_IDS).then((q) => live && setQuizTotal(q.length)).catch(() => {});
-    return () => {
-      live = false;
-    };
-  }, []);
-  const PROGRESS_ROWS = BASE_ROWS.filter((r) => r.custom !== "quiz" || quizTotal > 0).map((r) => (r.custom === "quiz" ? { ...r, total: quizTotal } : r));
   const keys = Object.keys(study.done);
   const groups = Array.from(new Set(PROGRESS_ROWS.map((r) => r.group)));
   const totals = PROGRESS_ROWS.reduce((a, r) => ({ done: a.done + countDone(r, keys), total: a.total + r.total }), { done: 0, total: 0 });
@@ -84,7 +73,7 @@ export function ProgressOverview() {
       <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-slate-700/60 pt-4 text-sm">
         {confirmAll ? (
           <>
-            <span className="text-slate-300">Reset everything, including bookmarks and flashcards?</span>
+            <span className="text-slate-300">Reset everything, including bookmarks, flashcards, mock interviews and exam papers?</span>
             <button type="button" onClick={() => { resetAllProgress(); setConfirmAll(false); }} className="rounded-lg bg-rose-500 px-3 py-1.5 font-semibold text-white">Yes, reset all</button>
             <button type="button" onClick={() => setConfirmAll(false)} className="rounded-lg border border-slate-600 px-3 py-1.5 text-slate-200">Cancel</button>
           </>

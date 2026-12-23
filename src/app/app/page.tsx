@@ -16,7 +16,7 @@ export default function AppPage() {
   return (
     <main className="mx-auto max-w-xl px-4 pb-16 pt-10 text-slate-50 md:pt-16">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`${BASE_PATH}/app-icon.png`} width={104} height={104} alt="" className="h-[104px] w-[104px]" />
+      <img src={`${BASE_PATH}/app-icon.webp`} width={104} height={104} alt="" className="h-[104px] w-[104px]" />
       <h1 className="mt-5 text-4xl font-semibold tracking-tight">Billu Class for Android</h1>
       <AppInstall />
       <ol className="mt-10 space-y-5">

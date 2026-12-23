@@ -2,6 +2,8 @@ BE.chapter({
   n: 2, title: "Networking: your private town", lines: ["Networking:", "your private town"],
   topics: [["VPC", "subnets", "NAT"], ["security groups", "DNS", "CloudFront"]],
   example: "Running example: the streets and gates around Billu's shop",
+  blurb: "VPC, public and private subnets, NAT, security groups, Route 53 and CloudFront.", lesson: "vpc",
+  covers: "VPC, subnets, internet gateway, NAT gateway, security groups and network ACLs, Route 53 routing, CloudFront with a private bucket",
   intro: "The VPC is where many people get lost. Think of it as a small town with a wall: some streets reach the main road, others do not, and every house has a guard.",
   points: ["A VPC and its subnets", "Internet gateway and NAT gateway", "Security groups and network ACLs", "How a name becomes an address"],
   scenes: [

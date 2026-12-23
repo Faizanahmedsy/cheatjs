@@ -2,6 +2,8 @@ BE.chapter({
   n: 1, title: "Big O: how fast is your code?", lines: ["Big O: how", "fast is it?"],
   topics: [["counting steps", "O(1)", "O(log n)"], ["O(n)", "O(n log n)", "O(n²)", "memory"]],
   example: "Running example: finding one student in the school register",
+  blurb: "Counting steps, O(1), O(log n), O(n), O(n²), all on one graph, and memory.", lesson: "big-o",
+  covers: "counting steps, O(1), O(n), O(log n), O(n log n), O(n^2), dropping constants, space complexity",
   intro: "Before learning any data structure, you need a way to say which code is better. Big O is that way. It tells you how the work grows when the data grows.",
   points: ["Why we count steps, not seconds", "Constant, logarithmic, linear and quadratic growth", "Dropping constants and small terms", "Best, average and worst case", "Memory counts too"],
   scenes: [
@@ -159,6 +161,8 @@ BE.chapter({
   n: 2, title: "Arrays: boxes in a row", lines: ["Arrays:", "boxes in a row"],
   topics: [["memory", "insert", "resize"], ["two pointers", "sliding window", "prefix sums"]],
   example: "Running example: seats in a cinema row",
+  blurb: "Memory, insert and resize, two pointers, sliding window and prefix sums.", lesson: "arrays-strings",
+  covers: "arrays in memory, insert and delete cost, dynamic arrays and amortized cost, two pointers, sliding window, prefix sums",
   intro: "The array is the simplest structure and the one you will use the most. Learn how it sits in memory, then three tricks that solve a big share of array questions.",
   points: ["Why reading by index is instant", "Why inserting in the middle is slow", "How a list grows", "Two pointers, sliding window, prefix sums"],
   scenes: [
@@ -288,6 +292,8 @@ BE.chapter({
   n: 3, title: "Linked lists, stacks and queues", lines: ["Lists, stacks", "and queues"],
   topics: [["nodes", "insert", "reverse"], ["fast and slow", "stack", "queue"]],
   example: "Running example: a treasure hunt, a pile of plates and a ticket line",
+  blurb: "Nodes and arrows, reversing a list, fast and slow pointers, brackets with a stack, and queues.", lesson: "linked-lists",
+  covers: "singly linked lists, insert, reverse, Floyd's cycle detection, stack and valid brackets, queue",
   intro: "An array keeps items side by side. A linked list lets them live anywhere and connects them with arrows. Stacks and queues are simple rules about which item leaves first.",
   points: ["How nodes point to each other", "Insert and delete by changing arrows", "Reversing a list, the classic question", "Fast and slow pointers", "Stack: last in, first out. Queue: first in, first out"],
   scenes: [
@@ -428,6 +434,8 @@ BE.chapter({
   n: 4, title: "Hash maps: find it at once", lines: ["Hash maps:", "find it at once"],
   topics: [["hash function", "buckets", "collisions"], ["resize", "two sum", "set or map"]],
   example: "Running example: a coat check that gives you a number",
+  blurb: "Hashing, collisions, resizing, Two Sum, counting and grouping.", lesson: "hashing",
+  covers: "hash function, buckets, collisions, load factor and rehashing, two sum, frequency maps, group anagrams",
   intro: "The hash map is the most useful tool in coding interviews. When you think \"have I seen this before?\", the answer is usually a hash map or a set.",
   points: ["How a key becomes a slot number", "What happens when two keys want one slot", "Why the map grows", "Two Sum, counting and grouping"],
   scenes: [
@@ -534,6 +542,8 @@ BE.chapter({
   n: 5, title: "Trees and heaps", lines: ["Trees", "and heaps"],
   topics: [["root and leaf", "BST", "traversals"], ["BFS by level", "balance", "heap"]],
   example: "Running example: folders on your computer and a hospital queue",
+  blurb: "Search trees, four ways to visit a tree, balance, heaps and top k.", lesson: "binary-trees",
+  covers: "binary trees, BST, preorder, inorder, postorder, level order, balanced trees and B-trees, heaps and top k",
   intro: "Data is often shaped like a family tree: folders, web pages, comments, company charts. Trees also give fast search in sorted data, and heaps give you the most important item first.",
   points: ["The words: root, child, leaf, height", "Binary search trees", "Four ways to visit a tree", "Why balance matters", "Heaps and top k questions"],
   scenes: [
@@ -675,6 +685,8 @@ BE.chapter({
     n: 6, title: "Graphs: things and connections", lines: ["Graphs: things", "and connections"],
     topics: [["nodes and edges", "adjacency list"], ["BFS", "DFS", "topological sort", "Dijkstra"]],
     example: "Running example: a small city with six places",
+  blurb: "Adjacency lists, BFS, DFS, topological sort, Dijkstra, and how to pick one.", lesson: "graph-basics",
+  covers: "adjacency list, BFS, DFS, topological sort with Kahn's algorithm, Dijkstra, union find, choosing the algorithm",
     intro: "Maps, friends, web links, course prerequisites and network cables are all graphs. Once you see the graph inside a question, a few algorithms solve most of it.",
     points: ["How to store a graph", "BFS for the fewest steps", "DFS for exploring everything", "Ordering tasks that depend on each other", "Dijkstra for the cheapest road"],
     scenes: [
@@ -780,6 +792,8 @@ BE.chapter({
   n: 7, title: "Searching and sorting", lines: ["Searching", "and sorting"],
   topics: [["binary search", "search the answer"], ["bubble sort", "merge sort", "quick sort"]],
   example: "Running example: exam marks on paper cards",
+  blurb: "Binary search, searching for an answer, bubble, merge and quick sort.", lesson: "sorting",
+  covers: "binary search, binary search on the answer, bubble sort, merge sort, quick sort and quickselect, stability",
   intro: "Sorted data is easier for everything: searching, finding pairs, removing duplicates. You will rarely write a sort at work, but interviews use these to see how you think.",
   points: ["Binary search and its borders", "Searching for an answer, not a value", "Why bubble sort is slow", "Merge sort: split, sort, join", "Quick sort: choose a pivot"],
   scenes: [
@@ -885,6 +899,8 @@ BE.chapter({
   n: 8, title: "Recursion, backtracking and DP", lines: ["Recursion,", "backtracking, DP"],
   topics: [["call stack", "backtracking"], ["repeated work", "fill a table", "greedy", "how to choose"]],
   example: "Running example: climbing stairs and paying with coins",
+  blurb: "Call stack, backtracking, repeated work, filling a table, greedy, and choosing the pattern.", lesson: "dp-intro",
+  covers: "recursion and the call stack, backtracking, memoization, bottom-up DP, house robber, greedy and counterexamples, choosing a pattern",
   intro: "Dynamic programming scares many people. It is only recursion with a good memory. Build up to it step by step, and it becomes a method you can repeat.",
   points: ["What the call stack does", "Backtracking: choose, explore, undo", "Where repeated work comes from", "Filling a table from small to big", "When greedy is enough, and when it fails"],
   scenes: [

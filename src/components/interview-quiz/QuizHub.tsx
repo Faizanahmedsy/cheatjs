@@ -5,7 +5,7 @@ import { Icon3D } from "@/components/ui/Icon3D";
 import "./quiz.css";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { TOPICS, type Topic } from "@/data/interview-quiz/types";
-import { loadTopic } from "@/lib/interview-quiz/loader";
+import COUNTS from "@/data/interview-quiz/counts.json";
 import { loadSetup, loadStats, saveSetup } from "@/lib/interview-quiz/storage";
 import { MOCK_TRACKS, type MockTrack } from "@/data/interview-quiz/mock-prompts";
 import { ROLES, type Role } from "@/data/interview-quiz/types";
@@ -39,25 +39,13 @@ export function QuizHub() {
   const [role, setRole] = useState<Role>("3yr-product");
   const [instant, setInstant] = useState(false);
   const [mocks, setMocks] = useState<MockResult[]>([]);
-  const [counts, setCounts] = useState<Partial<Record<Topic, number>>>({});
   const [done, setDone] = useState<Partial<Record<Topic, number>>>({});
 
+  // Ids start with their topic ("react-state-001"), so answered questions are counted without downloading the questions
   useEffect(() => {
-    let live = true;
-    TOPICS.forEach((t) =>
-      loadTopic(t.id).then((qs) => {
-        if (!live) return;
-        setCounts((c) => ({ ...c, [t.id]: qs.length }));
-        try {
-          const by = loadStats().byQuestion;
-          setDone((d) => ({ ...d, [t.id]: qs.filter((q) => by[q.id]?.last === "correct").length }));
-        } catch {}
-      }),
-    );
-    return () => {
-      live = false;
-    };
-  }, []);
+    const right = Object.entries(loadStats().byQuestion).filter(([, q]) => q.last === "correct").map(([id]) => id);
+    setDone(Object.fromEntries(TOPICS.map((t) => [t.id, right.filter((id) => id.startsWith(`${t.id}-`)).length])));
+  }, [mock, started]);
 
   useEffect(() => {
     setRole(loadSetup().role);
@@ -121,8 +109,7 @@ export function QuizHub() {
     );
   }
 
-  const ready = TOPICS.filter((t) => (counts[t.id] ?? 0) > 0);
-  const total = ready.reduce((n, t) => n + (counts[t.id] ?? 0), 0);
+  const total = TOPICS.reduce((n, t) => n + COUNTS[t.id], 0);
   return (
     <div className="iq">
       {reader}
@@ -168,25 +155,24 @@ export function QuizHub() {
             </Link>
           </div>
         </section>
-        <h2 style={{ fontSize: "1.5rem", margin: "0 0 .7rem" }}>Practise by subject</h2>
-        <button type="button" className="iq-card" onClick={() => start(ready.map((t) => t.id))} disabled={ready.length === 0} style={{ width: "100%", textAlign: "left", padding: "1rem 1.2rem", cursor: "pointer", marginBottom: "1rem", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: ".5rem 1rem", marginBottom: ".7rem" }}>
+          <h2 style={{ fontSize: "1.5rem", margin: 0 }}>Practise by subject</h2>
+          <Link href="/interview-questions" className="iq-btn">Read all questions with answers</Link>
+        </div>
+        <button type="button" className="iq-card" onClick={() => start(TOPICS.map((t) => t.id))} style={{ width: "100%", textAlign: "left", padding: "1rem 1.2rem", cursor: "pointer", marginBottom: "1rem", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
           <span>
             <b style={{ fontFamily: "var(--iq-font-head)", fontSize: "1.3rem" }}>Mix of everything</b>
-            <span style={{ display: "block", color: "var(--iq-muted)" }}>{total ? `${total} questions from ${ready.length} subjects` : "Loading…"}</span>
+            <span style={{ display: "block", color: "var(--iq-muted)" }}>{total} questions from {TOPICS.length} subjects</span>
           </span>
           <Icon3D name="quiz" size={52} />
         </button>
         <div style={{ display: "grid", gap: ".8rem", gridTemplateColumns: "repeat(auto-fill,minmax(230px,1fr))" }}>
-          {TOPICS.map((t) => {
-            const n = counts[t.id];
-            const soon = n === 0;
-            return (
-              <button key={t.id} type="button" className="iq-card" disabled={soon || n === undefined} onClick={() => start([t.id])} style={{ textAlign: "left", padding: "1rem 1.1rem", cursor: soon ? "default" : "pointer", opacity: soon ? 0.55 : 1 }}>
-                <b style={{ fontFamily: "var(--iq-font-head)", fontSize: "1.15rem", display: "block" }}>{t.label.replace(/ \(.*\)/, "")}</b>
-                <span style={{ color: "var(--iq-muted)", fontSize: ".92rem" }}>{soon ? "Coming soon" : n === undefined ? "Loading…" : `${n} ${n === 1 ? "question" : "questions"} · ${done[t.id] ?? 0} answered right`}</span>
-              </button>
-            );
-          })}
+          {TOPICS.map((t) => (
+            <button key={t.id} type="button" className="iq-card" onClick={() => start([t.id])} style={{ textAlign: "left", padding: "1rem 1.1rem", cursor: "pointer" }}>
+              <b style={{ fontFamily: "var(--iq-font-head)", fontSize: "1.15rem", display: "block" }}>{t.label.replace(/ \(.*\)/, "")}</b>
+              <span style={{ color: "var(--iq-muted)", fontSize: ".92rem" }}>{COUNTS[t.id]} questions · {done[t.id] ?? 0} answered right</span>
+            </button>
+          ))}
         </div>
       </main>
     </div>

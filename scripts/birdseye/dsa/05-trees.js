@@ -2,6 +2,8 @@ BE.chapter({
   n: 5, title: "Trees and heaps", lines: ["Trees", "and heaps"],
   topics: [["root and leaf", "BST", "traversals"], ["BFS by level", "balance", "heap"]],
   example: "Running example: folders on your computer and a hospital queue",
+  blurb: "Search trees, four ways to visit a tree, balance, heaps and top k.", lesson: "binary-trees",
+  covers: "binary trees, BST, preorder, inorder, postorder, level order, balanced trees and B-trees, heaps and top k",
   intro: "Data is often shaped like a family tree: folders, web pages, comments, company charts. Trees also give fast search in sorted data, and heaps give you the most important item first.",
   points: ["The words: root, child, leaf, height", "Binary search trees", "Four ways to visit a tree", "Why balance matters", "Heaps and top k questions"],
   scenes: [

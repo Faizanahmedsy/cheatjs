@@ -2,6 +2,8 @@ BE.chapter({
   n: 1, title: "The AWS world and who may enter", lines: ["The AWS world", "and its keys"],
   topics: [["regions", "zones", "edge"], ["shared duty", "IAM", "roles", "policies"]],
   example: "Running example: Billu opens an online shop on AWS",
+  blurb: "Regions, zones and edge, shared responsibility, IAM roles and policies.", lesson: "iam",
+  covers: "regions, Availability Zones, edge locations, shared responsibility, IAM users, groups, roles, policy evaluation",
   intro: "Before any service, learn two things: where your things run, and who is allowed to touch them. Most AWS interview answers start here.",
   points: ["Regions, Availability Zones and edge locations", "What AWS protects and what you protect", "Users, groups and roles", "How a policy decides yes or no"],
   scenes: [

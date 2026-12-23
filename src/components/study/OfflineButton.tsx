@@ -1,45 +1,56 @@
 "use client";
 
-import { withBase } from "@/lib/base-path";
-
 import { useState } from "react";
 import { DownloadCloud } from "lucide-react";
+import { withBase } from "@/lib/base-path";
 
-export function OfflineButton({ urls }: { urls: string[] }) {
-  const [state, setState] = useState<"idle" | "busy" | "done" | "unsupported">("idle");
-  const [n, setN] = useState(0);
+type Pack = { id: string; label: string; urls: string[] };
+type State = { id: string; n: number; total: number; done: boolean };
 
-  const run = async () => {
-    if (!("serviceWorker" in navigator)) return setState("unsupported");
-    setState("busy");
-    setN(0);
+/** Everything a saved page needs to open again: build files, scripts, styles, fonts and pictures of this site. */
+const ASSETS = /(?:src|href)="(\/class\/[^"#]+?\.(?:js|css|woff2|webp|png|ico)(?:\?[^"]*)?)"|((?:\/class)?\/_next\/static\/[^"'\\\s)<>]+)/g;
+
+export function OfflineButton({ packs }: { packs: Pack[] }) {
+  const [state, setState] = useState<State | null>(null);
+  const [unsupported, setUnsupported] = useState(false);
+  const busy = !!state && !state.done;
+
+  const run = async (pack: Pack) => {
+    if (!("serviceWorker" in navigator)) return setUnsupported(true);
+    setState({ id: pack.id, n: 0, total: pack.urls.length, done: false });
     const seen = new Set<string>();
-    for (const u of urls) {
+    for (const u of pack.urls) {
       try {
         const res = await fetch(withBase(u), { headers: { Accept: "text/html" } });
         const html = await res.text();
-        // also warm the JS/CSS the page needs so it opens offline
-        const assets = Array.from(html.matchAll(/(?:\/class)?\/_next\/static\/[^"'\\\s)<>]+/g)).map((m) => m[0]);
-        for (const a of assets) {
+        for (const m of html.matchAll(ASSETS)) {
+          const a = m[1] ?? m[2];
           if (seen.has(a)) continue;
           seen.add(a);
-          try { await fetch(a); } catch { /* ignore */ }
+          try { await fetch(a); } catch { /* skip this file */ }
         }
       } catch { /* page unreachable: skip */ }
-      setN((v) => v + 1);
+      setState((s) => s && { ...s, n: s.n + 1 });
     }
-    setState("done");
+    setState((s) => s && { ...s, done: true });
   };
 
   return (
-    <div className="mt-6 rounded-xl border border-slate-700/60 bg-slate-800/40 p-4">
-      <h2 className="mb-1 font-headline text-lg font-bold text-slate-100">Read offline</h2>
-      <p className="mb-3 text-sm text-slate-400">Save every study page to this device so it opens with no internet. Run it again to refresh the saved copy.</p>
-      <button type="button" onClick={run} disabled={state === "busy"} className="inline-flex items-center gap-2 rounded-lg bg-cyan-500 px-3 py-2 text-sm font-semibold text-slate-900 disabled:opacity-60">
-        <DownloadCloud className="h-4 w-4" />
-        {state === "busy" ? `Saving… ${n}/${urls.length}` : state === "done" ? "Saved. Save again" : "Save for offline"}
-      </button>
-      {state === "unsupported" ? <p className="mt-2 text-sm text-amber-300">This browser does not support offline mode.</p> : null}
-    </div>
+    <section aria-labelledby="offline-h" className="mt-6 rounded-xl border border-slate-700/60 bg-slate-800/40 p-4">
+      <h2 id="offline-h" className="mb-1 font-headline text-lg font-bold text-slate-100">Learn without internet</h2>
+      <p className="mb-3 text-sm text-slate-400">Save pages to this device once, then open them anywhere. Run it again to get new lessons.</p>
+      <div className="flex flex-wrap gap-3">
+        {packs.map((p) => {
+          const on = state?.id === p.id;
+          return (
+            <button key={p.id} type="button" onClick={() => run(p)} disabled={busy} className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-600 bg-slate-800 px-5 text-sm font-semibold text-slate-100 hover:border-orange-400 disabled:opacity-60">
+              <DownloadCloud className="h-4 w-4" aria-hidden="true" />
+              {on && !state.done ? `Saving ${state.n} of ${state.total}` : on && state.done ? `${p.label}: saved` : `Save ${p.label.toLowerCase()}`}
+            </button>
+          );
+        })}
+      </div>
+      {unsupported ? <p className="mt-2 text-sm text-red-300">This browser cannot save pages.</p> : null}
+    </section>
   );
 }

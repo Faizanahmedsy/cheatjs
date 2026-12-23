@@ -1,23 +1,76 @@
 [
   {
-    "key": "dsa",
-    "slug": "dsa-birds-eye",
-    "series": "DSA Visuals",
-    "short": "DSA",
-    "about": "Data structures and algorithms explained with moving pictures: Big O, arrays, linked lists, hash maps, trees, graphs, sorting and dynamic programming. Simple first, then technical, then what to say in the interview."
+    "key": "js", "slug": "javascript-visuals", "page": "javascript-core", "group": "javascript", "cat": "billu-books",
+    "series": "JavaScript Visuals", "short": "JavaScript", "name": "JavaScript",
+    "intro": "What happens inside the browser when your code runs: the call stack, closures, this, the event loop, prototypes and TypeScript.",
+    "about": "How JavaScript works, explained with moving pictures: the call stack and memory, hoisting, scope and closures, this, the event loop, promises, prototypes, copies and TypeScript. Simple first, then technical, then what to say in the interview.",
+    "lessonBase": "/class/javascript"
   },
   {
-    "key": "aws",
-    "slug": "aws-birds-eye",
-    "series": "AWS Visuals",
-    "short": "AWS",
-    "about": "The main AWS services explained with moving pictures: regions, IAM, VPC, EC2, Lambda, S3, databases, queues, deploys and a complete web app. Simple first, then technical, then what to say in the interview."
+    "key": "fe", "slug": "react-visuals", "page": "react-frontend", "group": "javascript", "cat": "billu-books",
+    "series": "React and Frontend Visuals", "short": "React and Frontend", "name": "React and Frontend",
+    "intro": "From HTML to pixels, how React renders, hooks, Next.js, fast pages and the frontend system design round.",
+    "about": "React, Next.js and the browser explained with moving pictures: the rendering path, reconciliation, keys, hooks, memo, server components, hydration, caching, Core Web Vitals and frontend system design. Simple first, then technical, then what to say in the interview."
   },
   {
-    "key": "cs",
-    "slug": "cs-birds-eye",
-    "series": "CS Core Visuals",
-    "short": "CS Core",
-    "about": "Operating systems, computer networks, DBMS and OOP explained with moving pictures: processes, scheduling, deadlocks, virtual memory, TCP, subnets, B+ trees, isolation levels and SOLID. Simple first, then technical, then what to say in the interview."
+    "key": "dsa", "slug": "dsa-birds-eye", "page": "dsa", "group": "dsa", "cat": "billu-books",
+    "series": "DSA Visuals", "short": "DSA", "name": "DSA",
+    "intro": "From Big O to dynamic programming. Watch pointers, trees and graphs move, then learn what to say in the interview.",
+    "about": "Data structures and algorithms explained with moving pictures: Big O, arrays, linked lists, hash maps, trees, graphs, sorting and dynamic programming. Simple first, then technical, then what to say in the interview.",
+    "lessonBase": "/class/dsa-course/"
+  },
+  {
+    "key": "sd", "slug": "system-design-visuals", "page": "system-design-interviews", "group": "backend", "cat": "system-design",
+    "series": "System Design Interview Visuals", "short": "System Design", "name": "System Design Interviews",
+    "intro": "What happens when machines disagree, microservice patterns, and full designs you can draw on a whiteboard.",
+    "about": "System design interview questions explained with moving pictures: distributed systems, microservice patterns, payments, ticket booking, a ride app and live documents. Simple first, then technical, then what to say in the interview.",
+    "lessonBase": "/class/system-design/"
+  },
+  {
+    "key": "aws", "slug": "aws-birds-eye", "page": "aws", "group": "aws", "cat": "aws",
+    "series": "AWS Visuals", "short": "AWS", "name": "AWS",
+    "intro": "Follow one online shop through AWS: IAM, networking, compute, storage, queues, and the full design you can draw in an interview.",
+    "about": "The main AWS services explained with moving pictures: regions, IAM, VPC, EC2, Lambda, S3, databases, queues, deploys and a complete web app. Simple first, then technical, then what to say in the interview.",
+    "lessonBase": "/class/aws-lab/"
+  },
+  {
+    "key": "genai", "slug": "ai-engineering-visuals", "page": "ai-engineering", "group": "ai-ml", "cat": "ai-ml",
+    "series": "AI Engineering Visuals", "short": "AI Engineering", "name": "AI Engineering",
+    "intro": "Build with AI models: search over your own documents, agents, speed and cost, images and sound, and the AI design round.",
+    "about": "AI engineering explained with moving pictures: RAG, chunking, reranking, agents and tools, prompt caching, batching, diffusion, recommendation systems and AI system design. Simple first, then technical, then what to say in the interview."
+  },
+  {
+    "key": "os", "slug": "os-visuals", "page": "operating-systems", "group": "cs-core", "cat": "billu-books",
+    "series": "Operating Systems Visuals", "short": "Operating Systems", "name": "Operating Systems",
+    "intro": "Processes, threads, scheduling, deadlocks, memory, files and containers.",
+    "about": "Operating systems explained with moving pictures: the kernel and system calls, processes and threads, CPU scheduling, deadlocks, virtual memory, linking and loading, file systems, virtual machines and containers. Simple first, then technical, then what to say in the interview.",
+    "lessonBase": "/class/cs-core/"
+  },
+  {
+    "key": "net", "slug": "networks-visuals", "page": "computer-networks", "group": "cs-core", "cat": "billu-books",
+    "series": "Computer Networks Visuals", "short": "Computer Networks", "name": "Computer Networks",
+    "intro": "Layers, IP addresses, Ethernet and Wi-Fi, routing, TCP, DNS, HTTP and network security.",
+    "about": "Computer networks explained with moving pictures: OSI and TCP/IP layers, subnets, Ethernet and Wi-Fi, routing, TCP, DNS, HTTP caching, encryption, certificates and firewalls. Simple first, then technical, then what to say in the interview.",
+    "lessonBase": "/class/cs-core/"
+  },
+  {
+    "key": "db", "slug": "dbms-visuals", "page": "dbms-sql", "group": "cs-core", "cat": "billu-books",
+    "series": "DBMS and SQL Visuals", "short": "DBMS and SQL", "name": "DBMS and SQL",
+    "intro": "Keys and ER diagrams, SQL step by step, joins, window functions, indexes and transactions.",
+    "about": "DBMS and SQL explained with moving pictures: keys, ER diagrams, query order, GROUP BY, joins, window functions, normal forms, B+ trees, indexes, isolation levels and locks. Simple first, then technical, then what to say in the interview.",
+    "lessonBase": "/class/cs-core/"
+  },
+  {
+    "key": "oop", "slug": "oop-visuals", "page": "oop-design", "group": "cs-core", "cat": "billu-books",
+    "series": "OOP and Low Level Design Visuals", "short": "OOP and LLD", "name": "OOP and Low Level Design",
+    "intro": "The four ideas, SOLID, design patterns, and class designs such as a parking lot.",
+    "about": "Object-oriented programming and low level design explained with moving pictures: the four pillars, SOLID, design patterns, and class designs such as a parking lot and an expense splitter. Simple first, then technical, then what to say in the interview.",
+    "lessonBase": "/class/cs-core/"
+  },
+  {
+    "key": "coa", "slug": "computer-visuals", "page": "computer-architecture", "group": "cs-core", "cat": "billu-books",
+    "series": "Computer Architecture Visuals", "short": "Computer Architecture", "name": "Computer Architecture",
+    "intro": "Bits and gates, how a CPU runs your code, and why caches make programs fast.",
+    "about": "How a computer works inside, explained with moving pictures: binary, two's complement, floating point, logic gates, the CPU cycle, pipelines, caches and memory order. Simple first, then technical, then what to say in the interview."
   }
 ]

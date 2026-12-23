@@ -27,6 +27,6 @@ export function Icon3D({ name, size = 40, className = "" }: { name?: string; siz
   if (!name) return null;
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={`${BASE_PATH}/icons/${name}.png`} width={size} height={size} alt="" aria-hidden="true" loading="lazy" decoding="async" className={`shrink-0 select-none ${className}`} draggable={false} />
+    <img src={`${BASE_PATH}/icons/${name}.webp`} width={size} height={size} alt="" aria-hidden="true" loading="lazy" decoding="async" className={`shrink-0 select-none ${className}`} draggable={false} />
   );
 }

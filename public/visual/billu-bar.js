@@ -43,7 +43,7 @@
   document.head.appendChild(st);
   var bar = document.createElement("div");
   bar.id = "billu-bar";
-  var back = ({aiml:'/class/explainers/ai-ml',ai:'/class/explainers/ai-ml',backend:'/class/explainers/backend',dsa:'/class/explainers/dsa',aws:'/class/explainers/aws',cs:'/class/explainers/cs-core'})[key] || '/class/explainers';
+  var back = (data && data.back) || '/class/explainers';
   bar.innerHTML = '<a class="bk" href="' + back + '">&larr; <span>Billu Class</span></a><div class="ttl"></div><div class="ch"></div><div class="acts"><a class="act alt" id="bb-info" target="_blank" rel="noopener">Detailed info</a><a class="act" id="bb-gpt" target="_blank" rel="noopener">Learn in detail using GPT</a></div>';
   bar.querySelector(".ttl").textContent = d.series || "";
   bar.querySelector(".ch").textContent = d.total && d.total !== "1" ? "Chapters " + d.n + " of " + d.total : "Visual explainer";
@@ -124,13 +124,8 @@
       if (!menu || !BV || !BV.chapters || !menu.querySelector("button[data-c]") || menu.getAttribute("data-all")) return;
       clearInterval(mT);
       menu.setAttribute("data-all", "1");
-      var key = (document.querySelector("script[data-key]") || {}).dataset ? document.querySelector("script[data-key]").dataset.key : "";
-      function fileFor(n) {
-        if (key === "aiml") return n <= 4 ? "aiml-a-foundations" : n <= 10 ? "aiml-b-classic" : n <= 15 ? "aiml-c-deep" : n <= 20 ? "aiml-d-language" : "aiml-e-shipping";
-        if (key === "backend") return n === 1 ? "backend-1-request" : n <= 8 ? "backend-2-8" : "backend-9-12";
-        return null;
-      }
-      if (!fileFor(1)) return;
+      function fileFor(n) { for (var i = 0; i < data.list.length; i++) if (data.list[i].n === n) return data.list[i].page; return null; }
+      if (!data.list.some(function (c) { return c.page !== data.list[0].page; })) return;
       var local = {};
       BV.chapters.forEach(function (c, i) { local[c.chapter] = i; });
       var cur = (/chapter-(\d+)/.exec(location.hash) || [])[1];

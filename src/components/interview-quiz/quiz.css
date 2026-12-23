@@ -23,7 +23,7 @@
   --iq-code-bg: #0c0c0e;
   --iq-font-head: inherit;
   --iq-font-body: inherit;
-  --iq-font-code: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --iq-font-code: var(--font-code), "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   color: var(--iq-ink);
   min-height: calc(100vh - 6rem);

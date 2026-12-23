@@ -226,7 +226,8 @@ const EDGE_COLOR: Record<EdgeState, string> = { idle: INK, active: TERRA, chosen
 
 /** Point where the line from a box's centre towards (dx, dy) leaves the box (or circle). */
 function exit(g: Geo, dx: number, dy: number, pad: number) {
-  const len = Math.hypot(dx, dy) || 1;
+  if (!dx && !dy) return 0; // both boxes at the same place, for one frame while they move
+  const len = Math.hypot(dx, dy);
   if (g.round) return (g.w / 2 + pad) / len;
   const tx = Math.abs(dx) > 0.001 ? (g.w / 2 + pad) / Math.abs(dx) : Infinity;
   const ty = Math.abs(dy) > 0.001 ? (g.h / 2 + pad) / Math.abs(dy) : Infinity;

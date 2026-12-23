@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { ArrowDown01Icon, YoutubeIcon } from "hugeicons-react";
+import { ArrowDown01Icon, ArrowRight01Icon, YoutubeIcon } from "hugeicons-react";
 import { BILLU, SITE_NAME, STEP_LABEL, SUBJECTS } from "@/lib/subjects";
-import { EXPLAINER_SERIES } from "@/lib/visual-explainers";
+import { VISUAL_GROUPS, seriesOf } from "@/lib/visual-explainers";
 import { BASE_PATH } from "@/lib/base-path";
 import { Icon3D, STEP_COLOR, STEP_ICON, SUBJECT_ICON } from "@/components/ui/Icon3D";
-import { ContinueCard, SeriesProgress } from "@/components/progress/SeriesProgress";
+import { ContinueCard, DueToday, SeriesProgress } from "@/components/progress/SeriesProgress";
 import type { Metadata } from "next";
 import { HOME_FAQ } from "@/lib/faq";
 import { JsonLd, absolute, pageMeta } from "@/lib/seo";
@@ -12,7 +12,7 @@ import { JsonLd, absolute, pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: SITE_NAME,
   description:
-    "Free visual lessons from Ustad Billu: watch 174 DSA questions run line by line (Pre-DSA to Level 3), break AWS services in the AWS Lab, see how Gen AI works, and revise JavaScript cheatsheets.",
+    "Free visual lessons from Ustad Billu: DSA, system design, JavaScript, React, operating systems, computer networks, DBMS, AWS and AI, explained with moving pictures, 174 DSA questions that run line by line, quizzes and flashcards.",
   path: "/",
   keywords: ["DSA visualizer", "learn DSA in Hindi", "AWS SAA-C03", "AI and ML explained", "Gen AI explained", "JavaScript cheatsheet"],
 });
@@ -61,9 +61,10 @@ export default function Home() {
         </ul>
         <div className="mt-3 flex flex-wrap items-center gap-x-3">
           <ContinueCard />
+          <DueToday />
           <Link href="/app" data-install className="mt-3 inline-flex h-12 items-center gap-2.5 rounded-full border border-orange-400/40 bg-orange-400/10 pl-1 pr-5 font-semibold text-orange-200 hover:bg-orange-400/20">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${BASE_PATH}/app-icon.png`} width={38} height={38} alt="" className="h-[38px] w-[38px] rounded-full" /> Get the Android app
+            <img src={`${BASE_PATH}/app-icon.webp`} width={38} height={38} alt="" className="h-[38px] w-[38px] rounded-full" /> Get the Android app
           </Link>
         </div>
       </section>
@@ -71,24 +72,41 @@ export default function Home() {
       <section aria-labelledby="start-here" className="mt-10">
         <div className="flex items-baseline justify-between gap-3">
           <h2 id="start-here" className="text-sm font-medium uppercase tracking-wide text-orange-300">Start here: Visuals</h2>
-          <Link href="/explainers" className="text-sm text-slate-400 hover:text-slate-100">All chapters</Link>
+          <Link href="/explainers" className="text-sm text-slate-400 hover:text-slate-100">All visuals</Link>
         </div>
         <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-          {EXPLAINER_SERIES.map((s) => (
-            <li key={s.slug} className="flex flex-col justify-between gap-5 rounded-3xl border border-orange-400/30 bg-orange-400/10 p-6">
-              <div>
-                <h3 className="text-xl font-semibold text-slate-50">{s.title.replace(/ Visuals$/, "")}</h3>
-                <p className="mt-1 text-sm text-slate-300">{s.intro}</p>
-                <SeriesProgress series={s.key} total={s.chapters} className="mt-2 block" />
-              </div>
-              <div className="flex flex-wrap items-center gap-3">
-                <a href={`${BASE_PATH}/visual/${s.start}`} className="rounded-full bg-orange-400 px-5 py-2 text-sm font-semibold text-slate-900 hover:bg-orange-300">
-                  Start chapter 1
-                </a>
-                <Link href={`/explainers/${s.slug}`} className="text-sm text-slate-300 hover:text-slate-50">See all {s.chapters} chapters</Link>
-              </div>
-            </li>
-          ))}
+          {VISUAL_GROUPS.map((g) => {
+            const series = seriesOf(g.slug).filter((x) => !x.bonus);
+            const only = series.length === 1 ? series[0] : null;
+            return (
+              <li key={g.slug} className={`flex flex-col justify-between gap-5 rounded-3xl border border-orange-400/30 bg-orange-400/10 p-6 ${g.wide ? "sm:col-span-2" : ""}`}>
+                <div>
+                  <h3 className="text-xl font-semibold text-slate-50">{g.name}</h3>
+                  <p className="mt-1 text-sm text-slate-300">{g.intro}</p>
+                  {only && <SeriesProgress series={only.key} total={only.chapters.length} className="mt-2 block" />}
+                </div>
+                {only ? (
+                  <div className="flex flex-wrap items-center gap-3">
+                    <a href={`${BASE_PATH}/visual/${only.chapters[0].href}`} className="rounded-full bg-orange-400 px-5 py-2 text-sm font-semibold text-slate-900 hover:bg-orange-300">
+                      Start chapter 1
+                    </a>
+                    <Link href={`/explainers/${only.page}`} className="rounded-full border border-slate-600 bg-slate-800 px-5 py-2 text-sm font-semibold text-slate-100 hover:border-orange-400">All {only.chapters.length} chapters</Link>
+                  </div>
+                ) : (
+                  <ul className={`grid gap-2 ${g.wide ? "sm:grid-cols-2" : ""}`}>
+                    {series.map((x) => (
+                      <li key={x.key}>
+                        <Link href={`/explainers/${x.page}`} className="flex min-h-[44px] items-center justify-between gap-3 rounded-2xl border border-slate-600 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-100 hover:border-orange-400">
+                          {x.name}
+                          <span className="flex shrink-0 items-center gap-1.5 font-normal text-slate-300">{x.chapters.length} chapters <ArrowRight01Icon size={16} aria-hidden="true" /></span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            );
+          })}
         </ul>
         <p className="mt-3 text-sm text-slate-500">
           Every topic below follows the same path: <span className={`font-semibold ${STEP_COLOR.see.text}`}>{STEP_LABEL.see}</span> the big picture, <span className={`font-semibold ${STEP_COLOR.learn.text}`}>{STEP_LABEL.learn}</span> it in detail (visual or text), <span className={`font-semibold ${STEP_COLOR.practice.text}`}>{STEP_LABEL.practice}</span>, then <span className={`font-semibold ${STEP_COLOR.revise.text}`}>{STEP_LABEL.revise}</span>.

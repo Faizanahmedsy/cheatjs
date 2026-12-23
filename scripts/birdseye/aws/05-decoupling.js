@@ -2,6 +2,8 @@ BE.chapter({
   n: 5, title: "Messages: services that do not wait", lines: ["Messages:", "nobody waits"],
   topics: [["SQS", "visibility", "dead letters"], ["SNS fan-out", "EventBridge", "Step Functions"]],
   example: "Running example: one order, many jobs",
+  blurb: "SQS, visibility timeout, dead letters, SNS fan-out, EventBridge and Step Functions.", lesson: "messaging",
+  covers: "SQS, visibility timeout and idempotency, dead-letter queues, SNS fan-out, EventBridge, Kinesis, Step Functions and sagas",
   intro: "When a customer pays, the shop must send an email, update stock and create an invoice. If all of that happens while the customer waits, the shop is slow and easy to break. Messages fix this.",
   points: ["A queue between two services", "Why a message can arrive twice", "What to do with messages that always fail", "One event, many listeners", "Long flows with steps"],
   scenes: [

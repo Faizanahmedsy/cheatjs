@@ -15,7 +15,7 @@ export const BILLU = {
   dsaPlaylist: "https://www.youtube.com/playlist?list=PLclWkBD-dMwM",
   mascot: `${BASE_PATH}/billu.webp`,
   /** Same mascot with a transparent background, for floating on any page. */
-  mascotCut: `${BASE_PATH}/billu-cut.png`,
+  mascotCut: `${BASE_PATH}/billu-cut.webp`,
 } as const;
 
 export const SITE_NAME = "Billu Class";
@@ -51,7 +51,7 @@ export const SUBJECTS: Subject[] = [
     id: "explainers",
     label: "Visuals",
     emoji: "",
-    blurb: "Moving picture stories for DSA, AI and ML, backend, system design, AWS and CS core. Simple first, then technical, then the interview line.",
+    blurb: "Moving pictures for DSA, system design, AI and ML, JavaScript, React, operating systems, networks, DBMS, OOP and AWS. Simple first, then technical, then the interview line.",
     accent: "from-orange-400/20 border-orange-400/40 text-orange-200",
     tabs: [{ kind: "see", label: "All chapters", href: "/explainers" }],
     video: { label: "Billu on YouTube", href: BILLU.youtube },
@@ -64,10 +64,11 @@ export const SUBJECTS: Subject[] = [
     accent: "from-emerald-400/20 border-emerald-400/40 text-emerald-200",
     tabs: [
       { kind: "see", label: "Visuals", href: "/explainers/dsa" },
-      { kind: "practice", label: "Problems", href: "/visualizer" },
+      { kind: "practice", label: "Problems", href: "/visualizer", match: ["/dsa-questions"] },
       { kind: "learn", label: "Course", href: "/dsa-course", match: ["/dsa-course/"] },
       { kind: "learn", label: "Deep Dive", href: "/deep-dive", match: ["/deep-dive/"] },
       { kind: "practice", label: "Quiz", href: "/interview-quiz?topic=dsa" },
+      { kind: "revise", label: "Flashcards", href: "/flashcards?track=dsa" },
     ],
     video: { label: "LeetCode Ki Soch on YouTube", href: BILLU.dsaPlaylist },
   },
@@ -78,7 +79,7 @@ export const SUBJECTS: Subject[] = [
     blurb: "How AI and machine learning work, from data to LLMs, RAG and agents, in plain words and pictures.",
     accent: "from-violet-400/20 border-violet-400/40 text-violet-200",
     tabs: [
-      { kind: "see", label: "Visuals", href: "/explainers/ai-ml" },
+      { kind: "see", label: "Visuals", href: "/explainers/ai-ml", match: ["/explainers/machine-learning", "/explainers/ai-engineering"] },
       { kind: "learn", label: "Visual Lab", href: "/ai-engineering/visual-lab" },
       { kind: "learn", label: "Notes", href: "/gen-ai", match: ["/gen-ai/"] },
       { kind: "practice", label: "Quiz", href: "/interview-quiz?topic=ai-ml" },
@@ -109,9 +110,10 @@ export const SUBJECTS: Subject[] = [
     blurb: "Backend from first principles: servers, databases, scaling, deploys, interview answers.",
     accent: "from-rose-400/20 border-rose-400/40 text-rose-200",
     tabs: [
-      { kind: "see", label: "Visuals", href: "/explainers/backend" },
+      { kind: "see", label: "Visuals", href: "/explainers/backend", match: ["/explainers/backend-basics", "/explainers/system-design-interviews"] },
       { kind: "learn", label: "Lessons", href: "/system-design", match: ["/system-design/"] },
       { kind: "practice", label: "Quiz", href: "/interview-quiz?topic=system-design" },
+      { kind: "revise", label: "Flashcards", href: "/flashcards?track=system-design" },
     ],
     video: { label: "Billu on YouTube", href: BILLU.youtube },
   },
@@ -122,10 +124,11 @@ export const SUBJECTS: Subject[] = [
     blurb: "Operating systems, networks, DBMS and OOP: the theory product companies ask, with answers to say aloud.",
     accent: "from-teal-400/20 border-teal-400/40 text-teal-200",
     tabs: [
-      { kind: "see", label: "Visuals", href: "/explainers/cs-core" },
+      { kind: "see", label: "Visuals", href: "/explainers/cs-core", match: ["/explainers/operating-systems", "/explainers/computer-networks", "/explainers/dbms-sql", "/explainers/oop-design", "/explainers/computer-architecture"] },
       { kind: "learn", label: "Lessons", href: "/cs-core", match: ["/cs-core/"] },
       { kind: "practice", label: "Quiz", href: "/interview-quiz?topic=cs-core" },
       { kind: "revise", label: "Revision sheets", href: "/cs-core/revision-os", match: ["/cs-core/revision-"] },
+      { kind: "revise", label: "Flashcards", href: "/flashcards?track=cs-core" },
     ],
     video: { label: "Billu on YouTube", href: BILLU.youtube },
   },
@@ -133,11 +136,12 @@ export const SUBJECTS: Subject[] = [
     id: "javascript",
     label: "JavaScript",
     emoji: "",
-    blurb: "Frontend cheatsheets: JS, React, Next.js and more.",
+    blurb: "JavaScript, React and Next.js: what happens inside, cheatsheets and interview questions.",
     accent: "from-cyan-400/20 border-cyan-400/40 text-cyan-200",
     tabs: [
       { kind: "learn", label: "Cheatsheets", href: "/javascript" },
       { kind: "practice", label: "Quiz", href: "/interview-quiz?topic=javascript" },
+      { kind: "revise", label: "Flashcards", href: "/flashcards?track=javascript" },
     ],
     video: { label: "Billu on Instagram", href: BILLU.instagram },
   },
@@ -147,7 +151,7 @@ export const SUBJECTS: Subject[] = [
     emoji: "",
     blurb: "Pick a subject and practise interview questions, with a plain-words explanation for each.",
     accent: "from-rose-400/20 border-rose-400/40 text-rose-200",
-    tabs: [{ kind: "practice", label: "Subjects", href: "/interview-quiz" }],
+    tabs: [{ kind: "practice", label: "Quiz", href: "/interview-quiz", match: ["/interview-questions"] }],
     video: { label: "Billu on YouTube", href: BILLU.youtube },
   },
 ];
@@ -167,9 +171,11 @@ function tabMatches(tab: SubjectTab, pathname: string): boolean {
 /** The subject and tab a path belongs to (flashcards follow ?track=). */
 export function findSubject(pathname: string, track?: string | null): { subject: Subject; tab: SubjectTab } | null {
   if (pathname === "/flashcards") {
-    const subject = SUBJECTS.find((s) => s.id === (track === "gen-ai" ? "gen-ai" : track === "aws" ? "aws" : ""));
-    const tab = subject?.tabs.find((t) => t.kind === "revise");
-    return subject && tab ? { subject, tab } : null;
+    for (const subject of SUBJECTS) {
+      const tab = subject.tabs.find((t) => track && t.href === `/flashcards?track=${track}`);
+      if (tab) return { subject, tab };
+    }
+    return null;
   }
   // Every subject links to the same quiz page, so it belongs to the Quiz door.
   if (pathname === "/interview-quiz") {

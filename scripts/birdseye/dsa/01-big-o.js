@@ -2,6 +2,8 @@ BE.chapter({
   n: 1, title: "Big O: how fast is your code?", lines: ["Big O: how", "fast is it?"],
   topics: [["counting steps", "O(1)", "O(log n)"], ["O(n)", "O(n log n)", "O(n²)", "memory"]],
   example: "Running example: finding one student in the school register",
+  blurb: "Counting steps, O(1), O(log n), O(n), O(n²), all on one graph, and memory.", lesson: "big-o",
+  covers: "counting steps, O(1), O(n), O(log n), O(n log n), O(n^2), dropping constants, space complexity",
   intro: "Before learning any data structure, you need a way to say which code is better. Big O is that way. It tells you how the work grows when the data grows.",
   points: ["Why we count steps, not seconds", "Constant, logarithmic, linear and quadratic growth", "Dropping constants and small terms", "Best, average and worst case", "Memory counts too"],
   scenes: [

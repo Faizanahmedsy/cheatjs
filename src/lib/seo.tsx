@@ -47,7 +47,7 @@ export const WEBSITE_LD = {
   url: SITE_URL,
   inLanguage: "en-IN",
   publisher: { "@id": "https://ustadbillu.in/#organization" },
-  description: "Free visual lessons from Ustad Billu: a step-by-step DSA visualizer with 174 questions, an AWS lab, a Gen AI visual lab and JavaScript cheatsheets.",
+  description: "Free visual lessons from Ustad Billu: visual chapters for DSA, system design, JavaScript, React, operating systems, networks, DBMS, AWS and AI, a DSA visualizer with 174 questions, quizzes and flashcards.",
 };
 
 export function JsonLd({ data }: { data: object | object[] }) {

@@ -7,6 +7,8 @@
  * an unknown topic or role or difficulty, a question filed under the wrong topic file, duplicate question text,
  * "all/none of the above" options. Warns on a lopsided correct-answer position and on topics below the size target.
  */
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { DIFFICULTIES, OPTION_IDS, ROLE_IDS, ROLES, TOPIC_IDS, TOPICS, type Question, type Topic } from "../src/data/interview-quiz/types";
 import jsCore from "../src/data/interview-quiz/js-core";
 import typescript from "../src/data/interview-quiz/typescript";
@@ -169,4 +171,6 @@ if (errors.length) {
   for (const e of errors) console.error("  FAIL  " + e);
   process.exit(1);
 }
+// The quiz and progress pages show these numbers without downloading the questions
+writeFileSync(join(__dirname, "../src/data/interview-quiz/counts.json"), JSON.stringify(Object.fromEntries(TOPIC_IDS.map((t) => [t, FILES[t].length])), null, 1) + "\n");
 console.log("\nValidator passed.");

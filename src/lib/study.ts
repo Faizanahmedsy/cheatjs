@@ -16,6 +16,19 @@ const KEY = "cheatjs-study-v1";
 const EVENT = "cheatjs-study-change";
 const EMPTY: Study = { done: {}, marks: {}, cards: {} };
 
+/** CS Core was one series of 8 chapters until Dec 2026. Finished chapters move to their new subject. */
+const MOVED: Record<string, string> = { "be:cs:1": "be:os:2", "be:cs:2": "be:os:3", "be:cs:3": "be:os:4", "be:cs:4": "be:os:5", "be:cs:5": "be:net:1", "be:cs:6": "be:net:4", "be:cs:7": "be:db:4", "be:cs:8": "be:oop:1" };
+function moved(s: Study): Study {
+  const old = Object.keys(s.done).filter((k) => MOVED[k]);
+  if (!old.length) return s;
+  const done = { ...s.done };
+  for (const k of old) {
+    done[MOVED[k]] ??= done[k];
+    delete done[k];
+  }
+  return { ...s, done };
+}
+
 let cache: Study = EMPTY;
 let cacheRaw: string | null = null;
 
@@ -30,7 +43,7 @@ function read(): Study {
   if (raw === cacheRaw) return cache;
   cacheRaw = raw;
   try {
-    cache = raw ? { ...EMPTY, ...(JSON.parse(raw) as Partial<Study>) } : EMPTY;
+    cache = raw ? moved({ ...EMPTY, ...(JSON.parse(raw) as Partial<Study>) }) : EMPTY;
   } catch {
     cache = EMPTY;
   }
@@ -69,7 +82,7 @@ export function markDoneKey(key: string) {
 }
 
 /** Old stores that still hold progress of their own; reset clears them too. */
-export const LEGACY_PROGRESS_KEYS = ["viz-done-problems", "cheatjs:pre-dsa-checklist:v1", "ai-lab-last-topic", "billu-iq-stats-v1"];
+export const LEGACY_PROGRESS_KEYS = ["viz-done-problems", "cheatjs:pre-dsa-checklist:v1", "ai-lab-last-topic", "billu-iq-stats-v1", "billu-iq-mocks-v1", "billu-paper-saa-c03-v1"];
 
 /** Forget progress for every done-key that starts with one of the prefixes. */
 export function resetPrefixes(prefixes: string[], legacy: string[] = []) {
