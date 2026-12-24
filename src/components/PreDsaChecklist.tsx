@@ -41,7 +41,10 @@ export function PreDsaChecklist() {
   const [done, setDone] = useState<Set<string>>(() => new Set());
 
   useEffect(() => {
-    setDone(new Set(readSaved()));
+    const reread = () => setDone(new Set(readSaved()));
+    reread();
+    window.addEventListener("billu-sync", reread);
+    return () => window.removeEventListener("billu-sync", reread);
   }, []);
 
   const toggle = (id: string, checked: boolean) => {

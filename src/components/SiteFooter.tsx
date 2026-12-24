@@ -18,7 +18,7 @@ export function SiteFooter() {
             <img src={`${BASE_PATH}/cats/billu-books.webp`} alt="" aria-hidden="true" width={84} height={84} loading="lazy" className="h-[84px] w-[84px] shrink-0 object-contain" />
             <div>
               <p className="text-lg font-semibold text-slate-50">New here? Start with the big picture.</p>
-              <p className="mt-1 text-slate-300">Visuals explain DSA, AI, backend, AWS, React and CS subjects with simple pictures. Free, no sign up.</p>
+              <p className="mt-1 text-slate-300">Visuals explain DSA, AI, backend, AWS, React and CS subjects with simple pictures. Free, no sign up needed.</p>
             </div>
           </div>
           <Link href="/explainers" className="shrink-0 rounded-full bg-orange-400 px-5 py-2.5 text-sm font-semibold text-slate-900 hover:bg-orange-300">Open Visuals</Link>
@@ -92,7 +92,7 @@ export function SiteFooter() {
             <a href="https://faizansaiyed.in" target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-orange-300">Faizan</a>
             {" "}· {SITE_NAME} (formerly Cheat JS) · © {new Date().getFullYear()}
           </p>
-          <p>No sign up · No credit card · No ads</p>
+          <p>No sign up needed · No credit card · No ads</p>
         </div>
       </div>
     </footer>

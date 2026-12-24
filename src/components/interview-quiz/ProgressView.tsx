@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FIREBASE } from "@/lib/sync/config";
 import { ROLES, TOPICS, type Question } from "@/data/interview-quiz/types";
 import { accuracy, weakList, type Stats, type Tally } from "@/lib/interview-quiz/engine";
 import { RichText } from "./RichText";
@@ -89,7 +90,7 @@ export function ProgressView({ stats, bank, onReset, onPracticeWeak }: Props) {
             </div>
           </div>
         )}
-        <p className="iq-hintline">Saved only in this browser. No account, nothing is sent anywhere.</p>
+        <p className="iq-hintline">{FIREBASE ? "Saved in this browser. If you sign in on My progress, it is also saved to your account." : "Saved only in this browser. No account, nothing is sent anywhere."}</p>
       </section>
     </div>
   );

@@ -2,12 +2,13 @@
  * "Save a copy" on the progress page: everything the learner did, as one small file they keep.
  * Loading a copy never removes anything. It joins the file with what this browser already has.
  */
-const STUDY = "cheatjs-study-v1";
-const QUIZ = "billu-iq-stats-v1";
-const MOCKS = "billu-iq-mocks-v1";
+export const STUDY = "cheatjs-study-v1";
+export const QUIZ = "billu-iq-stats-v1";
+export const MOCKS = "billu-iq-mocks-v1";
 const LISTS = ["viz-done-problems", "cheatjs:pre-dsa-checklist:v1"];
-const PAPERS = "billu-paper-saa-c03-v1";
-const KEYS = [STUDY, QUIZ, MOCKS, PAPERS, ...LISTS];
+export const PAPERS = "billu-paper-saa-c03-v1";
+/** Every store that holds progress. Account sync copies exactly these. */
+export const KEYS = [STUDY, QUIZ, MOCKS, PAPERS, ...LISTS];
 
 type Obj = Record<string, unknown>;
 const isObj = (v: unknown): v is Obj => typeof v === "object" && v !== null && !Array.isArray(v);

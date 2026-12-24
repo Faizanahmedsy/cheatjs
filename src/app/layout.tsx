@@ -14,6 +14,8 @@ import { BASE_PATH } from "@/lib/base-path";
 import { JsonLd, ORGANIZATION_LD, SITE_ORIGIN, WEBSITE_LD, pageMeta } from "@/lib/seo";
 import { PwaRegister } from "@/components/PwaRegister";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
+import { SyncIntro } from "@/components/SyncIntro";
+import { SyncRunner } from "@/components/SyncRunner";
 import Script from "next/script";
 import { inter, sourceCode } from "./fonts";
 import "./globals.css";
@@ -79,6 +81,8 @@ export default function RootLayout({
         <KeyboardShortcuts />
         <ReadingFocusExit />
         <Toaster />
+        <SyncRunner />
+        <SyncIntro />
         <PwaRegister />
         <SiteAnalytics />
       </body>

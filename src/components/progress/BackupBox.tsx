@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { Download04Icon, Upload04Icon } from "hugeicons-react";
 import { loadBackup, makeBackup } from "@/lib/backup";
+import { FIREBASE } from "@/lib/sync/config";
 
 const BTN = "inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-600 bg-slate-800 px-5 text-sm font-semibold text-slate-100 hover:border-orange-400";
 
@@ -34,7 +35,7 @@ export function BackupBox() {
 
   return (
     <section aria-labelledby="backup-h" className="mb-10 rounded-xl border border-slate-700/60 bg-slate-800/40 p-4">
-      <h2 id="backup-h" className="font-headline text-lg font-bold text-slate-100">Use your progress on another device</h2>
+      <h2 id="backup-h" className="font-headline text-lg font-bold text-slate-100">{FIREBASE ? "Or move it with a file" : "Use your progress on another device"}</h2>
       <p className="mb-3 mt-1 text-sm text-slate-400">Save a copy here, then load it in the browser of your other phone or laptop. Loading adds to what is there, nothing is removed.</p>
       <div className="flex flex-wrap gap-3">
         <button type="button" onClick={save} className={BTN}><Download04Icon size={18} aria-hidden="true" /> Save a copy</button>

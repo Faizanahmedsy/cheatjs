@@ -1,7 +1,7 @@
 import type { Level, Paper, PaperQuestion } from "@/data/exam-papers/types";
 
 /**
- * Everything is kept in this browser only. No account, nothing sent anywhere.
+ * Kept in this browser. Only someone who signs in also has a copy in their account (src/lib/sync).
  * People have attempts saved in this exact shape, so only add optional fields and never rename or remove one.
  */
 

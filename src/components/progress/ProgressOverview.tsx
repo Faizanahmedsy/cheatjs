@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { FIREBASE } from "@/lib/sync/config";
 import { resetAllProgress, resetPrefixes, useStudy } from "@/lib/study";
 import { PROGRESS_ROWS, countDone } from "@/lib/progress-rows";
 
@@ -80,7 +81,7 @@ export function ProgressOverview() {
         ) : (
           <button type="button" onClick={() => setConfirmAll(true)} className="rounded-lg border border-slate-600 px-3 py-1.5 text-slate-300 hover:border-rose-400 hover:text-rose-300">Reset all progress</button>
         )}
-        <span className="text-xs text-slate-500">Saved in this browser only.</span>
+        <span className="text-xs text-slate-500">{FIREBASE ? "If you are signed in, a reset also applies to your account." : "Saved in this browser only."}</span>
       </div>
     </section>
   );

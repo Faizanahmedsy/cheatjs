@@ -169,7 +169,7 @@ function Home({ paper, store, setStore, open }: { paper: Paper; store: Store | n
               <span className="iq-switch-track" aria-hidden="true" />
               <span className="iq-switch-text"><b>Timer</b><span>Counts down the minutes of the paper and finishes it at zero.</span></span>
             </button>
-            <p className="iq-hintline">These apply when you start a paper. Progress is saved in this browser only.</p>
+            <p className="iq-hintline">These apply when you start a paper. Progress is saved in this browser.</p>
           </div>
         </details>
 
@@ -539,6 +539,15 @@ export function ExamPaper({ paper }: { paper: Paper }) {
 
   // The phone's Back button returns to the papers. The attempt is saved, so nothing is lost.
   useBackStep(view.kind !== "home", leave);
+
+  useEffect(() => {
+    const reread = () => {
+      memory.current = load(paper.id);
+      setStoreState(memory.current);
+    };
+    window.addEventListener("billu-sync", reread);
+    return () => window.removeEventListener("billu-sync", reread);
+  }, [paper.id]);
 
   // Read the saved progress once, then follow a deep link: ?level=hard opens that paper straight away
   useEffect(() => {

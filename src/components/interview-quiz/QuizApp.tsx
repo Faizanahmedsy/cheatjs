@@ -8,6 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ROLES, TOPIC_IDS, TOPICS, type OptionId, type Question, type QuizOption } from "@/data/interview-quiz/types";
 import { applyWeakFocus, filterPool, isCorrect, pickNext, recordResult, remainingInRotation, shuffleOptions, EMPTY_STATS, type PoolFilter, type Stats } from "@/lib/interview-quiz/engine";
 import { loadTopics } from "@/lib/interview-quiz/loader";
+import { FIREBASE } from "@/lib/sync/config";
 import { DEFAULT_SETUP, loadSetup, loadStats, resetStats, saveSetup, saveStats, type Setup } from "@/lib/interview-quiz/storage";
 import { CodeSnippet } from "./CodeSnippet";
 import { ExplanationPanel } from "./ExplanationPanel";
@@ -83,6 +84,16 @@ export function QuizApp() {
     setSetup(s);
     setStats(st);
     setHydrated(true);
+  }, []);
+
+  // Account sync brought answers from another device: start from them, or the next save would drop them.
+  useEffect(() => {
+    const reread = () => {
+      statsRef.current = loadStats();
+      setStats(statsRef.current);
+    };
+    window.addEventListener("billu-sync", reread);
+    return () => window.removeEventListener("billu-sync", reread);
   }, []);
 
   const updateSetup = useCallback((next: Setup) => {
@@ -325,7 +336,7 @@ export function QuizApp() {
         <header className="iq-head">
           <div>
             <h1 className="iq-title">Interview Quiz</h1>
-            <p className="iq-sub">Practice as many times as you like. Nothing is graded, nothing leaves this browser.</p>
+            <p className="iq-sub">Practice as many times as you like. Nothing is graded{FIREBASE ? "." : ", nothing leaves this browser."}</p>
           </div>
           <div className="iq-tabs" role="tablist" aria-label="Quiz view">
             <button type="button" role="tab" className="iq-tab" aria-selected={view === "practice"} onClick={() => setView("practice")}>Practice</button>

@@ -18,7 +18,7 @@ export const HOME_FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Is Billu Class really free?",
-    a: "Yes. There is no sign up, no credit card and no third-party ads. Your progress is saved on your own device, and you can move it to another one with a file.",
+    a: "Yes. You do not need to sign up or give a credit card, and there are no third-party ads. Your progress is saved on your own device. You can move it with a file, or sign in with Google if you want it on every device.",
   },
   {
     q: "What is Billu Class?",

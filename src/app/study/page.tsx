@@ -4,6 +4,8 @@ import { PracticeResults } from "@/components/progress/PracticeResults";
 import { ProgressOverview } from "@/components/progress/ProgressOverview";
 import { NextUp } from "@/components/progress/NextUp";
 import { OfflineButton } from "@/components/study/OfflineButton";
+import { SyncBox } from "@/components/progress/SyncBox";
+import { FIREBASE } from "@/lib/sync/config";
 import { saaC03 } from "@/data/exam-papers/saa-c03";
 import { ALL_TRACKS, hrefFor } from "@/lib/aws-v2/pages";
 import { VISUAL_PAGES } from "@/lib/visual-explainers";
@@ -19,7 +21,8 @@ export default async function StudyPage() {
   return (
     <main className="mx-auto max-w-4xl px-4 py-8 text-slate-50">
       <h1 className="mb-1 font-headline text-3xl font-bold text-slate-100">My progress</h1>
-      <p className="mb-6 text-slate-400">Saved in this browser only, with no account.</p>
+      <p className="mb-6 text-slate-400">{FIREBASE ? "Saved in this browser. No account needed." : "Saved in this browser only, with no account."}</p>
+      <SyncBox />
       <NextUp />
       <ProgressOverview />
       <PracticeResults papers={papers} />
