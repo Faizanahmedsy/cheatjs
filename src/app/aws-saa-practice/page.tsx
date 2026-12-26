@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ExamPaper } from "@/components/exam-paper/ExamPaper";
 import { saaC03 } from "@/data/exam-papers/saa-c03";
-import { pageMeta } from "@/lib/seo";
+import { JsonLd, lessonLd, pageMeta } from "@/lib/seo";
 
 /** The numbers in the page texts come from the papers themselves, so a new paper updates them. */
 export async function generateMetadata(): Promise<Metadata> {
@@ -18,5 +18,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function AwsSaaPracticePage() {
-  return <ExamPaper paper={await saaC03()} />;
+  return (
+    <>
+      <JsonLd data={lessonLd({ name: "AWS SAA-C03 Practice Papers and Mock Exams", description: "Free AWS Solutions Architect Associate practice papers. Every answer explains the right option and each wrong one.", path: "/aws-saa-practice", section: "AWS", sectionPath: "/explainers/aws" })} />
+      <ExamPaper paper={await saaC03()} />
+    </>
+  );
 }

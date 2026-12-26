@@ -42,6 +42,24 @@ const lessonExists = (base, slug) => {
   }
   return true;
 };
+/** The search and link-preview tags of one visual page. The address has no /index.html: that is the one the site links to and the sitemap lists. */
+const SITE = "https://ustadbillu.in/class";
+const head = ({ title, desc, slug, name, page }) => {
+  const url = `${SITE}/visual/${slug}`;
+  const q = (x) => esc(x).replace(/"/g, "&quot;");
+  const item = (position, label, at) => ({ "@type": "ListItem", position, name: label, item: at });
+  const ld = { "@context": "https://schema.org", "@graph": [
+    { "@type": "LearningResource", name: title, description: desc, url, inLanguage: "en-IN", isAccessibleForFree: true, learningResourceType: "Interactive lesson", isPartOf: { "@id": `${SITE}/#website` }, author: { "@id": "https://ustadbillu.in/#org" } },
+    { "@type": "BreadcrumbList", itemListElement: [item(1, "Billu Class", SITE), item(2, name, `${SITE}/explainers/${page}`), item(3, title, url)] },
+  ] };
+  return `<!--seo--><meta name="description" content="${q(desc)}">
+<link rel="icon" href="/class/favicon.ico">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Billu Class"><meta property="og:url" content="${url}">
+<meta property="og:title" content="${q(title)}"><meta property="og:description" content="${q(desc)}"><meta property="og:image" content="${SITE}/opengraph-image">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script><!--/seo-->`;
+};
 /** Every series for the site: the two hand-made ones first read from legacy.json, then the kit ones. */
 const legacy = JSON.parse(fs.readFileSync(path.join(here, "legacy.json"), "utf8"));
 const bar = {}, site = [], deck = [];
@@ -52,6 +70,15 @@ for (const [key, l] of Object.entries(legacy)) {
   for (const c of l.list) ok(!c.lesson || lessonExists(l.lessonBase, c.lesson), `${key} ch ${c.n}: there is no lesson "${c.lesson}"`);
   bar[key] = { series: l.series, back: `/class/explainers/${l.back}`, ...(l.lessonBase ? { lessonBase: l.lessonBase } : {}), list: l.list.map(({ n, title, page, lesson, anchor, covers, example }) => ({ n, title, page, lesson, anchor, topics: covers, example })) };
   site.push({ key, page: l.back, group: l.group, name: l.name, cat: l.cat, intro: l.intro, chapters: l.list.map((c) => ({ n: c.n, title: c.title, blurb: c.blurb, href: l.list.length > 1 && c.page !== "backend-1-request" ? `${c.page}#chapter-${c.n}` : c.page })), ...(l.bonus ? { bonus: true } : {}) });
+  // The hand-made pages get the same search tags, made from their chapter list
+  for (const page of new Set(l.list.map((c) => c.page))) {
+    const file = path.join(root, "public/visual", page, "index.html");
+    const html = fs.readFileSync(file, "utf8").replace(/<!--seo-->[\s\S]*?<!--\/seo-->\n?/, "");
+    const title = plain(html.match(/<title>([\s\S]*?)<\/title>/)[1]);
+    const topics = l.list.filter((c) => c.page === page).map((c) => c.title.toLowerCase()).join(", ");
+    const desc = `${l.series}, explained with moving pictures: ${topics}. Simple first, then technical, then what to say in the interview. Free, no sign up.`;
+    fs.writeFileSync(file, html.replace("</title>\n", () => `</title>\n${head({ title, desc, slug: page, name: l.name, page: l.back })}\n`));
+  }
   // The quick questions of the hand-made pages are read from their HTML
   for (const page of new Set(l.list.map((c) => c.page))) {
     const html = fs.readFileSync(path.join(root, "public/visual", page, "index.html"), "utf8");
@@ -92,9 +119,7 @@ for (const s of SERIES) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(s.series)}, ${total} visual chapters</title>
-<meta name="description" content="${esc(desc)}">
-<link rel="icon" href="/class/favicon.ico">
-<link rel="canonical" href="https://ustadbillu.in/class/visual/${s.slug}/index.html">
+${head({ title: `${s.series}, ${total} visual chapters`, desc, slug: s.slug, name: s.name, page: s.page })}
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');setTimeout(function(){var h=document.documentElement;if(!h.classList.contains('ok'))h.classList.add('fail')},6000);</script>
 <link rel="stylesheet" href="/class/visual/engine/be.css?v=${V}">

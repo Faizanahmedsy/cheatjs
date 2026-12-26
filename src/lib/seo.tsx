@@ -29,13 +29,14 @@ export function pageMeta({ title, description, path, keywords = [] }: { title: s
 export const ORGANIZATION_LD = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": "https://ustadbillu.in/#organization",
+  // Same @id as on the main site and on faizansaiyed.in, so search engines read one organisation and one person.
+  "@id": "https://ustadbillu.in/#org",
   name: "Ustad Billu",
   url: "https://ustadbillu.in",
   logo: `${SITE_URL}/icon.png`,
   description: "Ustad Billu is a faceless tech education channel where a teacher cat explains DSA, interview preparation, generative AI and AWS in simple Hindi.",
-  sameAs: [BILLU.youtube, BILLU.instagram],
-  founder: { "@type": "Person", name: "Faizan", url: "https://faizansaiyed.in" },
+  sameAs: [BILLU.youtube, BILLU.instagram, "https://www.linkedin.com/company/ustadbillu"],
+  founder: { "@type": "Person", "@id": "https://faizansaiyed.in/#person", name: "Faizanahmed Saiyed", url: "https://faizansaiyed.in" },
 };
 
 export const WEBSITE_LD = {
@@ -46,13 +47,16 @@ export const WEBSITE_LD = {
   alternateName: ["Ustad Billu ki Class", "Billu ki Class", "Cheat JS", "CheatJS"],
   url: SITE_URL,
   inLanguage: "en-IN",
-  publisher: { "@id": "https://ustadbillu.in/#organization" },
+  publisher: { "@id": "https://ustadbillu.in/#org" },
   description: "Free visual lessons from Ustad Billu: visual chapters for DSA, system design, JavaScript, React, operating systems, networks, DBMS, AWS and AI, a DSA visualizer with 174 questions, quizzes and flashcards.",
 };
 
 export function JsonLd({ data }: { data: object | object[] }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
 }
+
+/** Old pages kept for reference: people can open them, search results show the new ones instead. */
+export const archivedMeta = (title: string): Metadata => ({ title: `${title} · ${SITE_NAME}`, robots: { index: false, follow: true } });
 
 /** BreadcrumbList + LearningResource structured data for one lesson page. */
 export function lessonLd({ name, description, path, section, sectionPath }: { name: string; description: string; path: string; section: string; sectionPath: string }) {
@@ -76,7 +80,7 @@ export function lessonLd({ name, description, path, section, sectionPath }: { na
       isAccessibleForFree: true,
       learningResourceType: "Interactive lesson",
       isPartOf: { "@id": `${SITE_URL}/#website` },
-      author: { "@id": "https://ustadbillu.in/#organization" },
+      author: { "@id": "https://ustadbillu.in/#org" },
     },
   ];
 }
