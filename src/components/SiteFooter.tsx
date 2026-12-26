@@ -89,7 +89,7 @@ export function SiteFooter() {
         <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-slate-800 pt-5 text-xs text-slate-500 sm:flex-row">
           <p>
             Made by{" "}
-            <a href="https://faizansaiyed.in" target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-orange-300">Faizan</a>
+            <a href="https://faizansaiyed.in" target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-orange-300">Faizan Saiyed</a>
             {" "}· {SITE_NAME} (formerly Cheat JS) · © {new Date().getFullYear()}
           </p>
           <p>No sign up needed · No credit card · No ads</p>
