@@ -49,3 +49,4 @@ html[data-mode=dark] .gsearch input{background:#141C18;border-color:#5F7266}
 html[data-mode=dark] .gsearch input::placeholder{color:#A9B3A4}
 html[data-mode=dark] .gloss .gr b{color:#9CC2F2}
 html[data-mode=dark] .gloss .gp i{color:#C3B594}
+html[data-mode=dark] #bb-gate button.go.alt{color:#EFE6D2;border-color:#5F7266}
