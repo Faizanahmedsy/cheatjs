@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type MouseEvent } from "react";
-import { Moon02Icon, Sun03Icon } from "hugeicons-react";
+import { Art } from "@/components/ui/Art";
 
 const KEY = "site-mode";
 
@@ -47,7 +47,7 @@ export function ModeToggle() {
       className="group grid h-9 w-9 place-items-center rounded-full text-slate-400 transition-colors hover:bg-slate-800 hover:text-slate-100"
     >
       <span key={light ? "moon" : "sun"} className="animate-[mode-spin_.45s_cubic-bezier(.34,1.56,.64,1)]">
-        {light ? <Moon02Icon size={18} /> : <Sun03Icon size={18} />}
+        <Art name={light ? "moon" : "sun"} size={24} />
       </span>
     </button>
   );

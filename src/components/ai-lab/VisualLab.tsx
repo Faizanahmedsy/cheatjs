@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { MotionConfig, useReducedMotion } from "framer-motion";
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
-import { Eye, GraduationCap, Maximize2, Network, PanelLeftClose, PanelLeftOpen, Play, Search, Sparkles, Volume2, VolumeX, Workflow } from "lucide-react";
+import { Eye, GraduationCap, Maximize2, Network, Play, Search, Sparkles, Volume2, VolumeX, Workflow } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { withBase } from "@/lib/base-path";
 import { setReadingFocus, useReadingFocus } from "@/lib/reading-focus";
@@ -17,6 +17,8 @@ import { LabModeContext, readMode, saveMode, type LabMode } from "./engine/mode"
 import { toneFill, toneVar } from "./engine/tones";
 import { canSpeak, narrationFor, rankVoices, readVoiceName, sampleVoice, saveVoiceName, speak, stopSpeaking } from "./engine/narrator";
 import { StageView, stageDurationMs } from "./stages/StageView";
+import { useTopicList } from "@/lib/topic-list";
+import { RailTool } from "@/components/shell/RailTool";
 import { TopicList } from "./parts/TopicList";
 import { SequenceView } from "./parts/SequenceView";
 import { TracePanel } from "./parts/TracePanel";
@@ -114,7 +116,7 @@ export function VisualLab() {
   const [voiceOk, setVoiceOk] = useState(false);
   const [voiceList, setVoiceList] = useState<string[]>([]);
   const [voiceName, setVoiceName] = useState("");
-  const [listOpen, setListOpen] = useState(true);
+  const [listOpen, toggleList] = useTopicList();
   const focus = useReadingFocus();
   const pendingStep = useRef<number | null>(Number.isFinite(urlStep) && urlStep >= 1 ? urlStep - 1 : null);
   const restoreTab = useRef<PanelTab | null>(urlTab);
@@ -146,11 +148,6 @@ export function VisualLab() {
     };
     loadVoices();
     if (canSpeak()) window.speechSynthesis.addEventListener("voiceschanged", loadVoices);
-    try {
-      setListOpen(window.localStorage.getItem("ai-lab-list") !== "0");
-    } catch {
-      /* ignore */
-    }
     return () => {
       watch.disconnect();
       if (canSpeak()) window.speechSynthesis.removeEventListener("voiceschanged", loadVoices);
@@ -158,15 +155,6 @@ export function VisualLab() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const toggleList = () =>
-    setListOpen((o) => {
-      try {
-        window.localStorage.setItem("ai-lab-list", o ? "0" : "1");
-      } catch {
-        /* ignore */
-      }
-      return !o;
-    });
   // One Play button: it plays the pictures and reads each step aloud, then moves on. The header button only mutes the voice.
   const [muted, setMuted] = useState(false);
   const [askAudio, setAskAudio] = useState(false);
@@ -440,18 +428,10 @@ export function VisualLab() {
       <LabModeContext.Provider value={mode}>
         <TooltipPrimitive.Provider delayDuration={150}>
           <MotionConfig reducedMotion="user">
-            <div data-theme={theme} className="ai-lab reader-root flex min-h-[calc(100dvh-6.375rem)] flex-col bg-lab-bg font-labmono text-lab-text lg:h-[calc(100dvh-6.375rem)] lg:min-h-0">
+            <div data-theme={theme} className="ai-lab reader-root flex min-h-[var(--page-h)] flex-col bg-lab-bg font-labmono text-lab-text lg:h-[var(--page-h)] lg:min-h-0">
+              {!focus && <RailTool order={1} art="topics" label="Topics" title={listOpen ? "Hide the topic list" : "Show the topic list"} on={listOpen} onClick={toggleList} className="hidden lg:block" />}
               {/* top bar */}
               <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-lab-border bg-lab-panel px-4 py-2">
-                <button
-                  onClick={toggleList}
-                  className="hidden items-center rounded-md border border-lab-border p-1.5 text-lab-muted hover:text-lab-text lg:flex"
-                  aria-label={listOpen && !focus ? "Hide the topic list" : "Show the topic list"}
-                  title={listOpen && !focus ? "Hide the topic list" : "Show the topic list"}
-                  style={focus ? { display: "none" } : undefined}
-                >
-                  {listOpen ? <PanelLeftClose className="h-4 w-4" /> : <PanelLeftOpen className="h-4 w-4" />}
-                </button>
                 <div className="flex min-w-0 items-baseline gap-2">
                   <span className="text-[12px] text-lab-muted">Topic {meta.num}</span>
                   <span className="truncate text-[15px] font-semibold">{meta.title}</span>
@@ -533,7 +513,7 @@ export function VisualLab() {
                     onClick={() => setReadingFocus(!focus)}
                     aria-pressed={focus}
                     title="Focus: hide the site menus and the topic list"
-                    className="flex items-center gap-1.5 rounded-md border border-lab-border px-2.5 py-1.5 text-[11px] text-lab-muted hover:text-lab-text"
+                    className={cn("flex items-center gap-1.5 rounded-md border border-lab-border px-2.5 py-1.5 text-[11px] text-lab-muted hover:text-lab-text", !focus && "md:hidden")}
                   >
                     <Maximize2 className="h-3.5 w-3.5" />
                     <span className="hidden xl:inline uppercase tracking-wider">{focus ? "Unfocus" : "Focus"}</span>

@@ -5,6 +5,9 @@ import { SubjectBar } from "@/components/SubjectBar";
 import { MobileCrumbs } from "@/components/MobileCrumbs";
 import { ReadingFocusExit } from "@/components/ReadingFocusExit";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SideRail } from "@/components/shell/SideRail";
+import { ToolRail } from "@/components/shell/ToolRail";
+import { ArtDefs } from "@/components/ui/Art";
 import { FooterGate } from "@/components/FooterGate";
 import { BilluPeek } from "@/components/BilluPeek";
 import { KeyboardShortcuts } from "@/components/KeyboardShortcuts";
@@ -66,8 +69,12 @@ export default function RootLayout({
         {/* Both run before the first paint: the Android bridge, and white mode without a dark flash. */}
         <script dangerouslySetInnerHTML={{ __html: APP_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: MODE_SCRIPT }} />
-        <div className="flex flex-col min-h-screen">
-          <Navbar />
+        <ArtDefs />
+        <Navbar />
+        <SideRail />
+        <ToolRail />
+        <div data-chrome aria-hidden="true" className="site-frame" />
+        <div className="site-page flex min-h-[calc(100dvh-3.5rem)] flex-col md:min-h-dvh">
           <SubjectBar />
           <MobileCrumbs />
           <div className="flex-grow">{children}</div>

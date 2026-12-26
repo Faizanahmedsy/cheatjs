@@ -1,8 +1,9 @@
-import { BASE_PATH } from "@/lib/base-path";
+import { Art } from "@/components/ui/Art";
+import type { ArtName } from "@/lib/billu-art";
 
-/** Subject id -> icon file in public/icons. A subject with no icon yet simply shows none. */
-export const SUBJECT_ICON: Record<string, string> = {
-  explainers: "birds-eye",
+/** Subject id -> its picture. A subject with no picture yet simply shows none. */
+export const SUBJECT_ICON: Record<string, ArtName> = {
+  explainers: "visuals",
   dsa: "dsa",
   "gen-ai": "ai-ml",
   aws: "aws",
@@ -10,6 +11,23 @@ export const SUBJECT_ICON: Record<string, string> = {
   "cs-core": "cs-core",
   javascript: "javascript",
   quiz: "quiz",
+};
+
+/** Name of a page inside a subject -> its picture. */
+export const TAB_ICON: Record<string, ArtName> = {
+  Visuals: "see",
+  Course: "course",
+  "Deep Dive": "deep-dive",
+  "Visual Lab": "lab",
+  Notes: "notes",
+  "SAA notes": "notes",
+  Lessons: "learn",
+  Cheatsheets: "cheatsheets",
+  Problems: "problems",
+  "Practice papers": "papers",
+  Quiz: "quiz",
+  Flashcards: "flashcards",
+  "Revision sheets": "sheets",
 };
 
 /** One colour per step, used everywhere a step is named, so people learn the path at a glance. */
@@ -20,13 +38,9 @@ export const STEP_COLOR: Record<string, { text: string; soft: string; dot: strin
   revise: { text: "text-violet-700 dark:text-violet-300", soft: "bg-violet-500/15 text-violet-700 dark:text-violet-300", dot: "bg-violet-500 text-white" },
 };
 
-export const STEP_ICON: Record<string, string> = { see: "see", learn: "learn", practice: "quiz", revise: "revise" };
+export const STEP_ICON: Record<string, ArtName> = { see: "see", learn: "learn", practice: "practice", revise: "revise" };
 
-/** The small 3D icon used on cards, menus and step labels. Decorative, so no alt text. */
-export function Icon3D({ name, size = 40, className = "" }: { name?: string; size?: number; className?: string }) {
-  if (!name) return null;
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={`${BASE_PATH}/icons/${name}.webp`} width={size} height={size} alt="" aria-hidden="true" loading="lazy" decoding="async" className={`shrink-0 select-none ${className}`} draggable={false} />
-  );
+/** The picture used on cards, menus and step labels. Decorative, so no alt text. */
+export function Icon3D({ name, size = 40, className = "" }: { name?: ArtName; size?: number; className?: string }) {
+  return name ? <Art name={name} size={size} className={className} /> : null;
 }

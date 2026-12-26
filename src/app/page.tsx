@@ -47,7 +47,7 @@ const COURSES_LD = {
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-4xl px-4 pb-12 pt-14 text-slate-50 md:pt-20">
+    <main className="mx-auto max-w-4xl px-4 pb-12 pt-14 text-slate-50 md:px-8 md:pt-16 xl:max-w-5xl 2xl:max-w-6xl">
       <JsonLd data={[FAQ_LD, COURSES_LD]} />
       <section>
         <h1 className="text-4xl font-semibold tracking-tight text-slate-50 md:text-5xl">{SITE_NAME}</h1>

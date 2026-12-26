@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 const FONT = `<link rel="preload" href="/class/visual/fonts/baloo-2.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/class/visual/fonts/fonts.css" id="bb-font" data-done="1">`;
 
 export const HEAD = `<!--load--><script>try{if(window.BilluApp&&BilluApp.js)(0,eval)(BilluApp.js())}catch(e){}document.documentElement.classList.add('js')</script>
+<script src="/class/visual/billu-night.js"></script><link rel="stylesheet" href="/class/visual/billu-night.css">
 <style>#bb-load{display:none}
 html.js #bb-load{position:fixed;inset:0;z-index:2147483600;display:grid;visibility:visible;place-content:center;justify-items:center;gap:20px;background:#FFF6E5;transition:opacity .28s ease}
 html.js #bb-load.bye{opacity:0;pointer-events:none}
@@ -56,6 +57,11 @@ export function withLoader(html) {
   h = h.replace(/<link (?:href="https:\/\/fonts\.googleapis\.com\/css2[^"]+" rel="stylesheet"|rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/css2[^>]+)>(?:<noscript><link rel="stylesheet" href="https:\/\/fonts[^>]+><\/noscript>)?/, () => FONT);
   h = h.replace("</title>", () => `</title>\n${HEAD}`).replace("<body>", () => `<body>\n${BODY}`);
   h = h.replace("try { ROOT.classList.add('ok'); init(); }", "if (window.__beText) return;\ntry { ROOT.classList.add('ok'); init(); }").replace(/(if \(window\.__beText\) return;\n)+/g, "if (window.__beText) return;\n");
+  // Night mode: the page's palette takes the night colours over (billu-night.js)
+  const night = "if (window.BILLU_NIGHT) Object.assign(C, window.BILLU_NIGHT);";
+  if (!h.includes(night)) h = h.replace(/const C ?= ?\{ ?paper:[^}]*\};/, (c) => `${c}\n${night}`);
+  // A reloaded page is scrolled back by the browser before the first layout is known. Drawing then failed and left people on the text version.
+  if (!h.includes("__beLaid")) h = h.replace("if (playing || ignoreScroll) return;", "if (playing || ignoreScroll || !window.__beLaid) return;").replace("updBtn(); measure();", "updBtn(); measure(); window.__beLaid = true;");
   if (!h.includes("<!--load-->") || !h.includes("<!--loader-->")) throw new Error("loader not added");
   return h;
 }

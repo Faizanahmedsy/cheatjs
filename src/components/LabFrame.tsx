@@ -2,8 +2,10 @@
 
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { Maximize2, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { Maximize2 } from "lucide-react";
 import { LabSidebar, type SideGroup } from "@/components/LabSidebar";
+import { useTopicList } from "@/lib/topic-list";
+import { RailTool } from "@/components/shell/RailTool";
 import { setReadingFocus, useReadingFocus } from "@/lib/reading-focus";
 import { cn } from "@/lib/utils";
 export type FrameLesson = { slug: string; title: string; group: string };
@@ -26,7 +28,7 @@ export function LessonFrame({ lessons, base, home, children }: { lessons: FrameL
   const [side, setSide] = useState<Side>({ slug: null, steps: [], index: 0, go: () => {} });
   const [actionsEl, setActionsEl] = useState<HTMLElement | null>(null);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
-  const [listOpen, setListOpen] = useState(true);
+  const [listOpen, toggleList] = useTopicList();
   const focus = useReadingFocus();
 
   useEffect(() => {
@@ -34,22 +36,8 @@ export function LessonFrame({ lessons, base, home, children }: { lessons: FrameL
     read();
     const watch = new MutationObserver(read);
     watch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-mode"] });
-    try {
-      setListOpen(window.localStorage.getItem("ai-lab-list") !== "0");
-    } catch {
-      /* ignore */
-    }
     return () => watch.disconnect();
   }, []);
-  const toggleList = () =>
-    setListOpen((o) => {
-      try {
-        window.localStorage.setItem("ai-lab-list", o ? "0" : "1");
-      } catch {
-        /* ignore */
-      }
-      return !o;
-    });
 
   const groups = useMemo<SideGroup[]>(() => {
     const out: SideGroup[] = [];
@@ -71,16 +59,9 @@ export function LessonFrame({ lessons, base, home, children }: { lessons: FrameL
 
   return (
     <Ctx.Provider value={api}>
-      <div data-theme={theme} className="ai-lab reader-root flex min-h-[calc(100dvh-6.375rem)] flex-col bg-lab-bg font-body text-lab-text lg:h-[calc(100dvh-6.375rem)] lg:min-h-0">
+      <div data-theme={theme} className="ai-lab reader-root flex min-h-[var(--page-h)] flex-col bg-lab-bg font-body text-lab-text lg:h-[var(--page-h)] lg:min-h-0">
+        {!focus && <RailTool order={1} art="topics" label="Topics" title={listOpen ? "Hide the topic list" : "Show the topic list"} on={listOpen} onClick={toggleList} className="hidden lg:block" />}
         <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-lab-border bg-lab-panel px-4 py-2">
-          <button
-            onClick={toggleList}
-            className={cn("hidden items-center rounded-md border border-lab-border p-1.5 text-lab-muted hover:text-lab-text lg:flex", focus && "lg:hidden")}
-            aria-label={listOpen ? "Hide the topic list" : "Show the topic list"}
-            title={listOpen ? "Hide the topic list" : "Show the topic list"}
-          >
-            {listOpen ? <PanelLeftClose className="h-4 w-4" /> : <PanelLeftOpen className="h-4 w-4" />}
-          </button>
           <div className="flex min-w-0 items-baseline gap-2">
             <span className="text-[12px] text-lab-muted">{active ? `Topic ${activeNo}` : home}</span>
             <span className="truncate text-[15px] font-semibold">{active ? active.title : `${lessons.length} topics`}</span>
@@ -91,14 +72,14 @@ export function LessonFrame({ lessons, base, home, children }: { lessons: FrameL
               onClick={() => setReadingFocus(!focus)}
               aria-pressed={focus}
               title="Focus: hide the site menus and the topic list"
-              className="flex items-center gap-1.5 rounded-md border border-lab-border px-2.5 py-1.5 text-[11px] text-lab-muted hover:text-lab-text"
+              className={cn("flex items-center gap-1.5 rounded-md border border-lab-border px-2.5 py-1.5 text-[11px] text-lab-muted hover:text-lab-text", !focus && "md:hidden")}
             >
               <Maximize2 className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">{focus ? "Unfocus" : "Focus"}</span>
             </button>
           </div>
         </header>
-        <div className={cn("grid min-h-0 flex-1 grid-cols-1 lg:grid-rows-[minmax(0,1fr)]", listOpen && !focus ? "lg:grid-cols-[250px_minmax(0,1fr)]" : "lg:grid-cols-[0px_minmax(0,1fr)]")}>
+        <div className={cn("grid min-h-0 flex-1 grid-cols-1 lg:grid-rows-[minmax(0,1fr)]", listOpen && !focus ? "lg:grid-cols-[250px_minmax(0,1fr)]" : "lg:grid-cols-[minmax(0,1fr)]")}>
           <LabSidebar
             className={cn(focus ? "hidden" : !listOpen && "lg:hidden")}
             groups={groups}

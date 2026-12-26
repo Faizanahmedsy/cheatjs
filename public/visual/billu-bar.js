@@ -38,16 +38,33 @@
     "#billu-bar .act{padding:7px 12px;border-radius:999px;background:#FFC98F;color:#1B2A22;border:2px solid #FFC98F;font:700 14px 'Baloo 2',Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer;display:inline-block}" +
     "#billu-bar .act.alt{background:transparent;color:#FFF6E5;border-color:#FFF6E5}" +
     "#billu-bar .act:hover{filter:brightness(1.08)}" +
+    "#billu-bar .md{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:999px;background:transparent;cursor:pointer}#billu-bar .md:hover{background:rgba(255,246,229,.14)}#billu-bar .md:focus-visible{outline:2px solid #FFC98F}" +
     "@media(max-width:900px){#billu-bar .ttl,#billu-bar .ch{display:none}}" +
     "@media(max-width:480px){#billu-bar{gap:6px;padding:0 8px}#billu-bar .bk{padding:7px 10px}#billu-bar .bk span{display:none}#billu-bar .act{padding:6px 9px;font-size:12.5px}#billu-bar .acts{gap:5px}}";
   document.head.appendChild(st);
   var bar = document.createElement("div");
   bar.id = "billu-bar";
   var back = (data && data.back) || '/class/explainers';
-  bar.innerHTML = '<a class="bk" href="' + back + '">&larr; <span>Billu Class</span></a><div class="ttl"></div><div class="ch"></div><div class="acts"><a class="act alt" id="bb-info" target="_blank" rel="noopener">Detailed info</a><a class="act" id="bb-gpt" target="_blank" rel="noopener">Learn in detail using GPT</a></div>';
+  bar.innerHTML = '<a class="bk" href="' + back + '">&larr; <span>Billu Class</span></a><div class="ttl"></div><div class="ch"></div><div class="acts"><a class="act alt" id="bb-info" target="_blank" rel="noopener">Detailed info</a><a class="act" id="bb-gpt" target="_blank" rel="noopener">Learn in detail using GPT</a><button class="md" id="bb-mode" type="button"></button></div>';
   bar.querySelector(".ttl").textContent = d.series || "";
   bar.querySelector(".ch").textContent = d.total && d.total !== "1" ? "Chapters " + d.n + " of " + d.total : "Visual explainer";
   document.body.appendChild(bar);
+  /* Paper or night. The drawings are painted once, so the page opens again in the other colours, at the same scene. */
+  var night = document.documentElement.dataset.mode === "dark", mb = bar.querySelector("#bb-mode");
+  mb.title = night ? "White mode" : "Dark mode"; mb.setAttribute("aria-label", "Switch to " + mb.title.toLowerCase());
+  mb.innerHTML = night
+    ? '<svg viewBox="0 0 48 48" width="24" height="24" aria-hidden="true"><g stroke="#F7C048" stroke-width="4" stroke-linecap="round"><path d="M24 4v5M24 39v5M4 24h5M39 24h5M9.9 9.9l3.5 3.5M34.600 34.600l3.500 3.500M38.100 9.900l-3.500 3.500M13.400 34.600l-3.500 3.500"/></g><circle cx="24" cy="24" r="11" fill="#F7C048"/><path d="M16.700 21.500c.7-2.300 2.200-3.900 4.500-4.700" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.600" stroke-linecap="round"/></svg>'
+    : '<svg viewBox="0 0 48 48" width="24" height="24" aria-hidden="true"><path d="M38.500 30.500A17 17 0 1 1 20.200 6.200a14 14 0 0 0 18.300 24.300Z" fill="#B79BF5"/><path d="M34 7l1.700 3.600 3.800.5-2.800 2.700.7 3.900-3.400-1.900-3.400 1.900.7-3.900-2.800-2.700 3.800-.5Z" fill="#F7C048"/></svg>';
+  mb.addEventListener("click", function () {
+    var BV = window.BilluVisual, n = 0;
+    if (BV && BV.scenes && BV.time) { var t = BV.time(); for (var i = 0; i < BV.scenes.length; i++) if (t >= BV.scenes[i].start - 0.05) n = i; }
+    try { localStorage.setItem("site-mode", night ? "light" : "dark"); sessionStorage.setItem("bb-scene", location.pathname + "|" + n); } catch (e) { return; }
+    location.reload();
+  });
+  try {
+    var kept = (sessionStorage.getItem("bb-scene") || "").split("|"); sessionStorage.removeItem("bb-scene");
+    if (kept[0] === location.pathname && window.BilluVisual && window.BilluVisual.ready) window.BilluVisual.ready.then(function () { setTimeout(function () { window.BilluVisual.goTo(+kept[1]); }, 0); });
+  } catch (e) { /* storage blocked */ }
   var info = bar.querySelector("#bb-info"), gpt = bar.querySelector("#bb-gpt");
   function curN() {
     if (!multi) return first;
@@ -68,7 +85,7 @@
       "6. End with 5 practice questions. Ask them one at a time and wait for my answer.";
   }
   function refresh() {
-    if (!data) { bar.querySelector(".acts").style.display = "none"; return; }
+    if (!data) { info.style.display = gpt.style.display = "none"; return; }
     var n = curN(), c = null;
     for (var i = 0; i < data.list.length; i++) if (data.list[i].n === n) c = data.list[i];
     if (!c) c = data.list[0];

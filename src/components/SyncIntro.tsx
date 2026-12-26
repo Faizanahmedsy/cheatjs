@@ -48,7 +48,7 @@ export function SyncIntro() {
 
   if (!open || onProgressPage) return null;
   return (
-    <div data-chrome role="dialog" aria-labelledby="intro-h" className="fx-in fixed inset-x-3 bottom-20 z-[60] rounded-2xl border border-slate-600 bg-slate-900 p-5 text-slate-100 shadow-2xl shadow-black/60 md:inset-x-auto md:bottom-5 md:right-5 md:w-[22rem] print:hidden">
+    <div data-chrome role="dialog" aria-labelledby="intro-h" className="fx-in fixed inset-x-3 bottom-20 z-[60] rounded-2xl border border-slate-600 bg-slate-900 p-5 text-slate-100 shadow-2xl shadow-black/60 md:inset-x-auto md:bottom-6 md:right-[calc(var(--rail-r)+1rem)] md:w-[22rem] print:hidden">
       {user ? (
         <p id="intro-h" role="status" className="text-sm">You are signed in. Your progress now follows you to every device.</p>
       ) : (

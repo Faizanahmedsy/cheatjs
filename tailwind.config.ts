@@ -60,6 +60,9 @@ export default {
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
+    // The side menus take about 140px from every page wider than a phone, so "lg" and up start that much later:
+    // a page gets its wide layout only when the page itself, not the window, has the room.
+    screens: { sm: '640px', md: '768px', lg: '1148px', xl: '1360px', '2xl': '1680px' },
     extend: {
       fontFamily: {
         body: ['var(--font-inter)', 'Inter', 'sans-serif'],

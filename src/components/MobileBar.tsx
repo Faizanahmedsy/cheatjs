@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Archive, ArrowUpRight, BarChart3, ChevronUp, Download, Layers, Maximize2, Menu, Moon, Search, Share2, Smartphone, Sun, X, Youtube } from "lucide-react";
+import { ArrowUpRight, ChevronUp, Menu, Search, X } from "lucide-react";
+import { Art } from "@/components/ui/Art";
+import type { ArtName } from "@/lib/billu-art";
 import { cn } from "@/lib/utils";
 import { ARCHIVED, BILLU, SUBJECTS, type Subject } from "@/lib/subjects";
 import { setReadingFocus } from "@/lib/reading-focus";
@@ -120,16 +122,16 @@ export function MobileBar({ current, onSearch, onPdf }: MobileBarProps) {
             </div>
 
             <div className="grid grid-cols-4 gap-2">
-              {[
-                { label: light ? "Dark mode" : "White mode", icon: light ? Moon : Sun, onClick: flipTheme, on: light },
-                { label: "YouTube", icon: Youtube, href: BILLU.youtube },
-                { label: "Focus", icon: Maximize2, onClick: () => { setMore(false); setReadingFocus(true); } },
-                { label: "Share", icon: Share2, onClick: share },
-              ].map((t) => {
+              {([
+                { label: light ? "Dark mode" : "White mode", art: light ? "moon" : "sun", onClick: flipTheme, on: light },
+                { label: "YouTube", art: "tv", href: BILLU.youtube },
+                { label: "Focus", art: "focus", onClick: () => { setMore(false); setReadingFocus(true); } },
+                { label: "Share", art: "share", onClick: share },
+              ] as { label: string; art: ArtName; onClick?: () => void; href?: string; on?: boolean }[]).map((t) => {
                 const inner = (
                   <>
                     <span className={cn("grid h-12 w-full place-items-center rounded-2xl", t.on ? "bg-cyan-500/90 text-white" : "bg-slate-800 text-slate-200")}>
-                      <t.icon className="h-5 w-5" aria-hidden="true" />
+                      <Art name={t.art} size={28} />
                     </span>
                     <span className="text-[11px] text-slate-300">{t.label}</span>
                   </>
@@ -149,13 +151,13 @@ export function MobileBar({ current, onSearch, onPdf }: MobileBarProps) {
 
             <div className="grid grid-cols-2 gap-2">
               <Link href="/study" className="flex items-center gap-2.5 rounded-2xl bg-slate-800 px-3 py-3 text-sm font-medium text-slate-100">
-                <BarChart3 className="h-4 w-4 text-cyan-300" aria-hidden="true" /> My progress
+                <Art name="progress" size={24} /> My progress
               </Link>
               <Link href="/flashcards" className="flex items-center gap-2.5 rounded-2xl bg-slate-800 px-3 py-3 text-sm font-medium text-slate-100">
-                <Layers className="h-4 w-4 text-cyan-300" aria-hidden="true" /> Flashcards
+                <Art name="flashcards" size={24} /> Flashcards
               </Link>
               <Link href="/app" data-install className="col-span-2 flex items-center gap-2.5 rounded-2xl bg-orange-400 px-3 py-3 text-sm font-semibold text-slate-900">
-                <Smartphone className="h-4 w-4" aria-hidden="true" /> Get the Android app
+                <Art name="phone" size={24} /> Get the Android app
               </Link>
               {onPdf && (
                 <button
@@ -166,14 +168,14 @@ export function MobileBar({ current, onSearch, onPdf }: MobileBarProps) {
                   }}
                   className="col-span-2 flex items-center gap-2.5 rounded-2xl bg-slate-800 px-3 py-3 text-sm font-medium text-slate-100"
                 >
-                  <Download className="h-4 w-4 text-cyan-300" aria-hidden="true" /> Download cheatsheets as PDF
+                  <Art name="cheatsheets" size={24} /> Download cheatsheets as PDF
                 </button>
               )}
             </div>
 
             <div className="rounded-2xl bg-slate-800/50 p-2">
               <p className="flex items-center gap-1.5 px-1 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                <Archive className="h-3 w-3" aria-hidden="true" /> Archived
+                <Art name="archive" size={16} /> Archived
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {ARCHIVED.map((a) => (

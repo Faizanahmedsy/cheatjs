@@ -135,7 +135,7 @@ export async function Article({
 
       {/* Desktop table of contents */}
       {toc.length > 0 ? (
-        <aside data-reader-hide className="scroll-quiet hidden xl:block xl:h-full xl:overflow-y-auto xl:pb-24 xl:pl-4 xl:pr-0 xl:pt-8">
+        <aside data-reader-hide className="scroll-quiet hidden xl:block xl:h-full xl:overflow-y-auto xl:pb-24 xl:pl-4 xl:pr-3 xl:pt-8">
           <div>
             <TocNav toc={toc} />
           </div>

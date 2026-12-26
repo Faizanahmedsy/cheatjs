@@ -1,3 +1,4 @@
+import type { ArtName } from "@/lib/billu-art";
 import type { Topic } from "./types";
 
 /** Open questions for part 2 of a mock interview: answer aloud, then tick the points you covered. */
@@ -12,7 +13,7 @@ export interface MockTrack {
   id: string;
   title: string;
   blurb: string;
-  icon: string;
+  icon: ArtName;
   topics: readonly Topic[];
   prompts: readonly OpenPrompt[];
 }

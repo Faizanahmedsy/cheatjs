@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { Bookmark, BookmarkCheck, CheckCircle2, Circle } from "lucide-react";
+import { RailTool } from "@/components/shell/RailTool";
 import { markDoneKey, useStudy } from "@/lib/study";
 import { cn } from "@/lib/utils";
 
@@ -66,7 +67,10 @@ export function PageActions({
 
   const btn = "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors";
   return (
-    <div className="flex flex-wrap gap-2" data-reader-hide>
+    <>
+    <RailTool order={4} art="bookmark" label={marked ? "Saved" : "Save"} title={marked ? "Remove the bookmark (B)" : "Bookmark this page (B)"} on={marked} onClick={() => toggleMark(id, title, href)} />
+    <RailTool order={5} art="done" label="Done" title={done ? "Done. Press to undo (M)" : "Mark this page as done (M)"} on={done} onClick={() => toggleDone(id)} />
+    <div className="flex flex-wrap gap-2 md:hidden" data-reader-hide>
       <button
         type="button"
         data-shortcut="done"
@@ -88,5 +92,6 @@ export function PageActions({
         {marked ? "Bookmarked" : "Bookmark"}
       </button>
     </div>
+    </>
   );
 }

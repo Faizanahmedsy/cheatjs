@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How AI learns: slope, then gradient descent</title>
 <!--load--><script>try{if(window.BilluApp&&BilluApp.js)(0,eval)(BilluApp.js())}catch(e){}document.documentElement.classList.add('js')</script>
+<script src="/class/visual/billu-night.js"></script><link rel="stylesheet" href="/class/visual/billu-night.css">
 <style>#bb-load{display:none}
 html.js #bb-load{position:fixed;inset:0;z-index:2147483600;display:grid;visibility:visible;place-content:center;justify-items:center;gap:20px;background:#FFF6E5;transition:opacity .28s ease}
 html.js #bb-load.bye{opacity:0;pointer-events:none}
@@ -236,6 +237,7 @@ if (REC) {
 }
 
 const C = {paper:'#FFF6E5',card:'#FFFBF2',ink:'#1B2A22',depth:'#C9B48D',focus:'#FFC98F',focusD:'#C77F3F',amber:'#E8A33D',terra:'#B8432A',green:'#1E6B45',red:'#F2B5AB'};
+if (window.BILLU_NIGHT) Object.assign(C, window.BILLU_NIGHT);
 const D = [8, 10, 9, 8, 9, 13, 10, 11, 9, 14, 12, 16, 16, 8];
 const N = D.length, OUT = 0.6;
 const ST = []; { let s = 0; for (const d of D) { ST.push(s); s += d; } }
@@ -910,7 +912,7 @@ if (!REC) {
   } });
 }
 addEventListener('resize', () => { measure(); if (!REC) ScrollTrigger.refresh(); });
-updBtn(); measure();
+updBtn(); measure(); window.__beLaid = true;
 tl.time(RM ? endOf(0) : 0); render();
 
 window.BilluVisual = { tl, scenes, time: () => tl.time(), setProgress, goTo, play, pause, ready: document.fonts ? document.fonts.ready : Promise.resolve() };

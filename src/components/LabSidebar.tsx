@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Check, ChevronDown, ChevronRight, Menu, Search, X } from "lucide-react";
+import { RailTool } from "@/components/shell/RailTool";
 import { cn } from "@/lib/utils";
 
 /**
@@ -200,16 +201,17 @@ export function LabSidebar(props: Props) {
       </aside>
       {mobile === "drawer" && (
         <>
+          <RailTool order={1} art="topics" label="Topics" title="Show the list of topics" on={drawer} onClick={() => setDrawer((v) => !v)} className="lg:hidden" />
           <button
             data-chrome
             type="button"
             onClick={() => setDrawer(true)}
-            className="fixed bottom-[calc(1rem+var(--mbar,0px))] left-4 z-40 flex items-center gap-2 rounded-full bg-cyan-500 px-4 py-2.5 text-sm font-medium text-white shadow-lg lg:hidden"
+            className="fixed bottom-[calc(1rem+var(--mbar,0px))] left-4 z-40 flex md:hidden items-center gap-2 rounded-full bg-cyan-500 px-4 py-2.5 text-sm font-medium text-white shadow-lg lg:hidden"
           >
             <Menu className="h-4 w-4" /> Topics
           </button>
           {drawer && (
-            <div className="fixed inset-0 z-50 lg:hidden" onClick={() => setDrawer(false)}>
+            <div className="fixed inset-0 z-[56] lg:hidden" onClick={() => setDrawer(false)}>
               <div className="absolute inset-0 bg-black/60" />
               <div className="lab-side absolute inset-y-0 left-0 w-80 max-w-[88vw] overflow-y-auto bg-lab-panel text-lab-text shadow-2xl" onClick={(e) => e.stopPropagation()}>
                 <Body {...props} after={() => setDrawer(false)} />

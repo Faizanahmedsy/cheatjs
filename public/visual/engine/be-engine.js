@@ -26,6 +26,7 @@ if (REC) {
 }
 
 const C = { paper: '#FFF6E5', card: '#FFFBF2', ink: '#1B2A22', depth: '#C9B48D', focus: '#FFC98F', focusD: '#C77F3F', amber: '#E8A33D', terra: '#B8432A', green: '#1E6B45', red: '#F2B5AB', lgreen: '#DCEBD9', lterra: '#F8D9D1', lamber: '#FDEBD0', dark: '#1F2B25', blue: '#3F6FA8', lblue: '#DCE7F5', purple: '#7A4E9E', lpurple: '#EADCF3' };
+if (window.BILLU_NIGHT) Object.assign(C, window.BILLU_NIGHT);
 const $ = s => document.querySelector(s);
 const OUT = 0.6;
 
@@ -387,7 +388,7 @@ const scroller = $('#scroller');
 scroller.style.height = `calc(${NG} * 120vh + 100vh)`;
 if (!REC) {
   ScrollTrigger.create({ trigger: '#scroller', start: 'top top', end: 'bottom bottom', onUpdate: s => {
-    if (playing || ignoreScroll) return;
+    if (playing || ignoreScroll || !window.__beLaid) return; // the browser scrolls a reloaded page before the first layout is known
     const target = timeFromScroll(s.progress);
     killScrub();
     if (RM || Math.abs(target - GTIME) > 40) { apply(target); return; }
@@ -397,7 +398,7 @@ if (!REC) {
 }
 let rsT;
 addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { measure(); apply(GTIME); if (!REC) ScrollTrigger.refresh(); }, 120); });
-updBtn(); measure();
+updBtn(); measure(); window.__beLaid = true;
 const hashC = (() => { const m = /chapter-(\d+)/.exec(location.hash); return m ? CH.findIndex(ch => ch.n === +m[1]) : -1; })();
 apply(RM ? (ONLY >= 0 ? gEnd(CH[ONLY].g0) : gEnd(0)) : LO);
 

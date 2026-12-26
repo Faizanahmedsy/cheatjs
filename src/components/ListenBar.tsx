@@ -13,6 +13,7 @@ import { Headphones, Pause, Play, Square } from "lucide-react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { canSpeak, cleanForSpeech, speak, stopSpeaking } from "@/components/ai-lab/engine/narrator";
+import { RailTool } from "@/components/shell/RailTool";
 import { cn } from "@/lib/utils";
 
 const CONTINUE_KEY = "listen-continue";
@@ -185,11 +186,15 @@ export function ListenBar({ className }: { className?: string }) {
     if (state === "playing") readFrom(index.current);
   };
 
+  const idle = state === "idle";
   return (
+    <>
+    <RailTool order={2} art="listen" label={idle ? "Listen" : "Stop"} title={idle ? "Read this page aloud, then go on to the next page" : "Stop reading aloud"} on={!idle} onClick={() => { if (idle) return start(0); halt(); mark(null); setState("idle"); }} />
     <div
       data-listen-skip
       className={cn(
-        "fixed bottom-[5.25rem] left-1/2 z-[70] flex -translate-x-1/2 items-center gap-1 rounded-full border border-slate-600/70 bg-slate-900/95 p-1 text-slate-100 shadow-xl backdrop-blur md:bottom-6",
+        idle && "md:hidden",
+        "fixed bottom-[5.25rem] left-[var(--page-mid)] z-[70] flex -translate-x-1/2 items-center gap-1 rounded-full border border-slate-600/70 bg-slate-900/95 p-1 text-slate-100 shadow-xl backdrop-blur md:bottom-6",
         className,
       )}
     >
@@ -242,5 +247,6 @@ export function ListenBar({ className }: { className?: string }) {
         </>
       )}
     </div>
+    </>
   );
 }

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Backend &amp; System Design, chapter 1: How a request travels</title>
 <!--load--><script>try{if(window.BilluApp&&BilluApp.js)(0,eval)(BilluApp.js())}catch(e){}document.documentElement.classList.add('js')</script>
+<script src="/class/visual/billu-night.js"></script><link rel="stylesheet" href="/class/visual/billu-night.css">
 <style>#bb-load{display:none}
 html.js #bb-load{position:fixed;inset:0;z-index:2147483600;display:grid;visibility:visible;place-content:center;justify-items:center;gap:20px;background:#FFF6E5;transition:opacity .28s ease}
 html.js #bb-load.bye{opacity:0;pointer-events:none}
@@ -389,6 +390,7 @@ if (REC) {
 }
 
 const C = { paper: '#FFF6E5', card: '#FFFBF2', ink: '#1B2A22', depth: '#C9B48D', focus: '#FFC98F', focusD: '#C77F3F', amber: '#E8A33D', terra: '#B8432A', green: '#1E6B45', red: '#F2B5AB', lgreen: '#DCEBD9', lterra: '#F8D9D1', lamber: '#FDEBD0' };
+if (window.BILLU_NIGHT) Object.assign(C, window.BILLU_NIGHT);
 const $ = s => document.querySelector(s);
 const cards = [...document.querySelectorAll('#deck .card')];
 const N = cards.length;
@@ -1103,7 +1105,7 @@ if (!REC) {
 }
 let rsT;
 addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { measure(); render(); if (!REC) ScrollTrigger.refresh(); }, 120); });
-updBtn(); measure();
+updBtn(); measure(); window.__beLaid = true;
 tl.time(RM ? endOf(0) : 0); render();
 
 const ready = document.fonts ? document.fonts.ready : Promise.resolve();

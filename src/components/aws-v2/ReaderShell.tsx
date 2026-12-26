@@ -4,6 +4,7 @@ import { setReadingFocus, useReadingFocus } from "@/lib/reading-focus";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUp, Minus, Plus, RotateCcw, Settings2, X } from "lucide-react";
 import { Suspense } from "react";
+import { RailTool } from "@/components/shell/RailTool";
 import { ListenBar } from "@/components/ListenBar";
 import { cn } from "@/lib/utils";
 
@@ -179,7 +180,7 @@ export function ReaderShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div
-      className="reader-root min-h-[calc(100dvh-6.375rem)] bg-slate-900 text-slate-50 lg:h-[calc(100dvh-6.375rem)] lg:overflow-hidden"
+      className="reader-root min-h-[var(--page-h)] bg-slate-900 text-slate-50 lg:h-[var(--page-h)] lg:overflow-hidden"
       data-theme={s.theme}
       data-focus={s.focus ? "1" : "0"}
       style={style}
@@ -188,15 +189,17 @@ export function ReaderShell({ children }: { children: React.ReactNode }) {
         <ListenBar />
       </Suspense>
       {s.progress ? (
-        <div className={cn("pointer-events-none fixed left-0 right-0 z-[61] h-1 bg-transparent", readingFocus ? "top-0" : "top-14")}>
+        <div className={cn("pointer-events-none fixed left-[var(--rail-l)] right-[var(--rail-r)] top-[var(--chrome-top)] h-1 bg-transparent", readingFocus ? "z-[61]" : "z-[44]")}>
           <div className="h-full bg-cyan-400 transition-[width] duration-150" style={{ width: `${progress}%` }} />
         </div>
       ) : null}
 
       <div className="container mx-auto lg:flex lg:h-full">{children}</div>
 
+      <RailTool order={3} art="text" label="Text" title="Text size, font and reading colours" on={open} onClick={() => setOpen((v) => !v)} />
+
       {/* Floating buttons */}
-      <div data-chrome className="fixed bottom-[calc(1rem+var(--mbar))] right-4 z-40 flex flex-col items-end gap-2">
+      <div data-chrome className="fixed bottom-[calc(1rem+var(--mbar)+var(--chrome-bottom))] right-[calc(var(--rail-r)+1rem)] z-40 flex flex-col items-end gap-2">
         {showTop ? (
           <button
             type="button"
@@ -212,7 +215,7 @@ export function ReaderShell({ children }: { children: React.ReactNode }) {
           onClick={() => setOpen((v) => !v)}
           aria-label="Reading settings"
           aria-expanded={open}
-          className="flex h-12 items-center gap-2 rounded-full bg-cyan-500 px-4 text-sm font-bold text-slate-900 shadow-lg"
+          className="flex h-12 items-center gap-2 rounded-full md:hidden bg-cyan-500 px-4 text-sm font-bold text-slate-900 shadow-lg"
         >
           <Settings2 className="h-5 w-5" /> Aa
         </button>
@@ -222,7 +225,7 @@ export function ReaderShell({ children }: { children: React.ReactNode }) {
         <div
           role="dialog"
           aria-label="Reading settings"
-          className="fixed bottom-[calc(5rem+var(--mbar))] right-4 z-50 max-h-[75dvh] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-xl border border-slate-600 bg-slate-900 p-4 text-slate-200 shadow-2xl"
+          className="fixed bottom-[calc(5rem+var(--mbar))] right-[calc(var(--rail-r)+1rem)] z-[56] max-h-[75dvh] md:bottom-auto md:top-[calc(var(--chrome-top)+1rem)] md:max-h-[calc(100dvh-var(--chrome-top)-3rem)] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-xl border border-slate-600 bg-slate-900 p-4 text-slate-200 shadow-2xl"
           style={{ colorScheme: "dark" }}
         >
           <div className="mb-3 flex items-center justify-between">

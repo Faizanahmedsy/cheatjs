@@ -27,6 +27,8 @@ import { FocusPlayer } from "./FocusPlayer";
 import { CrumbLeaf } from "@/components/MobileCrumbs";
 import { LANGS, availableLangs, getTranslation, translationKey, type CodeLang } from "@/lib/visualizer/translations";
 import { ExamplePicker } from "./ExamplePicker";
+import { useTopicList } from "@/lib/topic-list";
+import { RailTool } from "@/components/shell/RailTool";
 import { LabSidebar, type SideGroup } from "@/components/LabSidebar";
 import { groupsForLevel } from "@/lib/visualizer/catalog";
 import { displayNumber, LEVELS } from "@/lib/visualizer/problem-types";
@@ -102,6 +104,7 @@ export function JsVisualizer() {
   const touchX = useRef<number | null>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const [barHeight, setBarHeight] = useState(80);
+  const [listOpen, toggleList] = useTopicList();
   const { state, run } = useTraceRunner();
   // ?step=7 in the URL: reopen on the same step after a refresh or a shared link.
   const startStep = useRef<number | null>(null);
@@ -331,8 +334,9 @@ export function JsVisualizer() {
   return (
     <TooltipProvider delayDuration={200}>
       <div className="flex min-w-0">
+      <RailTool order={1} art="topics" label="List" title={listOpen ? "Hide the list of questions" : "Show the list of questions"} on={listOpen} onClick={toggleList} className="hidden lg:block" />
       <LabSidebar
-        className="lg:sticky lg:top-14 lg:h-[calc(100dvh-3.5rem)] lg:w-[250px] lg:shrink-0"
+        className={cn("lg:sticky lg:top-[var(--chrome-top)] lg:h-[calc(100dvh-var(--chrome-top)-var(--chrome-bottom))] lg:w-[250px] lg:shrink-0", !listOpen && "lg:hidden")}
         title="Questions"
         searchLabel="Find a question"
         groups={sidebarGroups}
@@ -459,7 +463,7 @@ export function JsVisualizer() {
             so Forward / Back are always at hand while reading the code and the
             state side by side (it used to sit under the code, off screen). */}
         {viewing && (
-      <div ref={barRef} className="sticky top-16 z-30 mb-4 hidden rounded-xl border border-slate-700/60 bg-slate-800/95 px-3 py-2 backdrop-blur shadow-lg shadow-slate-950/40 lg:block">
+      <div ref={barRef} className="sticky top-[calc(var(--chrome-top)+.5rem)] z-30 mb-4 hidden rounded-xl border border-slate-700/60 bg-slate-800/95 px-3 py-2 backdrop-blur shadow-lg shadow-slate-950/40 lg:block">
             <PlaybackControls
               index={safeIndex}
               total={total}
@@ -479,7 +483,7 @@ export function JsVisualizer() {
         )}
 
         {viewing && (
-          <div className="sticky top-16 z-30 -mx-4 mb-3 flex items-center gap-2 border-b border-slate-800 bg-slate-900/95 px-4 py-2 backdrop-blur lg:hidden" role="tablist" aria-label="View">
+          <div className="sticky top-[calc(var(--chrome-top)+.5rem)] z-30 -mx-4 mb-3 flex items-center gap-2 border-b border-slate-800 bg-slate-900/95 px-4 py-2 backdrop-blur lg:hidden" role="tablist" aria-label="View">
             {(
               [
                 ["code", "Code"],

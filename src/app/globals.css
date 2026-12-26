@@ -398,7 +398,7 @@ html[data-mode="light"] body {
 }
 
 /* The docs reader uses its own big fast-scroll handle on desktop. */
-@media (min-width: 1024px) {
+@media (min-width: 1148px) {
   .no-native-scrollbar {
     scrollbar-width: none;
   }
@@ -435,6 +435,62 @@ html[data-mode="light"] body {
   .mobile-bar { bottom: max(0.75rem, env(safe-area-inset-bottom)); }
 }
 
+/* ---------- The frame: menus on both sides, the page in a rounded panel ----------
+   The window still scrolls (nothing moved into an inner scroller), so sticky bars, saved reading places and
+   "scroll to top" work as before. .site-frame lies on top and only paints the rounded edge around the page. */
+:root {
+  --rail-l: 0px;
+  --rail-r: 0px;
+  --chrome-top: 3.5rem;
+  --chrome-bottom: 0px;
+  --steps: calc(3rem + 1px);
+  --shell: #050506;
+  --shell-line: rgb(var(--c-slate-700) / 0.75);
+  --page-h: calc(100dvh - var(--chrome-top) - var(--chrome-bottom) - var(--steps));
+  --page-mid: calc(50% + (var(--rail-l) - var(--rail-r)) / 2);
+}
+html[data-mode="light"] { --shell: #efeae0; --shell-line: rgb(var(--c-slate-700)); }
+@media (min-width: 768px) {
+  :root { --rail-l: 5.25rem; --rail-r: 3.75rem; --chrome-top: 3.25rem; --chrome-bottom: 0.625rem; }
+  html:not([data-mode="light"]) { --background: 240 5% 7%; }
+  .site-page { padding: var(--chrome-top) var(--rail-r) var(--chrome-bottom) var(--rail-l); }
+  .site-page > :first-child { padding-top: 0; }
+}
+@media (min-width: 1360px) { :root { --rail-l: 6rem; } }
+.site-frame { display: none; }
+@media (min-width: 768px) {
+  .site-frame {
+    display: block;
+    position: fixed;
+    z-index: 45;
+    inset: var(--chrome-top) var(--rail-r) var(--chrome-bottom) var(--rail-l);
+    border-radius: 16px;
+    box-shadow: 0 0 0 1px var(--shell-line), 0 0 0 100vmax var(--shell);
+    pointer-events: none;
+  }
+}
+@media print { .site-frame { display: none; } }
+
+/* One place in a side menu: a picture on a round tile, the name under it. */
+.rail-item { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; width: 100%; padding: 3px 0 4px; font-size: 11.5px; font-weight: 600; line-height: 1.15; text-align: center; color: rgb(var(--c-slate-300)); -webkit-tap-highlight-color: transparent; }
+.rail-tile { display: grid; place-items: center; width: 44px; height: 38px; border-radius: 999px; border: 1px solid transparent; transition: background-color .18s, border-color .18s; }
+.rail-item svg { transition: transform .22s cubic-bezier(.34, 1.56, .64, 1); }
+.rail-item:hover, .rail-item[data-on="true"], .rail-item[aria-expanded="true"] { color: rgb(var(--c-slate-50)); }
+.rail-item:hover .rail-tile, .rail-item[aria-expanded="true"] .rail-tile { background: rgb(var(--c-slate-800) / .75); }
+.rail-item:hover svg { transform: translateY(-1px) scale(1.08); }
+.rail-item[data-on="true"] .rail-tile { background: rgb(var(--c-orange-400) / .16); border-color: rgb(var(--c-orange-400) / .5); }
+.rail-item:focus-visible { outline: none; }
+.rail-item:focus-visible .rail-tile { outline: 2px solid rgb(var(--c-orange-400)); outline-offset: 2px; }
+.rail-tool { font-size: 10.5px; font-weight: 500; color: rgb(var(--c-slate-400)); }
+.rail-tool .rail-tile { width: 40px; height: 34px; }
+/* Short windows (small laptops, iPad with tabs open): tighter, so every subject stays in view. */
+@media (max-height: 660px) {
+  .rail-item { padding: 1px 0 2px; gap: 1px; }
+  .rail-tile { height: 33px; }
+  .rail-tool .rail-tile { height: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { .rail-item svg, .rail-tile { transition: none; } }
+
 /* Reading focus: only the note. Everything marked data-chrome (bars, menus, footer) goes away. */
 html[data-reading-focus="1"] [data-chrome],
 html[data-reading-focus="1"] [data-reader-hide] {
@@ -442,6 +498,11 @@ html[data-reading-focus="1"] [data-reader-hide] {
 }
 html[data-reading-focus="1"] {
   --mbar: 0px;
+  --rail-l: 0px;
+  --rail-r: 0px;
+  --chrome-top: 0px;
+  --chrome-bottom: 0px;
+  --steps: 0px;
 }
 html[data-reading-focus="1"] body {
   padding-bottom: 0;
@@ -449,7 +510,7 @@ html[data-reading-focus="1"] body {
 html[data-reading-focus="1"] .reader-root {
   min-height: 100dvh;
 }
-@media (min-width: 1024px) {
+@media (min-width: 1148px) {
   html[data-reading-focus="1"] .reader-root,
   html[data-reading-focus="1"] .chrome-h {
     height: 100dvh !important;
@@ -461,14 +522,14 @@ html[data-reading-focus="1"] .chrome-h {
 /* Leave room for the small "Exit focus" pill at the top. */
 html[data-reading-focus="1"] body { padding-top: 2.75rem; }
 html[data-reading-focus="1"] .chrome-h { height: calc(100dvh - 2.75rem) !important; }
-@media (min-width: 1024px) {
+@media (min-width: 1148px) {
   html[data-reading-focus="1"] .reader-root { height: calc(100dvh - 2.75rem) !important; }
 }
 
 /* Pages with their own exit button (the Visual Lab) get the full height back. */
 html[data-reading-focus="1"][data-own-exit="1"] body { padding-top: 0; }
 html[data-reading-focus="1"][data-own-exit="1"] .chrome-h { height: 100dvh !important; }
-@media (min-width: 1024px) {
+@media (min-width: 1148px) {
   html[data-reading-focus="1"][data-own-exit="1"] .reader-root { height: 100dvh !important; }
 }
 
@@ -656,3 +717,12 @@ html[data-reading-focus="1"][data-own-exit="1"] .chrome-h { height: 100dvh !impo
 html.in-app [data-install] {
   display: none !important;
 }
+
+/* The small mark on a subject that opens a menu. */
+.rail-more { position: absolute; right: 4px; top: 16px; width: 6px; height: 6px; border: solid rgb(var(--c-slate-500)); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); border-radius: 1px; }
+.rail-item[aria-expanded="true"] .rail-more { border-color: rgb(var(--c-orange-400)); }
+@keyframes fx-side { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+.fx-side { animation: fx-side 0.16s ease-out; }
+@media (prefers-reduced-motion: reduce) { .fx-side { animation: none; } }
+/* Shortcuts are for people with a keyboard. */
+@media (hover: none) { .rail-keys { display: none; } }

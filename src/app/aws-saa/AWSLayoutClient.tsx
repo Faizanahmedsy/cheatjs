@@ -57,7 +57,7 @@ export default function AWSLayoutClient({
   );
 
   return (
-    <div className="chrome-h flex h-[calc(100dvh-3.5rem-var(--mbar))]">
+    <div className="chrome-h flex h-[calc(100dvh-var(--chrome-top)-var(--chrome-bottom)-var(--mbar))]">
       {currentLabel && <CrumbLeaf label={currentLabel} onOpen={openTopics} />}
       {/* Mobile Sidebar Toggle */}
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -66,7 +66,7 @@ export default function AWSLayoutClient({
             data-chrome
             variant="outline"
             size="icon"
-            className="lg:hidden fixed bottom-[calc(1rem+var(--mbar))] right-4 z-40 h-12 w-12 rounded-full shadow-lg bg-slate-800 border-slate-700 hover:bg-slate-700"
+            className="lg:hidden fixed bottom-[calc(1rem+var(--mbar)+var(--chrome-bottom))] right-[calc(var(--rail-r)+1rem)] z-40 h-12 w-12 rounded-full shadow-lg bg-slate-800 border-slate-700 hover:bg-slate-700"
           >
             <Menu className="h-6 w-6" />
             <span className="sr-only">Toggle sidebar</span>

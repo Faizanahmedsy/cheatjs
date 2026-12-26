@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { useTopicList } from "@/lib/topic-list";
+import { RailTool } from "@/components/shell/RailTool";
 import { useStudy } from "@/lib/study";
 import { AWS_TRACK, CS_CORE_TRACK, DSA_COURSE_TRACK, GENAI_TRACK, SYSTEM_DESIGN_TRACK, hrefFor, type Track } from "@/lib/aws-v2/pages";
 
@@ -13,16 +15,18 @@ export function V2Nav({ trackId = "aws" }: { trackId?: Track["id"] }) {
   const GROUPS = track.groups;
   const pathname = usePathname();
   const { study } = useStudy();
+  const [listOpen, toggleList] = useTopicList();
   const mark = (slug: string) => (study.done[`${track.id}:${slug}`] ? "✓ " : "");
   const isActive = (slug: string) => pathname === hrefFor(slug, track);
 
   return (
     <>
-      {/* Mobile: horizontal chips */}
+      <RailTool order={1} art="topics" label="Topics" title={listOpen ? "Hide the list of pages" : "Show the list of pages"} on={listOpen} onClick={toggleList} className="hidden lg:block" />
+      {/* Phones and upright iPads: horizontal chips */}
       <nav
         data-reader-hide
         aria-label={`${track.shortLabel} pages`}
-        className="sticky top-14 z-30 flex gap-2 overflow-x-auto border-b border-slate-700/50 bg-slate-900/95 px-3 py-2 backdrop-blur lg:hidden"
+        className="sticky top-[var(--chrome-top)] z-30 flex gap-2 overflow-x-auto border-b border-slate-700/50 bg-slate-900/95 px-3 py-2 backdrop-blur lg:hidden"
       >
         {track.pages.map((p) => (
           <Link
@@ -44,8 +48,8 @@ export function V2Nav({ trackId = "aws" }: { trackId?: Track["id"] }) {
       </nav>
 
       {/* Desktop: sidebar */}
-      <aside data-reader-hide className="hidden w-72 flex-shrink-0 lg:-ml-3 border-r border-slate-700/50 bg-transparent lg:block lg:h-full lg:overflow-y-auto scroll-quiet">
-        <nav aria-label={`${track.shortLabel} pages`} className="flex flex-col gap-0 py-6 pr-4">
+      <aside data-reader-hide className={cn("scroll-quiet hidden w-64 flex-shrink-0 border-r border-slate-700/50 bg-transparent 2xl:w-72", listOpen && "lg:block lg:h-full lg:overflow-y-auto")}>
+        <nav aria-label={`${track.shortLabel} pages`} className="flex flex-col gap-0 px-3 py-6">
           <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
             {track.label}
           </p>
