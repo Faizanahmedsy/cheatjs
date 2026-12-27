@@ -60,7 +60,13 @@ self.addEventListener("fetch", (event) => {
         if (url.pathname.startsWith("/_next/static/") || /\/_next\/static\//.test(url.pathname)) {
           const hit = await cache.match(req);
           if (hit) return hit;
-          const res = await fetch(req);
+          let res = await fetch(req);
+          // A stored error copy (asked for while a release was going live): ask once more, past every cache.
+          if (!res.ok) {
+            const again = new URL(req.url);
+            again.searchParams.set("again", Date.now());
+            res = await fetch(again, { cache: "reload" });
+          }
           if (res.ok) cache.put(req, res.clone());
           return res;
         }

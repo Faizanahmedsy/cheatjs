@@ -605,8 +605,7 @@ html[data-reading-focus="1"][data-own-exit="1"] .chrome-h { height: 100dvh !impo
 /* Billu Toy Town colours for the step pictures (Deep Dive, AWS Lab, System Design): paper by day, green-black by night.
    Used through src/lib/toy.ts. The night tones match the Visuals (public/visual/billu-night.js). */
 :root {
-  --css-rev: 2; /* bump to give the built stylesheet a new file name, if a network cache ever holds a bad copy */
-    --t-ink: #1b2a22;
+  --t-ink: #1b2a22;
   --t-edge: #1b2a22;
   --t-drop: #1b2a22;
   --t-face: #fffbf2;

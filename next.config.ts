@@ -4,6 +4,9 @@ import {BASE_PATH} from './src/lib/base-path';
 const nextConfig: NextConfig = {
   // Served at ustadbillu.in/class (the ustadbillu project rewrites /class/* here).
   basePath: BASE_PATH || undefined,
+  // Added to every built file's address (?dpl=r2). Bump it if a network cache ever holds a bad copy of a built file:
+  // on 27 Dec 2026 ustadbillu.in kept error copies of files asked for while a release was still going live.
+  deploymentId: 'r2',
   async redirects() {
     if (!BASE_PATH) return [];
     // Old cheatjs.vercel.app links (no /class) go to the same page on the new address (308, permanent).
