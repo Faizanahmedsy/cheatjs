@@ -114,7 +114,7 @@ export function QuizHub() {
     <div className="iq">
       {reader}
       <main className="mx-auto max-w-4xl">
-        <CatHeader cat="quiz" size={140}>
+        <CatHeader cat="quiz">
           <h1 style={{ fontFamily: "var(--iq-font-head)", fontSize: "2.2rem", margin: "0 0 .3rem" }}>Quiz</h1>
           <p style={{ margin: "0 0 1.2rem", color: "var(--iq-muted)" }}>Pick a subject and practise as many questions as you like. Every answer comes with a plain-words explanation and a line to say in the interview. Free, no sign up.</p>
         </CatHeader>

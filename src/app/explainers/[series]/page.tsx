@@ -34,7 +34,7 @@ export default async function SeriesPage({ params }: { params: Promise<{ series:
   const many = page.series.length > 1;
   return (
     <main className="mx-auto max-w-4xl px-4 py-8">
-      <CatHeader cat={page.cat} size={170}>
+      <CatHeader cat={page.cat}>
         <h1 className="text-3xl font-bold">{page.name}</h1>
         <p className="mt-2 text-sm opacity-80">{page.intro}</p>
         {many ? (

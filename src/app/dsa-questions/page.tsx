@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMeta({
 export default function DsaQuestionsPage() {
   return (
     <main className="mx-auto max-w-4xl px-4 py-8">
-      <CatHeader cat="billu-books">
+      <CatHeader cat="books">
         <h1 className="text-3xl font-bold">DSA questions with simple solutions</h1>
         <p className="mt-2 text-sm opacity-80">{ALL_PROBLEMS.length} questions. Read the idea first, then run the code line by line.</p>
       </CatHeader>

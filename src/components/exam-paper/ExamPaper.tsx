@@ -134,7 +134,7 @@ function Home({ paper, store, setStore, open }: { paper: Paper; store: Store | n
   return (
     <div className="iq">
       <main className="mx-auto max-w-4xl">
-        <CatHeader cat="quiz" size={140}>
+        <CatHeader cat="quiz">
           <h1 style={{ fontFamily: "var(--iq-font-head)", fontSize: "2.1rem", margin: "0 0 .3rem", lineHeight: 1.15 }}>{paper.title}</h1>
           <p style={{ margin: "0 0 1.2rem", color: "var(--iq-muted)" }}>Practice sets and full mock exams for {paper.code}. After every answer you see why the right option is right and why each other option is wrong.</p>
         </CatHeader>

@@ -57,3 +57,26 @@ export const ART = {
 } satisfies Record<string, string>;
 
 export type ArtName = keyof typeof ART;
+
+/* ---- Billu himself, flat, in the same line. He looks over the edge of one thing that says what the page is about. ---- */
+
+const HEAD =
+  hot(p("M47.5 32.6 50.4 15.6q9.6-3 19.2 0l2.9 17q-12.5-3.6-25 0Z")) +
+  p("M47.5 32.6 50.4 15.6q9.6-3 19.2 0l2.9 17M69.6 15.6q6.6 1 7.4 8.2") +
+  hot(c(77, 25.6, 2.2)) +
+  p("M34 57V27.4c0-2.5 2.8-3.8 4.7-2.2l8.8 7.4q12.5-3.6 25 0l8.8-7.4c1.9-1.6 4.7-.3 4.7 2.2V57c0 13-11.3 22.4-26 22.4S34 70 34 57Z") +
+  c(49, 54, 8.6) + c(71, 54, 8.6) + p("M57.6 52.6q2.4-1.8 4.8 0M45 55.4q4-4.4 8 0M67 55.4q4-4.4 8 0M56.4 67.6q1.8 2.4 3.6 0 1.8 2.4 3.6 0M28.6 58.4h-7M29.6 64.6l-6.4 2.2M91.4 58.4h7M90.4 64.6l6.4 2.2") +
+  `<path d="M58.2 63.4h3.6L60 65.6Z" fill="currentColor" stroke="none"/>`;
+/** Two paws on an edge at height y. */
+const paws = (y: number) => p(`M37 ${y}a5.5 5 0 0 1 11 0M72 ${y}a5.5 5 0 0 1 11 0`);
+
+export const BILLU = {
+  books: paws(92) + r(20, 92, 80, 11, 3) + r(27, 103, 72, 11, 3) + p("M31 92v11M88 103v11") + hot(r(23.5, 95.5, 4, 4, 1)),
+  quiz: paws(88) + r(26, 88, 68, 26, 6) + hotLine(p("M56.6 97.4a3.5 3.5 0 1 1 5.1 3.1c-1.2.6-1.7 1.2-1.7 2.2")) + hot(c(60, 107.4, 1.6)) + p("M36 101h9M75 101h9"),
+  aws: p("M34 114a11.4 11.4 0 0 1-1.6-22.6A15.4 15.4 0 0 1 60 88a15.4 15.4 0 0 1 25.4 5.6A10.4 10.4 0 0 1 86 114Z") + hotLine(p("M54.6 103.4l5.4-5.2 5.4 5.2M60 98.6v9.6")),
+  "system-design": paws(90) + r(18, 90, 30, 23, 5) + r(72, 90, 30, 23, 5) + p("M48 101.5h24") + hot(c(60, 101.5, 3)) + p("M25 98h10M25 105h16M79 98h16M79 105h9"),
+  "ai-ml": paws(89) + r(28, 89, 64, 25, 5) + p("M20 114h80") + hot(c(51, 101.5, 2.6) + c(69, 101.5, 2.6)) + p("M56.5 101.5h7"),
+} satisfies Record<string, string>;
+
+export type BilluName = keyof typeof BILLU;
+export const BILLU_HEAD = HEAD;

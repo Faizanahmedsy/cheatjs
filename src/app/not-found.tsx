@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { BASE_PATH } from "@/lib/base-path";
+import { BilluArt } from "@/components/ui/Art";
 
 export default function NotFound() {
   return (
     <main className="mx-auto flex max-w-xl flex-col items-center px-4 py-16 text-center">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`${BASE_PATH}/cats/billu-books.webp`} alt="" aria-hidden="true" width={220} height={220} className="h-[220px] w-[220px] object-contain" />
+      <BilluArt name="books" size={148} />
       <h1 className="mt-4 text-3xl font-bold">Page not found</h1>
       <p className="mt-2 text-sm opacity-80">Billu looked everywhere and could not find this page. It may have moved.</p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">

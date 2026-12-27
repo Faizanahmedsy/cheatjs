@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
-import { BASE_PATH } from "@/lib/base-path";
+import { BilluArt } from "@/components/ui/Art";
+import type { BilluName } from "@/lib/billu-art";
 
-/** Page header with the Billu cat picture on the right. The picture is decoration, so it has no alt text. */
-export function CatHeader({ cat, children, size = 150 }: { cat: string; children: ReactNode; size?: number }) {
+/** Page header with a small, flat Billu on the right. He is decoration, so he has no alt text. */
+export function CatHeader({ cat, children }: { cat: BilluName; children: ReactNode }) {
   return (
-    <div className="flex items-center justify-between gap-4">
+    <div className="flex items-center justify-between gap-6">
       <div className="min-w-0 flex-1">{children}</div>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`${BASE_PATH}/cats/${cat}.webp`} alt="" aria-hidden="true" width={size} height={size} loading="lazy" decoding="async" draggable={false} className="hidden shrink-0 select-none object-contain sm:block" style={{ width: size, height: size }} />
+      <BilluArt name={cat} size={104} className="hidden sm:block" />
     </div>
   );
 }

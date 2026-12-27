@@ -1,8 +1,9 @@
 import type { Lesson } from "@/lib/deep-dive/types";
 import { CatHeader } from "@/components/ui/CatArt";
+import type { BilluName } from "@/lib/billu-art";
 import { TopicCard } from "@/components/ui/TopicCard";
 
-export function LessonIndex({ lessons, base, title, intro, cat }: { lessons: Lesson[]; base: string; title: string; intro: string; cat?: string }) {
+export function LessonIndex({ lessons, base, title, intro, cat }: { lessons: Lesson[]; base: string; title: string; intro: string; cat?: BilluName }) {
   const groups: { name: string; items: { l: Lesson; i: number }[] }[] = [];
   lessons.forEach((l, i) => {
     const g = groups[groups.length - 1];
@@ -11,7 +12,7 @@ export function LessonIndex({ lessons, base, title, intro, cat }: { lessons: Les
   });
   return (
     <main className="mx-auto max-w-4xl px-4 py-10 text-lab-text">
-      <CatHeader cat={cat ?? "billu-books"}>
+      <CatHeader cat={cat ?? "books"}>
         <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
         <p className="mt-2 text-lab-muted">{intro}</p>
       </CatHeader>

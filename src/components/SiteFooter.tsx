@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ARCHIVED, BILLU, SITE_NAME, FORMAT_ORDER, SUBJECTS } from "@/lib/subjects";
-import { BASE_PATH } from "@/lib/base-path";
-import { Art } from "@/components/ui/Art";
+import { Art, BilluArt } from "@/components/ui/Art";
 import { FormatName, SUBJECT_ICON } from "@/components/ui/SubjectArt";
 
 const HEAD = "mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500";
@@ -15,8 +14,7 @@ export function SiteFooter() {
       <div className="container mx-auto max-w-6xl">
         <div className="flex flex-col items-start gap-5 rounded-3xl border border-cyan-400/30 bg-cyan-400/10 p-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${BASE_PATH}/cats/billu-books.webp`} alt="" aria-hidden="true" width={84} height={84} loading="lazy" className="h-[84px] w-[84px] shrink-0 object-contain" />
+            <BilluArt name="books" size={72} />
             <div>
               <p className="text-lg font-semibold text-slate-50">New here? Start with the big picture.</p>
               <p className="mt-1 text-slate-300">Visuals explain DSA, AI, backend, AWS, React and CS subjects with simple pictures. Free, no sign up needed.</p>

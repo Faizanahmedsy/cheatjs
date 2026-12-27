@@ -2,15 +2,14 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { BASE_PATH } from "@/lib/base-path";
+import { BilluArt } from "@/components/ui/Art";
 
 /** Shown inside the normal page frame when one page breaks. Saved progress is not touched. */
 export default function PageError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => console.error(error), [error]);
   return (
     <main className="mx-auto flex max-w-xl flex-col items-center px-4 py-16 text-center">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`${BASE_PATH}/cats/billu-books.webp`} alt="" aria-hidden="true" width={220} height={203} className="h-auto w-[220px]" />
+      <BilluArt name="books" size={148} />
       <h1 className="mt-4 text-3xl font-bold">This page did not open</h1>
       <p className="mt-2 text-sm opacity-80">Your saved progress is safe. Try once more. If it happens again, reload the page.</p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">

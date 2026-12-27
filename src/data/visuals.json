@@ -245,7 +245,7 @@
   "page": "javascript-core",
   "group": "javascript",
   "name": "JavaScript",
-  "cat": "billu-books",
+  "cat": "books",
   "intro": "What happens inside the browser when your code runs: the call stack, closures, this, the event loop, prototypes and TypeScript.",
   "chapters": [
    {
@@ -285,7 +285,7 @@
   "page": "react-frontend",
   "group": "javascript",
   "name": "React and Frontend",
-  "cat": "billu-books",
+  "cat": "books",
   "intro": "From HTML to pixels, how React renders, hooks, Next.js, fast pages and the frontend system design round.",
   "chapters": [
    {
@@ -331,7 +331,7 @@
   "page": "dsa",
   "group": "dsa",
   "name": "DSA",
-  "cat": "billu-books",
+  "cat": "books",
   "intro": "From Big O to dynamic programming and your own LRU cache. Watch pointers, trees and graphs move, then learn what to say in the interview.",
   "chapters": [
    {
@@ -599,7 +599,7 @@
   "page": "operating-systems",
   "group": "cs-core",
   "name": "Operating Systems",
-  "cat": "billu-books",
+  "cat": "books",
   "intro": "Processes, threads, scheduling, deadlocks, memory, files and containers.",
   "chapters": [
    {
@@ -657,7 +657,7 @@
   "page": "computer-networks",
   "group": "cs-core",
   "name": "Computer Networks",
-  "cat": "billu-books",
+  "cat": "books",
   "intro": "Layers, IP addresses, Ethernet and Wi-Fi, routing, TCP, DNS, HTTP and network security.",
   "chapters": [
    {
@@ -703,7 +703,7 @@
   "page": "dbms-sql",
   "group": "cs-core",
   "name": "DBMS and SQL",
-  "cat": "billu-books",
+  "cat": "books",
   "intro": "Keys and ER diagrams, SQL step by step, joins, window functions, indexes and transactions.",
   "chapters": [
    {
@@ -743,7 +743,7 @@
   "page": "oop-design",
   "group": "cs-core",
   "name": "OOP and Low Level Design",
-  "cat": "billu-books",
+  "cat": "books",
   "intro": "The four ideas, SOLID, design patterns, and class designs such as a parking lot.",
   "chapters": [
    {
@@ -777,7 +777,7 @@
   "page": "computer-architecture",
   "group": "cs-core",
   "name": "Computer Architecture",
-  "cat": "billu-books",
+  "cat": "books",
   "intro": "Bits and gates, how a CPU runs your code, and why caches make programs fast.",
   "chapters": [
    {
