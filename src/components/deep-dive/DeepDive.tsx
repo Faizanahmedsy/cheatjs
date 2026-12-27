@@ -17,6 +17,22 @@ import { StepProgress } from "@/components/ai-lab/parts/RightPanel";
 import { cn } from "@/lib/utils";
 import { markDoneKey } from "@/lib/study";
 
+/** Brings el into view inside its own scrolling boxes only. The page itself never moves, so on a phone the picture stays put. */
+function keepInView(el: Element | null | undefined) {
+  if (!el) return;
+  for (let box = el.parentElement; box && box !== document.body; box = box.parentElement) {
+    const { overflowX, overflowY } = getComputedStyle(box);
+    const e = el.getBoundingClientRect();
+    const b = box.getBoundingClientRect();
+    const canY = /auto|scroll/.test(overflowY) && box.scrollHeight > box.clientHeight + 1;
+    const canX = /auto|scroll/.test(overflowX) && box.scrollWidth > box.clientWidth + 1;
+    const top = !canY ? 0 : e.top < b.top ? e.top - b.top - 8 : e.bottom > b.bottom ? e.bottom - b.bottom + 8 : 0;
+    // Code lines are wider than their box: only narrow things (the step numbers) are centred sideways.
+    const left = canX && e.width < b.width / 2 ? e.left + e.width / 2 - (b.left + b.width / 2) : 0;
+    if (top || left) box.scrollBy({ top, left, behavior: "smooth" });
+  }
+}
+
 /** The Deep Dive lesson screen: stage, step rail, step card, code and state. Shared by every lab. */
 export function LessonShell({ lessons, slug, base, home }: { lessons: Lesson[]; slug: string; base: string; home: string }) {
   const LESSONS = lessons;
@@ -103,8 +119,10 @@ export function LessonShell({ lessons, slug, base, home }: { lessons: Lesson[]; 
   }, [total]);
 
   useEffect(() => {
-    railRef.current?.querySelector(`[data-i="${index}"]`)?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
-    codeRef.current?.querySelector("[data-hot]")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    keepInView(railRef.current?.querySelector(`[data-i="${index}"]`));
+    // After the step card above has changed its height, so the line is measured where it ends up.
+    const t = setTimeout(() => keepInView(codeRef.current?.querySelector("[data-hot]")), 400);
+    return () => clearTimeout(t);
   }, [index]);
 
   const actions = (
