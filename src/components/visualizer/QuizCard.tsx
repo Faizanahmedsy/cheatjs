@@ -36,7 +36,7 @@ export function QuizCard({
       <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-violet-200">
         <HelpCircle className="h-4 w-4" aria-hidden="true" /> Your turn: predict
       </p>
-      <p className="mt-2 text-lg text-slate-100">
+      <p className="mt-2 text-sm text-slate-100">
         After <span className="font-code text-red-300">line {quiz.line}</span> runs, what will{" "}
         <span className="font-code font-bold text-cyan-200">{quiz.name}</span> be?
       </p>
@@ -55,7 +55,7 @@ export function QuizCard({
           disabled={quiz.checked}
           placeholder="your guess"
           aria-label={`Your guess for ${quiz.name}`}
-          className="h-11 min-w-0 flex-1 rounded-lg border border-slate-600 bg-slate-950 px-3 font-code text-lg text-slate-100 outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+          className="h-11 min-w-0 flex-1 rounded-lg border border-slate-600 bg-slate-950 px-3 font-code text-sm text-slate-100 outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
         />
         {!quiz.checked ? (
           <>
@@ -73,7 +73,7 @@ export function QuizCard({
         )}
       </form>
       {quiz.checked && (
-        <p className={cn("mt-3 rounded-lg px-3 py-2 text-base", right ? "bg-emerald-500/15 text-emerald-100" : "bg-amber-400/10 text-amber-100")}>
+        <p className={cn("mt-3 rounded-lg px-3 py-2 text-sm", right ? "bg-emerald-500/15 text-emerald-100" : "bg-amber-400/10 text-amber-100")}>
           {right ? "✅ Correct! " : "Not quite. "}
           {quiz.name} will be <span className="font-code font-bold">{quiz.answer}</span>.
         </p>

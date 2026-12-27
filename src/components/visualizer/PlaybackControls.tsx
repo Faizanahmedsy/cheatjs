@@ -30,7 +30,7 @@ function NavButton({ label, onClick, disabled, children, wide, primary }: { labe
       className={cn(
         "inline-flex h-10 items-center justify-center gap-1 rounded-full bg-slate-800 px-3 lg:px-4 text-sm text-slate-200 transition-colors hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 disabled:cursor-not-allowed disabled:opacity-40",
         wide && "min-w-[6.5rem]",
-        primary && "h-11 min-w-[9rem] bg-cyan-500 px-6 text-base font-semibold text-white shadow-lg shadow-cyan-900/30 hover:bg-cyan-600",
+        primary && "h-11 min-w-[9rem] bg-cyan-500 px-6 text-sm font-semibold text-white shadow-lg shadow-cyan-900/30 hover:bg-cyan-600",
       )}
     >
       {children}

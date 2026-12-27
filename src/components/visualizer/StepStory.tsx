@@ -111,7 +111,7 @@ export function StepStory({ explanation, hints, index, total, table, partial, be
       <div className="flex items-start gap-3">
         <Icon className={cn("mt-1 h-6 w-6 shrink-0", isError ? "text-red-400" : "text-cyan-300")} aria-hidden="true" />
         <div className="min-w-0 flex-1">
-          <p className={cn("break-words font-semibold leading-snug", beginner ? "text-2xl" : "text-xl", isError ? "text-red-100" : "text-slate-50")}>
+          <p className={cn("break-words font-semibold leading-snug", "text-lg", isError ? "text-red-100" : "text-slate-50")}>
             {explanation.title}
           </p>
           {explanation.lineRef !== undefined && (
@@ -122,7 +122,7 @@ export function StepStory({ explanation, hints, index, total, table, partial, be
           {explanation.details.length > 0 && (
             <ul className="mt-1.5 space-y-0.5">
               {explanation.details.map((detail, i) => (
-                <li key={i} className={cn("break-words font-code text-base", isError ? "text-red-300" : "text-slate-300")}>
+                <li key={i} className={cn("break-words text-sm", !/\.$/.test(detail) && "font-code", isError ? "text-red-300" : "text-slate-300")}>
                   {detail}
                 </li>
               ))}
@@ -132,7 +132,7 @@ export function StepStory({ explanation, hints, index, total, table, partial, be
       </div>
 
       {hints.why && (
-        <p className="mt-3 flex items-start gap-2 rounded-lg bg-amber-300/10 px-3 py-2 text-base text-amber-100">
+        <p className="mt-3 flex items-start gap-2 rounded-lg bg-amber-300/10 px-3 py-2 text-sm text-amber-100">
           <Lightbulb className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" aria-hidden="true" />
           <span>
             <span className="font-semibold">Why? </span>
@@ -141,7 +141,7 @@ export function StepStory({ explanation, hints, index, total, table, partial, be
         </p>
       )}
       {hints.next && (
-        <p className="mt-2 flex items-start gap-2 text-base text-slate-300">
+        <p className="mt-2 flex items-start gap-2 text-sm text-slate-300">
           <ArrowRight className="mt-0.5 h-5 w-5 shrink-0 text-red-400" aria-hidden="true" />
           <span className="min-w-0 break-words">
             Next, the computer will run: <span className="font-code text-slate-100">{hints.next}</span>
@@ -156,7 +156,7 @@ export function StepStory({ explanation, hints, index, total, table, partial, be
           type="button"
           onClick={() => onJump(index - 1)}
           disabled={atStart}
-          className="inline-flex h-12 items-center gap-1 rounded-xl border border-slate-600 bg-slate-800 px-4 text-base font-medium text-slate-100 transition-colors hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 disabled:opacity-40"
+          className="inline-flex h-12 items-center gap-1 rounded-xl border border-slate-600 bg-slate-800 px-4 text-sm font-medium text-slate-100 transition-colors hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 disabled:opacity-40"
         >
           <ChevronLeft className="h-5 w-5" aria-hidden="true" /> Back
         </button>
@@ -164,7 +164,7 @@ export function StepStory({ explanation, hints, index, total, table, partial, be
           type="button"
           onClick={() => onJump(index + 1)}
           disabled={atEnd}
-          className="inline-flex h-12 flex-1 items-center justify-center gap-1 rounded-xl bg-cyan-500 px-6 text-lg font-bold text-white shadow-lg shadow-cyan-400/20 transition-colors hover:bg-cyan-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-100 disabled:opacity-40"
+          className="inline-flex h-12 flex-1 items-center justify-center gap-1 rounded-xl bg-cyan-500 px-6 text-sm font-bold text-white shadow-lg shadow-cyan-400/20 transition-colors hover:bg-cyan-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-100 disabled:opacity-40"
         >
           {atEnd ? "The end" : "Next step"} <ChevronRight className="h-5 w-5" aria-hidden="true" />
         </button>

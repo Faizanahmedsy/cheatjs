@@ -70,7 +70,7 @@ export function ProblemPanel({
     <section aria-label={`Problem ${problem.number}: ${problem.title}`} className="rounded-xl border border-cyan-400/20 bg-slate-800/50 p-4">
       <header className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <span className="rounded-full bg-cyan-400/15 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-cyan-200">The question</span>
-        <h2 className="font-headline text-xl font-bold text-slate-100">
+        <h2 className="font-headline text-lg font-bold text-slate-100">
           <span className="text-slate-400">{displayNumber(problem)}.</span> {problem.title}
         </h2>
         <span className="rounded-full border border-slate-600 px-2 py-0.5 text-xs font-semibold text-slate-200">
@@ -81,7 +81,7 @@ export function ProblemPanel({
       </header>
 
       <div className="mt-2 grid gap-2 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start">
-      <p className={cn("text-slate-300", beginner ? "text-base" : "text-sm")}>
+      <p className={"text-sm text-slate-300"}>
         <RichText text={problem.statement} />
       </p>
       <p className="rounded-lg bg-slate-950/60 px-3 py-2 font-code text-sm text-slate-200">

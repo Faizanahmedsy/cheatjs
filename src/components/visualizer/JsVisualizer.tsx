@@ -46,7 +46,6 @@ import { ViewOptions } from "./ViewOptions";
 import { PencilEdit01Icon } from "hugeicons-react";
 import { useProgress } from "./use-progress";
 import { useVizOptions } from "./use-viz-options";
-import { useBeginnerMode } from "./use-beginner-mode";
 import { useTraceRunner } from "./use-trace-runner";
 
 const BASE_DELAY_MS = 900;
@@ -76,7 +75,8 @@ export function JsVisualizer() {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState<Speed>(1);
-  const [beginner, setBeginner] = useBeginnerMode();
+  // Plain-word tips are always on. Text has one size for everyone.
+  const beginner = true;
   const [options, setOptions] = useVizOptions();
   const { done, markDone } = useProgress();
   const [quiz, setQuiz] = useState<QuizState | null>(null);
@@ -367,7 +367,7 @@ export function JsVisualizer() {
         {entry && <CrumbLeaf label={entry.label} />}
         <header className="mb-4 space-y-3">
           <h1 className="sr-only">Dry Run Visualizer</h1>
-          <div className="lab-side flex items-center gap-2">
+          <div className="lab-side flex flex-wrap items-center gap-2">
             <TopicSwitch
               label={problem ? `Question ${displayNumber(problem)}` : "Code"}
               title={problem ? problem.title : (entry?.label ?? "My code")}
@@ -398,22 +398,21 @@ export function JsVisualizer() {
                 onSpeed={(s) => setSpeed(s as Speed)}
                 focus={false}
               >
-                <Option label="Big text and tips">
-                  <Choices label="Big text and tips" value={beginner ? "on" : "off"} options={[["off", "Off"], ["on", "On"]]} onPick={(v) => setBeginner(v === "on")} />
-                </Option>
                 <Option label="How to read this screen">
                   <Choices label="How to read this screen" value={help ? "on" : "off"} options={[["off", "Hide"], ["on", "Show"]]} onPick={(v) => setHelp(v === "on")} />
                 </Option>
               </LabTools>
-              {viewing && (
-                <>
-                  <RailTool order={4} art="focus" label="Focus" title="Focus: one step at a time, full screen" onClick={() => setFocusOn(true)} />
-                  <button type="button" onClick={() => setFocusOn(true)} aria-label="Focus mode" className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-lab-border text-lab-text md:hidden">
-                    <Maximize2 className="h-4 w-4" />
-                  </button>
-                </>
-              )}
             </div>
+            {viewing && (
+              <button
+                type="button"
+                onClick={() => setFocusOn(true)}
+                title="One step at a time, full screen"
+                className="inline-flex h-10 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-cyan-500 px-5 text-sm font-semibold text-white transition-colors hover:bg-cyan-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 sm:w-auto"
+              >
+                <Maximize2 className="h-4 w-4" aria-hidden="true" /> Focus mode
+              </button>
+            )}
           </div>
           {help && (
             <div className="space-y-3">
@@ -549,7 +548,7 @@ export function JsVisualizer() {
                   nextLine={step.event === "end" ? 0 : step.line}
                   doneLine={prevStep?.line ?? 0}
                   isError={step.event === "exception"}
-                  large={beginner}
+                  large={false}
                   notes={notes}
                   hideComments={options.hideComments}
                 />

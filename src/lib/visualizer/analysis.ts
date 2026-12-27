@@ -324,7 +324,7 @@ export function explainStep(steps: TraceStep[], index: number): Explanation {
     };
   }
   if (!prev) {
-    return { tone: "info", title: "Program starts", details: [`Line ${step.line} runs next. Press Forward (→) to step.`] };
+    return { tone: "info", title: "Program starts", details: [`Line ${step.line} runs next. Press Next step to begin.`] };
   }
 
   if (prev.event === "call" && step.event !== "end") {

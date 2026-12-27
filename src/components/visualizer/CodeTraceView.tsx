@@ -57,7 +57,7 @@ export function CodeTraceView({ code, nextLine, doneLine, isError, large = false
       className={cn(
         "relative overflow-auto rounded-lg border border-slate-700/60 bg-slate-950 py-3 font-code",
         fill ? "h-full" : "h-[22rem] lg:h-[calc(100dvh-var(--viz-top,10rem)-6rem)] lg:min-h-[22rem]",
-        large ? "text-[14px] leading-6 xl:text-[17px] xl:leading-8" : "text-[13.5px] leading-6 xl:text-[15px] xl:leading-7",
+        large ? "text-[14px] leading-6 xl:text-[17px] xl:leading-8" : "text-[13.5px] leading-6 xl:text-sm xl:leading-6",
       )}
       aria-label="Code being visualized"
       role="region"

@@ -173,7 +173,7 @@ export function IterationTable({ steps, table, index, onJump, beginner }: Iterat
       )}
 
       <div ref={scrollRef} className="relative max-h-80 overflow-auto rounded-lg border border-slate-700/60">
-        <table className={cn("w-full border-collapse font-code", beginner ? "text-[15px]" : "text-sm")}>
+        <table className={cn("w-full border-collapse font-code", "text-sm")}>
           <thead className="sticky top-0 z-10 bg-slate-900 text-left text-xs uppercase tracking-wide text-slate-400">
             <tr>
               <th scope="col" className="px-3 py-2 font-medium">{isLoop ? "pass" : "step"}</th>

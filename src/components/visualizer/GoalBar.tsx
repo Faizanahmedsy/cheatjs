@@ -27,7 +27,7 @@ export function GoalBar({ problem, step, index, total }: { problem: Problem | nu
       <span className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-slate-300">
         <Target className="h-4 w-4 text-cyan-300" aria-hidden="true" /> Goal
       </span>
-      <span className="text-base text-slate-200">
+      <span className="text-sm text-slate-200">
         Get the answer <span className="rounded bg-slate-950/70 px-1.5 py-0.5 font-code text-cyan-200">{expected}</span>
       </span>
       <span className="ml-auto flex items-center gap-2 text-sm">
