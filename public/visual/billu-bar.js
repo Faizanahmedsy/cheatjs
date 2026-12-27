@@ -74,7 +74,7 @@
   function promptFor(c) {
     var all = data.list.map(function (x) { return x.n + ". " + x.title; }).join("; ");
     var tot = data.list.length;
-    return "I am a frontend engineer with about 3 years of experience, preparing for product-company interviews. I am learning \"" + data.series + "\" from a visual course in " + tot + " chapter" + (tot > 1 ? "s" : "") + ": " + all + ".\n\n" +
+    return "I am learning \"" + data.series + "\" from a visual course in " + tot + " chapter" + (tot > 1 ? "s" : "") + ": " + all + ".\n\n" +
       "I am now on chapter " + c.n + ": " + c.title + ". It covers: " + c.topics + ". The running example in the chapter is " + c.example + ".\n\n" +
       "Please teach me this chapter in detail, step by step, in simple words:\n" +
       "1. Take each topic one by one. First a simple everyday analogy, then the proper technical explanation, then how it works inside.\n" +
