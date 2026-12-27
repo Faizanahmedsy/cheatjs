@@ -5,7 +5,7 @@ import { Download04Icon, Upload04Icon } from "hugeicons-react";
 import { loadBackup, makeBackup } from "@/lib/backup";
 import { FIREBASE } from "@/lib/sync/config";
 
-const BTN = "inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-600 bg-slate-800 px-5 text-sm font-semibold text-slate-100 hover:border-orange-400";
+const BTN = "inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-600 bg-slate-800 px-5 text-sm font-semibold text-slate-100 hover:border-cyan-400";
 
 /** Progress lives in this browser. With a copy it can move to another phone or laptop, with no account. */
 export function BackupBox() {

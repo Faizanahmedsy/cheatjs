@@ -22,7 +22,7 @@ export default function ExplainersPage() {
       </CatHeader>
       <nav aria-label="Subjects" className="mt-6 flex flex-wrap gap-2">
         {VISUAL_GROUPS.map((g) => (
-          <a key={g.slug} href={`#${g.slug}`} className="rounded-full border border-slate-600 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-100 hover:border-orange-400">{g.name}</a>
+          <a key={g.slug} href={`#${g.slug}`} className="rounded-full border border-slate-600 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-100 hover:border-cyan-400">{g.name}</a>
         ))}
       </nav>
       {VISUAL_GROUPS.map((g) => {

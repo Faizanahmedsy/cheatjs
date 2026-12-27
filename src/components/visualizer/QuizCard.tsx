@@ -67,7 +67,7 @@ export function QuizCard({
             </button>
           </>
         ) : (
-          <button type="submit" className="h-11 rounded-lg bg-cyan-400 px-5 font-semibold text-slate-950 hover:bg-cyan-300">
+          <button type="submit" className="h-11 rounded-lg bg-cyan-500 px-5 font-semibold text-white hover:bg-cyan-600">
             Run the line →
           </button>
         )}

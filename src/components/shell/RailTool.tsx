@@ -22,7 +22,7 @@ interface ToolProps {
 export function ToolButton({ art, label, title, onClick, on, className }: ToolProps) {
   return (
     <button type="button" onClick={onClick} title={title} aria-label={title} aria-pressed={on} data-on={on} className={cn("rail-item rail-tool", className)}>
-      <span className="rail-tile"><Art name={art} size={24} /></span>
+      <span className="rail-tile"><Art name={art} size={21} /></span>
       {label}
     </button>
   );

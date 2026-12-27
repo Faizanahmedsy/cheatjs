@@ -542,7 +542,7 @@ export function FocusPlayer(props: FocusPlayerProps) {
             type="button"
             onClick={onNext}
             disabled={finished}
-            className="inline-flex h-14 flex-1 items-center justify-center gap-1 rounded-2xl bg-cyan-500 px-5 text-lg font-bold text-white shadow-lg shadow-cyan-500/20 hover:bg-cyan-400 disabled:opacity-40 sm:flex-none sm:px-10"
+            className="inline-flex h-14 flex-1 items-center justify-center gap-1 rounded-2xl bg-cyan-500 px-5 text-lg font-bold text-white shadow-lg shadow-cyan-500/20 hover:bg-cyan-600 disabled:opacity-40 sm:flex-none sm:px-10"
           >
             {finished ? "Done 🎉" : "Next"} {!finished && <ChevronRight className="h-6 w-6" />}
           </button>

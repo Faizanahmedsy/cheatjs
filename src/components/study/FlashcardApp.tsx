@@ -160,7 +160,7 @@ export function FlashcardApp({ cards, units }: { cards: Card[]; units: Unit[] })
             type="button"
             aria-pressed={trackF === t.id}
             onClick={() => pickTrack(t.id)}
-            className={cn("min-h-[44px] rounded-full border px-4 text-sm font-semibold transition-colors", trackF === t.id ? "border-orange-400 bg-orange-400 text-slate-900" : "border-slate-600 bg-slate-800 text-slate-100 hover:border-orange-400")}
+            className={cn("min-h-[44px] rounded-full border px-4 text-sm font-semibold transition-colors", trackF === t.id ? "border-cyan-400 bg-cyan-500 text-white" : "border-slate-600 bg-slate-800 text-slate-100 hover:border-cyan-400")}
           >
             {t.label}
           </button>
@@ -272,10 +272,10 @@ export function FlashcardApp({ cards, units }: { cards: Card[]; units: Unit[] })
                 {revealed ? (
                   <>
                     <p className="mt-4 whitespace-pre-line text-sm text-slate-300">{card.back}</p>
-                    <button onClick={next} className="mt-4 rounded-lg bg-cyan-500 px-4 py-2 text-sm font-semibold text-slate-900">Next question</button>
+                    <button onClick={next} className="mt-4 rounded-lg bg-cyan-500 px-4 py-2 text-sm font-semibold text-white">Next question</button>
                   </>
                 ) : (
-                  <button disabled={picked.length === 0} onClick={submitQuiz} className="mt-4 rounded-lg bg-cyan-500 px-4 py-2 text-sm font-semibold text-slate-900 disabled:opacity-40">Check answer</button>
+                  <button disabled={picked.length === 0} onClick={submitQuiz} className="mt-4 rounded-lg bg-cyan-500 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">Check answer</button>
                 )}
                 <p className="mt-3 text-xs text-slate-500">This round: {session.right} right · {session.wrong} wrong</p>
               </div>

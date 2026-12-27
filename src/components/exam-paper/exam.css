@@ -55,7 +55,7 @@
 
 .iq .xp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: .4rem; }
 .iq .xp-cell { min-height: 44px; border: 1px solid var(--iq-line); border-radius: 10px; background: var(--iq-card); font-weight: 700; font-family: var(--iq-font-head); position: relative; }
-.iq .xp-cell[data-state="done"] { background: var(--iq-pick); border-color: var(--iq-peach); }
+.iq .xp-cell[data-state="done"] { background: var(--iq-pick); border-color: var(--iq-main); }
 .iq .xp-cell[data-state="right"] { background: var(--iq-green-bg); border-color: var(--iq-green); }
 .iq .xp-cell[data-state="wrong"] { background: var(--iq-red-bg); border-color: var(--iq-red); }
 .iq .xp-cell[aria-current="true"] { outline: 3px solid var(--iq-line); outline-offset: 1px; }

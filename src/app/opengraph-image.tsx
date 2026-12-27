@@ -18,7 +18,7 @@ export default async function OpenGraphImage() {
           <img src={src} width={300} height={300} alt="" />
         </div>
         <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-          <div style={{ fontSize: 28, letterSpacing: 4, color: "#f5793f", fontWeight: 700 }}>USTAD BILLU PRESENTS</div>
+          <div style={{ fontSize: 28, letterSpacing: 4, color: "#b5abff", fontWeight: 700 }}>USTAD BILLU PRESENTS</div>
           <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.05, marginTop: 12 }}>Billu Class</div>
           <div style={{ fontSize: 34, color: "#d3cdc1", marginTop: 20 }}>Watch code run. Break AWS. See how AI works.</div>
           <div style={{ display: "flex", gap: 14, marginTop: 34 }}>

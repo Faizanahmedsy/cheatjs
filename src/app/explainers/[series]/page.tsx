@@ -40,13 +40,13 @@ export default async function SeriesPage({ params }: { params: Promise<{ series:
         {many ? (
           <nav aria-label={`${page.name} subjects`} className="mt-4 flex flex-wrap gap-2">
             {page.series.map((s) => (
-              <a key={s.key} href={`#${s.page}-${s.key}`} className="rounded-full border border-slate-600 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-100 hover:border-orange-400">{s.name}</a>
+              <a key={s.key} href={`#${s.page}-${s.key}`} className="rounded-full border border-slate-600 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-100 hover:border-cyan-400">{s.name}</a>
             ))}
           </nav>
         ) : (
           <>
             <SeriesProgress series={page.series[0].key} total={page.series[0].chapters.length} className="mt-2 block" />
-            <a href={`${BASE_PATH}/visual/${page.series[0].chapters[0].href}`} className="mt-4 inline-block rounded-full bg-orange-400 px-5 py-2.5 text-sm font-semibold text-slate-900 hover:bg-orange-300">
+            <a href={`${BASE_PATH}/visual/${page.series[0].chapters[0].href}`} className="mt-4 inline-block rounded-full bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-cyan-600">
               Start chapter 1
             </a>
           </>
@@ -61,7 +61,7 @@ export default async function SeriesPage({ params }: { params: Promise<{ series:
                 <SeriesProgress series={s.key} total={s.chapters.length} />
               </div>
               {!s.bonus && (
-                <a href={`${BASE_PATH}/visual/${s.chapters[0].href}`} className="rounded-full bg-orange-400 px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-orange-300">Start chapter 1</a>
+                <a href={`${BASE_PATH}/visual/${s.chapters[0].href}`} className="rounded-full bg-cyan-500 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-600">Start chapter 1</a>
               )}
             </div>
           )}
@@ -71,7 +71,7 @@ export default async function SeriesPage({ params }: { params: Promise<{ series:
       {page.siblings.length > 0 && (
         <nav aria-label="More in this subject" className="mt-10 flex flex-wrap gap-2 border-t border-slate-800 pt-6">
           {page.siblings.map((s) => (
-            <Link key={s.key} href={`/explainers/${s.page}`} className="rounded-full border border-slate-600 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-100 hover:border-orange-400">{s.name}</Link>
+            <Link key={s.key} href={`/explainers/${s.page}`} className="rounded-full border border-slate-600 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-100 hover:border-cyan-400">{s.name}</Link>
           ))}
         </nav>
       )}

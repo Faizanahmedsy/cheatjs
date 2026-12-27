@@ -4,8 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Art } from "@/components/ui/Art";
-import { STEP_COLOR, SUBJECT_ICON, TAB_ICON } from "@/components/ui/Icon3D";
-import { STEP_LABEL, STEP_ORDER, SUBJECTS, findSubject, type Subject } from "@/lib/subjects";
+import { FormatName, SUBJECT_ICON } from "@/components/ui/SubjectArt";
+import { SUBJECTS, byFormat, findSubject, type Subject } from "@/lib/subjects";
 import { cn } from "@/lib/utils";
 
 const ALWAYS = ["explainers", "quiz"];
@@ -33,8 +33,8 @@ export function SideRail() {
     if (id) {
       // The menu starts next to its button, and moves up when it would run off the bottom.
       const box = rail.current?.querySelector(`[data-subject="${id}"]`)?.getBoundingClientRect();
-      const rows = SUBJECTS.find((s) => s.id === id)!.tabs.length;
-      const height = rows * 46 + 18;
+      const groups = byFormat(SUBJECTS.find((s) => s.id === id)!);
+      const height = groups.reduce((sum, g) => sum + 32 + g.tabs.length * 40, 0) + (groups.length - 1) * 17 + 18;
       const room = window.innerHeight - 12;
       if (box) setPlace({ top: Math.max(60, Math.min(box.top - 4, room - height)), max: room - 60 });
     }
@@ -99,12 +99,12 @@ export function SideRail() {
         className="scroll-quiet fixed bottom-0 left-0 top-[var(--chrome-top)] z-50 hidden w-[var(--rail-l)] flex-col items-center gap-0.5 overflow-y-auto overflow-x-hidden bg-[var(--shell)] px-1 pb-2 md:flex"
       >
         <Link href="/" className="rail-item" data-on={pathname === "/"} aria-current={pathname === "/" ? "page" : undefined}>
-          <span className="rail-tile"><Art name="home" size={28} /></span>
+          <span className="rail-tile"><Art name="home" size={24} /></span>
           Home
         </Link>
         {TOP.map((s) => (
           <Link key={s.id} href={s.tabs[0].href} className="rail-item" data-on={current?.subject.id === s.id} aria-current={pathname === s.tabs[0].href ? "page" : undefined}>
-            <span className="rail-tile"><Art name={SUBJECT_ICON[s.id]} size={28} /></span>
+            <span className="rail-tile"><Art name={SUBJECT_ICON[s.id]} size={24} /></span>
             {s.label}
           </Link>
         ))}
@@ -121,7 +121,7 @@ export function SideRail() {
             onClick={() => press(s.id)}
             onPointerEnter={(e) => e.pointerType === "mouse" && later(s.id)}
           >
-            <span className="rail-tile"><Art name={SUBJECT_ICON[s.id]} size={28} /></span>
+            <span className="rail-tile"><Art name={SUBJECT_ICON[s.id]} size={24} /></span>
             <span aria-hidden="true" className="rail-more" />
             {SHORT[s.id] ? <><span aria-hidden="true">{SHORT[s.id]}</span><span className="sr-only">{s.label}</span></> : s.label}
           </button>
@@ -144,26 +144,30 @@ export function SideRail() {
   );
 }
 
-/** The pages of one subject in the order of the four steps. A step is named once, at its first page. */
+/** The pages of one subject under three names: Visual, Text and Quiz. */
 function Pages({ subject, here, onPick }: { subject: Subject; here?: string; onPick: () => void }) {
-  const tabs = STEP_ORDER.flatMap((step) => subject.tabs.filter((t) => t.kind === step).map((tab, i) => ({ tab, step, first: i === 0 })));
   return (
-    <nav aria-label={subject.label}>
-      {tabs.map(({ tab, step, first }) => (
-        <Link
-          key={tab.href}
-          href={tab.href}
-          onClick={onPick}
-          aria-current={here === tab.href ? "page" : undefined}
-          className={cn(
-            "flex h-[46px] items-center gap-2.5 rounded-[10px] px-2 text-[15px] font-medium text-slate-100 transition-colors hover:bg-slate-800 focus-visible:bg-slate-800 focus-visible:outline-none",
-            here === tab.href && "bg-orange-400/15",
-          )}
-        >
-          <Art name={TAB_ICON[tab.label] ?? "notes"} size={28} />
-          <span className="flex-1">{tab.label}</span>
-          {first && <span className={cn("text-xs font-semibold", STEP_COLOR[step].text)}>{STEP_LABEL[step]}</span>}
-        </Link>
+    <nav aria-label={subject.label} className="space-y-2">
+      {byFormat(subject).map(({ format, tabs }, i) => (
+        <div key={format} role="group" aria-labelledby={`menu-${format}`} className={cn(i > 0 && "border-t border-slate-700/70 pt-2")}>
+          <p id={`menu-${format}`} className="flex h-8 items-center px-2">
+            <FormatName format={format} className="text-[13px]" />
+          </p>
+          {tabs.map((tab) => (
+            <Link
+              key={tab.href}
+              href={tab.href}
+              onClick={onPick}
+              aria-current={here === tab.href ? "page" : undefined}
+              className={cn(
+                "flex h-10 items-center rounded-[10px] pl-8 pr-2 text-[15px] font-medium text-slate-100 transition-colors hover:bg-slate-800 focus-visible:bg-slate-800 focus-visible:outline-none",
+                here === tab.href && "bg-slate-800",
+              )}
+            >
+              {tab.label}
+            </Link>
+          ))}
+        </div>
       ))}
     </nav>
   );

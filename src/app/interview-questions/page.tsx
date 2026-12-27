@@ -22,8 +22,8 @@ export default function InterviewQuestionsPage() {
         <h1 className="text-3xl font-bold">Interview questions and answers</h1>
         <p className="mt-2 text-sm opacity-80">{total} questions, each with a short answer, a simple picture and a line to say in the interview.</p>
         <div className="mt-4 flex flex-wrap gap-3">
-          <Link href="/interview-quiz" className="rounded-full bg-orange-400 px-5 py-2.5 text-sm font-semibold text-slate-900 hover:bg-orange-300">Practise as a quiz</Link>
-          <Link href="/dsa-questions" className="rounded-full border border-slate-600 bg-slate-800 px-5 py-2.5 text-sm font-semibold text-slate-100 hover:border-orange-400">DSA questions with code</Link>
+          <Link href="/interview-quiz" className="rounded-full bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-cyan-600">Practise as a quiz</Link>
+          <Link href="/dsa-questions" className="rounded-full border border-slate-600 bg-slate-800 px-5 py-2.5 text-sm font-semibold text-slate-100 hover:border-cyan-400">DSA questions with code</Link>
         </div>
       </CatHeader>
       <div className="mt-8 grid gap-4 sm:grid-cols-2">

@@ -56,7 +56,7 @@ export function SyncIntro() {
           <h2 id="intro-h" className="font-headline text-lg font-bold">New: keep your progress on every device</h2>
           <p className="mb-4 mt-1 text-sm text-slate-300">Sign in with Google and carry on from your phone, laptop or iPad. It is optional.</p>
           <div className="flex flex-wrap items-center gap-3">
-            <button type="button" onClick={() => void signIn()} disabled={!ready} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-orange-500 px-5 text-sm font-bold text-slate-950 hover:bg-orange-400 disabled:opacity-60">
+            <button type="button" onClick={() => void signIn()} disabled={!ready} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-cyan-500 px-5 text-sm font-bold text-white hover:bg-cyan-600 disabled:opacity-60">
               <GoogleIcon size={18} aria-hidden="true" /> Continue with Google
             </button>
             <button type="button" onClick={() => setOpen(false)} className="min-h-[44px] px-2 text-sm font-semibold text-slate-400 hover:text-slate-100">Not now</button>

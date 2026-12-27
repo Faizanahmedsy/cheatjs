@@ -8,25 +8,23 @@ import plugin from 'tailwindcss/plugin';
  * so dark backgrounds turn light and pale text turns dark, on every page,
  * without touching the components.
  */
+/** The site's one main colour: Ustad Billu's indigo. 900 is the dark indigo of ustadbillu.in, 500 is for buttons (white text), 400 to 200 for text on black. */
+const BILLU_INDIGO = {
+    50: '#f3f1ff', 100: '#e7e3ff', 200: '#d2cbff', 300: '#b5abff', 400: '#9486fb', 500: '#6a57e8',
+    600: '#5643d0', 700: '#4434a8', 800: '#352983', 900: '#2b2071', 950: '#1a1349',
+  } as const;
+
 const PALETTES = ['slate', 'gray', 'zinc', 'neutral', 'stone', 'red', 'orange', 'amber', 'yellow', 'lime', 'green', 'emerald', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose'] as const;
 const SHADES = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'] as const;
 const FLIP: Record<string, string> = { '50': '950', '100': '900', '200': '800', '300': '700', '400': '600', '500': '500', '600': '400', '700': '300', '800': '200', '900': '100', '950': '50' };
 
-/**
- * Ustad Billu's palette (ustadbillu.in): "slate" becomes a warm scale
- * from Billu's paper (#f7f1e6) down to his ink (#1b2a22), and "cyan", the
- * site's main accent, becomes Billu's terra orange (#e5603a).
- */
+/** Two scales are ours: "slate" is a cool neutral grey, and "cyan", the site's main accent, is Billu's indigo. */
 const BILLU_OVERRIDES: Record<string, Record<string, string>> = {
-  // Minimal neutral look: "slate" is a cool neutral grey, "cyan" (the site accent) is a calm Ustad Billu's terra orange.
   slate: {
     '50': '#fafafa', '100': '#f4f4f5', '200': '#e4e4e7', '300': '#d4d4d8', '400': '#a1a1aa', '500': '#71717a',
     '600': '#52525b', '700': '#3f3f46', '800': '#27272a', '900': '#18181b', '950': '#09090b',
   },
-  cyan: {
-    '50': '#fff4ed', '100': '#ffe5d4', '200': '#fec7a8', '300': '#fca172', '400': '#f5793f', '500': '#e5603a',
-    '600': '#c2532f', '700': '#9c4127', '800': '#7c3624', '900': '#652f21', '950': '#37150e',
-  },
+  cyan: BILLU_INDIGO,
 };
 
 function rgb(hex: string): string {

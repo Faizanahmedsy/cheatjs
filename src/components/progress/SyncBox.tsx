@@ -5,7 +5,7 @@ import { GoogleIcon } from "hugeicons-react";
 import { FIREBASE, inAppBrowser } from "@/lib/sync/config";
 import { deleteAccount, signIn, signOut, startSync, useSync } from "@/lib/sync/client";
 
-const BTN = "inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-600 bg-slate-800 px-5 text-sm font-semibold text-slate-100 hover:border-orange-400 disabled:opacity-60";
+const BTN = "inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-600 bg-slate-800 px-5 text-sm font-semibold text-slate-100 hover:border-cyan-400 disabled:opacity-60";
 
 const time = (t: number) => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
 

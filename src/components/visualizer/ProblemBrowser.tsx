@@ -19,7 +19,7 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
       onClick={onClick}
       className={cn(
         "shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400",
-        on ? "border-cyan-400 bg-cyan-400 text-slate-950" : "border-slate-700 bg-slate-800 text-slate-300 hover:text-slate-100",
+        on ? "border-cyan-400 bg-cyan-500 text-white" : "border-slate-700 bg-slate-800 text-slate-300 hover:text-slate-100",
       )}
     >
       {children}

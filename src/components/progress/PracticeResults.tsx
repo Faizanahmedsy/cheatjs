@@ -27,7 +27,7 @@ export function PracticeResults({ papers: all }: { papers: { id: Level; label: s
       <div className="grid gap-5 md:grid-cols-2">
         {mocks.length > 0 && (
           <div>
-            <Link href="/interview-quiz" className="text-sm font-semibold text-slate-200 hover:text-orange-300">Mock interviews</Link>
+            <Link href="/interview-quiz" className="text-sm font-semibold text-slate-200 hover:text-cyan-300">Mock interviews</Link>
             <ul className="mt-2 space-y-1.5 text-sm text-slate-300">
               {mocks.slice(0, 6).map((m) => (
                 <li key={m.at} className="flex justify-between gap-3">
@@ -40,7 +40,7 @@ export function PracticeResults({ papers: all }: { papers: { id: Level; label: s
         )}
         {papers.length > 0 && (
           <div>
-            <Link href="/aws-saa-practice" className="text-sm font-semibold text-slate-200 hover:text-orange-300">AWS papers, best score</Link>
+            <Link href="/aws-saa-practice" className="text-sm font-semibold text-slate-200 hover:text-cyan-300">AWS papers, best score</Link>
             <ul className="mt-2 space-y-1.5 text-sm text-slate-300">
               {papers.map((l) => {
                 const b = best[l.id]!;

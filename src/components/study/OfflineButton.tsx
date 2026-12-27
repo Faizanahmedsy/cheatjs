@@ -43,7 +43,7 @@ export function OfflineButton({ packs }: { packs: Pack[] }) {
         {packs.map((p) => {
           const on = state?.id === p.id;
           return (
-            <button key={p.id} type="button" onClick={() => run(p)} disabled={busy} className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-600 bg-slate-800 px-5 text-sm font-semibold text-slate-100 hover:border-orange-400 disabled:opacity-60">
+            <button key={p.id} type="button" onClick={() => run(p)} disabled={busy} className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-600 bg-slate-800 px-5 text-sm font-semibold text-slate-100 hover:border-cyan-400 disabled:opacity-60">
               <DownloadCloud className="h-4 w-4" aria-hidden="true" />
               {on && !state.done ? `Saving ${state.n} of ${state.total}` : on && state.done ? `${p.label}: saved` : `Save ${p.label.toLowerCase()}`}
             </button>

@@ -10,7 +10,7 @@ import type { ArtName } from "@/lib/billu-art";
 import { cn } from "@/lib/utils";
 import { ARCHIVED, BILLU, SUBJECTS, type Subject } from "@/lib/subjects";
 import { setReadingFocus } from "@/lib/reading-focus";
-import { Icon3D, SUBJECT_ICON } from "@/components/ui/Icon3D";
+import { SUBJECT_ICON } from "@/components/ui/SubjectArt";
 
 interface MobileBarProps {
   current: Subject | null;
@@ -96,10 +96,10 @@ export function MobileBar({ current, onSearch, onPdf }: MobileBarProps) {
                   aria-current={on ? "page" : undefined}
                   className={cn(
                     "flex flex-col items-center justify-start gap-1 rounded-2xl px-1 py-2 text-center text-xs font-semibold leading-tight",
-                    on ? "bg-cyan-500 text-white" : "text-slate-300 hover:bg-slate-800",
+                    on ? "bg-cyan-500 text-white [--art-hot:currentColor]" : "text-slate-300 hover:bg-slate-800",
                   )}
                 >
-                  <Icon3D name={SUBJECT_ICON[s.id]} size={30} />
+                  <Art name={SUBJECT_ICON[s.id]} size={26} />
                   {s.label}
                 </Link>
               );
@@ -131,7 +131,7 @@ export function MobileBar({ current, onSearch, onPdf }: MobileBarProps) {
                 const inner = (
                   <>
                     <span className={cn("grid h-12 w-full place-items-center rounded-2xl", t.on ? "bg-cyan-500/90 text-white" : "bg-slate-800 text-slate-200")}>
-                      <Art name={t.art} size={28} />
+                      <Art name={t.art} size={24} />
                     </span>
                     <span className="text-[11px] text-slate-300">{t.label}</span>
                   </>
@@ -151,13 +151,13 @@ export function MobileBar({ current, onSearch, onPdf }: MobileBarProps) {
 
             <div className="grid grid-cols-2 gap-2">
               <Link href="/study" className="flex items-center gap-2.5 rounded-2xl bg-slate-800 px-3 py-3 text-sm font-medium text-slate-100">
-                <Art name="progress" size={24} /> My progress
+                <Art name="progress" size={20} /> My progress
               </Link>
               <Link href="/flashcards" className="flex items-center gap-2.5 rounded-2xl bg-slate-800 px-3 py-3 text-sm font-medium text-slate-100">
-                <Art name="flashcards" size={24} /> Flashcards
+                <Art name="flashcards" size={20} /> Flashcards
               </Link>
-              <Link href="/app" data-install className="col-span-2 flex items-center gap-2.5 rounded-2xl bg-orange-400 px-3 py-3 text-sm font-semibold text-slate-900">
-                <Art name="phone" size={24} /> Get the Android app
+              <Link href="/app" data-install className="col-span-2 flex items-center gap-2.5 rounded-2xl bg-cyan-500 px-3 py-3 text-sm font-semibold text-white">
+                <Art name="phone" size={20} /> Get the Android app
               </Link>
               {onPdf && (
                 <button
@@ -168,7 +168,7 @@ export function MobileBar({ current, onSearch, onPdf }: MobileBarProps) {
                   }}
                   className="col-span-2 flex items-center gap-2.5 rounded-2xl bg-slate-800 px-3 py-3 text-sm font-medium text-slate-100"
                 >
-                  <Art name="cheatsheets" size={24} /> Download cheatsheets as PDF
+                  <Art name="cheatsheets" size={20} /> Download cheatsheets as PDF
                 </button>
               )}
             </div>
@@ -203,7 +203,7 @@ export function MobileBar({ current, onSearch, onPdf }: MobileBarProps) {
             aria-label="Choose a subject"
             className="flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-full border border-slate-700 bg-slate-900/95 px-4 text-sm font-semibold text-slate-100 shadow-lg shadow-black/30 backdrop-blur"
           >
-            {current && <Icon3D name={SUBJECT_ICON[current.id]} size={24} />}
+            {current && <Art name={SUBJECT_ICON[current.id]} size={22} />}
             <span className="truncate">{current?.label ?? "Subjects"}</span>
             <ChevronUp className={cn("h-4 w-4 shrink-0 text-slate-400 transition-transform", subjects ? "" : "rotate-180")} aria-hidden="true" />
           </button>

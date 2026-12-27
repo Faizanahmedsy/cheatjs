@@ -54,10 +54,15 @@ export function Navbar() {
       <header data-chrome className="sticky top-0 z-50 w-full border-b border-slate-800 bg-background/80 px-4 backdrop-blur-sm sm:px-6 md:fixed md:inset-x-0 md:border-0 md:bg-[var(--shell)] md:px-4 md:backdrop-blur-none">
         <div className="flex h-14 items-center justify-between md:h-[var(--chrome-top)] gap-4">
           <div className="flex items-center gap-4 lg:gap-6">
-            <Link href="/" className="flex items-center gap-2">
-              <Image src={BILLU.mascot} alt="" width={24} height={24} className="h-7 w-7 rounded-full bg-[#fdf3dc] object-contain p-0.5" priority />
-              <span className="text-[15px] font-semibold text-slate-100 whitespace-nowrap">{SITE_NAME}</span>
-            </Link>
+            {/* Where you are: Billu Class is a part of Ustad Billu. */}
+            <nav aria-label="Site" className="flex items-center gap-2 whitespace-nowrap text-[15px]">
+              <a href={BILLU.site} className="flex items-center gap-2 font-medium text-slate-400 transition-colors hover:text-slate-100">
+                <Image src={BILLU.mascot} alt="" width={24} height={24} className="h-7 w-7 rounded-full bg-[#fdf3dc] object-contain p-0.5" priority />
+                Ustad Billu
+              </a>
+              <span aria-hidden="true" className="text-slate-600">/</span>
+              <Link href="/" className="font-semibold text-slate-100">{SITE_NAME}</Link>
+            </nav>
           </div>
 
           <div className="flex items-center gap-1">
@@ -76,24 +81,21 @@ export function Navbar() {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56 rounded-2xl border-slate-800 bg-slate-900 p-1.5 text-slate-200 shadow-2xl">
                 <DropdownMenuItem asChild className="cursor-pointer focus:bg-slate-800">
-                  <Link href="/study" className={cn("gap-2", isActive("/study") && "text-cyan-300")}><Art name="progress" size={22} /> My progress</Link>
+                  <Link href="/study" className={cn("gap-2", isActive("/study") && "text-cyan-300")}><Art name="progress" size={18} /> My progress</Link>
                 </DropdownMenuItem>
                 {pathname === "/javascript" && (
                   <DropdownMenuItem onSelect={() => setIsModalOpen(true)} className="cursor-pointer focus:bg-slate-800">
-                    <Art name="cheatsheets" size={22} className="mr-2" /> Download PDF
+                    <Art name="cheatsheets" size={18} className="mr-2" /> Download PDF
                   </DropdownMenuItem>
                 )}
                 <DropdownMenuItem asChild data-install className="cursor-pointer focus:bg-slate-800">
-                  <Link href="/app" className="gap-2"><Art name="phone" size={22} /> Android app</Link>
+                  <Link href="/app" className="gap-2"><Art name="phone" size={18} /> Android app</Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild className="cursor-pointer focus:bg-slate-800">
-                  <a href={BILLU.site} className="gap-2"><Art name="home" size={22} /> Ustad Billu home</a>
+                  <a href={BILLU.youtube} target="_blank" rel="noopener noreferrer" className="gap-2"><Art name="tv" size={18} /> YouTube channel</a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild className="cursor-pointer focus:bg-slate-800">
-                  <a href={BILLU.youtube} target="_blank" rel="noopener noreferrer" className="gap-2"><Art name="tv" size={22} /> YouTube channel</a>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild className="cursor-pointer focus:bg-slate-800">
-                  <a href={BILLU.instagram} target="_blank" rel="noopener noreferrer" className="gap-2"><Art name="camera" size={22} /> Instagram</a>
+                  <a href={BILLU.instagram} target="_blank" rel="noopener noreferrer" className="gap-2"><Art name="camera" size={18} /> Instagram</a>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator className="bg-slate-800" />
                 <DropdownMenuLabel className="text-[11px] font-normal text-slate-500">Old versions</DropdownMenuLabel>

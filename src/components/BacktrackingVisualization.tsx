@@ -115,7 +115,7 @@ export default function BacktrackingVisualization() {
           <Button
             onClick={() => setIsAnimating(!isAnimating)}
             variant="default"
-            className="bg-cyan-600 hover:bg-cyan-700 text-white text-sm md:text-base"
+            className="bg-cyan-500 hover:bg-cyan-600 text-white text-sm md:text-base"
           >
             {isAnimating ? (
               <>

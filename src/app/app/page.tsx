@@ -22,7 +22,7 @@ export default function AppPage() {
       <ol className="mt-10 space-y-5">
         {STEPS.map((s, i) => (
           <li key={s} className="flex items-start gap-4 text-lg text-slate-200">
-            <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-orange-400 text-base font-bold text-slate-900">{i + 1}</span>
+            <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-cyan-500 text-base font-bold text-white">{i + 1}</span>
             <span className="pt-1">{s}</span>
           </li>
         ))}

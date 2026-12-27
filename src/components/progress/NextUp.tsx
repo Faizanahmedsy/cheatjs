@@ -20,7 +20,7 @@ export function NextUp() {
           <h2 id="marks-h" className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-slate-300"><Bookmark className="h-4 w-4" aria-hidden="true" /> Bookmarks</h2>
           <ul className="flex flex-wrap gap-2 text-sm">
             {marks.map(([k, m]) => (
-              <li key={k}><Link href={m.href} className="inline-flex min-h-[40px] items-center rounded-full border border-slate-600 bg-slate-800 px-4 text-slate-100 hover:border-orange-400">{m.title}</Link></li>
+              <li key={k}><Link href={m.href} className="inline-flex min-h-[40px] items-center rounded-full border border-slate-600 bg-slate-800 px-4 text-slate-100 hover:border-cyan-400">{m.title}</Link></li>
             ))}
           </ul>
         </section>

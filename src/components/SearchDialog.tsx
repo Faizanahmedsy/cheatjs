@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 type Entry = { t: string; s: string; h: string; k: string; x?: string };
 
 const KIND_COLOR: Record<string, string> = {
-  Visual: "text-orange-300 border-orange-400/50",
+  Visual: "text-cyan-300 border-cyan-400/50",
   Question: "text-violet-300 border-violet-400/40",
   "DSA question": "text-sky-300 border-sky-400/40",
   Cheatsheet: "text-cyan-300 border-cyan-400/40",

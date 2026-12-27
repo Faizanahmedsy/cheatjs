@@ -1,17 +1,17 @@
 /* Interview Quiz. Scoped under .iq so nothing leaks into the rest of the site.
-   It uses the same greys, borders and orange as the other pages. */
+   It uses the same greys, borders and indigo as the other pages. */
 .iq {
-  /* Same greys and orange as the rest of the site. The slate variables turn white in light mode by themselves. */
+  /* Same greys and indigo as the rest of the site. The slate variables turn white in light mode by themselves. */
   --iq-paper: hsl(var(--background));
   --iq-card: rgb(var(--c-slate-900));
   --iq-soft: rgb(var(--c-slate-800));
   --iq-line: rgb(var(--c-slate-700));
   --iq-ink: rgb(var(--c-slate-100));
   --iq-muted: rgb(var(--c-slate-400));
-  --iq-peach: #fb923c;
-  --iq-on-peach: #18181b;
-  --iq-accent: #fdba74;
-  --iq-pick: rgba(251, 146, 60, 0.16);
+  --iq-main: #6a57e8;
+  --iq-on-main: #ffffff;
+  --iq-accent: #d2cbff;
+  --iq-pick: rgba(106, 87, 232, 0.26);
   --iq-red: #f87171;
   --iq-red-bg: #331719;
   --iq-red-ink: #fecaca;
@@ -33,8 +33,8 @@
 }
 html[data-mode="light"] .iq {
   --iq-card: #ffffff;
-  --iq-accent: #9a3412;
-  --iq-pick: #ffedd5;
+  --iq-accent: #4434a8;
+  --iq-pick: #e7e3ff;
   --iq-red: #b91c1c;
   --iq-red-bg: #fee2e2;
   --iq-red-ink: #7f1d1d;
@@ -51,7 +51,7 @@ html[data-mode="light"] .iq {
 .iq h1, .iq h2, .iq h3 { font-family: var(--iq-font-head); font-weight: 700; line-height: 1.15; margin: 0; color: var(--iq-ink); }
 .iq p { margin: 0; }
 .iq button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
-.iq :focus-visible { outline: 2px solid var(--iq-peach); outline-offset: 2px; }
+.iq :focus-visible { outline: 2px solid rgb(var(--c-cyan-400)); outline-offset: 2px; }
 
 /* header */
 .iq-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
@@ -78,7 +78,7 @@ html[data-mode="light"] .iq {
 .iq-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .iq-chip { min-height: 44px; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.95rem; border: 1px solid var(--iq-line); border-radius: 999px; background: var(--iq-card); font-weight: 600; font-size: 0.93rem; line-height: 1.2; text-align: left; transition: transform 0.12s, background 0.12s; }
 .iq-chip:hover { background: var(--iq-soft); }
-.iq-chip[aria-checked="true"], .iq-chip[aria-pressed="true"] { background: var(--iq-pick); border-color: var(--iq-peach); color: var(--iq-accent); }
+.iq-chip[aria-checked="true"], .iq-chip[aria-pressed="true"] { background: var(--iq-pick); border-color: var(--iq-main); color: var(--iq-accent); }
 .iq-chip .iq-tick { font-weight: 700; width: 1.1em; text-align: center; }
 .iq-roles { display: grid; gap: 0.5rem; grid-template-columns: 1fr; }
 @media (min-width: 640px) { .iq-roles { grid-template-columns: repeat(3, 1fr); } }
@@ -86,8 +86,8 @@ html[data-mode="light"] .iq {
 .iq-switch { display: flex; align-items: center; gap: 0.7rem; min-height: 44px; background: none; border: 0; padding: 0; text-align: left; }
 .iq-switch-track { flex: none; width: 52px; height: 30px; border: 1px solid var(--iq-line); border-radius: 999px; background: var(--iq-soft); position: relative; transition: background 0.15s; }
 .iq-switch-track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 21px; height: 21px; border-radius: 50%; background: var(--iq-ink); transition: transform 0.15s; }
-.iq-switch[aria-checked="true"] .iq-switch-track { background: var(--iq-peach); border-color: var(--iq-peach); }
-.iq-switch[aria-checked="true"] .iq-switch-track::after { transform: translateX(24px); background: var(--iq-on-peach); }
+.iq-switch[aria-checked="true"] .iq-switch-track { background: var(--iq-main); border-color: var(--iq-main); }
+.iq-switch[aria-checked="true"] .iq-switch-track::after { transform: translateX(24px); background: var(--iq-on-main); }
 .iq-switch-text b { display: block; font-weight: 700; }
 .iq-switch-text span { color: var(--iq-muted); font-size: 0.82rem; }
 .iq-two { display: grid; gap: 1rem; }
@@ -97,8 +97,8 @@ html[data-mode="light"] .iq {
 .iq-btn { min-height: 44px; padding: 0.5rem 1.15rem; border: 1px solid var(--iq-line); border-radius: 999px; background: var(--iq-card); font-family: var(--iq-font-head); font-weight: 700; font-size: 1.02rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; transition: transform 0.1s, box-shadow 0.1s; }
 .iq-btn:hover { background: var(--iq-soft); }
 .iq-btn:active { transform: translateY(3px); }
-.iq-btn-primary { background: var(--iq-peach); border-color: var(--iq-peach); }
-.iq .iq-btn-primary { color: var(--iq-on-peach); }
+.iq-btn-primary { background: var(--iq-main); border-color: var(--iq-main); }
+.iq .iq-btn-primary { color: var(--iq-on-main); }
 .iq-btn-primary:hover { background: #fdba74; }
 .iq-btn-danger { background: var(--iq-red-bg); border-color: var(--iq-red); color: var(--iq-red); }
 .iq-btn[disabled] { opacity: 0.5; cursor: not-allowed; }
@@ -224,7 +224,7 @@ html[data-mode="light"] .iq {
 }
 
 /* mock interview */
-.iq-opt[data-state="picked"], .iq-opt[data-state="picked"]:hover:not([aria-disabled="true"]) { background: var(--iq-pick); border-color: var(--iq-peach); }
+.iq-opt[data-state="picked"], .iq-opt[data-state="picked"]:hover:not([aria-disabled="true"]) { background: var(--iq-pick); border-color: var(--iq-main); }
 .iq-opt[data-state="picked"] .iq-num { background: var(--iq-ink); color: var(--iq-paper); }
 .iq-review { border-top: 1px solid var(--iq-soft); padding: 0.7rem 0; }
 .iq-review summary { cursor: pointer; font-weight: 700; min-height: 32px; }

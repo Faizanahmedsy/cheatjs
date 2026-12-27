@@ -370,7 +370,7 @@ export function JsVisualizer() {
                   type="button"
                   onClick={() => void visualize(code)}
                   disabled={running}
-                  className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-cyan-500 px-4 text-sm font-semibold text-white transition-colors hover:bg-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 disabled:opacity-60"
+                  className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-cyan-500 px-4 text-sm font-semibold text-white transition-colors hover:bg-cyan-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 disabled:opacity-60"
                 >
                   {running ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
                   {running ? "Running…" : "Visualize"}
@@ -389,7 +389,7 @@ export function JsVisualizer() {
                     }}
                     aria-pressed={listening}
                     title={listening ? "Stop the voice" : "Read every step aloud and move on by itself"}
-                    className={`inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold transition ${listening ? "border border-[#e5603a] text-[#ff8a65]" : "bg-slate-800 text-slate-100 hover:bg-slate-700"}`}
+                    className={`inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold transition ${listening ? "border border-cyan-400 text-cyan-300" : "bg-slate-800 text-slate-100 hover:bg-slate-700"}`}
                   >
                     {listening ? <Square className="h-4 w-4" aria-hidden="true" /> : <Headphones className="h-4 w-4" aria-hidden="true" />}
                     {listening ? "Stop voice" : "Listen"}
@@ -499,7 +499,7 @@ export function JsVisualizer() {
                 onClick={() => setMobileTab(key)}
                 className={cn(
                   "flex-1 rounded-lg px-3 py-2 text-sm font-semibold transition-colors",
-                  mobileTab === key ? "bg-cyan-400 text-slate-950" : "bg-slate-800 text-slate-300",
+                  mobileTab === key ? "bg-cyan-500 text-white" : "bg-slate-800 text-slate-300",
                 )}
               >
                 {label}

@@ -16,7 +16,7 @@ export function ToolRail() {
   return (
     <aside data-chrome aria-label="Page tools" className="scroll-quiet fixed bottom-0 right-0 top-[var(--chrome-top)] z-50 hidden w-[var(--rail-r)] flex-col items-center overflow-y-auto overflow-x-hidden bg-[var(--shell)] px-1 pb-2 md:flex">
       <a href={video?.href ?? BILLU.youtube} target="_blank" rel="noopener noreferrer" title={video?.label ?? "Billu on YouTube"} aria-label={`${video?.label ?? "Billu on YouTube"} (opens in a new tab)`} className="rail-item rail-tool">
-        <span className="rail-tile"><Art name="tv" size={26} /></span>
+        <span className="rail-tile"><Art name="tv" size={21} /></span>
         Watch
       </a>
       <span aria-hidden="true" className="my-1.5 h-px w-7 shrink-0 bg-[var(--shell-line)]" />
@@ -24,7 +24,7 @@ export function ToolRail() {
       {!ownFocus && <ToolButton art="focus" label="Focus" title="Focus: hide the menus (F)" onClick={() => setReadingFocus(true)} />}
       <div className="mt-auto flex w-full flex-col pt-2">
         <Link href="/study" title="My progress" aria-current={pathname === "/study" ? "page" : undefined} data-on={pathname === "/study"} className="rail-item rail-tool">
-          <span className="rail-tile"><Art name="progress" size={24} /></span>
+          <span className="rail-tile"><Art name="progress" size={21} /></span>
           Progress
         </Link>
         <ToolButton

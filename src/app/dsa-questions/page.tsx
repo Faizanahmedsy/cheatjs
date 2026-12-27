@@ -29,7 +29,7 @@ export default function DsaQuestionsPage() {
               <ul className="flex flex-wrap gap-2">
                 {problems.map((p) => (
                   <li key={p.id}>
-                    <Link href={`/dsa-questions/${p.id}`} className="inline-flex min-h-[40px] items-center rounded-full border border-slate-600 bg-slate-800 px-4 text-sm text-slate-100 hover:border-orange-400">{p.title}</Link>
+                    <Link href={`/dsa-questions/${p.id}`} className="inline-flex min-h-[40px] items-center rounded-full border border-slate-600 bg-slate-800 px-4 text-sm text-slate-100 hover:border-cyan-400">{p.title}</Link>
                   </li>
                 ))}
               </ul>

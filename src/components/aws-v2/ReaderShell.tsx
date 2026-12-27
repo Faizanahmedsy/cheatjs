@@ -215,7 +215,7 @@ export function ReaderShell({ children }: { children: React.ReactNode }) {
           onClick={() => setOpen((v) => !v)}
           aria-label="Reading settings"
           aria-expanded={open}
-          className="flex h-12 items-center gap-2 rounded-full md:hidden bg-cyan-500 px-4 text-sm font-bold text-slate-900 shadow-lg"
+          className="flex h-12 items-center gap-2 rounded-full md:hidden bg-cyan-500 px-4 text-sm font-bold text-white shadow-lg"
         >
           <Settings2 className="h-5 w-5" /> Aa
         </button>

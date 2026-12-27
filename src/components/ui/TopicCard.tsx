@@ -13,7 +13,7 @@ export function TopicCard({ href, eyebrow, title, blurb, meta, cta = "Open", pla
   plain?: boolean;
   className?: string;
 }) {
-  const cls = `group flex h-full flex-col rounded-2xl border border-slate-700/70 bg-slate-900/60 p-5 text-slate-50 transition hover:border-orange-400/60 hover:bg-slate-800/60 ${className}`;
+  const cls = `group flex h-full flex-col rounded-2xl border border-slate-700/70 bg-slate-900/60 p-5 text-slate-50 transition hover:border-cyan-400/60 hover:bg-slate-800/60 ${className}`;
   const body = (
     <>
       {eyebrow || meta ? (
@@ -24,7 +24,7 @@ export function TopicCard({ href, eyebrow, title, blurb, meta, cta = "Open", pla
       ) : null}
       <span className="mt-1 text-lg font-semibold leading-snug group-hover:underline">{title}</span>
       {blurb ? <span className="mt-2 text-sm text-slate-300">{blurb}</span> : null}
-      <span className="mt-auto pt-3 text-sm font-semibold text-orange-300">{cta} →</span>
+      <span className="mt-auto pt-3 text-sm font-semibold text-cyan-300">{cta} →</span>
     </>
   );
   return plain ? <a href={href} className={cls}>{body}</a> : <Link href={href} className={cls}>{body}</Link>;

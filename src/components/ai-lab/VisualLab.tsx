@@ -63,7 +63,7 @@ function StartOverlay({ s, onStart, onPlay, reduced }: { s: Scenario; onStart: (
         <button
           onClick={onStart}
           autoFocus
-          className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[#e5603a] px-4 py-3 text-[15px] font-medium text-white shadow-lg transition hover:bg-[#c2532f]"
+          className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-cyan-500 px-4 py-3 text-[15px] font-medium text-white shadow-lg transition hover:bg-cyan-600"
         >
           <Play className="h-5 w-5" /> Start
         </button>

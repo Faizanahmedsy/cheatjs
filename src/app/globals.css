@@ -10,7 +10,7 @@
     --card-foreground: 0 0% 96%;
     --popover: 240 6% 7%;
     --popover-foreground: 0 0% 96%;
-    --primary: 12 77% 56%;
+    --primary: 248 76% 63%;
     --primary-foreground: 210 20% 98%;
     --secondary: 240 4% 14%;
     --secondary-foreground: 210 20% 98%;
@@ -22,7 +22,7 @@
     --destructive-foreground: 0 85.7% 97.3%;
     --border: 240 4% 16%;
     --input: 240 4% 16%;
-    --ring: 12 77% 56%;
+    --ring: 247 94% 75%;
     --radius: 1rem;
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
@@ -46,7 +46,7 @@
     --card-foreground: 0 0% 96%;
     --popover: 240 6% 7%;
     --popover-foreground: 0 0% 96%;
-    --primary: 12 77% 56%;
+    --primary: 248 76% 63%;
     --primary-foreground: 210 20% 98%;
     --secondary: 240 4% 14%;
     --secondary-foreground: 210 20% 98%;
@@ -58,7 +58,7 @@
     --destructive-foreground: 0 85.7% 97.3%;
     --border: 240 4% 16%;
     --input: 240 4% 16%;
-    --ring: 12 77% 56%;
+    --ring: 247 94% 75%;
     --radius: 1rem;
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
@@ -158,7 +158,7 @@
   --lab-grid: rgba(255, 255, 255, 0.04);
   --lab-text: #f4f4f5;
   --lab-muted: #a1a1aa;
-  --lab-accent: #f5793f;
+  --lab-accent: #9486fb;
   --t-blue: #7aa2f7;
   --t-cyan: #f5793f;
   --t-violet: #c4a1ff;
@@ -179,7 +179,7 @@
   --lab-grid: rgba(0, 0, 0, 0.05);
   --lab-text: #18181b;
   --lab-muted: #71717a;
-  --lab-accent: #c2532f;
+  --lab-accent: #5643d0;
   --t-blue: #2f5fbf;
   --t-cyan: #c2532f;
   --t-violet: #6d3fc0;
@@ -195,7 +195,7 @@
   --lab-border: #232326;
   --lab-text: #f4f4f5;
   --lab-muted: #a1a1aa;
-  --lab-accent: #f5793f;
+  --lab-accent: #9486fb;
 }
 html[data-mode="light"] .lab-side {
   --lab-panel: #ffffff;
@@ -203,7 +203,7 @@ html[data-mode="light"] .lab-side {
   --lab-border: #e4e4e7;
   --lab-text: #18181b;
   --lab-muted: #71717a;
-  --lab-accent: #c2532f;
+  --lab-accent: #5643d0;
 }
 .lab-side button,
 .lab-side a { border-radius: 9999px; }
@@ -338,7 +338,7 @@ html[data-mode="light"] {
   --card-foreground: 60 3% 10%;
   --popover: 0 0% 100%;
   --popover-foreground: 60 3% 10%;
-  --primary: 14 61% 47%;
+  --primary: 248 60% 54%;
   --primary-foreground: 43 100% 99%;
   --secondary: 40 15% 93%;
   --secondary-foreground: 146 22% 14%;
@@ -348,7 +348,7 @@ html[data-mode="light"] {
   --accent-foreground: 146 22% 14%;
   --border: 40 12% 87%;
   --input: 40 12% 87%;
-  --ring: 14 61% 47%;
+  --ring: 248 60% 54%;
 }
 html[data-mode="light"] body {
   background: hsl(var(--background));
@@ -474,13 +474,11 @@ html[data-mode="light"] { --shell: #efeae0; --shell-line: rgb(var(--c-slate-700)
 /* One place in a side menu: a picture on a round tile, the name under it. */
 .rail-item { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; width: 100%; padding: 3px 0 4px; font-size: 11.5px; font-weight: 600; line-height: 1.15; text-align: center; color: rgb(var(--c-slate-300)); -webkit-tap-highlight-color: transparent; }
 .rail-tile { display: grid; place-items: center; width: 44px; height: 38px; border-radius: 999px; border: 1px solid transparent; transition: background-color .18s, border-color .18s; }
-.rail-item svg { transition: transform .22s cubic-bezier(.34, 1.56, .64, 1); }
 .rail-item:hover, .rail-item[data-on="true"], .rail-item[aria-expanded="true"] { color: rgb(var(--c-slate-50)); }
 .rail-item:hover .rail-tile, .rail-item[aria-expanded="true"] .rail-tile { background: rgb(var(--c-slate-800) / .75); }
-.rail-item:hover svg { transform: translateY(-1px) scale(1.08); }
-.rail-item[data-on="true"] .rail-tile { background: rgb(var(--c-orange-400) / .16); border-color: rgb(var(--c-orange-400) / .5); }
+.rail-item[data-on="true"] .rail-tile { background: rgb(var(--c-slate-800)); border-color: rgb(var(--c-slate-700)); }
 .rail-item:focus-visible { outline: none; }
-.rail-item:focus-visible .rail-tile { outline: 2px solid rgb(var(--c-orange-400)); outline-offset: 2px; }
+.rail-item:focus-visible .rail-tile { outline: 2px solid rgb(var(--c-cyan-400)); outline-offset: 2px; }
 .rail-tool { font-size: 10.5px; font-weight: 500; color: rgb(var(--c-slate-400)); }
 .rail-tool .rail-tile { width: 40px; height: 34px; }
 /* Short windows (small laptops, iPad with tabs open): tighter, so every subject stays in view. */
@@ -489,7 +487,7 @@ html[data-mode="light"] { --shell: #efeae0; --shell-line: rgb(var(--c-slate-700)
   .rail-tile { height: 33px; }
   .rail-tool .rail-tile { height: 30px; }
 }
-@media (prefers-reduced-motion: reduce) { .rail-item svg, .rail-tile { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .rail-tile { transition: none; } }
 
 /* Reading focus: only the note. Everything marked data-chrome (bars, menus, footer) goes away. */
 html[data-reading-focus="1"] [data-chrome],
@@ -601,6 +599,10 @@ html[data-reading-focus="1"][data-own-exit="1"] .chrome-h { height: 100dvh !impo
 .ai-lab .border-lab-border {
   border-color: color-mix(in srgb, var(--lab-border) 70%, transparent);
 }
+
+/* The one flat touch of Billu indigo in the subject icons (src/lib/billu-art.ts). */
+:root { --art-hot: #9486fb; }
+html[data-mode="light"] { --art-hot: #5643d0; }
 
 /* Billu Toy Town colours for the step pictures (Deep Dive, AWS Lab, System Design): paper by day, green-black by night.
    Used through src/lib/toy.ts. The night tones match the Visuals (public/visual/billu-night.js). */
@@ -789,7 +791,7 @@ html:not([data-mode="light"]) {
 
 
 /* Listen: the block being read aloud */
-.listen-now { outline: 3px solid #e5603a; outline-offset: 6px; border-radius: 8px; background: rgba(229, 96, 58, 0.10); transition: background 0.3s, outline-color 0.3s; scroll-margin: 30vh; }
+.listen-now { outline: 3px solid #6a57e8; outline-offset: 6px; border-radius: 8px; background: rgba(106, 87, 232, 0.12); transition: background 0.3s, outline-color 0.3s; scroll-margin: 30vh; }
 /* labels floating over the 3D views */
 .toy-3d-tag { white-space: nowrap; border-radius: 8px; padding: 2px 8px; font-family: "Baloo 2", system-ui, sans-serif; font-size: 13px; font-weight: 800; background: #e8a33d; color: #1b2a22; border: 2px solid #1b2a22; box-shadow: 0 3px 0 #1b2a22; }
 .toy-3d-tag-good { background: #6fcf9a; }
@@ -807,7 +809,7 @@ html.in-app [data-install] {
 
 /* The small mark on a subject that opens a menu. */
 .rail-more { position: absolute; right: 4px; top: 16px; width: 6px; height: 6px; border: solid rgb(var(--c-slate-500)); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); border-radius: 1px; }
-.rail-item[aria-expanded="true"] .rail-more { border-color: rgb(var(--c-orange-400)); }
+.rail-item[aria-expanded="true"] .rail-more { border-color: rgb(var(--c-cyan-400)); }
 @keyframes fx-side { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
 .fx-side { animation: fx-side 0.16s ease-out; }
 @media (prefers-reduced-motion: reduce) { .fx-side { animation: none; } }

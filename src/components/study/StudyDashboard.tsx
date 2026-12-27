@@ -71,7 +71,7 @@ export function StudyDashboard({
 
       <div className="mt-4 flex flex-wrap gap-3">
         {last ? (
-          <Link href={`${last.href}?resume=1`} className="inline-flex items-center gap-2 rounded-lg bg-cyan-500 px-3 py-2 text-sm font-semibold text-slate-900">
+          <Link href={`${last.href}?resume=1`} className="inline-flex items-center gap-2 rounded-lg bg-cyan-500 px-3 py-2 text-sm font-semibold text-white">
             <Play className="h-4 w-4" /> Continue: {last.title} ({last.pct}%)
           </Link>
         ) : (

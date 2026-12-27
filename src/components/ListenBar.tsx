@@ -199,7 +199,7 @@ export function ListenBar({ className }: { className?: string }) {
       )}
     >
       {state === "idle" ? (
-        <button onClick={() => start(0)} className="flex items-center gap-2 rounded-full bg-[#e5603a] px-4 py-2 text-sm font-semibold text-white hover:bg-[#c2532f]" title="Read this page aloud, then go on to the next page">
+        <button onClick={() => start(0)} className="flex items-center gap-2 rounded-full bg-cyan-500 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-600" title="Read this page aloud, then go on to the next page">
           <Headphones className="h-4 w-4" /> Listen
         </button>
       ) : (
@@ -210,7 +210,7 @@ export function ListenBar({ className }: { className?: string }) {
                 halt();
                 setState("paused");
               }}
-              className="rounded-full bg-[#e5603a] p-2 text-white hover:bg-[#c2532f]"
+              className="rounded-full bg-cyan-500 p-2 text-white hover:bg-cyan-600"
               aria-label="Pause"
             >
               <Pause className="h-4 w-4" />
@@ -221,7 +221,7 @@ export function ListenBar({ className }: { className?: string }) {
                 setState("playing");
                 readFrom(index.current);
               }}
-              className="rounded-full bg-[#e5603a] p-2 text-white hover:bg-[#c2532f]"
+              className="rounded-full bg-cyan-500 p-2 text-white hover:bg-cyan-600"
               aria-label="Resume"
             >
               <Play className="h-4 w-4" />

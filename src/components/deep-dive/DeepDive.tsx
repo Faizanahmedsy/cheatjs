@@ -197,7 +197,7 @@ export function LessonShell({ lessons, slug, base, home }: { lessons: Lesson[]; 
                 title={s.title}
                 className={cn(
                   "shrink-0 rounded-full px-2.5 py-1 text-[11px] tabular-nums transition-colors",
-                  i === index ? "bg-lab-accent text-white" : i < index ? "text-lab-text hover:bg-lab-raised" : "text-lab-muted hover:bg-lab-raised",
+                  i === index ? "bg-cyan-500 text-white" : i < index ? "text-lab-text hover:bg-lab-raised" : "text-lab-muted hover:bg-lab-raised",
                 )}
               >
                 {i + 1}
@@ -206,15 +206,15 @@ export function LessonShell({ lessons, slug, base, home }: { lessons: Lesson[]; 
           </div>
           <span className="hidden shrink-0 text-[11px] text-lab-muted sm:inline">← → keys</span>
           {index < total - 1 ? (
-            <button onClick={() => go(index + 1)} className="shrink-0 rounded-full bg-lab-accent px-4 py-1.5 text-[12px] font-medium text-white hover:opacity-90">
+            <button onClick={() => go(index + 1)} className="shrink-0 rounded-full bg-cyan-500 px-4 py-1.5 text-[12px] font-medium text-white hover:opacity-90">
               Next
             </button>
           ) : next ? (
-            <Link href={`${base}/${next.slug}`} className="shrink-0 rounded-full bg-lab-accent px-4 py-1.5 text-[12px] font-medium text-white hover:opacity-90">
+            <Link href={`${base}/${next.slug}`} className="shrink-0 rounded-full bg-cyan-500 px-4 py-1.5 text-[12px] font-medium text-white hover:opacity-90">
               Next lesson
             </Link>
           ) : (
-            <Link href={base} className="shrink-0 rounded-full bg-lab-accent px-4 py-1.5 text-[12px] font-medium text-white">
+            <Link href={base} className="shrink-0 rounded-full bg-cyan-500 px-4 py-1.5 text-[12px] font-medium text-white">
               All lessons
             </Link>
           )}
@@ -234,12 +234,12 @@ export function LessonShell({ lessons, slug, base, home }: { lessons: Lesson[]; 
             </motion.div>
           </AnimatePresence>
           {index < total - 1 && (
-            <button onClick={() => go(index + 1)} className="mt-3 w-full truncate rounded-full bg-lab-accent px-4 py-2.5 text-left text-[13px] font-medium text-white hover:opacity-90">
+            <button onClick={() => go(index + 1)} className="mt-3 w-full truncate rounded-full bg-cyan-500 px-4 py-2.5 text-left text-[13px] font-medium text-white hover:opacity-90">
               Next: {lesson.steps[index + 1].title}
             </button>
           )}
           {index === total - 1 && next && (
-            <Link href={`${base}/${next.slug}`} className="mt-3 block w-full truncate rounded-full bg-lab-accent px-4 py-2.5 text-[13px] font-medium text-white hover:opacity-90">
+            <Link href={`${base}/${next.slug}`} className="mt-3 block w-full truncate rounded-full bg-cyan-500 px-4 py-2.5 text-[13px] font-medium text-white hover:opacity-90">
               Next lesson: {next.title}
             </Link>
           )}

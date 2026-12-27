@@ -13,7 +13,7 @@ export function AppInstall() {
 
   if (mine === ANDROID_APP.version) return <p className="mt-6 text-lg text-emerald-300">You have the newest version, {mine}.</p>;
   return (
-    <a href={ANDROID_APP.file} className="mt-7 inline-flex min-h-[56px] items-center gap-3 rounded-full bg-orange-400 px-7 text-lg font-semibold text-slate-900 hover:bg-orange-300">
+    <a href={ANDROID_APP.file} className="mt-7 inline-flex min-h-[56px] items-center gap-3 rounded-full bg-cyan-500 px-7 text-lg font-semibold text-white hover:bg-cyan-600">
       <Download className="h-5 w-5" aria-hidden="true" />
       {mine ? "Update the app" : "Download"}
       <span className="font-normal">{ANDROID_APP.size}</span>

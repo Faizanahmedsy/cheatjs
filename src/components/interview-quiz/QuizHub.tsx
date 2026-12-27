@@ -1,7 +1,7 @@
 "use client";
 
 import { CatHeader } from "@/components/ui/CatArt";
-import { Icon3D } from "@/components/ui/Icon3D";
+import { Art } from "@/components/ui/Art";
 import "./quiz.css";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { TOPICS, type Topic } from "@/data/interview-quiz/types";
@@ -132,7 +132,7 @@ export function QuizHub() {
               const last = mocks.find((m) => m.track === t.id);
               return (
                 <button key={t.id} type="button" className="iq-card" onClick={() => { setMock({ track: t, run: 1 }); window.scrollTo({ top: 0 }); }} style={{ textAlign: "left", padding: "1rem 1.1rem", cursor: "pointer", display: "flex", gap: 12, alignItems: "flex-start" }}>
-                  <Icon3D name={t.icon} size={44} />
+                  <Art name={t.icon} size={28} />
                   <span>
                     <b style={{ fontFamily: "var(--iq-font-head)", fontSize: "1.15rem", display: "block" }}>{t.title}</b>
                     <span style={{ color: "var(--iq-muted)", fontSize: ".92rem", display: "block" }}>{t.blurb}</span>
@@ -147,7 +147,7 @@ export function QuizHub() {
           <h2 id="iq-paper-h" style={{ fontSize: "1.5rem", margin: "0 0 .7rem" }}>Exam practice papers</h2>
           <div style={{ display: "grid", gap: ".8rem", gridTemplateColumns: "repeat(auto-fit,minmax(230px,1fr))" }}>
             <Link href="/aws-saa-practice" className="iq-card" style={{ textAlign: "left", padding: "1rem 1.1rem", display: "flex", gap: 12, alignItems: "flex-start", color: "inherit", textDecoration: "none" }}>
-              <Icon3D name="papers" size={44} />
+              <Art name="papers" size={28} />
               <span>
                 <b style={{ fontFamily: "var(--iq-font-head)", fontSize: "1.15rem", display: "block" }}>AWS Solutions Architect Associate</b>
                 <span style={{ color: "var(--iq-muted)", fontSize: ".92rem", display: "block" }}>SAA-C03, from Easy questions to full 65-question papers at real exam level.</span>
@@ -164,7 +164,7 @@ export function QuizHub() {
             <b style={{ fontFamily: "var(--iq-font-head)", fontSize: "1.3rem" }}>Mix of everything</b>
             <span style={{ display: "block", color: "var(--iq-muted)" }}>{total} questions from {TOPICS.length} subjects</span>
           </span>
-          <Icon3D name="quiz" size={52} />
+          <Art name="quiz" size={32} />
         </button>
         <div style={{ display: "grid", gap: ".8rem", gridTemplateColumns: "repeat(auto-fill,minmax(230px,1fr))" }}>
           {TOPICS.map((t) => (

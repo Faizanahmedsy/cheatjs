@@ -14,7 +14,7 @@ export default function PageError({ error, reset }: { error: Error & { digest?: 
       <h1 className="mt-4 text-3xl font-bold">This page did not open</h1>
       <p className="mt-2 text-sm opacity-80">Your saved progress is safe. Try once more. If it happens again, reload the page.</p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
-        <button type="button" onClick={reset} className="rounded-full bg-orange-400 px-5 py-2.5 text-sm font-semibold text-slate-900 hover:bg-orange-300">Try again</button>
+        <button type="button" onClick={reset} className="rounded-full bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-cyan-600">Try again</button>
         <button type="button" onClick={() => window.location.reload()} className="rounded-full border border-slate-700 px-5 py-2.5 text-sm font-semibold hover:bg-slate-800">Reload the page</button>
         <Link href="/" className="rounded-full border border-slate-700 px-5 py-2.5 text-sm font-semibold hover:bg-slate-800">Back to Billu Class</Link>
       </div>

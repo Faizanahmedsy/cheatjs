@@ -68,7 +68,7 @@ function LoopTracker({ table, index, partial, onJump }: Pick<StepStoryProps, "ta
                 className={cn(
                   "grid h-8 min-w-8 place-items-center rounded-full border px-2 font-code text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400",
                   isCurrent
-                    ? "border-cyan-300 bg-cyan-400 font-bold text-slate-950"
+                    ? "border-cyan-300 bg-cyan-500 font-bold text-white"
                     : isDone
                       ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25"
                       : "border-slate-600 bg-slate-800 text-slate-400 hover:bg-slate-700",
@@ -164,7 +164,7 @@ export function StepStory({ explanation, hints, index, total, table, partial, be
           type="button"
           onClick={() => onJump(index + 1)}
           disabled={atEnd}
-          className="inline-flex h-12 flex-1 items-center justify-center gap-1 rounded-xl bg-cyan-400 px-6 text-lg font-bold text-slate-950 shadow-lg shadow-cyan-400/20 transition-colors hover:bg-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-100 disabled:opacity-40"
+          className="inline-flex h-12 flex-1 items-center justify-center gap-1 rounded-xl bg-cyan-500 px-6 text-lg font-bold text-white shadow-lg shadow-cyan-400/20 transition-colors hover:bg-cyan-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-100 disabled:opacity-40"
         >
           {atEnd ? "The end" : "Next step"} <ChevronRight className="h-5 w-5" aria-hidden="true" />
         </button>
