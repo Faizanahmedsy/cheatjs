@@ -27,10 +27,12 @@ type Props = {
   onPick?: (id: string) => void;
   onStep?: (i: number) => void;
   footer?: ReactNode;
+  /** Above the list. `close` shuts the sliding list on small screens. */
+  header?: (close: () => void) => ReactNode;
   className?: string;
 };
 
-function Body({ title = "Topics", titleHref, searchLabel = "Find a topic", groups, activeId, stepIndex = 0, loadingSteps, onPick, onStep, footer, after }: Props & { after?: () => void }) {
+function Body({ title = "Topics", titleHref, searchLabel = "Find a topic", groups, activeId, stepIndex = 0, loadingSteps, onPick, onStep, footer, header, after }: Props & { after?: () => void }) {
   const total = groups.reduce((n, g) => n + g.items.length, 0);
   const activeGroup = groups.find((g) => g.items.some((i) => i.id === activeId))?.id;
   const [open, setOpen] = useState<Set<string>>(() => new Set(groups.length <= 2 ? groups.map((g) => g.id) : activeGroup ? [activeGroup] : groups.slice(0, 1).map((g) => g.id)));
@@ -70,6 +72,7 @@ function Body({ title = "Topics", titleHref, searchLabel = "Find a topic", group
   return (
     <nav aria-label={title} className="pb-4">
       {heading}
+      {header && <div className="px-3 py-1">{header(() => after?.())}</div>}
       {total > 12 && (
         <label className="mx-3 mb-1 mt-1 flex items-center gap-2 rounded-full border border-lab-border px-3 py-1.5 text-[12px] text-lab-muted focus-within:border-lab-accent">
           <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

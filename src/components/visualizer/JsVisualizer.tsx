@@ -6,7 +6,6 @@ import { cleanForSpeech, speak, stopSpeaking } from "@/components/ai-lab/engine/
 import { useVoices } from "@/components/ai-lab/engine/useVoices";
 import { storyFor } from "@/lib/visualizer/story";
 import { stepHints } from "@/lib/visualizer/explain-why";
-import { Switch } from "@/components/ui/switch";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { buildCallTree, loopTotals, timelineMarks } from "@/lib/visualizer/analysis";
 import {
@@ -26,14 +25,14 @@ import { CodeTraceView } from "./CodeTraceView";
 import { FocusPlayer } from "./FocusPlayer";
 import { CrumbLeaf } from "@/components/MobileCrumbs";
 import { LANGS, availableLangs, getTranslation, translationKey, type CodeLang } from "@/lib/visualizer/translations";
-import { ExamplePicker } from "./ExamplePicker";
 import { useTopicList } from "@/lib/topic-list";
 import { RailTool } from "@/components/shell/RailTool";
-import { LabSidebar, type SideGroup } from "@/components/LabSidebar";
+import { Choices, LabTools, Option } from "@/components/LabParts";
+import { EXAMPLE_GROUPS, EXAMPLES } from "@/lib/visualizer/examples";
+import { LabSidebar, TopicSwitch, type SideGroup } from "@/components/LabSidebar";
 import { groupsForLevel } from "@/lib/visualizer/catalog";
 import { displayNumber, LEVELS } from "@/lib/visualizer/problem-types";
 import { Legend } from "./Legend";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { MobileControls } from "./MobileControls";
 import { OutputPanel } from "./OutputPanel";
 import { PlaybackControls, type Speed } from "./PlaybackControls";
@@ -44,8 +43,7 @@ import { cn } from "@/lib/utils";
 import { ProblemBrowser } from "./ProblemBrowser";
 import { QuizCard, type QuizState } from "./QuizCard";
 import { ViewOptions } from "./ViewOptions";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { FullScreenIcon, InformationCircleIcon, PencilEdit01Icon } from "hugeicons-react";
+import { PencilEdit01Icon } from "hugeicons-react";
 import { useProgress } from "./use-progress";
 import { useVizOptions } from "./use-viz-options";
 import { useBeginnerMode } from "./use-beginner-mode";
@@ -105,6 +103,8 @@ export function JsVisualizer() {
   const barRef = useRef<HTMLDivElement>(null);
   const [barHeight, setBarHeight] = useState(80);
   const [listOpen, toggleList] = useTopicList();
+  const [browsing, setBrowsing] = useState(false);
+  const [help, setHelp] = useState(false);
   const { state, run } = useTraceRunner();
   // ?step=7 in the URL: reopen on the same step after a refresh or a shared link.
   const startStep = useRef<number | null>(null);
@@ -320,52 +320,62 @@ export function JsVisualizer() {
   }, [viewing, safeIndex]);
 
   const sidebarGroups = useMemo<SideGroup[]>(
-    () =>
-      LEVELS.flatMap((level) =>
+    () => [
+      ...LEVELS.flatMap((level) =>
         groupsForLevel(level.id).map(({ group, problems }) => ({
           id: group,
           label: level.id === "pre" ? group : `${level.label} · ${group}`,
           items: problems.map((p) => ({ id: p.id, num: displayNumber(p), title: p.title, done: done.has(p.id) })),
         })),
       ),
+      ...EXAMPLE_GROUPS.map((group) => ({
+        id: `ex:${group}`,
+        label: `Example · ${group}`,
+        items: EXAMPLES.filter((e) => e.group === group).map((e) => ({ id: `ex:${e.id}`, title: e.label })),
+      })),
+    ],
     [done],
   );
 
   return (
     <TooltipProvider delayDuration={200}>
       <div className="flex min-w-0">
-      <RailTool order={1} art="topics" label="List" title={listOpen ? "Hide the list of questions" : "Show the list of questions"} on={listOpen} onClick={toggleList} className="hidden lg:block" />
+      <RailTool order={1} art="topics" label="Topics" title={listOpen ? "Hide the list of questions" : "Show the list of questions"} on={listOpen} onClick={toggleList} className="hidden lg:block" />
       <LabSidebar
         className={cn("lg:sticky lg:top-[var(--chrome-top)] lg:h-[calc(100dvh-var(--chrome-top)-var(--chrome-bottom))] lg:w-[250px] lg:shrink-0", !listOpen && "lg:hidden")}
         title="Questions"
         searchLabel="Find a question"
         groups={sidebarGroups}
-        activeId={problem?.id ?? null}
-        onPick={(id) => choose({ kind: "problem", id })}
+        activeId={problem?.id ?? (selection.kind === "example" ? `ex:${selection.id}` : null)}
+        onPick={(id) => choose(id.startsWith("ex:") ? { kind: "example", id: id.slice(3) } : { kind: "problem", id })}
+        header={(close) => (
+          <button
+            type="button"
+            onClick={() => {
+              close();
+              setBrowsing(true);
+            }}
+            className="w-full rounded-full border border-lab-border px-3 py-1.5 text-[12px] font-medium text-lab-text hover:bg-lab-raised"
+          >
+            Filter questions · {done.size} done
+          </button>
+        )}
       />
+      <ProblemBrowser open={browsing} onOpenChange={setBrowsing} currentId={problem?.id ?? null} done={done} onPick={(id) => choose({ kind: "problem", id })} />
       <div className="min-w-0 flex-1">
       <div className={viewing ? "mx-auto w-full max-w-[1500px] px-4 pb-24 pt-6 sm:px-6 lg:py-8" : "mx-auto w-full max-w-[1500px] px-4 py-6 sm:px-6 lg:py-8"}>
         {entry && <CrumbLeaf label={entry.label} />}
         <header className="mb-4 space-y-3">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-            <h1 className="w-full text-xl font-semibold tracking-tight text-slate-100 sm:w-auto md:text-2xl">Dry Run Visualizer</h1>
-            <div className="grid w-full min-w-0 grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-row sm:flex-wrap sm:items-center [&>*]:min-w-0 sm:[&>*]:min-w-max [&>button]:justify-center">
-              <div className="col-span-2 sm:contents">
-                <ExamplePicker value={selection} onChange={choose} done={done} />
-              </div>
-              <ProblemBrowser currentId={problem?.id ?? null} done={done} onPick={(id) => choose({ kind: "problem", id })} />
-              {mode === "view" ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPlaying(false);
-                    setMode("edit");
-                  }}
-                  className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-slate-800 px-4 text-sm font-medium text-slate-100 transition-colors hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-                >
-                  <PencilEdit01Icon size={16} /> Edit code
-                </button>
-              ) : (
+          <h1 className="sr-only">Dry Run Visualizer</h1>
+          <div className="lab-side flex items-center gap-2">
+            <TopicSwitch
+              label={problem ? `Question ${displayNumber(problem)}` : "Code"}
+              title={problem ? problem.title : (entry?.label ?? "My code")}
+              open={listOpen}
+              onToggle={toggleList}
+            />
+            <div className="ml-auto flex shrink-0 items-center gap-2">
+              {mode === "edit" && (
                 <button
                   type="button"
                   onClick={() => void visualize(code)}
@@ -376,66 +386,37 @@ export function JsVisualizer() {
                   {running ? "Running…" : "Visualize"}
                 </button>
               )}
-            </div>
-            <div className="flex items-center gap-1 sm:ml-auto">
-              {canListen && mode === "view" && (
+              <LabTools
+                listening={listening}
+                onListen={() => {
+                  if (listening) stopSpeaking();
+                  else setPlaying(false);
+                  setListening((l) => !l);
+                }}
+                voices={{ voiceOk: canListen && mode === "view", voiceList, voiceName, pick: pickVoice }}
+                speed={speed}
+                onSpeed={(s) => setSpeed(s as Speed)}
+                focus={false}
+              >
+                <Option label="Big text and tips">
+                  <Choices label="Big text and tips" value={beginner ? "on" : "off"} options={[["off", "Off"], ["on", "On"]]} onPick={(v) => setBeginner(v === "on")} />
+                </Option>
+                <Option label="How to read this screen">
+                  <Choices label="How to read this screen" value={help ? "on" : "off"} options={[["off", "Hide"], ["on", "Show"]]} onPick={(v) => setHelp(v === "on")} />
+                </Option>
+              </LabTools>
+              {viewing && (
                 <>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (listening) stopSpeaking();
-                      else setPlaying(false);
-                      setListening((l) => !l);
-                    }}
-                    aria-pressed={listening}
-                    title={listening ? "Stop the voice" : "Read every step aloud and move on by itself"}
-                    className={`inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold transition ${listening ? "border border-cyan-400 text-cyan-300" : "bg-slate-800 text-slate-100 hover:bg-slate-700"}`}
-                  >
-                    {listening ? <Square className="h-4 w-4" aria-hidden="true" /> : <Headphones className="h-4 w-4" aria-hidden="true" />}
-                    {listening ? "Stop voice" : "Listen"}
+                  <RailTool order={4} art="focus" label="Focus" title="Focus: one step at a time, full screen" onClick={() => setFocusOn(true)} />
+                  <button type="button" onClick={() => setFocusOn(true)} aria-label="Focus mode" className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-lab-border text-lab-text md:hidden">
+                    <Maximize2 className="h-4 w-4" />
                   </button>
-                  {voiceList.length > 1 && (
-                    <select
-                      value={voiceName}
-                      aria-label="Voice"
-                      title="Pick a voice. Names with Enhanced or Premium sound best."
-                      onChange={(e) => pickVoice(e.target.value)}
-                      className="hidden h-10 max-w-[9rem] rounded-full border border-slate-700 bg-slate-900 px-3 text-xs text-slate-400 sm:block"
-                    >
-                      {voiceList.map((n) => (
-                        <option key={n} value={n}>
-                          {n}
-                        </option>
-                      ))}
-                    </select>
-                  )}
                 </>
               )}
-              <button
-                type="button"
-                onClick={() => setFocusOn(true)}
-                className="inline-flex h-10 items-center gap-2 rounded-full bg-cyan-500 px-5 text-sm font-semibold text-white shadow-lg shadow-cyan-900/30 transition hover:bg-cyan-600"
-              >
-                <FullScreenIcon size={17} /> Focus mode
-              </button>
-              <Popover>
-                <PopoverTrigger className="h-10 rounded-full px-4 text-sm text-slate-400 hover:bg-slate-800 hover:text-slate-100">Options</PopoverTrigger>
-                <PopoverContent align="end" className="w-64 space-y-3 rounded-2xl border-slate-800 bg-slate-900 text-slate-200">
-                  <label className="flex cursor-pointer items-center justify-between gap-2 text-sm">
-                    Big text and tips
-                    <Switch checked={beginner} onCheckedChange={setBeginner} aria-label="Big text and tips" />
-                  </label>
-                </PopoverContent>
-              </Popover>
             </div>
           </div>
-          <Collapsible>
-            <p className="text-sm text-slate-400">
-              <CollapsibleTrigger className="inline-flex items-center gap-1.5 font-medium text-slate-400 hover:text-slate-100 hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
-                <InformationCircleIcon size={15} /> How to read this screen?
-              </CollapsibleTrigger>
-            </p>
-            <CollapsibleContent className="mt-3 space-y-3">
+          {help && (
+            <div className="space-y-3">
               <ol className="grid gap-3 sm:grid-cols-3" aria-label="How to use">
                 {[
                   { icon: Search, title: "1. Read the question", text: "The box at the top says what the code must find." },
@@ -452,8 +433,8 @@ export function JsVisualizer() {
                 ))}
               </ol>
               <Legend />
-            </CollapsibleContent>
-          </Collapsible>
+            </div>
+          )}
           {problem && (
             <ProblemPanel problem={problem} changedNames={changedNames} beginner={beginner} done={done} onPick={(id) => choose({ kind: "problem", id })} />
           )}
@@ -530,9 +511,10 @@ export function JsVisualizer() {
             className={cn("flex min-w-0 flex-col gap-4 lg:sticky lg:top-[var(--viz-top)] lg:self-start", viewing && mobileTab !== "code" && "max-lg:hidden")}
           >
             <div className="rounded-xl border border-slate-700/50 bg-slate-800/50 p-3">
-              {viewing && langs.size > 1 && (
-                <div role="tablist" aria-label="Code language" className="mb-2 flex flex-wrap gap-1">
-                  {LANGS.filter((l) => langs.has(l.id)).map((l) => (
+              {viewing && (
+                <div className="mb-2 flex flex-wrap items-center gap-1">
+                <div role="tablist" aria-label="Code language" className="contents">
+                  {langs.size > 1 && LANGS.filter((l) => langs.has(l.id)).map((l) => (
                     <button
                       key={l.id}
                       type="button"
@@ -547,6 +529,17 @@ export function JsVisualizer() {
                       {l.label}
                     </button>
                   ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPlaying(false);
+                    setMode("edit");
+                  }}
+                  className="ml-auto inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-slate-100"
+                >
+                  <PencilEdit01Icon size={14} /> Edit code
+                </button>
                 </div>
               )}
               {viewing ? (

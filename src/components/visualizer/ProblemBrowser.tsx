@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CheckCircle2, LayoutGrid, Search } from "lucide-react";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { CheckCircle2, Search } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { ALL_PROBLEMS as PROBLEMS } from "@/lib/visualizer/catalog";
 import { displayNumber, levelOf, LEVELS, PRE_DSA_GROUPS, PROBLEM_GROUPS, type Level, type Problem } from "@/lib/visualizer/problem-types";
@@ -28,8 +28,7 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
 }
 
 /** Every question as a filterable grid: search, difficulty, pattern, done / to do. */
-export function ProblemBrowser({ currentId, done, onPick }: { currentId: string | null; done: Set<string>; onPick: (id: string) => void }) {
-  const [open, setOpen] = useState(false);
+export function ProblemBrowser({ currentId, done, onPick, open, onOpenChange: setOpen }: { currentId: string | null; done: Set<string>; onPick: (id: string) => void; open: boolean; onOpenChange: (open: boolean) => void }) {
   const [query, setQuery] = useState("");
   const [difficulty, setDifficulty] = useState<Problem["difficulty"] | "All">("All");
   const [group, setGroup] = useState<string>("All");
@@ -53,18 +52,6 @@ export function ProblemBrowser({ currentId, done, onPick }: { currentId: string 
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <button
-          type="button"
-          className="inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-600 bg-slate-800 px-3 text-sm font-medium text-slate-100 transition-colors hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-        >
-          <LayoutGrid className="h-4 w-4" aria-hidden="true" />
-          All questions
-          <span className="rounded bg-emerald-500/20 px-1.5 text-xs text-emerald-200">
-            {doneCount}/{PROBLEMS.length}
-          </span>
-        </button>
-      </DialogTrigger>
       <DialogContent className="flex max-h-[90vh] max-w-5xl flex-col gap-3 border-slate-700 bg-slate-900 text-slate-100">
         <DialogHeader>
           <DialogTitle>All {PROBLEMS.length} questions</DialogTitle>
