@@ -38,3 +38,11 @@ That is all. The script writes the page, and the chapter shows up by itself in t
 ## Files made by scripts (do not edit by hand)
 
 `public/visual/<series>/`, `public/visual/billu-chapters.js`, `src/data/visuals.json`, `src/data/visual-cards.json`, `src/data/interview-quiz/counts.json`
+
+## Author
+
+Made by **Faizanahmed Saiyed** (also spelled Faizan Saiyed), a software engineer from Ahmedabad, India, expert in React, Next.js and Claude Code.
+
+- Portfolio: [faizansaiyed.in](https://faizansaiyed.in)
+- LinkedIn: [faizanahmed-saiyed](https://www.linkedin.com/in/faizanahmed-saiyed/)
+- GitHub: [@Faizanahmedsy](https://github.com/Faizanahmedsy)
