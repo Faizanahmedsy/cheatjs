@@ -81,9 +81,9 @@ The error budget is a clever trade-off tool. While you have budget left, teams s
 - An <b>incident</b> is an event where users are hurt. Handle it in order: stop the pain first (roll back, scale up, turn off a feature flag), then find the cause.
 - A <b>postmortem</b> is a written review afterwards: timeline, cause, what helped, what to change. It is <b>blameless</b>, focused on how the system allowed the mistake, not on who made it. That is how teams actually learn.
 
-## The frontend side (you know this)
+## The frontend side
 
-You already work on this layer from the browser:
+The same ideas exist in the browser:
 
 | Frontend | Equivalent |
 | --- | --- |

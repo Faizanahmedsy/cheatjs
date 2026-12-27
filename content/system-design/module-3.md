@@ -67,7 +67,7 @@ GROUP BY lesson_id;
 
 -- change
 INSERT INTO progress (user_id, lesson_id, done_at) VALUES (42, 7, now());
-UPDATE users SET name = 'Faizan' WHERE id = 42;
+UPDATE users SET name = 'Meena' WHERE id = 42;
 DELETE FROM progress WHERE user_id = 42 AND lesson_id = 7;
 ```
 

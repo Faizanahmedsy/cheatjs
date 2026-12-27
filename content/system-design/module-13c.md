@@ -1,5 +1,5 @@
 <callout icon="" color="blue_bg">
-<b>In one line.</b> Eight more designs in short form: the key insight, the picture in words, and two deep dives each. Then frontend system design, the area where you are already strongest.
+<b>In one line.</b> Eight more designs in short form: the key insight, the picture in words, and two deep dives each. Then frontend system design.
 </callout>
 
 ## How to read this page
@@ -96,7 +96,7 @@ For each design, learn the <b>key insight</b> (the one idea that makes the answe
 
 ## Frontend system design
 
-This is where your experience counts. For frontend roles, you are asked to design a UI system, not a backend. Use the same method: clarify, then API and data, then components and state, then performance and failure.
+For frontend roles, you are asked to design a UI system, not a backend. Use the same method: clarify, then API and data, then components and state, then performance and failure.
 
 ### The method for UI questions
 

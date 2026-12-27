@@ -14,7 +14,7 @@ A <b>static</b> response is a file that already exists, sent as it is. A built N
 
 A <b>dynamic</b> response is built at request time by running code. "Your progress: 12 of 40 lessons" depends on who is asking and what the database says right now.
 
-You already use both in Next.js. Statically generated pages are static. API routes (`/api/progress`), Server Components that read a database, and Server Actions are dynamic. The backend behind a React app is simply "the dynamic part, run on a server you control".
+Next.js, for example, has both. Statically generated pages are static. API routes (`/api/progress`), Server Components that read a database, and Server Actions are dynamic. The backend behind a React app is simply "the dynamic part, run on a server you control".
 
 ## The life of one request
 

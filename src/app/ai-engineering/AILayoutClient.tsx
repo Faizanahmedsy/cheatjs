@@ -33,7 +33,7 @@ export default function AILayoutClient({
           className="mb-2 flex items-center gap-3 rounded-md border border-cyan-500/30 bg-cyan-500/5 px-3 py-2 text-sm font-medium text-cyan-300 transition-colors hover:bg-cyan-500/10"
         >
           <FlaskConical className="h-4 w-4" />
-          <span>Visual Lab</span>
+          <span>In-Depth Visuals</span>
           <span className="ml-auto text-[10px] uppercase tracking-wider text-cyan-400/70">animated</span>
         </Link>
         {aiGroups.map((group) => (
@@ -67,7 +67,7 @@ export default function AILayoutClient({
     </ScrollArea>
   );
 
-  // The Visual Lab has its own three-column layout, so it gets the full width.
+  // The In-Depth Visuals has its own three-column layout, so it gets the full width.
   if (inLab) return <>{children}</>;
 
   return (

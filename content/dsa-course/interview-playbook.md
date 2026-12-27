@@ -117,7 +117,7 @@ Then try the smallest and the weirdest input. If you find a bug, say "good, that
 | Frontend round | JS fundamentals, React, a UI to build | Debounce, throttle, promises, polyfills, a to-do or autocomplete component |
 | Behavioural | Stories with a clear outcome | Prepare 5 stories using situation, action, result |
 
-For a frontend engineer, DSA rounds usually stay at easy and medium level: arrays, strings, hash maps, two pointers, sliding window, stacks, trees, BFS and DFS, plus a little DP. Do not skip the frontend-specific questions either (debounce, flatten an object, deep clone, promise utilities).
+For frontend roles, DSA rounds usually stay at easy and medium level: arrays, strings, hash maps, two pointers, sliding window, stacks, trees, BFS and DFS, plus a little DP. Do not skip the frontend-specific questions either (debounce, flatten an object, deep clone, promise utilities).
 
 ## How to practise
 

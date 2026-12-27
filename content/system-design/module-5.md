@@ -121,7 +121,7 @@ Caches create their own failure modes. Know their names; they appear in intervie
 
 ## Eviction: what to throw away
 
-A cache has limited memory. When full, it must drop something. The usual rule is <b>LRU</b> (least recently used): throw away whatever has gone longest without being touched. It is implemented with a hash map and a linked list, and appears as the "LRU cache" interview problem. See the step-by-step in the Deep Dive: [LRU cache](/deep-dive/lru-cache).
+A cache has limited memory. When full, it must drop something. The usual rule is <b>LRU</b> (least recently used): throw away whatever has gone longest without being touched. It is implemented with a hash map and a linked list, and appears as the "LRU cache" interview problem. See the step-by-step in the in-depth visual: [LRU cache](/deep-dive/lru-cache).
 
 ## The AWS names
 

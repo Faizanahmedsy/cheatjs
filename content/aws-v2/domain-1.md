@@ -4,7 +4,7 @@
 
 ## 1.1 Design secure access to AWS resources
 
-Topics to cover, in this order:
+Topics in this section:
 
 1. Shared responsibility model (what AWS secures vs what you secure)
 2. Root user, IAM users, groups, MFA and best practices
@@ -934,9 +934,9 @@ Topics to cover, in this order:
 
 🔁 ONE-LINE RECAP<br />AWS RAM lets accounts share supported resources while the owner retains ownership.
 
-## ✅ Batch 1 done: topics 1–20
+## Quick review: topics 1–20
 
-### Batch 1 Cheat Sheet
+### Cheat sheet
 
 - EC2 operating-system patches → Customer responsibility.
 - Physical data-center security → AWS responsibility.
@@ -987,11 +987,10 @@ A. Root access key  B. IAM role through an instance profile  C. Shared IAM passw
 
 <b>Answer: B.</b> EC2 receives temporary role credentials through the instance profile.
 
-⏳ Additional topics for this section will be added in Batch 2.
 
-## ✅ Batch 1 done: topics 1–20
+## Quick review: topics 1–20
 
-### Batch 1 Cheat Sheet
+### Cheat sheet
 
 - EC2 operating-system patches → Customer responsibility.
 - Physical data-center security → AWS responsibility.
@@ -1042,11 +1041,10 @@ A. Root access key  B. IAM role through an instance profile  C. Shared IAM passw
 
 <b>Answer: B.</b> EC2 receives temporary role credentials through the instance profile.
 
-⏳ Additional topics for this section will be added in Batch 2.
 
 ## 1.2 Design secure workloads and applications
 
-Topics to cover, in this order:
+Topics in this section:
 
 1. VPC basics: CIDR, public vs private subnets, internet gateway, route tables
 2. Security groups vs NACLs (stateful vs stateless)
@@ -2332,7 +2330,7 @@ Topics to cover, in this order:
 
 ## 1.3 Determine appropriate data security controls
 
-Topics to cover, in this order:
+Topics in this section:
 
 1. Encryption at rest vs in transit
 2. KMS: AWS managed vs customer managed keys, key policies, rotation, envelope encryption
@@ -2467,9 +2465,9 @@ Topics to cover, in this order:
 
 🔁 ONE-LINE RECAP<br />KMS manages encryption keys; customer managed keys provide the greatest customer control over policies, grants, and supported rotation.
 
-## ✅ Batch 2 done: topics 21–40
+## Quick review: topics 21–40
 
-### Batch 2 Cheat Sheet
+### Cheat sheet
 
 - Stateful resource firewall → Security group.
 - Stateless subnet filter with explicit Deny → NACL.

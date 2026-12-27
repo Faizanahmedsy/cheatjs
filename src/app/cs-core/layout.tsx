@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   title: "CS Core: OS, networks, DBMS and OOP for interviews",
-  description: "Operating systems, computer networks, DBMS, OOP and low-level design for product company interviews, in plain words, with worked examples, answers to say aloud and one-page revision sheets.",
+  description: "Operating systems, computer networks, DBMS, OOP and low-level design for software interviews, in plain words, with worked examples, answers to say aloud and one-page revision sheets.",
   path: "/cs-core",
   keywords: ["CS fundamentals", "operating system interview questions", "computer networks interview", "DBMS interview questions", "OOP and SOLID", "low level design"],
 });

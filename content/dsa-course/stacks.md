@@ -43,7 +43,7 @@ console.log(isValid("{[()]}"));   // true
 console.log(isValid("([)]"));     // false
 ```
 
-See it step by step in the [valid-parentheses Deep Dive](/deep-dive/valid-parentheses).
+See it step by step in the [valid-parentheses in-depth visual](/deep-dive/valid-parentheses).
 
 ## Pattern 2: evaluate expressions (LeetCode 150)
 
@@ -113,7 +113,7 @@ console.log(simplifyPath("/a/./b/../../c/"));   // "/c"
 
 Slow way: for each day, scan forward. O(n squared).
 
-<b>Idea</b>: keep a stack of the days still waiting for a warmer day. Their temperatures are always in non-increasing order from bottom to top, which is why it is called a monotonic stack. When a new warmer day arrives, it answers all the waiting days that are colder, popping them. Watch it in the [monotonic-stack Deep Dive](/deep-dive/monotonic-stack).
+<b>Idea</b>: keep a stack of the days still waiting for a warmer day. Their temperatures are always in non-increasing order from bottom to top, which is why it is called a monotonic stack. When a new warmer day arrives, it answers all the waiting days that are colder, popping them. Watch it in the [monotonic-stack in-depth visual](/deep-dive/monotonic-stack).
 
 ```js
 function dailyTemperatures(temps) {

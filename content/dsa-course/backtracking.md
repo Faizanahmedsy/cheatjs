@@ -21,7 +21,7 @@ Every backtracking problem is a tree of choices. For the subsets of `[1, 2, 3]`,
         ...
 ```
 
-Each path from the top to the bottom is one answer. The algorithm is just a depth-first walk of this tree, building the current answer as it goes down and <b>removing the last choice as it comes back up</b>. See it in the [subsets-backtracking Deep Dive](/deep-dive/subsets-backtracking).
+Each path from the top to the bottom is one answer. The algorithm is just a depth-first walk of this tree, building the current answer as it goes down and <b>removing the last choice as it comes back up</b>. See it in the [subsets-backtracking in-depth visual](/deep-dive/subsets-backtracking).
 
 ## The template: choose, explore, un-choose
 

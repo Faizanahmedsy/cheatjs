@@ -31,7 +31,7 @@ Put one pointer at each end. Look at the sum.
 - Sum too big? The right value is too big for anything remaining, so move `right` down.
 - Equal? Done.
 
-Each step discards one whole value, so the pointers meet after at most n steps. The picture is in the [two-pointers Deep Dive](/deep-dive/two-pointers).
+Each step discards one whole value, so the pointers meet after at most n steps. The picture is in the [two-pointers in-depth visual](/deep-dive/two-pointers).
 
 ## Template 1: opposite ends (sorted data)
 
@@ -138,7 +138,7 @@ Why move the shorter side? The water level is limited by it. Keeping it and shri
 
 ## Template 5: partition by color (Dutch flag)
 
-Sort an array of 0s, 1s and 2s in one pass (LeetCode 75). Keep three zones: zeros on the left, twos on the right, unknown in the middle. See the [sort-colors Deep Dive](/deep-dive/sort-colors).
+Sort an array of 0s, 1s and 2s in one pass (LeetCode 75). Keep three zones: zeros on the left, twos on the right, unknown in the middle. See the [sort-colors in-depth visual](/deep-dive/sort-colors).
 
 ```js
 function sortColors(colors) {
@@ -165,7 +165,7 @@ console.log(sortColors([2, 0, 2, 1, 1, 0]));   // [0,0,1,1,2,2]
 
 ## Trapping rain water
 
-How much rain stays between bars? (LeetCode 42) At each position the water is `min(tallest on left, tallest on right) - height`. Two pointers can track both maximums in one pass. Watch it in the [trapping-rain-water Deep Dive](/deep-dive/trapping-rain-water).
+How much rain stays between bars? (LeetCode 42) At each position the water is `min(tallest on left, tallest on right) - height`. Two pointers can track both maximums in one pass. Watch it in the [trapping-rain-water in-depth visual](/deep-dive/trapping-rain-water).
 
 ```js
 function trap(heights) {

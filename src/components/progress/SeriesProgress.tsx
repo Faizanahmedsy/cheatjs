@@ -23,7 +23,7 @@ export function useContinue(): { href: string; title: string; plain: boolean } |
   const { study } = useStudy();
   const text = study.last;
   const bird = study.bird;
-  if (bird && (!text || bird.t >= text.t)) return { href: bird.href, title: bird.title.replace(/ Bird.s Eye/, " Visuals"), plain: true };
+  if (bird && (!text || bird.t >= text.t)) return { href: bird.href, title: bird.title.replace(/ Bird.s Eye/, " Quick Visuals"), plain: true };
   return text ? { href: `${text.href}?resume=1`, title: text.title, plain: false } : null;
 }
 

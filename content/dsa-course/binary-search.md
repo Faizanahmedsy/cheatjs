@@ -23,7 +23,7 @@ O(n). Fine for 10 items, slow for 100,000 asked many times.
 
 ## The idea
 
-Keep a range `[lo, hi]` that must contain the answer. Look at the middle. Compare. Throw away the half that cannot contain the answer. Repeat until one candidate is left. The range halves each time, so it takes log n steps. Watch it in the [binary-search Deep Dive](/deep-dive/binary-search).
+Keep a range `[lo, hi]` that must contain the answer. Look at the middle. Compare. Throw away the half that cannot contain the answer. Repeat until one candidate is left. The range halves each time, so it takes log n steps. Watch it in the [binary-search in-depth visual](/deep-dive/binary-search).
 
 ## Template 1: find an exact value
 
@@ -113,7 +113,7 @@ console.log(findMin([4, 5, 6, 7, 0, 1, 2]));   // 0
 
 ### Search in a rotated array (LeetCode 33)
 
-At every step, at least one half is properly sorted. Check whether the target lies inside the sorted half. See the [search-rotated-array Deep Dive](/deep-dive/search-rotated-array).
+At every step, at least one half is properly sorted. Check whether the target lies inside the sorted half. See the [search-rotated-array in-depth visual](/deep-dive/search-rotated-array).
 
 ```js
 function searchRotated(rotated, target) {
@@ -163,7 +163,7 @@ console.log(searchMatrix([[1, 3, 5, 7], [10, 11, 16, 20], [23, 30, 34, 60]], 3))
 
 This is the big idea that makes binary search a whole category. You do not search an array. You search the <b>range of possible answers</b>, and you only need a function `canDo(x)` that says yes or no, where the answers look like `no no no yes yes yes`.
 
-Example: Koko eats bananas (LeetCode 875). There are piles of bananas and h hours. What is the slowest eating speed that still finishes in time? A faster speed always works if a slower one does, so the answers are monotonic. See the [binary-search-on-answer Deep Dive](/deep-dive/binary-search-on-answer).
+Example: Koko eats bananas (LeetCode 875). There are piles of bananas and h hours. What is the slowest eating speed that still finishes in time? A faster speed always works if a slower one does, so the answers are monotonic. See the [binary-search-on-answer in-depth visual](/deep-dive/binary-search-on-answer).
 
 ```js
 function minEatingSpeed(piles, h) {

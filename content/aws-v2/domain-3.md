@@ -4,7 +4,7 @@
 
 ## 3.1 High-performing and scalable storage
 
-Topics to cover, in this order:
+Topics in this section:
 
 1. Block vs file vs object storage
 2. EBS volume types (gp3, io2, st1, sc1), IOPS vs throughput, instance store
@@ -378,9 +378,9 @@ Topics to cover, in this order:
 
 🔁 ONE-LINE RECAP<br />Storage Gateway keeps familiar hybrid storage interfaces; DataSync moves and synchronizes data between locations.
 
-## ✅ Batch 5 — topics 81–100
+## Quick review: topics 81–100
 
-### Batch 5 review sheet
+### Cheat sheet
 
 - Check standby capacity limits → Service Quotas in each Region.
 - Trace a slow distributed request → X-Ray.
@@ -427,7 +427,7 @@ Topics to cover, in this order:
 
 ## 3.2 High-performing and elastic compute
 
-Topics to cover, in this order:
+Topics in this section:
 
 1. EC2 instance families (general, compute, memory, storage, accelerated) and placement groups
 2. EC2 Auto Scaling: policies (target tracking, step, scheduled, predictive), metrics, cooldowns
@@ -444,7 +444,7 @@ Topics to cover, in this order:
 
 ## 3.3 High-performing databases
 
-Topics to cover, in this order:
+Topics in this section:
 
 1. Database types: relational, key-value, document, graph, in-memory, columnar
 2. RDS engines and instance/storage choices (IOPS)
@@ -461,7 +461,7 @@ Topics to cover, in this order:
 
 ## 3.4 High-performing and scalable networks
 
-Topics to cover, in this order:
+Topics in this section:
 
 1. IP addressing and CIDR, subnet tiers, routing
 2. ALB vs NLB vs GWLB
@@ -477,7 +477,7 @@ Topics to cover, in this order:
 
 ## 3.5 High-performing data ingestion and transformation
 
-Topics to cover, in this order:
+Topics in this section:
 
 1. Batch vs streaming ingestion
 2. Kinesis Data Streams vs Amazon Data Firehose vs MSK

@@ -11,7 +11,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const l = AWS_LESSONS.find((x) => x.slug === slug);
-  return l ? pageMeta({ title: `${l.title}: AWS Lab`, description: l.problem, path: `/aws-lab/${l.slug}`, keywords: [l.title, "AWS", "SAA-C03"] }) : {};
+  return l ? pageMeta({ title: `${l.title}: AWS In-Depth Visuals`, description: l.problem, path: `/aws-lab/${l.slug}`, keywords: [l.title, "AWS", "SAA-C03"] }) : {};
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
@@ -20,7 +20,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (!l) notFound();
   return (
     <>
-      <JsonLd data={lessonLd({ name: l.title, description: l.problem, path: `/aws-lab/${slug}`, section: "AWS Lab", sectionPath: "/aws-lab" })} />
+      <JsonLd data={lessonLd({ name: l.title, description: l.problem, path: `/aws-lab/${slug}`, section: "AWS In-Depth Visuals", sectionPath: "/aws-lab" })} />
       <AwsLesson slug={slug} />
     </>
   );

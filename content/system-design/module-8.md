@@ -64,7 +64,7 @@ Because a JWT cannot be revoked easily, give it a short life (say 15 minutes) an
 
 ### Where does the frontend keep it
 
-You will be asked this as a frontend developer.
+This is a common interview question, most of all for frontend roles.
 
 | Place | Risk | Notes |
 | --- | --- | --- |

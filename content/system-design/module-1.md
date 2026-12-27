@@ -173,7 +173,7 @@ A <b>round trip</b> is a message there and the answer back. Light in fibre moves
 
 ## CORS, from the server's side
 
-You have met the CORS error as a frontend developer. Here is the server's view. A browser stops a web page from reading responses from a different origin (a different domain, port or protocol) unless that server says "yes, this origin may read me". The server says it with a response header such as `Access-Control-Allow-Origin`.
+If you have ever called an API from a web page, you have probably met the CORS error. Here is the server's view. A browser stops a web page from reading responses from a different origin (a different domain, port or protocol) unless that server says "yes, this origin may read me". The server says it with a response header such as `Access-Control-Allow-Origin`.
 
 Two things are worth remembering:
 

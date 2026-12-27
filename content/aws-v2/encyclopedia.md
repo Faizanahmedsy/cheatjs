@@ -1,5 +1,5 @@
 <callout icon="⭐" color="yellow_bg">
-Every service listed in the official SAA-C03 exam guide. <b>Priority stars:</b> ⭐⭐⭐ = core, asked a lot · ⭐⭐ = know it well · ⭐ = just know what it does. Deep notes for each service will be added inside the domain pages.
+Every service listed in the official SAA-C03 exam guide. <b>Priority stars:</b> ⭐⭐⭐ = core, asked a lot · ⭐⭐ = know it well · ⭐ = just know what it does.
 </callout>
 
 ## 🖥️ Compute
@@ -193,5 +193,5 @@ Every service listed in the official SAA-C03 exam guide. <b>Priority stars:</b> 
 | ⭐ Amazon Kinesis Video Streams | Live CCTV feed into the cloud | Ingest and store video streams | "video streams", "cameras" |
 
 <callout icon="🚧" color="gray_bg">
-<b>Coming soon:</b> full 3-level notes (Like I'm 5 → Explained simply → Exam lens) for each ⭐⭐⭐ and ⭐⭐ service, written inside the domain pages by AI.
+<b>Coming soon:</b> full 3-level notes (Like I'm 5 → Explained simply → Exam lens) for each ⭐⭐⭐ and ⭐⭐ service.
 </callout>

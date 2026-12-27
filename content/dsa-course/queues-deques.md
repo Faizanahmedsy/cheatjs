@@ -171,7 +171,7 @@ Given an array and a window size k, return the maximum of every window.
 3. Remove from the <b>front</b> if that index has left the window.
 4. The front is the window's maximum.
 
-See it in the [sliding-window-maximum Deep Dive](/deep-dive/sliding-window-maximum).
+See it in the [sliding-window-maximum in-depth visual](/deep-dive/sliding-window-maximum).
 
 ```js
 function maxSlidingWindow(numbers, k) {

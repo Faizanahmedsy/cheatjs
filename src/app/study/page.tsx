@@ -30,7 +30,7 @@ export default async function StudyPage() {
       <OfflineButton
         packs={[
           { id: "lessons", label: "Lessons and flashcards", urls: ["/", "/study", "/flashcards", ...lessons] },
-          { id: "visuals", label: "Visuals", urls: ["/", "/explainers", ...VISUAL_PAGES.map((v) => `/visual/${v}`)] },
+          { id: "visuals", label: "Quick Visuals", urls: ["/", "/explainers", ...VISUAL_PAGES.map((v) => `/visual/${v}`)] },
         ]}
       />
     </main>

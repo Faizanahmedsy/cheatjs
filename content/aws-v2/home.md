@@ -1,5 +1,5 @@
 <callout icon="⭐" color="blue_bg">
-<b>Single source of truth.</b> Everything for the SAA-C03 exam lives on this page and its subpages. If it is not here, it is not part of the plan.
+<b>Start here.</b> This page is the full map of the SAA-C03 notes. Follow the domains in order, or jump to the one you need.
 </callout>
 
 <table-of-contents />
@@ -22,29 +22,7 @@
 1. Read the <b>Scenario Question Playbook</b> subpage first. It teaches you how to think like the exam.
 2. Study domain by domain (Domain 1 → 4). Domain 1 is the biggest (30%).
 3. Use the <b>AWS Services Encyclopedia</b> subpage whenever you meet a service name you don't know.
-4. Tick the progress tracker below as each topic is done.
 
-## 📊 Progress tracker
-
-- [ ] Scenario Question Playbook read
-- [ ] Services Encyclopedia skimmed once
-- [x] Domain 1 · 1.1 Secure access to AWS resources
-- [x] Domain 1 · 1.2 Secure workloads and applications
-- [x] Domain 1 · 1.3 Data security controls
-- [x] Domain 2 · 2.1 Scalable and loosely coupled architectures
-- [ ] Domain 2 · 2.2 Highly available and fault-tolerant architectures
-- [ ] Domain 3 · 3.1 High-performing storage
-- [ ] Domain 3 · 3.2 High-performing compute
-- [ ] Domain 3 · 3.3 High-performing databases
-- [ ] Domain 3 · 3.4 High-performing networks
-- [ ] Domain 3 · 3.5 Data ingestion and transformation
-- [ ] Domain 4 · 4.1 Cost-optimized storage
-- [ ] Domain 4 · 4.2 Cost-optimized compute
-- [ ] Domain 4 · 4.3 Cost-optimized databases
-- [ ] Domain 4 · 4.4 Cost-optimized networks
-- [ ] Full practice test 1 (score: \_\_ )
-- [ ] Full practice test 2 (score: \_\_ )
-- [ ] Full practice test 3 (score: \_\_ )
 
 ## 📚 Full syllabus (official SAA-C03 exam guide)
 

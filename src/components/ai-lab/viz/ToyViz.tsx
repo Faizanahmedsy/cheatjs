@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * "Billu Toy Town" versions of the lab's most common centre visuals, matching the DSA / AWS Deep Dive:
+ * "Billu Toy Town" versions of the lab's most common centre visuals, matching the DSA / AWS In-Depth Visuals:
  * chunky blocks with an ink outline and a solid drop "depth", big rounded type, things that pop in one by one.
  * Colours come from the .lab-toy palette, so the same drawing works on warm paper (day) and green-black (night).
  * Kinds without a toy version fall back to the normal VizView inside a toy frame.

@@ -35,7 +35,7 @@ Walk through the array. At each item, you carry the best sum of a subarray <i>en
 - Extend: add this item to the stretch you were carrying.
 - Restart: throw away what you carried and begin again at this item.
 
-If what you carried is negative, it can only hurt, so restart. Formula: <b>endingHere = max(item, endingHere + item)</b>. The best answer is the largest `endingHere` ever seen. Step through it in the [kadane Deep Dive](/deep-dive/kadane).
+If what you carried is negative, it can only hurt, so restart. Formula: <b>endingHere = max(item, endingHere + item)</b>. The best answer is the largest `endingHere` ever seen. Step through it in the [kadane in-depth visual](/deep-dive/kadane).
 
 ```js
 function maxSubarray(numbers) {
@@ -119,7 +119,7 @@ console.log(mergeIntervals([[1, 3], [2, 6], [8, 10], [15, 18]]));
 // [[1,6],[8,10],[15,18]]
 ```
 
-Use `Math.max` for the end: `[1, 10]` followed by `[2, 3]` must stay `[1, 10]`. The [merge-intervals Deep Dive](/deep-dive/merge-intervals) shows the sweep.
+Use `Math.max` for the end: `[1, 10]` followed by `[2, 3]` must stay `[1, 10]`. The [merge-intervals in-depth visual](/deep-dive/merge-intervals) shows the sweep.
 
 ### Insert interval (LeetCode 57)
 

@@ -47,7 +47,7 @@ const COURSES_LD = {
 
 /** Where a subject's card leads: its main lessons. */
 const HOME_DOOR: Record<string, string> = Object.fromEntries(
-  SUBJECTS.map((s) => [s.id, (s.tabs.find((t) => ["Course", "Visual Lab", "Lessons", "Cheatsheets"].includes(t.label)) ?? s.tabs[0]).href]),
+  SUBJECTS.map((s) => [s.id, (["Course", "In-Depth Visuals", "Lessons", "Cheatsheets"].map((n) => s.tabs.find((t) => t.label === n)).find(Boolean) ?? s.tabs[0]).href]),
 );
 
 export default function Home() {
@@ -76,8 +76,8 @@ export default function Home() {
 
       <section aria-labelledby="start-here" className="mt-10">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 id="start-here" className="text-sm font-medium uppercase tracking-wide text-cyan-300">Start here: Visuals</h2>
-          <Link href="/explainers" className="text-sm text-slate-400 hover:text-slate-100">All visuals</Link>
+          <h2 id="start-here" className="text-sm font-medium uppercase tracking-wide text-cyan-300">Start here: Quick Visuals</h2>
+          <Link href="/explainers" className="text-sm text-slate-400 hover:text-slate-100">See all</Link>
         </div>
         <ul className="mt-3 grid gap-3 sm:grid-cols-2">
           {VISUAL_GROUPS.map((g) => {
@@ -114,7 +114,7 @@ export default function Home() {
           })}
         </ul>
         <p className="mt-3 text-sm text-slate-500">
-          Every topic below comes in three forms: <span className={`font-semibold ${FORMAT_COLOR.visual.text}`}>Visual</span> to watch, <span className={`font-semibold ${FORMAT_COLOR.text.text}`}>Text</span> to read and <span className={`font-semibold ${FORMAT_COLOR.quiz.text}`}>Quiz</span> to test yourself.
+          Every topic below comes in three forms: <span className={`font-semibold ${FORMAT_COLOR.visual.text}`}>Visual</span> (a quick look, then in depth), <span className={`font-semibold ${FORMAT_COLOR.text.text}`}>Text</span> to read and <span className={`font-semibold ${FORMAT_COLOR.quiz.text}`}>Quiz</span> to test yourself.
         </p>
       </section>
 

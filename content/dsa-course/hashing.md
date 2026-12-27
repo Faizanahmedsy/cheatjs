@@ -31,7 +31,7 @@ A hash map has a row of buckets. To store a key:
 2. That number, taken modulo the number of buckets, picks a bucket.
 3. The key and value go into that bucket.
 
-To look the key up, repeat steps 1 and 2 and open that one bucket. You never scan the others. See it run in the [hash-map-internals Deep Dive](/deep-dive/hash-map-internals).
+To look the key up, repeat steps 1 and 2 and open that one bucket. You never scan the others. See it run in the [hash-map-internals in-depth visual](/deep-dive/hash-map-internals).
 
 Two keys may land in the same bucket. That is a <b>collision</b>. The bucket then holds a short list, and the lookup checks that small list. As long as the map keeps buckets few per key (it grows when it gets crowded), lookups stay O(1) on average.
 
@@ -85,7 +85,7 @@ function twoSum(numbers, target) {
 console.log(twoSum([2, 7, 11, 15], 9));   // [0, 1]
 ```
 
-Storing after the check means a number is never paired with itself. One pass: O(n) time, O(n) space. See it in the [two-sum Deep Dive](/deep-dive/two-sum-hash).
+Storing after the check means a number is never paired with itself. One pass: O(n) time, O(n) space. See it in the [two-sum in-depth visual](/deep-dive/two-sum-hash).
 
 ## Pattern 3: counting
 
@@ -119,11 +119,11 @@ function groupAnagrams(words) {
 console.log(groupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"]));
 ```
 
-The key is the idea. Any time items must be grouped, ask: what value is the same for items in one group? See the [group-anagrams Deep Dive](/deep-dive/group-anagrams).
+The key is the idea. Any time items must be grouped, ask: what value is the same for items in one group? See the [group-anagrams in-depth visual](/deep-dive/group-anagrams).
 
 ## Pattern 5: remember an index or a position
 
-"Longest consecutive sequence" (LeetCode 128): put every number in a Set. Only start counting from numbers that have no predecessor (`value - 1` is not in the Set), then walk up. Every number is visited at most twice, so it is O(n). See the [Deep Dive](/deep-dive/longest-consecutive-sequence).
+"Longest consecutive sequence" (LeetCode 128): put every number in a Set. Only start counting from numbers that have no predecessor (`value - 1` is not in the Set), then walk up. Every number is visited at most twice, so it is O(n). See the [in-depth visual](/deep-dive/longest-consecutive-sequence).
 
 ```js
 function longestConsecutive(numbers) {

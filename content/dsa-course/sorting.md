@@ -23,7 +23,7 @@ Because interviewers ask how they work, because merge sort and quick sort teach 
 
 ## The three simple ones (O(n squared))
 
-You will not use these in production, but they are the clearest way to see sorting at work. Step through each in the Deep Dives: [bubble](/deep-dive/bubble-sort), [selection](/deep-dive/selection-sort), [insertion](/deep-dive/insertion-sort).
+You will not use these in production, but they are the clearest way to see sorting at work. Step through each in the in-depth visuals: [bubble](/deep-dive/bubble-sort), [selection](/deep-dive/selection-sort), [insertion](/deep-dive/insertion-sort).
 
 ```js
 function insertionSort(numbers) {
@@ -46,7 +46,7 @@ Insertion sort is genuinely useful when data is <b>almost sorted</b>: it is near
 
 ## Merge sort: divide and conquer
 
-Split the array in half. Sort each half (by the same method, recursively). Then merge the two sorted halves by repeatedly taking the smaller front item. See it in the [merge-sort Deep Dive](/deep-dive/merge-sort).
+Split the array in half. Sort each half (by the same method, recursively). Then merge the two sorted halves by repeatedly taking the smaller front item. See it in the [merge-sort in-depth visual](/deep-dive/merge-sort).
 
 ```js
 function mergeSort(numbers) {
@@ -79,7 +79,7 @@ Merge sort is the sort of choice for <b>linked lists</b> and for data too big fo
 
 ## Quick sort: pivot and partition
 
-Pick a pivot. Rearrange so everything smaller is on the left and everything bigger is on the right. The pivot is now in its final place. Repeat on each side. See the [quick-sort Deep Dive](/deep-dive/quick-sort).
+Pick a pivot. Rearrange so everything smaller is on the left and everything bigger is on the right. The pivot is now in its final place. Repeat on each side. See the [quick-sort in-depth visual](/deep-dive/quick-sort).
 
 ```js
 function quickSort(numbers, low = 0, high = numbers.length - 1) {

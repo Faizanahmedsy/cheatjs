@@ -4,7 +4,7 @@
 
 ## Who this is for
 
-You write real code but never studied DSA properly, or you forgot it. You want to pass coding rounds at product companies without memorising 500 solutions. This course teaches the <b>pattern</b> behind each problem, so a new problem looks like an old friend.
+You know the basics of a programming language, but you never studied DSA properly, or you forgot it. You want to pass coding rounds without memorising 500 solutions. This course teaches the <b>pattern</b> behind each problem, so a new problem looks like an old friend.
 
 ## How a lesson works
 
@@ -156,8 +156,8 @@ Whatever the plan, solve problems yourself first, then re-solve them the next da
 
 ## Use it with the rest of Billu Class
 
-- <b>Visual Lab</b>: watch most of these algorithms run step by step at [the Visual Lab](/visualizer).
-- <b>Deep Dive</b>: single-problem deep explanations, such as [single number with XOR](/deep-dive/single-number-xor) and [LRU cache](/deep-dive/lru-cache).
+- <b>Problems</b>: watch most of these algorithms run line by line in [Problems](/visualizer).
+- <b>In-Depth Visuals</b>: single-problem deep explanations, such as [single number with XOR](/deep-dive/single-number-xor) and [LRU cache](/deep-dive/lru-cache).
 - <b>System Design course</b>: when you finish a few lessons here, read the [Backend and System Design course](/system-design) for the other half of the interview.
 - <b>LeetCode Ki Soch</b>: the video playlist on the Ustad Billu YouTube channel walks through problems in Hinglish.
 

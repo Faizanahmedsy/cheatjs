@@ -19,7 +19,7 @@ function climbSlow(n) {
 }
 ```
 
-It is correct and terribly slow: `climbSlow(40)` takes over 300 million calls, because the same sub-problems are solved over and over. `climbSlow(5)` computes `climbSlow(3)` twice, `climbSlow(2)` three times, and so on. The picture is in the [climbing-stairs Deep Dive](/deep-dive/climbing-stairs).
+It is correct and terribly slow: `climbSlow(40)` takes over 300 million calls, because the same sub-problems are solved over and over. `climbSlow(5)` computes `climbSlow(3)` twice, `climbSlow(2)` three times, and so on. The picture is in the [climbing-stairs in-depth visual](/deep-dive/climbing-stairs).
 
 ## The two properties that say "this is DP"
 

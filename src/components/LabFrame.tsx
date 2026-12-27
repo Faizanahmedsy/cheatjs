@@ -2,16 +2,16 @@
 
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { Maximize2 } from "lucide-react";
-import { LabSidebar, type SideGroup } from "@/components/LabSidebar";
+import { FocusButton } from "@/components/LabParts";
+import { LabSidebar, TopicSwitch, type SideGroup } from "@/components/LabSidebar";
 import { useTopicList } from "@/lib/topic-list";
 import { RailTool } from "@/components/shell/RailTool";
-import { setReadingFocus, useReadingFocus } from "@/lib/reading-focus";
+import { useReadingFocus } from "@/lib/reading-focus";
 import { cn } from "@/lib/utils";
 export type FrameLesson = { slug: string; title: string; group: string };
 
 /**
- * The shared Visual Lab frame (AWS Lab, DSA Deep Dive): the same shape as the Gen AI lab.
+ * The frame of the DSA and AWS In-Depth Visuals: the same shape as the AI & ML one.
  * Top bar (list toggle, title, actions), the shared left sidebar, and a main area that scrolls by itself.
  * The open lesson unfolds into its steps in the sidebar.
  */
@@ -21,7 +21,7 @@ type Api = { setSide: (s: Side) => void; actionsEl: HTMLElement | null };
 const Ctx = createContext<Api | null>(null);
 export const useLessonFrame = () => useContext(Ctx);
 
-export function LessonFrame({ lessons, base, home, children }: { lessons: FrameLesson[]; base: string; home: string; children: ReactNode }) {
+export function LessonFrame({ lessons, base, children }: { lessons: FrameLesson[]; base: string; children: ReactNode }) {
   const pathname = usePathname();
   const active = lessons.find((l) => pathname.endsWith(`${base}/${l.slug}`));
   const activeNo = active ? lessons.indexOf(active) + 1 : 0;
@@ -57,26 +57,18 @@ export function LessonFrame({ lessons, base, home, children }: { lessons: FrameL
 
   const api = useMemo<Api>(() => ({ setSide, actionsEl }), [actionsEl]);
 
+  // The page to choose a topic is a plain page.
+  if (!active) return <Ctx.Provider value={api}>{children}</Ctx.Provider>;
+
   return (
     <Ctx.Provider value={api}>
       <div data-theme={theme} className="ai-lab reader-root flex min-h-[var(--page-h)] flex-col bg-lab-bg font-body text-lab-text lg:h-[var(--page-h)] lg:min-h-0">
         {!focus && <RailTool order={1} art="topics" label="Topics" title={listOpen ? "Hide the topic list" : "Show the topic list"} on={listOpen} onClick={toggleList} className="hidden lg:block" />}
-        <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-lab-border bg-lab-panel px-4 py-2">
-          <div className="flex min-w-0 items-baseline gap-2">
-            <span className="text-[12px] text-lab-muted">{active ? `Topic ${activeNo}` : home}</span>
-            <span className="truncate text-[15px] font-semibold">{active ? active.title : `${lessons.length} topics`}</span>
-          </div>
-          <div className="ml-auto flex flex-wrap items-center gap-2">
-            <span ref={setActionsEl} className="flex flex-wrap items-center gap-2" />
-            <button
-              onClick={() => setReadingFocus(!focus)}
-              aria-pressed={focus}
-              title="Focus: hide the site menus and the topic list"
-              className={cn("flex items-center gap-1.5 rounded-md border border-lab-border px-2.5 py-1.5 text-[11px] text-lab-muted hover:text-lab-text", !focus && "md:hidden")}
-            >
-              <Maximize2 className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">{focus ? "Unfocus" : "Focus"}</span>
-            </button>
+        <header className="flex items-center gap-2 border-b border-lab-border bg-lab-panel px-3 py-2">
+          <TopicSwitch label={`Topic ${activeNo}`} title={active.title} open={listOpen} onToggle={toggleList} plain={focus} />
+          <div className="ml-auto flex shrink-0 items-center gap-2">
+            <span ref={setActionsEl} className="flex items-center gap-2" />
+            <FocusButton />
           </div>
         </header>
         <div className={cn("grid min-h-0 flex-1 grid-cols-1 lg:grid-rows-[minmax(0,1fr)]", listOpen && !focus ? "lg:grid-cols-[250px_minmax(0,1fr)]" : "lg:grid-cols-[minmax(0,1fr)]")}>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Code, GraduationCap, Lightbulb, ListChecks, MessageSquareQuote, Play, Sigma, Sparkles } from "lucide-react";
+import { ArrowRight, ChevronDown, Code, GraduationCap, Lightbulb, ListChecks, MessageSquareQuote, Play, Sigma, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { InterviewQuestion, Level, Scenario, Viz } from "../engine/types";
 import { RichText } from "../engine/RichText";
@@ -16,7 +16,6 @@ type Props = {
   stepIndex: number;
   tab: PanelTab;
   onTab: (t: PanelTab) => void;
-  onPrev: () => void;
   onNext: () => void;
   /** Go to step 1 without auto-play. */
   onStart: () => void;
@@ -97,7 +96,7 @@ function SimpleOverview({ s, onStart, onStep }: { s: Scenario; onStart: () => vo
       </ol>
       <StartButton onStart={onStart} />
       <p className="mt-2 text-center font-body text-[11.5px] text-lab-muted">
-        Want the terms and the questions too? Switch to <span className="font-semibold text-lab-text">Interview</span> at the top.
+        Want the maths and the code too? Turn them on in <span className="font-semibold text-lab-text">Options</span>.
       </p>
     </div>
   );
@@ -155,7 +154,7 @@ function Toggle({ open, onClick, icon: Icon, children }: { open: boolean; onClic
 }
 
 type NextTopic = { num: number; title: string } | null;
-function StepDetails({ s, i, onPrev, onNext, onStart, onQuiz, nextTopic, onNextTopic }: { s: Scenario; i: number; onPrev: () => void; onNext: () => void; onStart: () => void; onQuiz: () => void; nextTopic: NextTopic; onNextTopic: () => void }) {
+function StepDetails({ s, i, onNext, onStart, onQuiz, nextTopic, onNextTopic }: { s: Scenario; i: number; onNext: () => void; onStart: () => void; onQuiz: () => void; nextTopic: NextTopic; onNextTopic: () => void }) {
   const mode = useLabMode();
   const [maths, setMaths] = useState(false);
   const [code, setCode] = useState(false);
@@ -177,20 +176,6 @@ function StepDetails({ s, i, onPrev, onNext, onStart, onQuiz, nextTopic, onNextT
   const hasMaths = !!(step.deeper?.text || step.deeper?.math?.length);
   return (
     <div>
-      <div className="mb-3 flex items-center gap-2">
-        <button onClick={onPrev} className="flex shrink-0 items-center gap-1 rounded-md border border-lab-border px-2 py-1 text-[11px] text-lab-muted hover:text-lab-text" aria-label="Back one step">
-          <ChevronLeft className="h-3.5 w-3.5" /> Back
-        </button>
-        <StepProgress i={i} total={s.steps.length} className="min-w-0 flex-1" />
-        <button
-          onClick={onNext}
-          disabled={isLast}
-          className="flex shrink-0 items-center gap-1 rounded-md border border-lab-accent px-2 py-1 text-[11px] font-semibold text-lab-accent disabled:border-lab-border disabled:text-lab-muted disabled:opacity-40"
-          aria-label="Next step"
-        >
-          Next <ChevronRight className="h-3.5 w-3.5" />
-        </button>
-      </div>
       <h2 className="text-[16px] font-semibold leading-snug text-lab-text">{step.title}</h2>
       {step.simple && (
         <div className="mt-2.5 rounded-lg border-l-4 px-3 py-2.5" style={{ borderColor: toneVar("cyan"), background: toneFill("cyan", 9) }}>
@@ -296,7 +281,7 @@ function StepDetails({ s, i, onPrev, onNext, onStart, onQuiz, nextTopic, onNextT
             className="mt-3 flex w-full items-center justify-between gap-2 rounded-lg border border-lab-accent px-3 py-3 text-left text-lab-accent hover:bg-lab-raised"
           >
             <span className="min-w-0">
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.16em]">Go to the next chapter</span>
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.16em]">Next topic</span>
               <span className="block truncate font-body text-[14px] font-medium text-lab-text">
                 {String(nextTopic.num).padStart(2, "0")} · {nextTopic.title}
               </span>
@@ -495,11 +480,11 @@ function Quiz({ s }: { s: Scenario }) {
   );
 }
 
-export function RightPanel({ scenario, stepIndex, tab, onTab, onPrev, onNext, onStart, onStep, openQuestion, onOpenQuestion, nextTopic = null, onNextTopic = () => {}, className }: Props) {
+export function RightPanel({ scenario, stepIndex, tab, onTab, onNext, onStart, onStep, openQuestion, onOpenQuestion, nextTopic = null, onNextTopic = () => {}, className }: Props) {
   const mode = useLabMode();
   const tabs: [PanelTab, string][] = [
     ["overview", "Overview"],
-    ["step", mode === "simple" ? "Explain" : "Step details"],
+    ["step", "Explain"],
     ["interview", "Interview"],
     ["quiz", "Quiz"],
   ];
@@ -531,7 +516,7 @@ export function RightPanel({ scenario, stepIndex, tab, onTab, onPrev, onNext, on
             <InterviewOverview s={scenario} onStart={onStart} />
           )
         ) : tab === "step" ? (
-          <StepDetails s={scenario} i={stepIndex} onPrev={onPrev} onNext={onNext} onStart={onStart} onQuiz={() => onTab("quiz")} nextTopic={nextTopic} onNextTopic={onNextTopic} />
+          <StepDetails s={scenario} i={stepIndex} onNext={onNext} onStart={onStart} onQuiz={() => onTab("quiz")} nextTopic={nextTopic} onNextTopic={onNextTopic} />
         ) : tab === "interview" ? (
           <Interview s={scenario} openId={openQuestion} onOpen={onOpenQuestion} />
         ) : (

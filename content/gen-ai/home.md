@@ -1,5 +1,5 @@
 <callout icon="⭐" color="blue_bg">
-<b>Single source of truth.</b> Everything for learning Generative AI lives on this page and its subpages. If it is not here, it is not part of the plan.
+<b>Start here.</b> This page is the full map of the Generative AI notes. Follow the parts in order, or jump to the one you need.
 </callout>
 
 <table-of-contents />
@@ -8,19 +8,18 @@
 
 | Item | Detail |
 | --- | --- |
-| Goal | Understand and build real Generative AI apps, and answer product-company interview questions with confidence |
-| Who it is for | A working software engineer (frontend background) who wants to move into GenAI engineering |
+| Goal | Understand and build real Generative AI apps, and answer interview questions with confidence |
+| Who it is for | Anyone who can read a little code and wants to understand or build with Generative AI |
 | Parts | 6 parts, 20 topics each = 120 topics |
 | Style | Like I'm 5 analogy, then full detail in layman words, then interview lens |
 | Code examples | JavaScript / TypeScript first (Python only when the ecosystem needs it) |
-| Freshness | AI changes every month. Always check model names, prices and limits against official docs before writing them |
+| Freshness | AI changes every month. Always check model names, prices and limits in the official docs |
 
 ## 🗺️ How to use this page
 
 1. Read the <b>Interview and Build Playbook</b> subpage first. It teaches you how to think and how to answer GenAI questions.
 2. Study part by part (Part 1 → 6). Each part has 20 topics.
 3. Use the <b>GenAI Tools and Terms Encyclopedia</b> subpage whenever you meet a tool or word you don't know.
-4. Tick the progress tracker below as each part is done.
 
 ## 📚 Full syllabus
 

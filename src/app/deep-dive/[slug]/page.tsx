@@ -20,7 +20,7 @@ export default async function DeepDivePage({ params }: { params: Promise<{ slug:
   if (!lesson) notFound();
   return (
     <>
-      <JsonLd data={lessonLd({ name: lesson.title, description: lesson.problem, path: `/deep-dive/${slug}`, section: "DSA Deep Dive", sectionPath: "/deep-dive" })} />
+      <JsonLd data={lessonLd({ name: lesson.title, description: lesson.problem, path: `/deep-dive/${slug}`, section: "DSA In-Depth Visuals", sectionPath: "/deep-dive" })} />
       <DeepDive slug={slug} />
     </>
   );

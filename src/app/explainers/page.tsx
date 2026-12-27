@@ -15,7 +15,7 @@ export default function ExplainersPage() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
       <CatHeader cat="books">
-        <h1 className="text-3xl font-bold">Visuals</h1>
+        <h1 className="text-3xl font-bold">Quick Visuals</h1>
         <p className="mt-2 text-sm opacity-80">
           Start here. Each chapter begins with a moving picture and an everyday example, then gives the technical version and a line to say in the interview.
         </p>

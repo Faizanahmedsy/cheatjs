@@ -14,7 +14,7 @@ The cheapest set of edges that connects every node is a <b>minimum spanning tree
 2. Go through them. For each edge, if its two ends are in different groups, take it and merge the groups (Union-Find from the last lesson). If they are already connected, skip it, since it would make a loop.
 3. Stop after n - 1 edges.
 
-See the picture in the [kruskal Deep Dive](/deep-dive/kruskal).
+See the picture in the [kruskal in-depth visual](/deep-dive/kruskal).
 
 ```js
 // Uses the UnionFind class from the union-find lesson

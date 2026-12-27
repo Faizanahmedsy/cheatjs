@@ -1,7 +1,7 @@
 import type { Problem, ProblemGroup } from "./problem-types";
 
 /**
- * Pre-DSA: 40 tiny warm-ups, grouped by the loop patterns from Faizan's
+ * Pre-DSA: 40 tiny warm-ups, grouped by the loop patterns of the
  * DSA hub (counter, accumulator, best so far, flags, nested pairs,
  * frequency). Numbers 1001–1040 show as P1–P40.
  */

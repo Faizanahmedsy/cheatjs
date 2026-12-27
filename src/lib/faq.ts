@@ -2,19 +2,19 @@
 export const HOME_FAQ: { q: string; a: string }[] = [
   {
     q: "Is there a simple visual explainer for AI and ML?",
-    a: "Yes. AI and ML Visuals is a free 22-chapter series that explains AI and machine learning with pictures and one running story, a chai stall. Each chapter gives a simple explanation, the technical version, and a line you can say in an interview. It needs no maths background.",
+    a: "Yes. AI and ML Quick Visuals is a free 22-chapter series that explains AI and machine learning with pictures and one running story, a chai stall. Each chapter gives a simple explanation, the technical version, and a line you can say in an interview. It needs no maths background.",
   },
   {
     q: "What is the easiest way to learn AI and ML?",
-    a: "Start with the big picture, then go deeper. In Billu Class, begin with the AI and ML Visuals series, which shows how data, a model, a loss and training fit together. Then use the Learn and Practice steps to go further. Everything is free and needs no sign up.",
+    a: "Start with the big picture, then go deeper. In Billu Class, begin with the AI and ML Quick Visuals series, which shows how data, a model, a loss and training fit together. Then open In-Depth Visuals and the notes to go further. Everything is free and needs no sign up.",
   },
   {
     q: "Is there a simple visual way to learn DSA?",
-    a: "Yes. The DSA Problems page runs 174 questions line by line so you see what each variable and pointer does. The DSA Course and Deep Dive pages explain the ideas with animations before you code.",
+    a: "Yes. The DSA Problems page runs 174 questions line by line so you see what each variable and pointer does. The DSA Course and In-Depth Visuals explain the ideas with animations before you code.",
   },
   {
     q: "Where can I learn OS, networks, DBMS and OOP for interviews?",
-    a: "CS Core in Billu Class covers all four, plus computer architecture. Each subject has its own set of visual chapters, and there are lessons with worked examples, a quiz, flashcards, a mock interview and one-page revision sheets. It is written for product company interviews and is free.",
+    a: "CS Core in Billu Class covers all four, plus computer architecture. Each subject has its own set of visual chapters, and there are lessons with worked examples, a quiz, flashcards, a mock interview and one-page revision sheets. It is written for software interviews and is free.",
   },
   {
     q: "Is Billu Class really free?",
@@ -34,7 +34,7 @@ export const HOME_FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Is it good for the AWS Solutions Architect Associate (SAA-C03) exam?",
-    a: "Yes. The AWS section has SAA-C03 notes with flashcards plus the AWS Lab, where 49 services are drawn as diagrams you can break to see how they recover.",
+    a: "Yes. The AWS section has SAA-C03 notes with flashcards plus the AWS In-Depth Visuals, where 49 services are drawn as diagrams you can break to see how they recover.",
   },
   {
     q: "Who is Ustad Billu?",

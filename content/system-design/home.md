@@ -1,5 +1,5 @@
 <callout icon="" color="blue_bg">
-<b>Who this is for.</b> You build frontends well, but when people talk about servers, databases, load balancers or "the deploy failed on the second instance", there is no picture in your head. This track builds that picture, one problem at a time, without asking you to become a backend coder.
+<b>Who this is for.</b> You can write some code, but when people talk about servers, databases, load balancers or "the deploy failed on the second instance", there is no picture in your head. This track builds that picture, one problem at a time, without asking you to become a backend coder.
 </callout>
 
 ## How every lesson works

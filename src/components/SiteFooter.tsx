@@ -17,10 +17,10 @@ export function SiteFooter() {
             <BilluArt name="books" size={72} />
             <div>
               <p className="text-lg font-semibold text-slate-50">New here? Start with the big picture.</p>
-              <p className="mt-1 text-slate-300">Visuals explain DSA, AI, backend, AWS, React and CS subjects with simple pictures. Free, no sign up needed.</p>
+              <p className="mt-1 text-slate-300">Quick Visuals explain DSA, AI, backend, AWS, React and CS subjects with simple pictures. Free, no sign up needed.</p>
             </div>
           </div>
-          <Link href="/explainers" className="shrink-0 rounded-full bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-cyan-600">Open Visuals</Link>
+          <Link href="/explainers" className="shrink-0 rounded-full bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-cyan-600">Open Quick Visuals</Link>
         </div>
 
         <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.6fr_1.2fr_1fr_1fr]">

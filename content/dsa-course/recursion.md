@@ -75,7 +75,7 @@ Each call makes two more calls. Draw the calls for `fib(5)` and you see the same
 | fib(1) | 5 |
 | fib(0) | 3 |
 
-For fib(40) this is over a hundred million calls, which is O(2 to the n). The fix is to remember answers you already computed. That idea is called <b>memoization</b>, and it is the first step into dynamic programming. See the picture in the [memoization Deep Dive](/deep-dive/memoization).
+For fib(40) this is over a hundred million calls, which is O(2 to the n). The fix is to remember answers you already computed. That idea is called <b>memoization</b>, and it is the first step into dynamic programming. See the picture in the [memoization in-depth visual](/deep-dive/memoization).
 
 ## Recursion vs a loop
 

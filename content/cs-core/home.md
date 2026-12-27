@@ -4,18 +4,18 @@
 
 ## Who this is for
 
-You build real software, but you never studied these subjects properly, or you studied them only for the exam. In a product company interview, 10 to 30 minutes often go to "tell me the difference between a process and a thread" or "what happens when a page is not in memory". This course gets you ready for that.
+You are a student or a working developer who never studied these subjects properly, or studied them only for the exam. In many software interviews, 10 to 30 minutes often go to "tell me the difference between a process and a thread" or "what happens when a page is not in memory". This course gets you ready for that.
 
 ## How to use it
 
-1. <b>See</b> the chapter in the [CS Core Bird's Eye](/explainers/cs-core). It takes about 10 minutes and gives you the picture.
+1. <b>See</b> the chapter in the [CS Core Quick Visuals](/explainers/cs-core). It takes about 10 minutes and gives you the picture.
 2. <b>Learn</b> the lesson here. Every lesson ends with interview questions. Cover the answer, say it aloud, then check.
 3. <b>Practise</b> with the quiz: [operating systems](/interview-quiz?topic=os), [networks](/interview-quiz?topic=networks), [databases](/interview-quiz?topic=databases) and [OOP](/interview-quiz?topic=oop).
 4. <b>Revise</b> with the revision sheet on the evening before the interview.
 
 ## What gets asked, and how deep
 
-| Subject | Usual depth at 2 to 4 years | Ask yourself |
+| Subject | What is usually asked | Ask yourself |
 | --- | --- | --- |
 | Operating systems | Processes, threads, locks, deadlock, memory | Can I explain a race condition with an example? |
 | Networks | What happens when you open a URL, TCP, DNS, TLS | Can I go down each layer without stopping? |

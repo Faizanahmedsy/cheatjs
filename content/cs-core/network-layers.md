@@ -6,7 +6,7 @@
 
 You write a letter and put it in an envelope with a name. The post office puts it in a bag with a city on it. The truck gets a paper with the next stop. Each person opens only their own envelope.
 
-That is <b>encapsulation</b>. Watch it in [Bird's Eye chapter 5](/explainers/cs-core).
+That is <b>encapsulation</b>. Watch it in [Quick Visuals chapter 5](/explainers/cs-core).
 
 ## The layers
 

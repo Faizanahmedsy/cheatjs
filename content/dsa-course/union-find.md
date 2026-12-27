@@ -26,7 +26,7 @@ Two operations:
 - <b>find(x)</b>: follow parents up to the root.
 - <b>union(a, b)</b>: find both roots; if different, attach one root under the other.
 
-See it in the [union-find Deep Dive](/deep-dive/union-find).
+See it in the [union-find in-depth visual](/deep-dive/union-find).
 
 ## Two speed-ups that make it almost O(1)
 

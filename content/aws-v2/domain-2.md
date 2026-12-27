@@ -4,7 +4,7 @@
 
 ## 2.1 Design scalable and loosely coupled architectures
 
-Topics to cover, in this order:
+Topics in this section:
 
 1. Vertical vs horizontal scaling; stateless vs stateful apps
 2. Multi-tier architecture (web, app, database tiers)
@@ -660,9 +660,9 @@ Topics to cover, in this order:
 
 ---
 
-## ✅ Batch 3 done: topics 41–60
+## Quick review: topics 41–60
 
-### Batch 3 Cheat Sheet
+### Cheat sheet
 
 - Encrypt large objects efficiently → Envelope encryption.
 - Decrypt copied ciphertext locally in multiple Regions → Multi-Region KMS keys.
@@ -726,7 +726,6 @@ A. Store shared session state in a managed data store and use stateless app inst
 
 <b>Answer: A.</b> Shared session storage allows any healthy instance to handle a request. Local sessions make instances stateful. One large server limits horizontal scaling.
 
-⏳ Batch 4 will cover topics 61–80.
 
 ### 61. Amazon API Gateway: REST, HTTP, WebSocket, throttling, caching, authentication (Domain 2.1)
 
@@ -1179,11 +1178,10 @@ A. Store shared session state in a managed data store and use stateless app inst
 
 ---
 
-## ✅ Domain 2.1 topics 51–67 completed. Batch 4 continues with topics 68–80.
 
 ## 2.2 Design highly available and/or fault-tolerant architectures
 
-Topics to cover, in this order:
+Topics in this section:
 
 1. High availability vs fault tolerance; single points of failure
 2. Multi-AZ vs multi-Region designs
@@ -2046,9 +2044,9 @@ Topics to cover, in this order:
 
 ---
 
-## ✅ Batch 4 done: topics 61–80
+## Quick review: topics 61–80
 
-### Batch 4 Cheat Sheet
+### Cheat sheet
 
 - Simple low-cost HTTP API → API Gateway HTTP API.
 - Advanced API Gateway features and caching → REST API.

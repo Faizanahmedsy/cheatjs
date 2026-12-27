@@ -3,9 +3,9 @@
     "slug": "home",
     "notionId": "",
     "title": "Backend and System Design",
-    "subtitle": "From first principles, for frontend developers",
+    "subtitle": "From first principles, in plain words",
     "icon": "",
-    "blurb": "How the whole system works behind your React app: servers, databases, scaling, deploys, and how to answer design questions in interviews.",
+    "blurb": "How the whole system works behind an app: servers, databases, scaling, deploys, and how to answer design questions in interviews.",
     "group": "Start here",
     "snapshotEditedAt": "2026-12-19T00:00:00.000Z"
   },

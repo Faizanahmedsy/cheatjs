@@ -6,7 +6,7 @@
 
 Ten developers push code every day. Someone deploys straight from their laptop on a Friday afternoon, the site breaks, and nobody knows which change caused it or how to go back. The team lead says "we need a proper pipeline".
 
-This is the module for the phrases you could not follow at work: "the pipeline is red", "the AfterInstall hook timed out", "roll back to the last green build". Each is one piece of the path from your keyboard to production.
+This module explains phrases you will hear in every software team: "the pipeline is red", "the AfterInstall hook timed out", "roll back to the last green build". Each is one piece of the path from your keyboard to production.
 
 ## The path from commit to production
 
@@ -46,7 +46,7 @@ Same image in staging and production means the same behaviour. That is the point
 | Staging | A copy of production for final checks | Fake or copied and cleaned |
 | Production | Real users | Real |
 
-The <b>artifact stays the same</b>; only the configuration changes (database address, keys, feature switches), supplied through environment variables (Module 2). You already know a version of this: Vercel makes a <b>preview deployment</b> for every pull request, a temporary environment where you check the change before merging.
+The <b>artifact stays the same</b>; only the configuration changes (database address, keys, feature switches), supplied through environment variables (Module 2). Vercel gives a good example: it makes a <b>preview deployment</b> for every pull request, a temporary environment where you check the change before merging.
 
 ## CI/CD
 
@@ -216,9 +216,9 @@ Know the picture: you describe what you want ("three copies of this image"), and
 
 ## Try it yourself
 
-1. Open the Vercel dashboard for the Billu Class project. Open one deployment and read its build log: find install, build and the final "Ready" line. That is CI/CD in a single page.
+1. If you have a project on Vercel, Netlify or a similar service, open one deployment and read its build log: find install, build and the final "Ready" line. That is CI/CD in a single page.
 2. Open any public GitHub repository, go to `.github/workflows`, and read one file using the example above as a guide.
-3. Optional, on your Ubuntu laptop: `docker run hello-world`. It pulls an image from a registry and runs a container.
+3. Optional, if you have Docker installed: `docker run hello-world`. It pulls an image from a registry and runs a container.
 
 ## Explain it back
 

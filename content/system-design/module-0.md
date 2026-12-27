@@ -4,7 +4,7 @@
 
 ## The problem
 
-You run Billu Class on your laptop with `pnpm dev`. It opens at `localhost:9002` and works perfectly. You send that link to a friend on WhatsApp. On their phone, it does not open.
+You are building a small website, and you run it on your laptop with `npm run dev`. It opens at `localhost:3000` and works perfectly. You send that link to a friend on WhatsApp. On their phone, it does not open.
 
 Why? To answer that, you need four words that every backend conversation assumes you already know: <b>server</b>, <b>process</b>, <b>port</b> and <b>IP address</b>. This lesson gives each of them a picture.
 
@@ -39,7 +39,7 @@ A <b>program</b> is code sitting on the disk. It does nothing by itself, like a 
 
 A <b>process</b> is that program while it is running: loaded into RAM, using the CPU, doing work. It is the recipe being cooked.
 
-When you type `pnpm dev`, you start a process. When you press Ctrl+C, the process ends. The code is still on your disk, but nothing is running any more.
+When you type `npm run dev`, you start a process. When you press Ctrl+C, the process ends. The code is still on your disk, but nothing is running any more.
 
 One computer runs many processes at once. Your laptop right now has your browser, VS Code, Spotify and maybe a dev server. A typical web server might run:
 
@@ -67,7 +67,7 @@ Some door numbers are standard, so everyone knows where to knock:
 | 80 | Websites over plain HTTP |
 | 443 | Websites over HTTPS (almost every site today) |
 | 22 | SSH, the remote keyboard for a server |
-| 3000, 8000, 9002 | Dev servers and app backends (just habits, nothing special) |
+| 3000, 5173, 8000 | Dev servers and app backends (just habits, nothing special) |
 | 5432 | Postgres |
 | 6379 | Redis |
 
@@ -76,7 +76,7 @@ Two rules that explain a lot of confusing errors:
 1. <b>Only one process can listen on a port at a time.</b> If you start a second dev server on 3000, you get `EADDRINUSE: address already in use`. The door is taken.
 2. <b>If no process listens on a port, the request is refused.</b> You see "connection refused" or "site can't be reached". Nobody answered the door.
 
-So `localhost:9002` means: "on this computer, door 9002". That is the second half of the WhatsApp mystery.
+So `localhost:3000` means: "on this computer, door 3000". That is the second half of the WhatsApp mystery.
 
 ## IP address: the building's address
 
@@ -90,7 +90,7 @@ Two addresses are worth knowing by heart:
 A server in a data centre has a public IP address. Nobody wants to type numbers, so we give it a name like `ustadbillu.in`. Turning that name back into an IP address is called DNS, and it is the start of Module 1.
 
 <callout icon="" color="green_bg">
-<b>The WhatsApp mystery, solved.</b> `localhost:9002` means "door 9002 on this same computer". On your friend's phone, that is their own phone, where nothing is listening. To share your app, it has to run on a computer with a public address, behind a door that is open to the internet. That is exactly what deploying does.
+<b>The WhatsApp mystery, solved.</b> `localhost:3000` means "door 3000 on this same computer". On your friend's phone, that is their own phone, where nothing is listening. To share your app, it has to run on a computer with a public address, behind a door that is open to the internet. That is exactly what deploying does.
 </callout>
 
 ## Client and server are roles, not machines
@@ -98,7 +98,7 @@ A server in a data centre has a public IP address. Nobody wants to type numbers,
 "Client" means <b>the one that asks</b>. "Server" means <b>the one that answers</b>. These are roles, not kinds of computer.
 
 - Your browser asking for a page is a client. Vercel's machine answering is a server.
-- When you run `pnpm dev`, your laptop is a server for your own browser, at the same time.
+- When you run `npm run dev`, your laptop is a server for your own browser, at the same time.
 - Your backend can be a server to the browser and a client to Postgres in the same second, because it asks the database for data.
 
 Once you see it as roles, a big architecture diagram stops being scary: every arrow is just one process asking another process for something.
@@ -107,7 +107,7 @@ Once you see it as roles, a big architecture diagram stops being scary: every ar
 
 The operating system shares the CPU, RAM, disk and ports between processes, starts and stops them, and keeps them from touching each other's memory.
 
-Most servers run <b>Linux</b>: it is free, stable, light (no screen or desktop needed), and almost every backend tool is built for it first. You already use Ubuntu on your laptop, so the commands you learn there work on servers too.
+Most servers run <b>Linux</b>: it is free, stable, light (no screen or desktop needed), and almost every backend tool is built for it first. If you use Linux or a Mac, most commands you type in the terminal work on servers too.
 
 Since a server has no screen, people control it with <b>SSH</b>: a secure connection that gives you a terminal on the far computer, as if its keyboard were plugged into your laptop.
 
@@ -125,7 +125,7 @@ A data centre is expensive to build. So most companies <b>rent</b> computers fro
 | The firewall that decides which doors are open to the internet | Security group |
 | The public address of a computer | Public IP / Elastic IP |
 
-Vercel, where Billu Class runs, also rents computers like these. It just hides them from you, which is why frontend work can go years without seeing a server.
+Hosting services such as Vercel, where Billu Class runs, also rent computers like these. They hide them from you, so you can put websites online for years without seeing a server.
 
 ## What "the server is down" can mean
 
@@ -160,13 +160,13 @@ Saying "I'd check these in order, from the network inwards" tells the interviewe
 
 ## Try it on your laptop
 
-Five minutes on your Ubuntu laptop turns these words into things you have seen.
+Five minutes in a terminal turns these words into things you have seen. Use any web project you have. On Windows, use WSL. On a Mac, use `lsof -iTCP -sTCP:LISTEN` instead of `ss -tlnp`.
 
-1. Start Billu Class with `pnpm dev`. In another terminal, run `ss -tlnp`. Find the line with `9002`. That is your process listening on its door.
-2. Run `ps aux | grep next`. That is your process in the list, with its process ID.
-3. Run `curl localhost:9002`. You just acted as a client, without a browser.
-4. Start a second copy with `pnpm dev` in another terminal. Read the `EADDRINUSE` error: the door is taken.
-5. Stop the first server with Ctrl+C, then run `curl localhost:9002` again. You get "connection refused": nobody is behind the door.
+1. Start your project with `npm run dev`. In another terminal, run `ss -tlnp`. Find the line with `3000`. That is your process listening on its door.
+2. Run `ps aux | grep node`. That is your process in the list, with its process ID.
+3. Run `curl localhost:3000`. You just acted as a client, without a browser.
+4. Start a second copy with `npm run dev` in another terminal. Read the `EADDRINUSE` error: the door is taken.
+5. Stop the first server with Ctrl+C, then run `curl localhost:3000` again. You get "connection refused": nobody is behind the door.
 
 ## Explain it back
 
@@ -174,7 +174,7 @@ Answer these out loud, in your own words, without looking. If one is hard, rerea
 
 - [ ] What is the difference between a program and a process?
 - [ ] Why can't two processes listen on the same port?
-- [ ] Why did `localhost:9002` fail on your friend's phone?
+- [ ] Why did `localhost:3000` fail on your friend's phone?
 - [ ] Client and server are roles. Give an example where one process is both.
 - [ ] "The server is down." Name three different things that could have broken.
 - [ ] In one sentence, what does deploying do?

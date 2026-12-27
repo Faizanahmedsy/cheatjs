@@ -49,7 +49,7 @@ export interface Subject {
 export const SUBJECTS: Subject[] = [
   {
     id: "explainers",
-    label: "Visuals",
+    label: "Quick Visuals",
     emoji: "",
     blurb: "Moving pictures for DSA, system design, AI and ML, JavaScript, React, operating systems, networks, DBMS, OOP and AWS. Simple first, then technical, then the interview line.",
     accent: "from-orange-400/20 border-orange-400/40 text-orange-200",
@@ -63,10 +63,10 @@ export const SUBJECTS: Subject[] = [
     blurb: "A full course from Big-O to dynamic programming, plus 174 problems that run line by line.",
     accent: "from-emerald-400/20 border-emerald-400/40 text-emerald-200",
     tabs: [
-      { format: "visual", label: "Visuals", href: "/explainers/dsa" },
+      { format: "visual", label: "Quick Visuals", href: "/explainers/dsa" },
+      { format: "visual", label: "In-Depth Visuals", href: "/deep-dive", match: ["/deep-dive/"] },
       { format: "visual", label: "Problems", href: "/visualizer", match: ["/dsa-questions"] },
       { format: "text", label: "Course", href: "/dsa-course", match: ["/dsa-course/"] },
-      { format: "visual", label: "Deep Dive", href: "/deep-dive", match: ["/deep-dive/"] },
       { format: "quiz", label: "Quiz", href: "/interview-quiz?topic=dsa" },
       { format: "quiz", label: "Flashcards", href: "/flashcards?track=dsa" },
     ],
@@ -79,8 +79,8 @@ export const SUBJECTS: Subject[] = [
     blurb: "How AI and machine learning work, from data to LLMs, RAG and agents, in plain words and pictures.",
     accent: "from-violet-400/20 border-violet-400/40 text-violet-200",
     tabs: [
-      { format: "visual", label: "Visuals", href: "/explainers/ai-ml", match: ["/explainers/machine-learning", "/explainers/ai-engineering"] },
-      { format: "visual", label: "Visual Lab", href: "/ai-engineering/visual-lab" },
+      { format: "visual", label: "Quick Visuals", href: "/explainers/ai-ml", match: ["/explainers/machine-learning", "/explainers/ai-engineering"] },
+      { format: "visual", label: "In-Depth Visuals", href: "/ai-engineering/visual-lab" },
       { format: "text", label: "Notes", href: "/gen-ai", match: ["/gen-ai/"] },
       { format: "quiz", label: "Quiz", href: "/interview-quiz?topic=ai-ml" },
       { format: "quiz", label: "Flashcards", href: "/flashcards?track=gen-ai" },
@@ -94,8 +94,8 @@ export const SUBJECTS: Subject[] = [
     blurb: "SAA exam notes plus 49 services you can break and watch recover.",
     accent: "from-amber-400/20 border-amber-400/40 text-amber-200",
     tabs: [
-      { format: "visual", label: "Visuals", href: "/explainers/aws" },
-      { format: "visual", label: "Visual Lab", href: "/aws-lab", match: ["/aws-lab/"] },
+      { format: "visual", label: "Quick Visuals", href: "/explainers/aws" },
+      { format: "visual", label: "In-Depth Visuals", href: "/aws-lab", match: ["/aws-lab/"] },
       { format: "text", label: "SAA notes", href: "/aws-saa-v2", match: ["/aws-saa-v2/"] },
       { format: "quiz", label: "Practice papers", href: "/aws-saa-practice" },
       { format: "quiz", label: "Quiz", href: "/interview-quiz?topic=aws" },
@@ -110,7 +110,7 @@ export const SUBJECTS: Subject[] = [
     blurb: "Backend from first principles: servers, databases, scaling, deploys, interview answers.",
     accent: "from-rose-400/20 border-rose-400/40 text-rose-200",
     tabs: [
-      { format: "visual", label: "Visuals", href: "/explainers/backend", match: ["/explainers/backend-basics", "/explainers/system-design-interviews"] },
+      { format: "visual", label: "Quick Visuals", href: "/explainers/backend", match: ["/explainers/backend-basics", "/explainers/system-design-interviews"] },
       { format: "text", label: "Lessons", href: "/system-design", match: ["/system-design/"] },
       { format: "quiz", label: "Quiz", href: "/interview-quiz?topic=system-design" },
       { format: "quiz", label: "Flashcards", href: "/flashcards?track=system-design" },
@@ -124,7 +124,7 @@ export const SUBJECTS: Subject[] = [
     blurb: "Operating systems, networks, DBMS and OOP: the theory product companies ask, with answers to say aloud.",
     accent: "from-teal-400/20 border-teal-400/40 text-teal-200",
     tabs: [
-      { format: "visual", label: "Visuals", href: "/explainers/cs-core", match: ["/explainers/operating-systems", "/explainers/computer-networks", "/explainers/dbms-sql", "/explainers/oop-design", "/explainers/computer-architecture"] },
+      { format: "visual", label: "Quick Visuals", href: "/explainers/cs-core", match: ["/explainers/operating-systems", "/explainers/computer-networks", "/explainers/dbms-sql", "/explainers/oop-design", "/explainers/computer-architecture"] },
       { format: "text", label: "Lessons", href: "/cs-core", match: ["/cs-core/"] },
       { format: "quiz", label: "Quiz", href: "/interview-quiz?topic=cs-core" },
       { format: "text", label: "Revision sheets", href: "/cs-core/revision-os", match: ["/cs-core/revision-"] },
@@ -139,7 +139,7 @@ export const SUBJECTS: Subject[] = [
     blurb: "JavaScript, React and Next.js: what happens inside, cheatsheets and interview questions.",
     accent: "from-cyan-400/20 border-cyan-400/40 text-cyan-200",
     tabs: [
-      { format: "visual", label: "Visuals", href: "/explainers/javascript", match: ["/explainers/javascript-core", "/explainers/react-frontend"] },
+      { format: "visual", label: "Quick Visuals", href: "/explainers/javascript", match: ["/explainers/javascript-core", "/explainers/react-frontend"] },
       { format: "text", label: "Cheatsheets", href: "/javascript" },
       { format: "quiz", label: "Quiz", href: "/interview-quiz?topic=javascript" },
       { format: "quiz", label: "Flashcards", href: "/flashcards?track=javascript" },

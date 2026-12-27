@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { Check, ChevronDown, ChevronRight, Menu, Search, X } from "lucide-react";
+import { Check, ChevronDown, ChevronRight, List, Search, X } from "lucide-react";
 import { RailTool } from "@/components/shell/RailTool";
 import { cn } from "@/lib/utils";
 
 /**
- * The one left sidebar for every Visual Lab (DSA, Gen AI, AWS).
+ * The one left sidebar for every In-Depth Visuals (DSA, AI & ML, AWS).
  * Same look, same behaviour: a small title, a search box, collapsible groups,
  * numbered topics, and the open topic can unfold into its steps.
  */
@@ -26,8 +26,6 @@ type Props = {
   loadingSteps?: boolean;
   onPick?: (id: string) => void;
   onStep?: (i: number) => void;
-  /** Phones: a bottom-left button with a slide-in list, or a strip of chips. */
-  mobile?: "drawer" | "strip";
   footer?: ReactNode;
   className?: string;
 };
@@ -173,52 +171,53 @@ function Body({ title = "Topics", titleHref, searchLabel = "Find a topic", group
   );
 }
 
-/** Desktop rail. On phones: a chip strip (Gen AI) or a slide-in drawer (the long lists). */
+const OPEN_DRAWER = "lab-topics";
+
+/** The name of the open topic. It is also the way to another topic: a click opens the list. */
+export function TopicSwitch({ label, title, open, onToggle, plain }: { label: string; title: string; open: boolean; onToggle: () => void; /** Focus mode has no list, so this is only a title. */ plain?: boolean }) {
+  const text = (
+    <>
+      <span className="shrink-0 text-[12px] text-lab-muted">{label}</span>
+      <span className="truncate text-[15px] font-semibold">{title}</span>
+    </>
+  );
+  if (plain) return <div className="flex min-w-0 items-baseline gap-2">{text}</div>;
+  return (
+    <button
+      type="button"
+      title={open ? "Close the topic list" : "Change topic"}
+      aria-label={`${label}, ${title}. ${open ? "Close the topic list" : "Change topic"}`}
+      onClick={() => (window.matchMedia("(min-width: 1148px)").matches ? onToggle() : window.dispatchEvent(new Event(OPEN_DRAWER)))}
+      className="flex min-h-9 min-w-0 items-center gap-2 rounded-full border border-lab-border bg-lab-raised px-3.5 py-1.5 text-left transition-colors hover:border-lab-accent"
+    >
+      <List className="h-4 w-4 shrink-0 text-lab-accent" aria-hidden="true" />
+      {text}
+      <ChevronDown className={cn("h-4 w-4 shrink-0 text-lab-muted transition-transform", open && "lg:rotate-180")} aria-hidden="true" />
+    </button>
+  );
+}
+
+/** On a wide window the list stands next to the lesson. On a small one it slides in, opened by the title or by Topics on the right. */
 export function LabSidebar(props: Props) {
-  const { className, mobile = "drawer", groups, activeId, onPick } = props;
   const [drawer, setDrawer] = useState(false);
-  const flat = groups.flatMap((g) => g.items);
+  useEffect(() => {
+    const show = () => setDrawer(true);
+    window.addEventListener(OPEN_DRAWER, show);
+    return () => window.removeEventListener(OPEN_DRAWER, show);
+  }, []);
   return (
     <>
-      <aside data-chrome className={cn("lab-side min-h-0 border-lab-border bg-lab-panel text-lab-text", mobile === "strip" ? "border-b lg:border-b-0 lg:border-r lg:overflow-y-auto" : "hidden border-r lg:block lg:overflow-y-auto", className)}>
-        {mobile === "strip" && (
-          <div className="flex gap-1.5 overflow-x-auto px-3 py-2 lg:hidden">
-            {flat.map((i) => (
-              <button
-                key={i.id}
-                type="button"
-                onClick={() => onPick?.(i.id)}
-                className={cn("shrink-0 rounded-full border px-2.5 py-1.5 text-[11px]", i.id === activeId ? "border-lab-accent bg-lab-raised text-lab-accent" : "border-lab-border text-lab-muted")}
-              >
-                {i.num} {i.short ?? i.title}
-              </button>
-            ))}
-          </div>
-        )}
-        <div className={mobile === "strip" ? "hidden lg:block" : undefined}>
-          <Body {...props} />
-        </div>
+      <aside data-chrome className={cn("lab-side hidden min-h-0 border-r border-lab-border bg-lab-panel text-lab-text lg:block lg:overflow-y-auto", props.className)}>
+        <Body {...props} />
       </aside>
-      {mobile === "drawer" && (
-        <>
-          <RailTool order={1} art="topics" label="Topics" title="Show the list of topics" on={drawer} onClick={() => setDrawer((v) => !v)} className="lg:hidden" />
-          <button
-            data-chrome
-            type="button"
-            onClick={() => setDrawer(true)}
-            className="fixed bottom-[calc(1rem+var(--mbar,0px))] left-4 z-40 flex md:hidden items-center gap-2 rounded-full bg-cyan-500 px-4 py-2.5 text-sm font-medium text-white shadow-lg lg:hidden"
-          >
-            <Menu className="h-4 w-4" /> Topics
-          </button>
-          {drawer && (
-            <div className="fixed inset-0 z-[56] lg:hidden" onClick={() => setDrawer(false)}>
-              <div className="absolute inset-0 bg-black/60" />
-              <div className="lab-side absolute inset-y-0 left-0 w-80 max-w-[88vw] overflow-y-auto bg-lab-panel text-lab-text shadow-2xl" onClick={(e) => e.stopPropagation()}>
-                <Body {...props} after={() => setDrawer(false)} />
-              </div>
-            </div>
-          )}
-        </>
+      <RailTool order={1} art="topics" label="Topics" title="Show the list of topics" on={drawer} onClick={() => setDrawer((v) => !v)} className="lg:hidden" />
+      {drawer && (
+        <div className="fixed inset-0 z-[56] lg:hidden" onClick={() => setDrawer(false)}>
+          <div className="absolute inset-0 bg-black/60" />
+          <div className="lab-side absolute inset-y-0 left-0 w-80 max-w-[88vw] overflow-y-auto bg-lab-panel text-lab-text shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <Body {...props} after={() => setDrawer(false)} />
+          </div>
+        </div>
       )}
     </>
   );

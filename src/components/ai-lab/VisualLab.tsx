@@ -5,20 +5,23 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { MotionConfig, useReducedMotion } from "framer-motion";
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
-import { Eye, GraduationCap, Maximize2, Network, Play, Search, Sparkles, Volume2, VolumeX, Workflow } from "lucide-react";
+import { Play, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { withBase } from "@/lib/base-path";
-import { setReadingFocus, useReadingFocus } from "@/lib/reading-focus";
+import { useReadingFocus } from "@/lib/reading-focus";
 import { DEFAULT_SCENARIO, SCENARIOS } from "./scenarios";
 import type { Scenario } from "./engine/types";
 import { IsoScene, stepDurationMs } from "./engine/IsoScene";
 import { LabThemeContext, RichText, type LabTheme } from "./engine/RichText";
 import { LabModeContext, readMode, saveMode, type LabMode } from "./engine/mode";
-import { toneFill, toneVar } from "./engine/tones";
-import { canSpeak, narrationFor, rankVoices, readVoiceName, sampleVoice, saveVoiceName, speak, stopSpeaking } from "./engine/narrator";
+import { toneFill } from "./engine/tones";
+import { narrationFor, speak, stopSpeaking } from "./engine/narrator";
 import { StageView, stageDurationMs } from "./stages/StageView";
 import { useTopicList } from "@/lib/topic-list";
 import { RailTool } from "@/components/shell/RailTool";
+import { TopicSwitch } from "@/components/LabSidebar";
+import { Choices, FocusButton, LabTools, Option, StepBar } from "@/components/LabParts";
+import { useVoices } from "./engine/useVoices";
 import { TopicList } from "./parts/TopicList";
 import { SequenceView } from "./parts/SequenceView";
 import { TracePanel } from "./parts/TracePanel";
@@ -93,7 +96,6 @@ export function VisualLab() {
   const topicId = SCENARIOS.some((s) => s.id === params.get("topic")) ? params.get("topic")! : DEFAULT_SCENARIO;
   const meta = SCENARIOS.find((s) => s.id === topicId)!;
 
-  const hadTopic = useRef(SCENARIOS.some((x) => x.id === params.get("topic")));
   const [scenario, setScenario] = useState<Scenario | null>(() => cache.get(topicId) ?? null);
   const [stepIndex, setStepIndex] = useState(-1);
   const [playing, setPlaying] = useState(false);
@@ -113,9 +115,8 @@ export function VisualLab() {
   const autoplayNext = useRef(false);
   // True from the moment a topic finishes until the learner moves: the voice must not start the last step over.
   const finished = useRef(false);
-  const [voiceOk, setVoiceOk] = useState(false);
-  const [voiceList, setVoiceList] = useState<string[]>([]);
-  const [voiceName, setVoiceName] = useState("");
+  const voices = useVoices();
+  const { voiceOk } = voices;
   const [listOpen, toggleList] = useTopicList();
   const focus = useReadingFocus();
   const pendingStep = useRef<number | null>(Number.isFinite(urlStep) && urlStep >= 1 ? urlStep - 1 : null);
@@ -130,32 +131,12 @@ export function VisualLab() {
     watch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-mode"] });
     const m = readMode();
     setMode(m);
-    setTraceOpen(m === "interview");
-    setVoiceOk(canSpeak());
-    // A returning learner resumes at the topic they last had open.
-    if (!hadTopic.current) {
-      try {
-        const last = window.localStorage.getItem("ai-lab-last-topic");
-        if (last && SCENARIOS.some((x) => x.id === last) && last !== DEFAULT_SCENARIO) router.replace(`${pathname}?topic=${last}`, { scroll: false });
-      } catch {
-        /* ignore */
-      }
-    }
-    const loadVoices = () => {
-      const r = rankVoices();
-      setVoiceList(r.map((v) => v.name));
-      setVoiceName(readVoiceName() || r[0]?.name || "");
-    };
-    loadVoices();
-    if (canSpeak()) window.speechSynthesis.addEventListener("voiceschanged", loadVoices);
     return () => {
       watch.disconnect();
-      if (canSpeak()) window.speechSynthesis.removeEventListener("voiceschanged", loadVoices);
       stopSpeaking();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  // One Play button: it plays the pictures and reads each step aloud, then moves on. The header button only mutes the voice.
+  // Listen plays the pictures and reads each step aloud, then moves on. Playing without the voice is offered before step 1 and on the space bar.
   const [muted, setMuted] = useState(false);
   const [askAudio, setAskAudio] = useState(false);
   const audioChoice = (v: "on" | "off") => {
@@ -176,8 +157,6 @@ export function VisualLab() {
   const chooseMode = (m: LabMode) => {
     setMode(m);
     saveMode(m);
-    // Simple keeps the screen calm; Interview opens the full trace.
-    setTraceOpen(m === "interview");
   };
 
   // Load the topic's module whenever the topic changes.
@@ -348,6 +327,16 @@ export function VisualLab() {
     setPlaying(false);
     stopSpeaking();
   }, []);
+  const listen = () => {
+    if (playing) return pause();
+    if (!scenario) return;
+    audioChoice("on");
+    setMuted(false);
+    setVoice(true);
+    if (stepIndex >= scenario.steps.length - 1) goTo(0);
+    setPlaying(true);
+    setTab((t) => (t === "overview" ? "step" : t));
+  };
   const next = useCallback(() => {
     setPlaying(false);
     goTo(stepIndex + 1);
@@ -417,11 +406,6 @@ export function VisualLab() {
   };
 
   const runKey = `${topicId}-${stepIndex}-${run}`;
-  const views: [CentreView, string, typeof Eye][] = [
-    ["visual", "Visual", Eye],
-    ["scene", "Flow", Network],
-    ["sequence", "Sequence", Workflow],
-  ];
 
   return (
     <LabThemeContext.Provider value={theme}>
@@ -431,102 +415,21 @@ export function VisualLab() {
             <div data-theme={theme} className="ai-lab reader-root flex min-h-[var(--page-h)] flex-col bg-lab-bg font-labmono text-lab-text lg:h-[var(--page-h)] lg:min-h-0">
               {!focus && <RailTool order={1} art="topics" label="Topics" title={listOpen ? "Hide the topic list" : "Show the topic list"} on={listOpen} onClick={toggleList} className="hidden lg:block" />}
               {/* top bar */}
-              <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-lab-border bg-lab-panel px-4 py-2">
-                <div className="flex min-w-0 items-baseline gap-2">
-                  <span className="text-[12px] text-lab-muted">Topic {meta.num}</span>
-                  <span className="truncate text-[15px] font-semibold">{meta.title}</span>
-                </div>
-                <div className="ml-auto flex flex-wrap items-center gap-2">
-                  {/* Simple | Interview */}
-                  <div className="flex overflow-hidden rounded-md border border-lab-border text-[11px]" role="radiogroup" aria-label="Explanation level">
-                    {(
-                      [
-                        ["simple", "Simple", Sparkles, "Plain words, one idea per step"],
-                        ["interview", "Interview", GraduationCap, "Adds the terms, the maths, the code and typical questions"],
-                      ] as const
-                    ).map(([m, label, Icon, hint]) => (
-                      <button
-                        key={m}
-                        role="radio"
-                        aria-checked={mode === m}
-                        title={hint}
-                        onClick={() => chooseMode(m)}
-                        className={cn("flex items-center gap-1.5 px-2.5 py-1.5 font-semibold uppercase tracking-wider", mode === m ? "text-lab-bg" : "text-lab-muted hover:text-lab-text")}
-                        style={mode === m ? { background: toneVar(m === "simple" ? "cyan" : "violet") } : undefined}
-                      >
-                        <Icon className="h-3.5 w-3.5" /> {label}
-                      </button>
-                    ))}
-                  </div>
-                  <div className="flex overflow-hidden rounded-md border border-lab-border text-[11px]" role="tablist" aria-label="Centre view">
-                    {views.map(([v, label, Icon]) => (
-                      <button
-                        key={v}
-                        role="tab"
-                        aria-selected={view === v}
-                        onClick={() => setView(v)}
-                        title={v === "visual" ? "The big picture for each step" : v === "scene" ? "The whole system as a flow diagram" : "Every message in order"}
-                        className={cn("flex items-center gap-1.5 px-2.5 py-1.5 uppercase tracking-wider", view === v ? "bg-lab-raised text-lab-accent" : "text-lab-muted hover:text-lab-text")}
-                      >
-                        <Icon className="h-3.5 w-3.5" /> <span className="hidden xl:inline">{label}</span>
-                      </button>
-                    ))}
-                  </div>
-                  {voiceOk && (
-                    <button
-                      onClick={() => {
-                        if (!muted) stopSpeaking();
-                        audioChoice(muted ? "on" : "off");
-                        setMuted(!muted);
-                      }}
-                      aria-pressed={!muted}
-                      title={muted ? "Voice is off. Turn it on: Play will read each step aloud." : "Voice is on: Play reads each step aloud and moves on. Click to mute."}
-                      className={cn(
-                        "flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider",
-                        muted ? "border-lab-border text-lab-muted hover:text-lab-text" : "border-lab-accent bg-lab-raised text-lab-accent",
-                      )}
-                    >
-                      {muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
-                      <span className="hidden xl:inline">{muted ? "Voice off" : "Voice on"}</span>
-                    </button>
-                  )}
-                  {voiceOk && voiceList.length > 1 && (
-                    <select
-                      value={voiceName}
-                      aria-label="Voice"
-                      title="Pick a voice. Names with Enhanced or Premium sound best."
-                      onChange={(e) => {
-                        setVoiceName(e.target.value);
-                        saveVoiceName(e.target.value);
-                        sampleVoice();
-                      }}
-                      className="max-w-[6.5rem] rounded-md xl:max-w-[9.5rem] border border-lab-border bg-lab-panel px-2 py-1.5 text-[11px] text-lab-muted"
-                    >
-                      {voiceList.map((n) => (
-                        <option key={n} value={n}>
-                          {n}
-                        </option>
-                      ))}
-                    </select>
-                  )}
-                  <button
-                    onClick={() => setReadingFocus(!focus)}
-                    aria-pressed={focus}
-                    title="Focus: hide the site menus and the topic list"
-                    className={cn("flex items-center gap-1.5 rounded-md border border-lab-border px-2.5 py-1.5 text-[11px] text-lab-muted hover:text-lab-text", !focus && "md:hidden")}
-                  >
-                    <Maximize2 className="h-3.5 w-3.5" />
-                    <span className="hidden xl:inline uppercase tracking-wider">{focus ? "Unfocus" : "Focus"}</span>
-                  </button>
-                  <button
-                    onClick={() => setPaletteOpen(true)}
-                    className={cn("flex items-center gap-2 rounded-md border border-lab-border px-2.5 py-1.5 text-[11px] text-lab-muted hover:text-lab-text", focus && "hidden")}
-                    aria-label="Search topics, steps, questions and terms"
-                  >
-                    <Search className="h-3.5 w-3.5" />
-                    <span className="hidden xl:inline">Search</span>
-                    <kbd className="hidden rounded border border-lab-border px-1 text-[10px] 2xl:inline">Ctrl K</kbd>
-                  </button>
+              <header className="flex items-center gap-2 border-b border-lab-border bg-lab-panel px-3 py-2">
+                <TopicSwitch label={`Topic ${meta.num}`} title={meta.title} open={listOpen} onToggle={toggleList} plain={focus} />
+                <div className="ml-auto flex shrink-0 items-center gap-2">
+                  <LabTools listening={playing} onListen={listen} voices={voices} speed={speed} onSpeed={setSpeed} focus={focus}>
+                    <Option label="Explanation">
+                      <Choices label="Explanation" value={mode} options={[["simple", "Simple"], ["interview", "With maths and code"]]} onPick={chooseMode} />
+                    </Option>
+                    <Option label="Picture">
+                      <Choices label="Picture" value={view} options={[["visual", "Steps"], ["scene", "Whole map"], ["sequence", "Messages"]]} onPick={setView} />
+                    </Option>
+                    <Option label="Step log">
+                      <Choices label="Step log" value={traceOpen ? "on" : "off"} options={[["off", "Hide"], ["on", "Show"]]} onPick={(v) => setTraceOpen(v === "on")} />
+                    </Option>
+                  </LabTools>
+                  <FocusButton />
                 </div>
               </header>
 
@@ -562,24 +465,20 @@ export function VisualLab() {
                     {view !== "sequence" && <img src={withBase("/billu.webp")} alt="" aria-hidden className="toy-billu" />}
                     {scenario && stepIndex < 0 && view === "visual" && <StartOverlay s={scenario} onStart={start} onPlay={play} reduced={reduced} />}
                   </div>
+                  <StepBar
+                    titles={steps.map((x) => x.title)}
+                    index={stepIndex}
+                    first={-1}
+                    onGo={(i) => {
+                      setPlaying(false);
+                      goTo(i);
+                    }}
+                    onNextTopic={nextMeta ? goNextTopic : undefined}
+                    onAll={() => router.push(pathname)}
+                  />
                 </section>
 
-                <TracePanel
-                  className="[grid-area:trace]"
-                  scenario={scenario}
-                  stepIndex={stepIndex}
-                  playing={playing}
-                  reduced={reduced}
-                  speed={speed}
-                  onSpeed={setSpeed}
-                  onPlay={play}
-                  onPause={pause}
-                  onNext={next}
-                  onPrev={prev}
-                  onReset={reset}
-                  open={traceOpen}
-                  onToggle={() => setTraceOpen((o) => !o)}
-                />
+                {traceOpen && <TracePanel className="[grid-area:trace]" scenario={scenario} stepIndex={stepIndex} reduced={reduced} onClose={() => setTraceOpen(false)} />}
 
                 <RightPanel
                   className="[grid-area:panel]"
@@ -587,7 +486,6 @@ export function VisualLab() {
                   stepIndex={stepIndex}
                   tab={tab}
                   onTab={setTab}
-                  onPrev={prev}
                   onNext={next}
                   onStart={start}
                   onStep={(i) => selectTopic(topicId, i)}
@@ -625,7 +523,7 @@ export function VisualLab() {
                     >
                       Play without audio
                     </button>
-                    <p className="mt-3 text-[11px] text-lab-muted">Your choice is remembered. Change it with the Voice button.</p>
+                    <p className="mt-3 text-[11px] text-lab-muted">Your choice is remembered. Press Listen to turn the voice on.</p>
                   </div>
                 </div>
               )}

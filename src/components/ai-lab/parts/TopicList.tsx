@@ -14,9 +14,9 @@ type Props = {
   className?: string;
 };
 
-const GROUP_LABEL: Record<string, string> = { start: "Start here · new to AI", core: "Core path · go deeper" };
+const GROUP_LABEL: Record<string, string> = { start: "Start here", core: "Go deeper" };
 
-/** Left rail: the shared Visual Lab sidebar, with the open topic unfolded into its steps. */
+/** Left rail: the shared In-Depth Visuals sidebar, with the open topic unfolded into its steps. */
 export function TopicList({ activeId, scenario, stepIndex, onTopic, onStep, className }: Props) {
   const groups = useMemo<SideGroup[]>(() => {
     const out: SideGroup[] = [];
@@ -38,7 +38,7 @@ export function TopicList({ activeId, scenario, stepIndex, onTopic, onStep, clas
   return (
     <LabSidebar
       className={className}
-      mobile="strip"
+      titleHref="/ai-engineering/visual-lab"
       groups={groups}
       activeId={activeId}
       stepIndex={stepIndex}

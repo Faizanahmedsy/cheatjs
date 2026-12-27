@@ -3,38 +3,24 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
-import { ChevronDown, Headphones, Square } from "lucide-react";
-import { canSpeak, cleanForSpeech, speak, stopSpeaking } from "@/components/ai-lab/engine/narrator";
+import { ChevronDown } from "lucide-react";
+import { cleanForSpeech, speak, stopSpeaking } from "@/components/ai-lab/engine/narrator";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { Lesson } from "@/lib/deep-dive/types";
 import { LESSONS as ALL } from "@/lib/deep-dive/lessons";
 import { highlightLine } from "@/components/deep-dive/highlight";
 import { ToyStage } from "./ToyStage";
+import { LabTools, StepBar, keepInView } from "@/components/LabParts";
+import { useReadingFocus } from "@/lib/reading-focus";
 import { useLessonFrame } from "@/components/LabFrame";
 import { useVoices } from "@/components/ai-lab/engine/useVoices";
 import { StepProgress } from "@/components/ai-lab/parts/RightPanel";
 import { cn } from "@/lib/utils";
 import { markDoneKey } from "@/lib/study";
 
-/** Brings el into view inside its own scrolling boxes only. The page itself never moves, so on a phone the picture stays put. */
-function keepInView(el: Element | null | undefined) {
-  if (!el) return;
-  for (let box = el.parentElement; box && box !== document.body; box = box.parentElement) {
-    const { overflowX, overflowY } = getComputedStyle(box);
-    const e = el.getBoundingClientRect();
-    const b = box.getBoundingClientRect();
-    const canY = /auto|scroll/.test(overflowY) && box.scrollHeight > box.clientHeight + 1;
-    const canX = /auto|scroll/.test(overflowX) && box.scrollWidth > box.clientWidth + 1;
-    const top = !canY ? 0 : e.top < b.top ? e.top - b.top - 8 : e.bottom > b.bottom ? e.bottom - b.bottom + 8 : 0;
-    // Code lines are wider than their box: only narrow things (the step numbers) are centred sideways.
-    const left = canX && e.width < b.width / 2 ? e.left + e.width / 2 - (b.left + b.width / 2) : 0;
-    if (top || left) box.scrollBy({ top, left, behavior: "smooth" });
-  }
-}
-
-/** The Deep Dive lesson screen: stage, step rail, step card, code and state. Shared by every lab. */
-export function LessonShell({ lessons, slug, base, home }: { lessons: Lesson[]; slug: string; base: string; home: string }) {
+/** The In-Depth Visuals lesson screen: stage, step rail, step card, code and state. Shared by every lab. */
+export function LessonShell({ lessons, slug, base }: { lessons: Lesson[]; slug: string; base: string }) {
   const LESSONS = lessons;
   const lesson = lessons.find((l) => l.slug === slug)!;
   const [index, setIndex] = useState(0);
@@ -42,14 +28,15 @@ export function LessonShell({ lessons, slug, base, home }: { lessons: Lesson[]; 
   const total = lesson.steps.length;
   const lessonNo = LESSONS.findIndex((l) => l.slug === slug);
   const next = LESSONS[lessonNo + 1];
-  const railRef = useRef<HTMLDivElement>(null);
   const codeRef = useRef<HTMLDivElement>(null);
 
   const go = useCallback((i: number) => setIndex(Math.max(0, Math.min(total - 1, i))), [total]);
   const frame = useLessonFrame();
   const setSide = frame?.setSide;
   const actionsEl = frame?.actionsEl ?? null;
-  const { voiceList, voiceName, pick } = useVoices();
+  const voices = useVoices();
+  const focus = useReadingFocus();
+  const [speed, setSpeed] = useState(1);
   // One progress store: the lesson counts as done when its last step is reached.
   useEffect(() => {
     if (index >= total - 1) markDoneKey(`${base.replace(/^\//, "")}:${slug}`);
@@ -62,11 +49,9 @@ export function LessonShell({ lessons, slug, base, home }: { lessons: Lesson[]; 
   useEffect(() => () => setSide?.({ slug: null, steps: [], index: 0, go: () => {} }), [setSide]);
   const router = useRouter();
   const [listening, setListening] = useState(false);
-  const [voiceOk, setVoiceOk] = useState(false);
 
   // Arrived from the previous lesson while listening: keep going.
   useEffect(() => {
-    setVoiceOk(canSpeak());
     try {
       if (sessionStorage.getItem("deepdive-listen") === "1") {
         sessionStorage.removeItem("deepdive-listen");
@@ -87,7 +72,7 @@ export function LessonShell({ lessons, slug, base, home }: { lessons: Lesson[]; 
     const A = (window as unknown as { BilluAudio?: { Tracker: new (r: Element) => { say(w: string): void; clear(): void } } }).BilluAudio;
     const panel = document.querySelector("[data-lesson-text]");
     const tr = A && panel ? new A.Tracker(panel) : null;
-    const stop = speak(say, 1, () => {
+    const stop = speak(say, speed, () => {
       tr?.clear();
       timer = window.setTimeout(() => {
         if (index < total - 1) setIndex(index + 1);
@@ -106,7 +91,7 @@ export function LessonShell({ lessons, slug, base, home }: { lessons: Lesson[]; 
       stop();
       window.clearTimeout(timer);
     };
-  }, [listening, index, lesson, total, next, base, router]);
+  }, [listening, index, lesson, total, next, base, router, speed]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -119,59 +104,26 @@ export function LessonShell({ lessons, slug, base, home }: { lessons: Lesson[]; 
   }, [total]);
 
   useEffect(() => {
-    keepInView(railRef.current?.querySelector(`[data-i="${index}"]`));
     // After the step card above has changed its height, so the line is measured where it ends up.
     const t = setTimeout(() => keepInView(codeRef.current?.querySelector("[data-hot]")), 400);
     return () => clearTimeout(t);
   }, [index]);
 
-  const actions = (
-    <>
-      {voiceOk && (
-        <button
-          onClick={() => {
-            if (listening) stopSpeaking();
-            else {
-              try {
-                window.localStorage.setItem("billu-audio", "on");
-              } catch {
-                /* private mode */
-              }
-            }
-            setListening((l) => !l);
-          }}
-          aria-pressed={listening}
-          title={listening ? "Stop the voice" : "Read every step aloud and move on by itself"}
-          className={cn(
-            "flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-[11px] font-semibold",
-            listening ? "border-lab-accent bg-lab-raised text-lab-accent" : "border-lab-border text-lab-muted hover:text-lab-text",
-          )}
-        >
-          {listening ? <Square className="h-3.5 w-3.5" /> : <Headphones className="h-3.5 w-3.5" />}
-          <span>{listening ? "Stop voice" : "Listen"}</span>
-        </button>
-      )}
-      {voiceOk && voiceList.length > 1 && (
-        <select
-          value={voiceName}
-          aria-label="Voice"
-          title="Pick a voice. Names with Enhanced or Premium sound best."
-          onChange={(e) => pick(e.target.value)}
-          className="max-w-[9.5rem] rounded-md border border-lab-border bg-lab-panel px-2 py-1.5 text-[11px] text-lab-muted"
-        >
-          {voiceList.map((n) => (
-            <option key={n} value={n}>
-              {n}
-            </option>
-          ))}
-        </select>
-      )}
-    </>
-  );
+  const listen = () => {
+    if (listening) stopSpeaking();
+    else {
+      try {
+        window.localStorage.setItem("billu-audio", "on");
+      } catch {
+        /* private mode */
+      }
+    }
+    setListening((l) => !l);
+  };
 
   return (
     <main className="flex min-h-full flex-col lg:h-full lg:min-h-0 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(340px,390px)]">
-      {actionsEl && createPortal(actions, actionsEl)}
+      {actionsEl && createPortal(<LabTools listening={listening} onListen={listen} voices={voices} speed={speed} onSpeed={setSpeed} focus={focus} />, actionsEl)}
 
       <section className="flex min-h-0 min-w-0 flex-col border-lab-border bg-lab-scene lg:border-r">
         <div className="flex items-center gap-3 border-b border-lab-border px-3 py-1.5">
@@ -184,41 +136,7 @@ export function LessonShell({ lessons, slug, base, home }: { lessons: Lesson[]; 
         <div className="min-h-0 flex-1 overflow-y-auto p-3 sm:p-4">
           <ToyStage lesson={lesson} step={step} index={index} total={total} />
         </div>
-        <div className="flex items-center gap-2 border-t border-lab-border bg-lab-panel px-3 py-2">
-          <button onClick={() => go(index - 1)} disabled={index === 0} className="shrink-0 rounded-full border border-lab-border px-3.5 py-1.5 text-[12px] text-lab-text hover:bg-lab-raised disabled:opacity-40">
-            Back
-          </button>
-          <div ref={railRef} className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
-            {lesson.steps.map((s, i) => (
-              <button
-                key={i}
-                data-i={i}
-                onClick={() => go(i)}
-                title={s.title}
-                className={cn(
-                  "shrink-0 rounded-full px-2.5 py-1 text-[11px] tabular-nums transition-colors",
-                  i === index ? "bg-cyan-500 text-white" : i < index ? "text-lab-text hover:bg-lab-raised" : "text-lab-muted hover:bg-lab-raised",
-                )}
-              >
-                {i + 1}
-              </button>
-            ))}
-          </div>
-          <span className="hidden shrink-0 text-[11px] text-lab-muted sm:inline">← → keys</span>
-          {index < total - 1 ? (
-            <button onClick={() => go(index + 1)} className="shrink-0 rounded-full bg-cyan-500 px-4 py-1.5 text-[12px] font-medium text-white hover:opacity-90">
-              Next
-            </button>
-          ) : next ? (
-            <Link href={`${base}/${next.slug}`} className="shrink-0 rounded-full bg-cyan-500 px-4 py-1.5 text-[12px] font-medium text-white hover:opacity-90">
-              Next lesson
-            </Link>
-          ) : (
-            <Link href={base} className="shrink-0 rounded-full bg-cyan-500 px-4 py-1.5 text-[12px] font-medium text-white">
-              All lessons
-            </Link>
-          )}
-        </div>
+        <StepBar titles={lesson.steps.map((s) => s.title)} index={index} onGo={go} onNextTopic={next ? () => router.push(`${base}/${next.slug}`) : undefined} onAll={() => router.push(base)} />
       </section>
 
       <aside className="min-w-0 space-y-3 bg-lab-panel p-4 lg:min-h-0 lg:overflow-y-auto">
@@ -234,13 +152,13 @@ export function LessonShell({ lessons, slug, base, home }: { lessons: Lesson[]; 
             </motion.div>
           </AnimatePresence>
           {index < total - 1 && (
-            <button onClick={() => go(index + 1)} className="mt-3 w-full truncate rounded-full bg-cyan-500 px-4 py-2.5 text-left text-[13px] font-medium text-white hover:opacity-90">
+            <button onClick={() => go(index + 1)} className="mt-3 w-full truncate rounded-full bg-cyan-500 px-4 py-2.5 text-left text-[13px] font-medium text-white hover:bg-cyan-600">
               Next: {lesson.steps[index + 1].title}
             </button>
           )}
           {index === total - 1 && next && (
-            <Link href={`${base}/${next.slug}`} className="mt-3 block w-full truncate rounded-full bg-cyan-500 px-4 py-2.5 text-[13px] font-medium text-white hover:opacity-90">
-              Next lesson: {next.title}
+            <Link href={`${base}/${next.slug}`} className="mt-3 block w-full truncate rounded-full bg-cyan-500 px-4 py-2.5 text-[13px] font-medium text-white hover:bg-cyan-600">
+              Next topic: {next.title}
             </Link>
           )}
         </section>
@@ -291,5 +209,5 @@ export function LessonShell({ lessons, slug, base, home }: { lessons: Lesson[]; 
 }
 
 export function DeepDive({ slug }: { slug: string }) {
-  return <LessonShell lessons={ALL} slug={slug} base="/deep-dive" home="Deep Dive" />;
+  return <LessonShell lessons={ALL} slug={slug} base="/deep-dive" />;
 }

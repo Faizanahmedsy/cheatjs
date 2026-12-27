@@ -75,7 +75,7 @@ export default async function SeriesPage({ params }: { params: Promise<{ series:
           ))}
         </nav>
       )}
-      <JsonLd data={lessonLd({ name: `${page.name} visuals`, description: page.intro, path: `/explainers/${page.slug}`, section: "Visuals", sectionPath: "/explainers" })} />
+      <JsonLd data={lessonLd({ name: `${page.name} visuals`, description: page.intro, path: `/explainers/${page.slug}`, section: "Quick Visuals", sectionPath: "/explainers" })} />
     </main>
   );
 }

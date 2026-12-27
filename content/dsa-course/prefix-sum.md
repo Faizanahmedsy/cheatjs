@@ -21,7 +21,7 @@ The extra 0 at the start means "the sum of zero items". Now the sum of items fro
 
 <b>sum(left..right) = prefix[right + 1] - prefix[left]</b>
 
-For items 1 to 3 (1, 4, 1): `prefix[4] - prefix[1] = 9 - 3 = 6`. Correct. See it animate in the [prefix-sum Deep Dive](/deep-dive/prefix-sum).
+For items 1 to 3 (1, 4, 1): `prefix[4] - prefix[1] = 9 - 3 = 6`. Correct. See it animate in the [prefix-sum in-depth visual](/deep-dive/prefix-sum).
 
 ## Template 1: range sum queries (LeetCode 303)
 
@@ -90,7 +90,7 @@ console.log(pivotIndex([1, 7, 3, 6, 5, 6]));   // 3
 
 ## Template 4: product of array except self (LeetCode 238)
 
-The same idea works for products. `answer[i]` is the product of everything left of i times everything right of i. Two passes, no division. The [product-except-self Deep Dive](/deep-dive/product-except-self) shows it.
+The same idea works for products. `answer[i]` is the product of everything left of i times everything right of i. Two passes, no division. The [product-except-self in-depth visual](/deep-dive/product-except-self) shows it.
 
 ```js
 function productExceptSelf(numbers) {

@@ -6,7 +6,7 @@
 
 Think of a restaurant. The recipe book is the <b>program</b>. A kitchen where someone is cooking from that book is a <b>process</b>. The cooks in that kitchen are <b>threads</b>: they share the fridge and the stove, but each one remembers their own step.
 
-Watch it move in [Bird's Eye chapter 1](/explainers/cs-core).
+Watch it move in [Quick Visuals chapter 1](/explainers/cs-core).
 
 ## What a process has
 

@@ -5,9 +5,9 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   title: "Backend and System Design",
-  description: "Backend and system design from first principles for frontend developers: servers, databases, caching, queues, deploys and interview answers, in plain words.",
+  description: "Backend and system design from first principles: servers, databases, caching, queues, deploys and interview answers, in plain words.",
   path: "/system-design",
-  keywords: ["system design", "backend basics", "system design interview", "frontend to full stack"],
+  keywords: ["system design", "backend basics", "system design interview", "system design for beginners"],
 });
 
 export default function SystemDesignLayout({ children }: { children: React.ReactNode }) {

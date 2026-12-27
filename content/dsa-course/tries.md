@@ -22,7 +22,7 @@ A trie is a tree where each edge is a letter. A word is a path from the root to 
        d*
 ```
 
-A `*` shows where a word ends. This trie holds "cat", "card" (c-a-r-d) and "dog". The path c-a is shared by "cat" and "card". That sharing is the point. See it grow in the [trie Deep Dive](/deep-dive/trie).
+A `*` shows where a word ends. This trie holds "cat", "card" (c-a-r-d) and "dog". The path c-a is shared by "cat" and "card". That sharing is the point. See it grow in the [trie in-depth visual](/deep-dive/trie).
 
 | Operation | Cost |
 | --- | --- |

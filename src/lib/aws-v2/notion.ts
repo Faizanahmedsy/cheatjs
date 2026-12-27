@@ -90,7 +90,30 @@ async function readSnapshot(page: V2Page, track: Track): Promise<string> {
  * the notes). It must never reach the public site, the .md copies, search, flashcards or llms.txt.
  * Cut every heading that starts with a hidden title, down to the next heading of the same or higher level.
  */
-const HIDDEN_HEADINGS = [/ai writer instructions/i];
+const HIDDEN_HEADINGS = [/ai writer instructions/i, /progress tracker/i];
+
+/**
+ * The same Notion pages are the owner's own study notes. These lines talk about his plan or about who he is,
+ * so visitors get a version written for any learner. Keep in step with scripts/check-public-text.mjs.
+ */
+const FOR_EVERYONE: [RegExp, string][] = [
+  [/<b>Single source of truth\.<\/b>[^\n]*/g, "<b>Start here.</b> This page is the full map of these notes. Follow the parts in order, or jump to the one you need."],
+  [/^\|\s*Who it is for\s*\|[^\n]*$/gm, "| Who it is for | Anyone who can read a little code and wants to understand or build with Generative AI |"],
+  [/and answer product-company interview questions/g, "and answer interview questions"],
+  [/against official docs before writing them/g, "in the official docs"],
+  [/^\d+\.\s*Tick the progress tracker[^\n]*\n?/gm, ""],
+  [/^[^\n]*will be added in Batch \d+[^\n]*\n?/gm, ""],
+  // Notes on how far the writing had got: "Batch 1 done: topics 1-20", "Batch 4 will cover topics 61-80".
+  [/^⏳[^\n]*Batch \d+[^\n]*\n?/gm, ""],
+  [/^#+[^\n]*topics[^\n]*completed\.[^\n]*Batch \d+[^\n]*\n?/gm, ""],
+  [/^(#+)\s*✅?\s*Batch \d+\s*(?:done:|[—–:-])\s*topics/gm, "$1 Quick review: topics"],
+  [/^(#+)\s*Batch \d+ (?:cheat|review) sheet/gim, "$1 Cheat sheet"],
+  [/^Topics to cover, in this order:/gm, "Topics in this section:"],
+  [/ Deep notes for each service will be added inside the domain pages\./g, ""],
+  [/, written inside the domain pages by AI/g, ""],
+  [/- \[x\] /gi, "- [ ] "],
+  [/\bFaizan\b/g, "Rohan"],
+];
 
 export function stripPrivateSections(markdown: string): string {
   const lines = markdown.split("\n");
@@ -110,13 +133,27 @@ export function stripPrivateSections(markdown: string): string {
     }
     if (!hideLevel) out.push(line);
   }
-  return out
+  const text = out
     .join("\n")
     // lines that point readers at the hidden section
     .replace(/\s*Pages marked[^\n]*?AI Writer Instructions[^\n]*?section below\./gi, "")
     .replace(/,?\s*added by AI following the (?:<b>)?AI Writer Instructions(?:<\/b>)?[^.\n]*/gi, "")
     .replace(/[^.\n]*(?:<b>)?AI Writer Instructions(?:<\/b>)?[^.\n]*\.?/gi, "")
     .replace(/\n{3,}/g, "\n\n");
+  return dropRepeats(FOR_EVERYONE.reduce((t, [from, to]) => t.replace(from, to), text));
+}
+
+/** Some quick reviews are on the page twice, almost word for word. Keep the first one for each topic range. */
+function dropRepeats(text: string): string {
+  const seen = new Set<string>();
+  return text
+    .split(/^(?=## )/m)
+    .filter((part) => {
+      if (!part.startsWith("## Quick review:")) return true;
+      const key = part.split("\n", 1)[0].trim();
+      return !seen.has(key) && !!seen.add(key);
+    })
+    .join("");
 }
 
 export async function loadPage(page: V2Page, track: Track = AWS_TRACK): Promise<LoadedPage> {

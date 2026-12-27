@@ -6,7 +6,7 @@ import { AWS_LESSONS } from "@/lib/deep-dive/aws";
 import { LessonShell } from "./DeepDive";
 
 export function AwsLesson({ slug }: { slug: string }) {
-  return <LessonShell lessons={AWS_LESSONS} slug={slug} base="/aws-lab" home="AWS Lab" />;
+  return <LessonShell lessons={AWS_LESSONS} slug={slug} base="/aws-lab" />;
 }
 
 /** Old links used /aws-lab?lesson=id; send them to the new page. */

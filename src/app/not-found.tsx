@@ -9,7 +9,7 @@ export default function NotFound() {
       <p className="mt-2 text-sm opacity-80">Billu looked everywhere and could not find this page. It may have moved.</p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
         <Link href="/" className="rounded-full bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-cyan-600">Back to Billu Class</Link>
-        <Link href="/explainers" className="rounded-full border border-slate-700 px-5 py-2.5 text-sm font-semibold hover:bg-slate-800">Open Visuals</Link>
+        <Link href="/explainers" className="rounded-full border border-slate-700 px-5 py-2.5 text-sm font-semibold hover:bg-slate-800">Open Quick Visuals</Link>
       </div>
     </main>
   );

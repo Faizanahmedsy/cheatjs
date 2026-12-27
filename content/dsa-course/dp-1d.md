@@ -16,7 +16,7 @@ Each problem below uses the five-step recipe from the last lesson. Read each "st
 
 <b>Recurrence</b>: `best[i] = max(best[i-1], best[i-2] + money[i])`.
 
-See it fill in the [house-robber Deep Dive](/deep-dive/house-robber).
+See it fill in the [house-robber in-depth visual](/deep-dive/house-robber).
 
 ```js
 function rob(money) {

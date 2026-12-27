@@ -26,7 +26,7 @@ O(n times k). With n = 100,000 and k = 50,000 that is billions of additions.
 
 ## The idea
 
-Keep a running total of the window. When the window moves one step right, add the new item and subtract the item that fell off the left. Each item enters once and leaves once, so the whole job is O(n). See it in the [sliding-window Deep Dive](/deep-dive/sliding-window).
+Keep a running total of the window. When the window moves one step right, add the new item and subtract the item that fell off the left. Each item enters once and leaves once, so the whole job is O(n). See it in the [sliding-window in-depth visual](/deep-dive/sliding-window).
 
 There are two kinds:
 
@@ -238,7 +238,7 @@ With <b>negative numbers</b>, "sum at least target" is no longer monotonic: addi
 ## Variations
 
 - <b>Window with a Map of counts</b>: anagrams in a string (LeetCode 438, 567).
-- <b>Window plus deque</b>: maximum of every window (LeetCode 239). See the [sliding-window-maximum Deep Dive](/deep-dive/sliding-window-maximum) and the queues lesson.
+- <b>Window plus deque</b>: maximum of every window (LeetCode 239). See the [sliding-window-maximum in-depth visual](/deep-dive/sliding-window-maximum) and the queues lesson.
 - <b>Binary array flips</b>: max consecutive ones with at most k zeros (LeetCode 1004).
 - <b>Exactly k</b>: compute "at most k" minus "at most k minus 1".
 

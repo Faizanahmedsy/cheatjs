@@ -134,7 +134,7 @@ If messages arrive faster than workers process them, the queue grows. A bit is f
 
 ## Try it yourself
 
-No tools. Take a product you know, such as FieldTrack 360 or Intelliwealth. List five actions that happen inside a single request today, and mark which ones should instead go to a queue. A good test: "does the user need the result before the page loads, and can it be retried safely?"
+No tools. Take an app you use often, such as a food delivery or shopping app. List five actions that happen when you tap one button, and mark which ones should instead go to a queue. A good test: "does the user need the result before the page loads, and can it be retried safely?"
 
 ## Explain it back
 

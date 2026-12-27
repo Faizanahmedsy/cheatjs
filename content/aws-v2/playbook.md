@@ -112,5 +112,5 @@ The exam is built on 6 pillars: <b>Operational Excellence, Security, Reliability
 - Some questions are unscored experiments. A weird question may not even count — stay calm.
 
 <callout icon="🚧" color="gray_bg">
-<b>Coming soon:</b> more worked example questions per domain, added by AI following the AI Writer Instructions on the main page.
+<b>Coming soon:</b> more worked example questions per domain.
 </callout>

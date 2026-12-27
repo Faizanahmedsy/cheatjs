@@ -112,11 +112,11 @@ function reverseListRecursive(head) {
 }
 ```
 
-See both in the [reverse-linked-list Deep Dive](/deep-dive/reverse-linked-list).
+See both in the [reverse-linked-list in-depth visual](/deep-dive/reverse-linked-list).
 
 ## Trick 3: fast and slow pointers
 
-Two fingers: `slow` moves one step, `fast` moves two. When `fast` reaches the end, `slow` is at the middle. See the [fast-slow-pointers Deep Dive](/deep-dive/fast-slow-pointers).
+Two fingers: `slow` moves one step, `fast` moves two. When `fast` reaches the end, `slow` is at the middle. See the [fast-slow-pointers in-depth visual](/deep-dive/fast-slow-pointers).
 
 ```js
 function middleNode(head) {

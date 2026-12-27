@@ -96,11 +96,11 @@ function App() {
             description:
               'JSX is a special way of writing HTML inside your JavaScript. It looks like HTML, but it lets you add JavaScript logic right in your layout, making it easy to create dynamic content.',
             code: `// This is JSX! It looks like HTML in JavaScript.
-const name = 'Faizan';
+const name = 'Meena';
 const greeting = <h1>Hello, {name}!</h1>;
 // We can use a JavaScript variable right inside our "HTML".
 
-// It renders as: <h1>Hello, Faizan!</h1>`,
+// It renders as: <h1>Hello, Meena!</h1>`,
             language: 'jsx',
           },
           {

@@ -4,7 +4,7 @@
 
 ## 4.1 Cost-optimized storage
 
-Topics to cover, in this order:
+Topics in this section:
 
 1. S3 storage classes (Standard, Intelligent-Tiering, Standard-IA, One Zone-IA, Glacier Instant / Flexible / Deep Archive) with minimum durations
 2. S3 lifecycle rules
@@ -20,7 +20,7 @@ Topics to cover, in this order:
 
 ## 4.2 Cost-optimized compute
 
-Topics to cover, in this order:
+Topics in this section:
 
 1. Purchasing options: On-Demand, Reserved Instances, Savings Plans, Spot, Dedicated Hosts / Instances
 2. Right-sizing and Compute Optimizer
@@ -35,7 +35,7 @@ Topics to cover, in this order:
 
 ## 4.3 Cost-optimized databases
 
-Topics to cover, in this order:
+Topics in this section:
 
 1. DynamoDB on-demand vs provisioned; RDS vs DynamoDB on cost
 2. Aurora Serverless and other serverless options
@@ -50,7 +50,7 @@ Topics to cover, in this order:
 
 ## 4.4 Cost-optimized networks
 
-Topics to cover, in this order:
+Topics in this section:
 
 1. Data transfer pricing basics (in vs out, AZ-to-AZ, Region-to-Region, internet)
 2. NAT gateway costs: one shared vs one per AZ; using VPC endpoints instead

@@ -35,7 +35,7 @@ The array for the tree above is `[1, 3, 2, 7, 5, 4]`.
 - <b>Push</b>: add the item at the end, then "bubble it up": while it is smaller than its parent, swap them. At most log n swaps.
 - <b>Pop</b>: take the root. Move the last item to the root, then "sink it down": swap with the smaller child until the rule holds again. At most log n swaps.
 
-Step through both in the [heap-push-pop Deep Dive](/deep-dive/heap-push-pop).
+Step through both in the [heap-push-pop in-depth visual](/deep-dive/heap-push-pop).
 
 | Operation | Cost |
 | --- | --- |
@@ -109,7 +109,7 @@ function findKthLargest(numbers, k) {
 console.log(findKthLargest([3, 2, 1, 5, 6, 4], 2));   // 5
 ```
 
-It feels backwards, so remember: <b>k largest, use a min-heap</b>. The top of a size-k min-heap is exactly the boundary. O(n log k) time, O(k) space. Compare the [kth-largest Deep Dive](/deep-dive/kth-largest).
+It feels backwards, so remember: <b>k largest, use a min-heap</b>. The top of a size-k min-heap is exactly the boundary. O(n log k) time, O(k) space. Compare the [kth-largest in-depth visual](/deep-dive/kth-largest).
 
 ### Top k frequent elements (LeetCode 347)
 

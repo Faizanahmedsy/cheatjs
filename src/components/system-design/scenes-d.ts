@@ -1,6 +1,6 @@
 import type { Scene } from "./StepScene";
 
-/** Pictures for the DSA course where no Deep Dive exists. */
+/** Pictures for the DSA course where no In-Depth Visuals exists. */
 export const SCENES_D: Record<string, Scene> = {
   "growth-race": {
     title: "Same job, five algorithms: steps for n = 100,000",
