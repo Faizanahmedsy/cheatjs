@@ -348,7 +348,7 @@ export function JsVisualizer() {
         {entry && <CrumbLeaf label={entry.label} />}
         <header className="mb-4 space-y-3">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-            <h1 className="w-full text-xl font-semibold tracking-tight text-slate-100 sm:w-auto md:text-2xl">DSA Visualizer</h1>
+            <h1 className="w-full text-xl font-semibold tracking-tight text-slate-100 sm:w-auto md:text-2xl">Dry Run Visualizer</h1>
             <div className="grid w-full min-w-0 grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-row sm:flex-wrap sm:items-center [&>*]:min-w-0 sm:[&>*]:min-w-max [&>button]:justify-center">
               <div className="col-span-2 sm:contents">
                 <ExamplePicker value={selection} onChange={choose} done={done} />

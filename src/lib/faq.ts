@@ -10,7 +10,7 @@ export const HOME_FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Is there a simple visual way to learn DSA?",
-    a: "Yes. The DSA Problems page runs 174 questions line by line so you see what each variable and pointer does. The DSA Course and In-Depth Visuals explain the ideas with animations before you code.",
+    a: "Yes. The Dry Run Visualizer runs 174 questions line by line so you see what each variable and pointer does. The DSA Course and In-Depth Visuals explain the ideas with animations before you code.",
   },
   {
     q: "Where can I learn OS, networks, DBMS and OOP for interviews?",

@@ -30,7 +30,7 @@ export const PROGRESS_ROWS: ProgressRow[] = [
   { id: "lab-genai", group: "AI & ML", label: "In-Depth Visuals", href: "/ai-engineering/visual-lab", total: SCENARIOS.length, prefix: "lab:" },
   { id: "notes-genai", group: "AI & ML", label: "Notes", href: GENAI_TRACK.base, total: pagesOf(GENAI_TRACK), prefix: `${GENAI_TRACK.id}:` },
   { id: "dsa-course", group: "DSA", label: "Course lessons", href: DSA_COURSE_TRACK.base, total: pagesOf(DSA_COURSE_TRACK), prefix: `${DSA_COURSE_TRACK.id}:` },
-  { id: "dsa-problems", group: "DSA", label: "Problems", href: "/visualizer", total: DSA_PROBLEM_TOTAL, prefix: "viz:", legacy: "viz-done-problems" },
+  { id: "dsa-problems", group: "DSA", label: "Dry Run Visualizer", href: "/visualizer", total: DSA_PROBLEM_TOTAL, prefix: "viz:", legacy: "viz-done-problems" },
   { id: "dsa-deep", group: "DSA", label: "In-Depth Visuals", href: "/deep-dive", total: DEEP_DIVE_LESSONS.length, prefix: "deep-dive:" },
   { id: "aws-lab", group: "AWS", label: "In-Depth Visuals", href: "/aws-lab", total: AWS_LESSONS.length, prefix: "aws-lab:" },
   { id: "quiz", group: "Practice", label: "Interview Quiz: questions answered right", href: "/interview-quiz", total: QUIZ_TOTAL, prefix: "iq:", legacy: "billu-iq-stats-v1", custom: "quiz" },

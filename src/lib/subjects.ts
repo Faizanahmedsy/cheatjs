@@ -65,7 +65,7 @@ export const SUBJECTS: Subject[] = [
     tabs: [
       { format: "visual", label: "Quick Visuals", href: "/explainers/dsa" },
       { format: "visual", label: "In-Depth Visuals", href: "/deep-dive", match: ["/deep-dive/"] },
-      { format: "visual", label: "Problems", href: "/visualizer", match: ["/dsa-questions"] },
+      { format: "visual", label: "Dry Run Visualizer", href: "/visualizer", match: ["/dsa-questions"] },
       { format: "text", label: "Course", href: "/dsa-course", match: ["/dsa-course/"] },
       { format: "quiz", label: "Quiz", href: "/interview-quiz?topic=dsa" },
       { format: "quiz", label: "Flashcards", href: "/flashcards?track=dsa" },

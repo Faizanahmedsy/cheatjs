@@ -96,7 +96,7 @@ export const DSA_COURSE_TRACK: Track = {
   ],
   unitName: "Lesson",
   backHref: "/",
-  lab: { label: "Open the problems", href: "/visualizer" },
+  lab: { label: "Open the Dry Run Visualizer", href: "/visualizer" },
   backLabel: "← Billu Class home",
   plain: true,
   pages: dsaCoursePagesJson as V2Page[],
