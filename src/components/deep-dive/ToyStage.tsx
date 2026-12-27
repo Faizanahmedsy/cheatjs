@@ -11,23 +11,21 @@ import {
 } from "lucide-react";
 import type { EdgeState, Lesson, Look, NodeState, SceneEdge, SceneNode, Step } from "@/lib/deep-dive/types";
 import { withBase } from "@/lib/base-path";
+import { TOY } from "@/lib/toy";
 
 
 /* Billu Toy Town: warm paper, ink outlines, chunky blocks. */
-const INK = "#1B2A22";
-const TERRA = "#B8432A";
-const GREEN = "#1E6B45";
-const AMBER = "#E8A33D";
+const INK = TOY.ink;
 const U = 62; // px per grid unit
 
 const PAL: Record<NodeState, { face: string; depth: string; ink: string; line: string; op: number }> = {
-  idle: { face: "#FFFBF2", depth: "#C9B48D", ink: INK, line: INK, op: 1 },
-  frontier: { face: "#FFC98F", depth: "#C77F3F", ink: INK, line: INK, op: 1 },
-  current: { face: TERRA, depth: "#6E2717", ink: "#FFFFFF", line: INK, op: 1 },
-  done: { face: "#BFE3C6", depth: "#5F9B72", ink: "#12432B", line: INK, op: 1 },
-  dim: { face: "#E6DAC2", depth: "#C2B393", ink: "#6B604E", line: "#8C7F66", op: 0.8 },
-  broken: { face: "#F2B5AB", depth: "#B9695C", ink: "#6E1408", line: "#A32B1B", op: 1 },
-  hidden: { face: "#E6DAC2", depth: "#C2B393", ink: "#6B604E", line: "#8C7F66", op: 0 },
+  idle: { face: TOY.face, depth: TOY.faceDepth, ink: INK, line: INK, op: 1 },
+  frontier: { face: TOY.focus, depth: TOY.focusDepth, ink: INK, line: INK, op: 1 },
+  current: { face: TOY.hot, depth: TOY.hotDepth, ink: "#FFFFFF", line: INK, op: 1 },
+  done: { face: TOY.done, depth: TOY.doneDepth, ink: TOY.doneInk, line: INK, op: 1 },
+  dim: { face: TOY.dim, depth: TOY.dimDepth, ink: TOY.dimInk, line: TOY.dimLine, op: 0.8 },
+  broken: { face: TOY.bad, depth: TOY.badDepth, ink: TOY.badInk, line: TOY.badLine, op: 1 },
+  hidden: { face: TOY.dim, depth: TOY.dimDepth, ink: TOY.dimInk, line: TOY.dimLine, op: 0 },
 };
 
 const ICONS: Record<string, LucideIcon> = {
@@ -130,8 +128,8 @@ function Shape({ node, look, g, index, barBase }: { node: SceneNode; look: Look;
           <rect x={-w / 2 + 8} y={-h / 2 + 7} width={w - 16} height={7} rx={3.5} fill={c.ink} opacity={0.18} />
           <circle cx={-w / 2 + 18} cy={h / 2 + 8} r={8} fill={INK} />
           <circle cx={w / 2 - 18} cy={h / 2 + 8} r={8} fill={INK} />
-          <circle cx={-w / 2 + 18} cy={h / 2 + 8} r={3} fill="#FFFBF2" />
-          <circle cx={w / 2 - 18} cy={h / 2 + 8} r={3} fill="#FFFBF2" />
+          <circle cx={-w / 2 + 18} cy={h / 2 + 8} r={3} fill={TOY.face} />
+          <circle cx={w / 2 - 18} cy={h / 2 + 8} r={3} fill={TOY.face} />
           <Label text={node.label} ink={c.ink} room={w - 14} base={24} y={2} />
         </>
       );
@@ -168,7 +166,7 @@ function Shape({ node, look, g, index, barBase }: { node: SceneNode; look: Look;
           <rect x={-w / 2} y={top} width={w} height={h} rx={8} fill={c.face} stroke={c.line} strokeWidth={sw} strokeDasharray={dashed} />
           <Label text={node.label} ink={node.state === "current" ? "#FFFFFF" : INK} room={w - 8} base={22} y={top + 18} />
           {index !== undefined && (
-            <text y={barBase + 26} textAnchor="middle" fill="#7A6E58" style={{ fontSize: 13, fontWeight: 700 }}>
+            <text y={barBase + 26} textAnchor="middle" fill={TOY.note} style={{ fontSize: 13, fontWeight: 700 }}>
               {index}
             </text>
           )}
@@ -190,10 +188,10 @@ function Shape({ node, look, g, index, barBase }: { node: SceneNode; look: Look;
         <>
           <rect x={-w / 2} y={-h / 2 + 8} width={w} height={h} rx={12} fill={c.depth} stroke={c.line} strokeWidth={sw} />
           <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={12} fill={c.face} stroke={c.line} strokeWidth={sw} strokeDasharray={dashed} />
-          <rect x={-w / 2 + 7} y={-h / 2 + 6} width={w - 14} height={6} rx={3} fill="#FFFFFF" opacity={node.state === "current" ? 0.25 : 0.7} />
+          <rect x={-w / 2 + 7} y={-h / 2 + 6} width={w - 14} height={6} rx={3} fill={node.state === "current" ? "#FFFFFF" : TOY.shine} opacity={node.state === "current" ? 0.25 : 0.7} />
           <Label text={node.label} ink={c.ink} room={w - 12} base={30} y={2} />
           {index !== undefined && (
-            <text y={h / 2 + 30} textAnchor="middle" fill="#7A6E58" style={{ fontSize: 13, fontWeight: 700 }}>
+            <text y={h / 2 + 30} textAnchor="middle" fill={TOY.note} style={{ fontSize: 13, fontWeight: 700 }}>
               {index}
             </text>
           )}
@@ -209,8 +207,8 @@ function Shape({ node, look, g, index, barBase }: { node: SceneNode; look: Look;
 
 function Tag({ text, top, hot }: { text: string; top: number; hot: boolean }) {
   const w = Math.max(28, text.length * 8.2 + 18);
-  const fill = hot ? INK : "#FFFBF2";
-  const ink = hot ? "#FFFBF2" : INK;
+  const fill = hot ? INK : TOY.face;
+  const ink = hot ? TOY.face : INK;
   return (
     <motion.g key={text} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
       <path d={`M -6 ${top - 8} L 0 ${top - 1} L 6 ${top - 8} Z`} fill={INK} />
@@ -222,7 +220,7 @@ function Tag({ text, top, hot }: { text: string; top: number; hot: boolean }) {
   );
 }
 
-const EDGE_COLOR: Record<EdgeState, string> = { idle: INK, active: TERRA, chosen: GREEN, dim: "#A89A7E", hidden: "#A89A7E" };
+const EDGE_COLOR: Record<EdgeState, string> = { idle: INK, active: TOY.hotLine, chosen: TOY.greenLine, dim: TOY.edgeDim, hidden: TOY.edgeDim };
 
 /** Point where the line from a box's centre towards (dx, dy) leaves the box (or circle). */
 function exit(g: Geo, dx: number, dy: number, pad: number) {
@@ -247,17 +245,17 @@ function Edge({ edge, a, b, ga, gb, look }: { edge: SceneEdge; a: { x: number; y
   const moving = edge.state === "active";
   let line: ReactNode;
   if (look === "map") {
-    const road = edge.state === "active" ? "#D9774F" : edge.state === "chosen" ? "#2F8F5B" : edge.state === "dim" ? "#D3C7AE" : "#8A8172";
+    const road = edge.state === "active" ? TOY.roadHot : edge.state === "chosen" ? TOY.roadDone : edge.state === "dim" ? TOY.roadDim : TOY.road;
     line = (
       <>
         <path d={`M ${a.x} ${a.y} L ${b.x} ${b.y}`} stroke={INK} strokeWidth={17} strokeLinecap="round" opacity={edge.state === "dim" ? 0.25 : 1} />
         <path d={`M ${a.x} ${a.y} L ${b.x} ${b.y}`} stroke={road} strokeWidth={12} strokeLinecap="round" style={{ transition: "stroke .35s" }} />
-        <path d={`M ${a.x} ${a.y} L ${b.x} ${b.y}`} stroke="#FFFBF2" strokeWidth={2} strokeDasharray="9 9" opacity={0.8} />
+        <path d={`M ${a.x} ${a.y} L ${b.x} ${b.y}`} stroke={TOY.roadMark} strokeWidth={2} strokeDasharray="9 9" opacity={0.8} />
         {edge.directed && <path d={d} stroke="none" fill="none" markerEnd="url(#toy-arrow-road)" />}
       </>
     );
   } else if (look === "tree") {
-    const branch = edge.state === "idle" ? "#7A5230" : color;
+    const branch = edge.state === "idle" ? TOY.branch : color;
     line = <path d={d} stroke={branch} strokeWidth={edge.state === "idle" ? 6 : 7} fill="none" strokeLinecap="round" strokeDasharray={edge.state === "dim" ? "8 9" : undefined} style={{ transition: "stroke .35s" }} markerEnd={edge.directed ? `url(#toy-arrow-${edge.state})` : undefined} />;
   } else {
     line = (
@@ -280,7 +278,7 @@ function Edge({ edge, a, b, ga, gb, look }: { edge: SceneEdge; a: { x: number; y
       {moving && op > 0 && (
         <>
           {[0, 0.45, 0.9].map((delay) => (
-            <circle key={delay} r={6.5} fill={look === "map" ? "#FFFBF2" : TERRA} stroke={INK} strokeWidth={2}>
+            <circle key={delay} r={6.5} fill={look === "map" ? TOY.roadMark : TOY.hot} stroke={INK} strokeWidth={2}>
               <animateMotion dur="1.35s" begin={`${delay}s`} repeatCount="indefinite" path={`M ${x1} ${y1} L ${x2} ${y2}`} />
             </circle>
           ))}
@@ -288,7 +286,7 @@ function Edge({ edge, a, b, ga, gb, look }: { edge: SceneEdge; a: { x: number; y
       )}
       {edge.weight !== undefined && op > 0 && (
         <g transform={`translate(${mx},${my})`}>
-          <rect x={-17} y={-14} width={34} height={28} rx={look === "map" ? 5 : 10} fill={look === "map" ? "#F3C34B" : "#FFFBF2"} stroke={INK} strokeWidth={2.5} />
+          <rect x={-17} y={-14} width={34} height={28} rx={look === "map" ? 5 : 10} fill={look === "map" ? TOY.sign : TOY.face} stroke={INK} strokeWidth={2.5} />
           <text y={6} textAnchor="middle" fill={INK} style={{ fontSize: 15, fontWeight: 800 }}>
             {edge.weight}
           </text>
@@ -383,9 +381,9 @@ export function ToyStage({ lesson, step, index, total }: { lesson: Lesson; step:
   const frame = { x: w0.x, y: w0.y, width: w0.w, height: w0.h, opacity: win ? 1 : 0 };
 
   return (
-    <div className="relative overflow-hidden rounded-[28px] border-[3px] border-[#1B2A22] text-[#1B2A22]" style={{ fontFamily: "'Baloo 2', ui-rounded, system-ui, sans-serif", backgroundColor: "#EBDCC0", backgroundImage: "radial-gradient(ellipse at 50% 58%, #FBF4E6 0, #F8EFDD 40%, rgba(248,239,221,0) 78%)" }}>
+    <div className="relative overflow-hidden rounded-[28px] border-[3px] border-[var(--t-edge)] text-[var(--t-ink)]" style={{ fontFamily: "'Baloo 2', ui-rounded, system-ui, sans-serif", background: TOY.stage }}>
       <div className="flex items-start gap-3 px-4 pt-4 sm:px-5">
-        <span className="shrink-0 rounded-xl border-[2.5px] border-[#1B2A22] bg-[#FFFBF2] px-2.5 py-0.5 text-sm font-extrabold shadow-[0_3px_0_#1B2A22]">
+        <span className="shrink-0 rounded-xl border-[2.5px] border-[var(--t-edge)] bg-[var(--t-face)] px-2.5 py-0.5 text-sm font-extrabold shadow-[0_3px_0_var(--t-drop)]">
           {index + 1}/{total}
         </span>
         <AnimatePresence mode="wait">
@@ -394,7 +392,7 @@ export function ToyStage({ lesson, step, index, total }: { lesson: Lesson; step:
           </motion.p>
         </AnimatePresence>
       </div>
-      <svg viewBox={`${vx} ${vy} ${vw} ${vh}`} className="block h-auto max-h-[60vh] w-full" role="img" aria-label={step.title}>
+      <svg viewBox={`${vx} ${vy} ${vw} ${vh}`} className="block h-auto max-h-[60vh] w-full lg:max-h-[max(220px,min(60vh,calc(var(--page-h)-15rem)))]" role="img" aria-label={step.title}>
         <defs>
           {(Object.keys(EDGE_COLOR) as EdgeState[]).map((k) => (
             <marker key={k} id={`toy-arrow-${k}`} viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
@@ -416,9 +414,9 @@ export function ToyStage({ lesson, step, index, total }: { lesson: Lesson; step:
           animate={frame}
           transition={spring}
           rx={26}
-          fill={AMBER}
+          fill={TOY.amber}
           fillOpacity={0.14}
-          stroke={AMBER}
+          stroke={TOY.amber}
           strokeWidth={12}
         />
         <motion.rect initial={frame} animate={frame} transition={spring} rx={26} fill="none" stroke={INK} strokeWidth={4.5} />
@@ -438,7 +436,7 @@ export function ToyStage({ lesson, step, index, total }: { lesson: Lesson; step:
               animate={{ x: n.x * U, y: n.y * U + lift(n.state), opacity: PAL[n.state].op }}
               transition={spring}
             >
-              <ellipse cx={0} cy={look === "bars" ? 36 : g.h / 2 + 12} rx={g.w / 2} ry={7} fill={INK} opacity={0.08} />
+              <ellipse cx={0} cy={look === "bars" ? 36 : g.h / 2 + 12} rx={g.w / 2} ry={7} fill={TOY.drop} opacity={0.08} />
               <Shape node={n} look={look} g={g} index={indexed ? indexOf(n.id) : undefined} barBase={30} />
               {n.tag && n.state !== "hidden" && <Tag text={n.tag} top={tagTop} hot={n.state === "current" || n.state === "broken"} />}
             </motion.g>
@@ -446,7 +444,7 @@ export function ToyStage({ lesson, step, index, total }: { lesson: Lesson; step:
         })}
         <motion.g initial={{ x: b0.x, y: b0.y, opacity: 0 }} animate={{ x: b0.x, y: b0.y, opacity: billu ? 1 : 0 }} transition={{ type: "spring", stiffness: 120, damping: 14 }}>
           <g className="toy-bob">
-            <circle r={25} fill="#FFFBF2" stroke={INK} strokeWidth={3.5} />
+            <circle r={25} fill={TOY.face} stroke={INK} strokeWidth={3.5} />
             <image href={withBase("/billu.webp")} x={-22} y={-22} width={44} height={44} clipPath="url(#toy-billu)" />
           </g>
         </motion.g>

@@ -602,6 +602,93 @@ html[data-reading-focus="1"][data-own-exit="1"] .chrome-h { height: 100dvh !impo
   border-color: color-mix(in srgb, var(--lab-border) 70%, transparent);
 }
 
+/* Billu Toy Town colours for the step pictures (Deep Dive, AWS Lab, System Design): paper by day, green-black by night.
+   Used through src/lib/toy.ts. The night tones match the Visuals (public/visual/billu-night.js). */
+:root {
+  --t-ink: #1b2a22;
+  --t-edge: #1b2a22;
+  --t-drop: #1b2a22;
+  --t-face: #fffbf2;
+  --t-face-depth: #c9b48d;
+  --t-focus: #ffc98f;
+  --t-focus-depth: #c77f3f;
+  --t-hot: #b8432a;
+  --t-hot-depth: #6e2717;
+  --t-hot-line: #b8432a;
+  --t-done: #bfe3c6;
+  --t-done-depth: #5f9b72;
+  --t-done-ink: #12432b;
+  --t-dim: #e6dac2;
+  --t-dim-depth: #c2b393;
+  --t-dim-ink: #6b604e;
+  --t-dim-line: #8c7f66;
+  --t-bad: #f2b5ab;
+  --t-bad-depth: #b9695c;
+  --t-bad-ink: #6e1408;
+  --t-bad-line: #a32b1b;
+  --t-amber: #e8a33d;
+  --t-green: #1e6b45;
+  --t-green-line: #1e6b45;
+  --t-edge-dim: #a89a7e;
+  --t-note: #7a6e58;
+  --t-sub: #5c5444;
+  --t-branch: #7a5230;
+  --t-road: #8a8172;
+  --t-road-hot: #d9774f;
+  --t-road-done: #2f8f5b;
+  --t-road-dim: #d3c7ae;
+  --t-road-mark: #fffbf2;
+  --t-sign: #f3c34b;
+  --t-shine: #ffffff;
+  --t-fail: #8c8f96;
+  --t-zone: #f6ecd6;
+  --t-zone-lit: #ffe9c9;
+  --t-paper: #fff6e5;
+  --t-stage: radial-gradient(ellipse at 50% 58%, #fbf4e6 0, #f8efdd 40%, rgba(248, 239, 221, 0) 78%), #ebdcc0;
+}
+html:not([data-mode="light"]) {
+  --t-ink: #efe6d2;
+  --t-edge: #5f7266;
+  --t-drop: #0a0f0c;
+  --t-face: #1f2a24;
+  --t-face-depth: #55675b;
+  --t-focus: #94602f;
+  --t-focus-depth: #5c3a1a;
+  --t-hot: #c4512f;
+  --t-hot-depth: #5e2415;
+  --t-hot-line: #ee8562;
+  --t-done: #28543d;
+  --t-done-depth: #17352a;
+  --t-done-ink: #c9f0d6;
+  --t-dim: #26312b;
+  --t-dim-depth: #1a221d;
+  --t-dim-ink: #b3bcae;
+  --t-dim-line: #66776c;
+  --t-bad: #6b2d25;
+  --t-bad-depth: #3f1812;
+  --t-bad-ink: #ffd9d1;
+  --t-bad-line: #f08d7a;
+  --t-amber: #b0761f;
+  --t-green: #24784f;
+  --t-green-line: #5cc792;
+  --t-edge-dim: #6f8075;
+  --t-note: #b5bdaf;
+  --t-sub: #e4e6d8;
+  --t-branch: #a98459;
+  --t-road: #4b5a51;
+  --t-road-hot: #c4512f;
+  --t-road-done: #24784f;
+  --t-road-dim: #333f38;
+  --t-road-mark: #efe6d2;
+  --t-sign: #7a5518;
+  --t-shine: #44554b;
+  --t-fail: #7d838c;
+  --t-zone: #19221d;
+  --t-zone-lit: #3a2d1a;
+  --t-paper: #141c18;
+  --t-stage: radial-gradient(ellipse at 50% 58%, #1b2620 0, #18211c 40%, rgba(24, 33, 28, 0) 78%), #121915;
+}
+
 /* Billu Toy Town stage (Deep Dive, AWS Lab) */
 @keyframes toy-march { to { stroke-dashoffset: -42; } }
 .toy-march { animation: toy-march 0.9s linear infinite; }

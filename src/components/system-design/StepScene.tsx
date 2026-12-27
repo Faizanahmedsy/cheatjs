@@ -1,5 +1,6 @@
 "use client";
 
+import { TOY } from "@/lib/toy";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import "@fontsource/baloo-2/600.css";
@@ -78,17 +79,18 @@ function useNarrow(): boolean {
   return narrow;
 }
 
-const INK = "#1B2A22";
-const PAPER = "#FFF6E5";
-const FACE = "#FFFBF2";
-const DEPTH = "#C9B48D";
-const FOCUS = "#FFC98F";
-const FOCUS_DEPTH = "#C77F3F";
-const BROKEN = "#F2B5AB";
-const BROKEN_DEPTH = "#B9695C";
-const AMBER = "#E8A33D";
-const TERRA = "#B8432A";
-const GREEN = "#1E6B45";
+const INK = TOY.ink;
+const EDGE = TOY.edge;
+const PAPER = TOY.paper;
+const FACE = TOY.face;
+const DEPTH = TOY.faceDepth;
+const FOCUS = TOY.focus;
+const FOCUS_DEPTH = TOY.focusDepth;
+const BROKEN = TOY.bad;
+const BROKEN_DEPTH = TOY.badDepth;
+const AMBER = TOY.amber;
+const TERRA = TOY.hot;
+const GREEN = TOY.green;
 
 function centre(b: SceneBox) {
   return { x: b.x + b.w / 2, y: b.y + b.h / 2 };
@@ -151,8 +153,8 @@ export function StepScene({ scene: raw }: { scene: Scene }) {
   const last = scene.steps.length - 1;
 
   return (
-    <figure className="not-prose my-8 overflow-hidden rounded-2xl border-[3px]" style={{ borderColor: INK, background: PAPER, boxShadow: `0 6px 0 ${INK}` }}>
-      <figcaption className="flex items-center justify-between gap-3 border-b-[3px] px-4 py-2" style={{ borderColor: INK, fontFamily: "'Baloo 2', sans-serif" }}>
+    <figure className="not-prose my-8 overflow-hidden rounded-2xl border-[3px]" style={{ borderColor: EDGE, background: PAPER, boxShadow: `0 6px 0 ${TOY.drop}` }}>
+      <figcaption className="flex items-center justify-between gap-3 border-b-[3px] px-4 py-2" style={{ borderColor: EDGE, fontFamily: "'Baloo 2', sans-serif" }}>
         <span className="text-[15px] font-bold" style={{ color: INK }}>{scene.title}</span>
         <span className="rounded-full px-2.5 py-0.5 text-xs font-bold" style={{ background: AMBER, color: INK }}>
           Step {at + 1} of {scene.steps.length}
@@ -173,7 +175,7 @@ export function StepScene({ scene: raw }: { scene: Scene }) {
             const p = centre(A);
             const q = centre(B);
             const hot = lineLit.has(`${a}-${b}`) || lineLit.has(`${b}-${a}`);
-            return <line key={`${a}-${b}`} x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke={hot ? TERRA : INK} strokeWidth={hot ? 4.5 : 2.5} strokeDasharray={hot ? undefined : "7 7"} className={hot ? undefined : "toy-march"} />;
+            return <line key={`${a}-${b}`} x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke={hot ? TOY.hotLine : INK} strokeWidth={hot ? 4.5 : 2.5} strokeDasharray={hot ? undefined : "7 7"} className={hot ? undefined : "toy-march"} />;
           })}
 
           {scene.boxes.filter((b) => !hidden.has(b.id)).map((raw) => {
@@ -184,9 +186,9 @@ export function StepScene({ scene: raw }: { scene: Scene }) {
             if (b.kind === "frame") {
               return (
                 <g key={b.id}>
-                  <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={18} fill={lit ? "#FFE9C9" : "#F6ECD6"} stroke={INK} strokeWidth={3} />
+                  <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={18} fill={lit ? TOY.zoneLit : TOY.zone} stroke={INK} strokeWidth={3} />
                   <text x={b.x + 16} y={b.y + b.h - 14} fontSize={14} fontWeight={700} fill={INK}>{b.label}</text>
-                  {b.sub ? <text x={b.x + b.w - 16} y={b.y + b.h - 14} fontSize={12} fontWeight={600} fill="#6B604E" textAnchor="end">{b.sub}</text> : null}
+                  {b.sub ? <text x={b.x + b.w - 16} y={b.y + b.h - 14} fontSize={12} fontWeight={600} fill={TOY.dimInk} textAnchor="end">{b.sub}</text> : null}
                 </g>
               );
             }
@@ -203,10 +205,10 @@ export function StepScene({ scene: raw }: { scene: Scene }) {
             return (
               <motion.g key={b.id} animate={{ y: lit ? -3 : 0 }} transition={{ type: "spring", stiffness: 220, damping: 18 }}>
                 <rect x={b.x} y={b.y + 5} width={b.w} height={b.h} rx={12} fill={depth} stroke={INK} strokeWidth={2.5} />
-                <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={12} fill={face} stroke={bad ? "#A32B1B" : INK} strokeWidth={2.5} />
-                <text x={b.x + b.w / 2} y={b.y + (b.sub ? b.h / 2 - 2 : b.h / 2 + 6)} fontSize={16} fontWeight={700} fill={bad ? "#6E1408" : INK} textAnchor="middle">{b.label}</text>
-                {b.sub ? <text x={b.x + b.w / 2} y={b.y + b.h / 2 + 17} fontSize={12.5} fontWeight={600} fill={bad ? "#6E1408" : "#5C5444"} textAnchor="middle">{b.sub}</text> : null}
-                {bad ? <text x={b.x + b.w - 14} y={b.y + 20} fontSize={18} fontWeight={800} fill="#A32B1B" textAnchor="middle">✕</text> : null}
+                <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={12} fill={face} stroke={bad ? TOY.badLine : INK} strokeWidth={2.5} />
+                <text x={b.x + b.w / 2} y={b.y + (b.sub ? b.h / 2 - 2 : b.h / 2 + 6)} fontSize={16} fontWeight={700} fill={bad ? TOY.badInk : INK} textAnchor="middle">{b.label}</text>
+                {b.sub ? <text x={b.x + b.w / 2} y={b.y + b.h / 2 + 17} fontSize={12.5} fontWeight={600} fill={bad ? TOY.badInk : TOY.sub} textAnchor="middle">{b.sub}</text> : null}
+                {bad ? <text x={b.x + b.w - 14} y={b.y + 20} fontSize={18} fontWeight={800} fill={TOY.badLine} textAnchor="middle">✕</text> : null}
                 {badge ? (
                   <g>
                     {(() => {
@@ -229,7 +231,7 @@ export function StepScene({ scene: raw }: { scene: Scene }) {
             const pts = pk.path.map((id) => byId.get(id)).filter(Boolean).map((b) => centre(b as SceneBox));
             if (pts.length < 2) return null;
             const kind = pk.kind ?? "request";
-            const fill = kind === "response" ? GREEN : kind === "fail" ? "#8C8F96" : TERRA;
+            const fill = kind === "response" ? GREEN : kind === "fail" ? TOY.fail : TERRA;
             const end = pts[pts.length - 1];
             return (
               <g key={`packet-${at}-${k}`}>
@@ -242,33 +244,33 @@ export function StepScene({ scene: raw }: { scene: Scene }) {
                   animate={{ cx: pts.map((p) => p.x), cy: pts.map((p) => p.y) }}
                   transition={{ duration: 0.9 * (pts.length - 1), ease: "easeInOut", repeat: Infinity, repeatDelay: 0.8, delay: k * 0.25 }}
                 />
-                {kind === "fail" ? <text x={end.x + 16} y={end.y - 10} fontSize={20} fontWeight={800} fill="#A32B1B">✕</text> : null}
+                {kind === "fail" ? <text x={end.x + 16} y={end.y - 10} fontSize={20} fontWeight={800} fill={TOY.badLine}>✕</text> : null}
               </g>
             );
           })}
         </svg>
       </div>
 
-      <div className="flex items-center justify-between gap-3 border-t-[3px] px-4 py-3" style={{ borderColor: INK, fontFamily: "'Baloo 2', sans-serif" }}>
+      <div className="flex items-center justify-between gap-3 border-t-[3px] px-4 py-3" style={{ borderColor: EDGE, fontFamily: "'Baloo 2', sans-serif" }}>
         <button
           type="button"
           onClick={() => setAt((n) => Math.max(0, n - 1))}
           disabled={at === 0}
           className="rounded-xl border-[2.5px] px-4 py-1.5 text-sm font-bold disabled:opacity-40"
-          style={{ borderColor: INK, background: FACE, color: INK, boxShadow: `0 3px 0 ${INK}` }}
+          style={{ borderColor: EDGE, background: FACE, color: INK, boxShadow: `0 3px 0 ${TOY.drop}` }}
         >
           Back
         </button>
         <div className="flex gap-1.5" aria-hidden>
           {scene.steps.map((_, i) => (
-            <button key={i} type="button" tabIndex={-1} onClick={() => setAt(i)} className="h-2.5 w-2.5 rounded-full border-2" style={{ borderColor: INK, background: i === at ? TERRA : i < at ? AMBER : FACE }} />
+            <button key={i} type="button" tabIndex={-1} onClick={() => setAt(i)} className="h-2.5 w-2.5 rounded-full border-2" style={{ borderColor: EDGE, background: i === at ? TERRA : i < at ? AMBER : FACE }} />
           ))}
         </div>
         <button
           type="button"
           onClick={() => setAt((n) => (n === last ? 0 : n + 1))}
           className="rounded-xl border-[2.5px] px-4 py-1.5 text-sm font-bold"
-          style={{ borderColor: INK, background: at === last ? AMBER : TERRA, color: at === last ? INK : "#FFFFFF", boxShadow: `0 3px 0 ${INK}` }}
+          style={{ borderColor: EDGE, background: at === last ? AMBER : TERRA, color: at === last ? INK : "#FFFFFF", boxShadow: `0 3px 0 ${TOY.drop}` }}
         >
           {at === last ? "Start again" : "Next"}
         </button>
