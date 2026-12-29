@@ -26,7 +26,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Single bill, volume discount across accounts, shared RIs and Savings Plans: AWS Organizations consolidated billing.",
   }),
   q({
-    id: "02", p: [629, 630], d: 1, t: "1.1", topic: "Organizational Units",
+    id: "02", p: [629, 630, 632], d: 1, t: "1.1", topic: "Organizational Units",
     q: "A retail group has accounts for three business units: Sales, Retail and Finance. Each business unit has one production account and one development account. The security team must apply one set of strict rules to every production account and a looser set to every development account, and new accounts must get the right rules simply by being placed in the right spot. How should the accounts be organized in AWS Organizations?",
     o: [
       "Create a Prod OU and a Dev OU, move each account into the matching OU and attach the rules to the OUs",
@@ -83,7 +83,7 @@ const questions: readonly PaperQuestion[] = [
     simple: "The school rules bind every student, but the head teacher who writes the rules is not bound by them.",
     detail: "Service control policies are attached to OUs or accounts and restrict the users and roles in those accounts. They do not apply to the management account, which keeps full administrator power. That is why the deny works in a member account but not in the management account.",
     why: [
-      "There is no waiting time. SCPs simply do not apply to the management account.",
+      "Waiting changes nothing. SCPs simply do not apply to the management account.",
       "SCPs restrict both users and roles in member accounts.",
       "An SCP works without any permission boundary. The management account is just outside its reach.",
       "Right. The management account is never restricted by SCPs.",
@@ -147,7 +147,7 @@ const questions: readonly PaperQuestion[] = [
     q: "A company gives each data scientist a sandbox account in a Sandbox OU. Only five approved AWS services may be used in these accounts, and any service that AWS launches in the future must stay blocked until the security team approves it. The team wants the least ongoing maintenance. Which SCP approach should be used on the Sandbox OU?",
     o: [
       "An allowlist: remove FullAWSAccess and attach an SCP that allows only the five approved services",
-      "A blocklist: keep FullAWSAccess and attach an SCP that denies every service not on the approved list",
+      "A blocklist: keep FullAWSAccess and attach an SCP that denies each unapproved service by its name",
       "A blocklist: keep FullAWSAccess and attach an IAM permission boundary to each data scientist",
       "An allowlist: keep FullAWSAccess and attach a second SCP that allows the five approved services",
     ],
@@ -157,14 +157,14 @@ const questions: readonly PaperQuestion[] = [
     detail: "SCPs do not allow anything by default, so an action must be explicitly allowed. With an allowlist, only the listed services are allowed and every other service, including new ones, stays blocked. A blocklist starts from FullAWSAccess and denies named services, so anything not on the deny list, such as a new service, is allowed until someone adds it.",
     why: [
       "Right. Only the five services are allowed, and new services are blocked with no extra work.",
-      "A deny list only covers services that exist today, so every new service must be added by hand.",
+      "A deny list names only the services known today, so every new service is allowed until it is added.",
       "Boundaries are set user by user and FullAWSAccess still allows every service at the OU level.",
       "FullAWSAccess still allows everything, so the extra allow does not limit anything.",
     ],
     tip: "Block everything not approved, including future services: SCP allowlist strategy.",
   }),
   q({
-    id: "08", p: [634], d: 1, t: "1.2", topic: "Tag Policies",
+    id: "08", p: [634, 655], d: 1, t: "1.2", topic: "Tag Policies",
     q: "A company wants every resource in its 40 accounts to carry a CostCenter tag whose value comes from an approved list of six values. Tagging operations on the chosen services that use a value outside the list must be stopped, and the finance team needs a report of the tagged resources that are not compliant. Which solution meets these requirements?",
     o: [
       "Use an AWS Control Tower detective guardrail with AWS Config to flag every wrong CostCenter value",
@@ -542,7 +542,7 @@ const questions: readonly PaperQuestion[] = [
     simple: "To let a partner club's members in, you either open a branch that trusts them, or hire a doorman who phones their club to check.",
     detail: "IAM Identity Center connects to AWS Managed Microsoft AD out of the box. To use a self-managed directory, the course gives two ways: create a two-way trust relationship using AWS Managed Microsoft AD, or create an AD Connector that proxies to it.",
     why: [
-      "The course always puts a directory service in AWS between IAM Identity Center and a self-managed AD.",
+      "A self-managed AD is reached only through a trust with AWS Managed Microsoft AD or through an AD Connector.",
       "Simple AD cannot be joined with an on-premises AD.",
       "Right. A two-way trust through AWS Managed Microsoft AD.",
       "Copying users every night means recreating them, which the company does not want.",

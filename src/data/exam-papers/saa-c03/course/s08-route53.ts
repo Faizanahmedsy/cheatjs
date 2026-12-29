@@ -5,7 +5,7 @@ const q = paperQ("course", "saa-c-route53", "route53");
 /** Course based, section 08: Amazon Route 53. Slide pages 194-227. */
 const questions: readonly PaperQuestion[] = [
   q({
-    id: "01", p: [204, 205], d: 3, t: "3.4", topic: "Alias at zone apex",
+    id: "01", p: [200, 204, 205], d: 3, t: "3.4", topic: "Alias at zone apex",
     q: "A retail company hosts its storefront behind an Application Load Balancer in us-east-1. Marketing wants customers to reach the site by typing the root domain example.com, which is hosted in Amazon Route 53. The IP addresses behind the load balancer are managed by AWS and can change at any time. Which record should the company create for example.com?",
     o: [
       "A CNAME record for example.com that points to the DNS name of the load balancer",
@@ -70,7 +70,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Classic trap: no Alias record for an EC2 instance DNS name.",
   }),
   q({
-    id: "04", p: [203, 204, 205], d: 4, t: "4.4", topic: "Alias vs CNAME cost",
+    id: "04", p: [201, 203, 204, 205], d: 4, t: "4.4", topic: "Alias vs CNAME cost",
     q: "A news website serves www.example.com through an Amazon CloudFront distribution, using a CNAME record in Route 53. Traffic has grown to millions of DNS queries per day and the finance team wants to lower the Route 53 bill. The operations team also wants the record to follow the distribution without anyone managing a TTL. What should the company do?",
     o: [
       "Replace the CNAME record with an Alias record that targets the distribution",
@@ -91,7 +91,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Alias: free of charge, no TTL, works for root and non root names.",
   }),
   q({
-    id: "05", p: [203], d: 2, t: "2.2", topic: "Lowering TTL before a change",
+    id: "05", p: [203, 206], d: 2, t: "2.2", topic: "Lowering TTL before a change",
     q: "A company will move its API from one fleet of EC2 instances to a new fleet with new public IP addresses next Saturday. Its A record api.example.com has a TTL of 24 hours. The team wants clients to stop using the old addresses within about a minute of the switch, and accepts a higher Route 53 bill for a few days. What should the team do?",
     o: [
       "Raise the TTL to 48 hours now so clients keep a stable record during the move",
@@ -112,7 +112,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Planning a record change: lower the TTL first, change the record later.",
   }),
   q({
-    id: "06", p: [203, 204], d: 4, t: "4.4", topic: "High TTL for stable records",
+    id: "06", p: [201, 203, 204, 221], d: 4, t: "4.4", topic: "High TTL for stable records",
     q: "A company's marketing site at www.example.com runs on servers in the company's own data center and has used the same IP addresses for two years. The record changes less than once a year. The site gets heavy worldwide traffic, and Route 53 query charges keep rising because the record has a TTL of 60 seconds. Which change lowers the Route 53 cost for this record?",
     o: [
       "Create an Alias record that points to the data center servers instead",
@@ -133,7 +133,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Stable record with a high query bill: raise the TTL.",
   }),
   q({
-    id: "07", p: [201, 202], d: 1, t: "1.2", topic: "Private hosted zones",
+    id: "07", p: [200, 201, 202, 227], d: 1, t: "1.2", topic: "Private hosted zones",
     q: "A company runs an internal billing API on EC2 instances in private subnets of two VPCs. Developers want to call it as billing.corp.internal from both VPCs, and the name must not be resolvable from the internet. The company wants a managed DNS solution with no DNS servers to run. What should a solutions architect do?",
     o: [
       "Create a Route 53 public hosted zone for corp.internal with the private IPs",
@@ -154,7 +154,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Internal names that only VPCs can resolve: private hosted zone.",
   }),
   q({
-    id: "08", p: [208, 221], d: 2, t: "2.2", topic: "Simple vs multi-value",
+    id: "08", p: [208, 209, 215, 221], d: 2, t: "2.2", topic: "Simple vs multi-value",
     q: "An online game lobby uses a Route 53 record with the simple routing policy that holds the IP addresses of four EC2 instances. When one instance crashed, some players were still sent to it until it was replaced. The company wants DNS to return several addresses but only those of healthy instances, without adding a load balancer. What should the company do?",
     o: [
       "Attach a Route 53 health check to each value of the simple routing record",
@@ -175,7 +175,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Several IPs, only healthy ones, no load balancer: multi-value with health checks.",
   }),
   q({
-    id: "09", p: [209], d: 3, t: "3.4", topic: "Weighted routing",
+    id: "09", p: [209, 210, 215], d: 3, t: "3.4", topic: "Weighted routing",
     q: "A company is launching version 2 of its checkout service in a new Auto Scaling group behind its own load balancer. For the first week, only about 10 percent of DNS lookups for checkout.example.com should return the new version, and the rest should keep using version 1. The split must be adjustable later without editing application code. Which Route 53 setup meets this?",
     o: [
       "Two weighted records with the same name and type, with weights 90 and 10",
@@ -219,7 +219,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Weight 0 pauses one record. All weights at 0 means equal answers.",
   }),
   q({
-    id: "11", p: [210], d: 3, t: "3.4", topic: "Latency-based routing",
+    id: "11", p: [210, 216], d: 3, t: "3.4", topic: "Latency-based routing",
     q: "A video chat company runs identical stacks behind ALBs in us-east-1 and ap-southeast-1. Users connect from every continent, and the product team cares most about the lowest possible delay for each user, even if a user in one country is sometimes sent to a far away Region. Which Route 53 routing policy should the company use?",
     o: [
       "Geolocation routing with one record per continent and a default record",
@@ -240,7 +240,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "When latency for users is the priority: latency-based routing, not geolocation.",
   }),
   q({
-    id: "12", p: [216], d: 1, t: "1.2", topic: "Geolocation routing",
+    id: "12", p: [209, 210, 216, 217], d: 1, t: "1.2", topic: "Geolocation routing",
     q: "A European bank runs its customer portal in eu-west-1 and a separate copy for other markets in us-east-1. A regulator requires that customers located in European countries always reach the EU copy, even if the US copy would answer faster for them. Customers from any other location should go to the US copy. Which Route 53 configuration meets this requirement?",
     o: [
       "Latency records for both Regions with health checks on each load balancer",
@@ -303,7 +303,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Shift traffic by geography with a bias: geoproximity in Traffic Flow.",
   }),
   q({
-    id: "15", p: [217], d: 3, t: "3.4", topic: "Geoproximity outside AWS",
+    id: "15", p: [210, 216, 217], d: 3, t: "3.4", topic: "Geoproximity outside AWS",
     q: "A logistics company has one stack in eu-central-1 and another in its own data center in Madrid. It wants Route 53 to send each user to the nearer site by geography, and later to grow the area served by the Madrid site as capacity is added. Which actions should a solutions architect take? (Choose two.)",
     o: [
       "Build the routing with a geoproximity rule in Route 53 Traffic Flow",
@@ -347,7 +347,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Route by the client's IP range or ISP: IP-based routing.",
   }),
   q({
-    id: "17", p: [221], d: 2, t: "2.2", topic: "Multi-value answers",
+    id: "17", p: [208, 221], d: 2, t: "2.2", topic: "Multi-value answers",
     q: "A company runs 12 identical web servers on EC2 and uses Route 53 multi-value answer records with a health check on each one. Two servers are currently failing their health checks. A developer's test client expects each DNS query to return the addresses of all servers. What will Route 53 actually return for each query?",
     o: [
       "All 12 addresses, and the client must skip the two failed servers itself",
@@ -368,7 +368,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Multi-value: health checks allowed, at most 8 healthy answers.",
   }),
   q({
-    id: "18", p: [211, 215], d: 2, t: "2.2", topic: "Failover routing",
+    id: "18", p: [209, 210, 211, 215, 221], d: 2, t: "2.2", topic: "Failover routing",
     q: "A company runs its order system on EC2 in a primary Region and keeps a smaller disaster recovery copy in a second Region. The recovery copy must receive no users while the primary is healthy, and DNS must switch users to it automatically if the primary fails. Which Route 53 configuration meets these requirements?",
     o: [
       "Multi-value answer records for both sites with a health check on each site",
@@ -389,7 +389,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Active-passive disaster recovery in DNS: failover routing with a health check on the primary.",
   }),
   q({
-    id: "19", p: [212], d: 2, t: "2.2", topic: "Health checker access",
+    id: "19", p: [212, 213], d: 2, t: "2.2", topic: "Health checker access",
     q: "A company configured Route 53 HTTP health checks for the public ALBs in two Regions. Both health checks report unhealthy, even though employees can open the site normally. The ALB security groups only allow inbound traffic from the company's office IP range and a CDN partner. What should a solutions architect do to make the health checks work?",
     o: [
       "Allow inbound traffic from the Route 53 health checker IP address ranges",
@@ -431,7 +431,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Status code is always 200: match text in the first 5120 bytes.",
   }),
   q({
-    id: "21", p: [213], d: 2, t: "2.2", topic: "Calculated health checks",
+    id: "21", p: [211, 212, 213], d: 2, t: "2.2", topic: "Calculated health checks",
     q: "A company serves its website from three EC2 instances, each with its own Route 53 health check. Engineers patch one instance at a time, and the site record should stay healthy as long as at least two of the three instances pass. They want a single health check that the record can use. What should they configure?",
     o: [
       "A health check that monitors a CloudWatch alarm on the instances' CPU use",
@@ -452,7 +452,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Combine several checks or allow maintenance: calculated health check.",
   }),
   q({
-    id: "22", p: [211, 214], d: 2, t: "2.2", topic: "Health checks for private resources",
+    id: "22", p: [211, 213, 214], d: 2, t: "2.2", topic: "Health checks for private resources",
     q: "A company uses a private hosted zone for reports.corp.internal and wants Route 53 failover between two internal report servers in private subnets. The servers have no public IP addresses and must not be reachable from the internet. Each server already publishes a custom CloudWatch metric for its health. How can the company give the primary record a health check?",
     o: [
       "Create an HTTP endpoint health check against the primary server's private IP",
@@ -473,7 +473,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Health check for a private resource: monitor a CloudWatch alarm.",
   }),
   q({
-    id: "23", p: [222, 224], d: 3, t: "3.4", topic: "Third party registrar",
+    id: "23", p: [200, 201, 222, 224], d: 3, t: "3.4", topic: "Third party registrar",
     q: "A startup bought its domain example.io from a third party registrar and must keep the registration there under a multi-year contract. It wants Amazon Route 53 to manage all of its public DNS records from now on. Which steps should the startup take? (Choose two.)",
     o: [
       "Create a public hosted zone for example.io in Route 53",
@@ -496,7 +496,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Domain registrar is not the same as DNS service.",
   }),
   q({
-    id: "24", p: [225, 226], d: 3, t: "3.4", topic: "Resolver inbound endpoint",
+    id: "24", p: [225, 226, 227], d: 3, t: "3.4", topic: "Resolver inbound endpoint",
     q: "A company connects its on-premises data center to a VPC in us-east-1 through AWS Direct Connect. Servers on premises use the company's own DNS resolvers and must resolve names such as app.aws.private, which are stored in a Route 53 private hosted zone associated with the VPC. Which solution meets this requirement?",
     o: [
       "Create a Route 53 Resolver outbound endpoint that sends queries to on premises",
@@ -517,7 +517,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "On premises asks AWS for names: inbound endpoint.",
   }),
   q({
-    id: "25", p: [225, 227], d: 3, t: "3.4", topic: "Resolver outbound endpoint",
+    id: "25", p: [225, 226, 227], d: 3, t: "3.4", topic: "Resolver outbound endpoint",
     q: "EC2 instances in a company's VPC must call an inventory server at web.onpremise.private in the corporate data center, which is connected over an AWS VPN connection. That name exists only on the company's on-premises DNS resolvers, where the records change often. The instances use the default Route 53 Resolver. What should a solutions architect add?",
     o: [
       "A Route 53 Resolver outbound endpoint that forwards to the on-premises resolvers",
@@ -538,7 +538,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "AWS asks on premises for names: outbound endpoint.",
   }),
   q({
-    id: "26", p: [225], d: 3, t: "3.4", topic: "Route 53 Resolver defaults",
+    id: "26", p: [225, 226, 227], d: 3, t: "3.4", topic: "Route 53 Resolver defaults",
     q: "A team is building a new VPC. EC2 instances must resolve internet domain names, the internal EC2 hostnames of other instances, and records in a private hosted zone associated with the VPC. A junior engineer proposes running a pair of DNS server instances for this. Which approach meets the need with the LEAST operational overhead?",
     o: [
       "Run two DNS server instances and point every instance in the VPC at them",
@@ -580,7 +580,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Old IP still served after a change: blame the cache and the TTL.",
   }),
   q({
-    id: "28", p: [210, 211], d: 2, t: "2.2", topic: "Latency routing with health checks",
+    id: "28", p: [203, 208, 210, 211, 216], d: 2, t: "2.2", topic: "Latency routing with health checks",
     q: "A company uses latency-based records in Route 53 for its API, pointing to ALBs in us-east-1 and eu-west-1. During a recent outage in eu-west-1, European users kept being sent to the broken Region. The company wants users sent automatically to the other Region when one Region is unhealthy, while still preferring the lowest latency. What should it do?",
     o: [
       "Associate a health check with each latency record for the two load balancers",
@@ -601,7 +601,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Latency routing plus failover: attach health checks.",
   }),
   q({
-    id: "29", p: [204, 205], d: 3, t: "3.4", topic: "Alias A and AAAA",
+    id: "29", p: [200, 204, 205], d: 3, t: "3.4", topic: "Alias A and AAAA",
     q: "A company serves example.com through an Amazon CloudFront distribution and must support clients on both IPv4 and IPv6 networks. The root domain is hosted in Route 53. The company does not want to track the IP addresses of the distribution, which AWS can change. Which records should it create for example.com? (Choose two.)",
     o: [
       "An Alias record of type A that targets the CloudFront distribution",

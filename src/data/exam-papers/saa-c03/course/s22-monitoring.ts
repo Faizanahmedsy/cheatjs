@@ -702,7 +702,7 @@ const questions: readonly PaperQuestion[] = [
     why: [
       "CloudTrail records who made API calls. It does not evaluate whether a security group is compliant.",
       "Right. Config rules check SSH access, and the history shows how the ALB changed.",
-      "CloudWatch is for performance metrics, and there is no metric for security group rules.",
+      "CloudWatch is for performance monitoring. Recording configurations and checking compliance is the job of Config.",
       "Insights detects unusual API activity, not configuration compliance.",
     ],
     tip: "Is my resource compliant, and how did its configuration change? AWS Config.",

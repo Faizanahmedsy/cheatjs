@@ -350,7 +350,7 @@ const questions: readonly PaperQuestion[] = [
   }),
   q({
     id: "17", p: [501, 505], d: 1, t: "1.1", topic: "Cognito authentication",
-    q: "A mobile app's REST API runs on Amazon API Gateway and AWS Lambda. Only users who have signed in should be able to call it. The developers do not want to write or run their own login and token checking code, and the design must stay serverless. Which solution meets these requirements?",
+    q: "A mobile app's REST API runs on Amazon API Gateway and AWS Lambda. Only users who have signed in should be able to call it. The developers do not want to write or run their own login and token checking code, no AWS access keys may be shipped in the app, and the design must stay serverless. Which solution meets these requirements?",
     o: [
       "Have API Gateway verify the users' authentication with Amazon Cognito",
       "Store user names and passwords in DynamoDB and check them in each Lambda call",
@@ -364,7 +364,7 @@ const questions: readonly PaperQuestion[] = [
     why: [
       "Right. Cognito signs users in, and API Gateway checks it with no custom code.",
       "This is exactly the custom login code the developers want to avoid.",
-      "Long-term keys in the app are unsafe, and one IAM user per app user does not scale.",
+      "Access keys in the app break the rule, and IAM users are not the managed sign-in service of this design.",
       "OAC lets CloudFront read an S3 bucket. It does not sign in app users.",
     ],
     tip: "Signed-in users only for a serverless API: Cognito, verified by API Gateway.",
@@ -407,7 +407,7 @@ const questions: readonly PaperQuestion[] = [
       "EC2 instances are not serverless.",
       "The API layer uses EC2 instances and RDS, which are not serverless.",
       "Right. Each part uses the serverless service built for it, with caching on both paths.",
-      "Static files are served globally from S3 through CloudFront, not through Lambda.",
+      "With no CloudFront, the static files get no edge caching and are not served globally from edge locations.",
     ],
     tip: "Static files: S3 plus CloudFront. Dynamic API: API Gateway, Lambda, DAX, DynamoDB.",
   }),

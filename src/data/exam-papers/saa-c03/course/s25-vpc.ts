@@ -435,7 +435,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Peered VPC in the same Region: reference its security group, even across accounts.",
   }),
   q({
-    id: "22", p: [742, 743, 779], d: 4, t: "4.4", topic: "Gateway endpoint for S3",
+    id: "22", p: [742, 743, 778, 779], d: 4, t: "4.4", topic: "Gateway endpoint for S3",
     q: "EC2 instances in private subnets upload several terabytes of log files each day to an Amazon S3 bucket in the same Region. All of this traffic goes through a NAT gateway, and the NAT gateway data processing charges have become large. The company wants to keep the traffic private and lower the cost as much as possible. What should a solutions architect do?",
     o: [
       "Create an interface VPC endpoint for S3 in the private subnets",
@@ -728,7 +728,7 @@ const questions: readonly PaperQuestion[] = [
     detail: "AWS VPN CloudHub gives secure communication between multiple sites that have VPN connections. It is a low-cost hub-and-spoke model for primary or secondary connectivity between locations, and the traffic goes over the public Internet. To set it up, connect multiple VPN connections to the same VGW, set up dynamic routing and configure the route tables.",
     why: [
       "Right. Several VPNs on one VGW with dynamic routing form the CloudHub.",
-      "Direct Connect at every branch is far from low cost for a secondary network.",
+      "Direct Connect is a dedicated private link per site, not the low-cost hub-and-spoke VPN model for linking sites.",
       "VPC peering connects VPCs, not branch offices, and it is not transitive.",
       "A Direct Connect gateway connects Direct Connect to VPCs in many Regions. It does not link VPN sites.",
     ],
@@ -1193,14 +1193,14 @@ const questions: readonly PaperQuestion[] = [
     ok: "b",
     answer: "PrivateLink endpoint services connect a service VPC to customer VPCs privately, with a Network Load Balancer and ENIs, and no peering, Internet, NAT gateway or route tables.",
     simple: "Instead of building a road from your shop to every customer's street, you put a private service window inside each customer's own building.",
-    detail: "AWS PrivateLink, also called VPC Endpoint Services, connects services privately from your service VPC to customer VPCs. It does not need VPC peering, the public Internet, a NAT gateway or route tables. It must be used with a Network Load Balancer on the service side and an ENI on the customer side.",
+    detail: "AWS PrivateLink, also called VPC Endpoint Services, connects services privately from your service VPC to customer VPCs. It does not need VPC peering, the public Internet, a NAT gateway or route tables. It must be used with a Network Load Balancer and an ENI.",
     why: [
       "Peering requires CIDRs that do not overlap, and many customers use the same range. It also needs routes for every customer.",
       "Right. PrivateLink with an NLB and ENIs, with no peering or route tables.",
       "PrivateLink endpoint services must be used with a Network Load Balancer.",
       "An internet gateway sends the traffic over the public Internet, which is not allowed.",
     ],
-    tip: "Expose a service privately to many VPCs: PrivateLink, with an NLB on the service side.",
+    tip: "Expose a service privately to many VPCs: PrivateLink, which must be used with an NLB and an ENI.",
   }),
 ];
 

@@ -47,7 +47,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "EBS: billed for provisioned capacity; capacity can be increased over time.",
   }),
   q({
-    id: "03", p: [95, 97], d: 2, t: "2.2", topic: "EBS detach and attach",
+    id: "03", p: [95, 96], d: 2, t: "2.2", topic: "EBS detach and attach",
     q: "An application keeps its data on a gp3 EBS volume attached to an EC2 instance in us-west-2a. If the instance has a problem, the operations team wants the data on a standby instance in the same Availability Zone as fast as possible, without copying it. Which approach meets this requirement?",
     o: [
       "Attach the gp3 volume to both instances at all times so either can use it",
@@ -305,7 +305,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Boot volumes: only gp2/gp3 or io1/io2. Never st1 or sc1.",
   }),
   q({
-    id: "15", p: [106, 117], d: 4, t: "4.1", topic: "gp2 vs gp3",
+    id: "15", p: [106, 108, 117], d: 4, t: "4.1", topic: "gp2 vs gp3",
     q: "A company runs a database on a 500 GiB gp2 volume. The database now needs 10,000 IOPS, but the data will stay at about 500 GiB. The company wants to meet the IOPS need without paying for storage capacity that it does not use. What should the solutions architect do?",
     o: [
       "Increase the gp2 volume to 3,400 GiB so that it reaches 10,000 IOPS",

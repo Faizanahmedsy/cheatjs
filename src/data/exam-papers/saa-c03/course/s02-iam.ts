@@ -58,7 +58,7 @@ const questions: readonly PaperQuestion[] = [
     ok: "a",
     answer: "Attach the policy directly to the auditor's IAM user. A user does not have to be in a group.",
     simple: "A visitor badge can be printed for one person with one door on it, without making them a member of any team.",
-    detail: "Policies can be attached to users or to groups. Users do not have to belong to a group, so a single user can receive a policy of its own, shown as an inline policy in the course. Giving only that one permission follows the least privilege principle.",
+    detail: "Policies can be attached to users or to groups. Users do not have to belong to a group, so a single user can receive a policy of its own, called an inline policy. Giving only that one permission follows the least privilege principle.",
     why: [
       "Right. The policy on the user gives exactly the one permission and nothing else.",
       "The Developers group gives far more than the auditor needs, which breaks least privilege.",
@@ -249,7 +249,7 @@ const questions: readonly PaperQuestion[] = [
   }),
   q({
     id: "12", p: [31, 30], d: 1, t: "1.1", topic: "U2F security key",
-    q: "A defense supplier keeps its AWS administration laptop in a secure room where phones are not allowed. One administrator signs in as the root user and as several IAM users from that laptop. The company wants one physical security key that this administrator can use as the MFA device for the root user and all of those IAM users. Which MFA device should the company buy?",
+    q: "A defense supplier keeps its AWS administration laptop in a secure room where phones are not allowed. One administrator signs in as the root user and as several IAM users from that laptop. The accounts run in standard AWS Regions, not in AWS GovCloud (US). The company wants one physical security key that this administrator can use as the MFA device for the root user and all of those IAM users. Which MFA device should the company buy?",
     o: [
       "Google Authenticator installed on a phone that is kept outside the secure room by the door",
       "A Universal 2nd Factor (U2F) security key such as a YubiKey for that one administrator",
@@ -263,7 +263,7 @@ const questions: readonly PaperQuestion[] = [
     why: [
       "Virtual MFA apps are phone only, and phones are not allowed in the room.",
       "Right. A single U2F key covers the root user and several IAM users, with no phone needed.",
-      "This key fob is the device for AWS GovCloud (US), which the scenario does not mention.",
+      "This key fob is the option made for AWS GovCloud (US), and only U2F keys are described as covering root and many IAM users with one key.",
       "Authy is a phone app, and a shared MFA device defeats the purpose of something you own.",
     ],
     tip: "One physical key for root and many IAM users: U2F security key (YubiKey).",
@@ -356,7 +356,7 @@ const questions: readonly PaperQuestion[] = [
     id: "17", p: [33, 34, 39], d: 1, t: "1.1", topic: "Access key handling",
     q: "Four developers at a gaming studio run the AWS CLI with one access key pair that belongs to a single IAM user. The key ID and secret are stored in a shared document. Security wants to know which person made each change and to cut off one developer who is leaving without stopping the other three. What should the team do?",
     o: [
-      "Give every developer an own IAM user that creates and manages its own keys, never shared",
+      "Give each developer a personal IAM user that creates and manages its own keys, never shared",
       "Keep the shared key pair, but rotate it each month and send the new one to the three others",
       "Replace the shared pair with root access keys, which can be traced back to the account owner",
       "Move the shared pair from the document into the code repository so that it is in one place",

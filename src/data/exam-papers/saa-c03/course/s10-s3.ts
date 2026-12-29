@@ -554,7 +554,7 @@ const questions: readonly PaperQuestion[] = [
       "Keep the files in S3 Standard, which has no minimum billable size for each object",
     ],
     ok: "d",
-    answer: "Stay in S3 Standard. The other classes bill each tiny object as at least 128 KB.",
+    answer: "Stay in S3 Standard. The three other classes offered bill each tiny object as at least 128 KB.",
     simple: "A parcel service that charges every letter as if it weighed one kilo is a bad deal when you only send postcards.",
     detail: "Standard-IA, One Zone-IA and Glacier Instant Retrieval have a minimum billable object size of 128 KB, so each 4 KB file is billed at 32 times its size. 50 million files are about 200 GB in Standard (about $4.60 a month at $0.023), but would be billed as about 6.4 TB in those classes. That costs more than Standard even at their lower prices per GB.",
     why: [

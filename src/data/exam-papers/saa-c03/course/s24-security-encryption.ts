@@ -173,7 +173,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Imported key: on-demand or manual rotation (new key, update the alias), never automatic.",
   }),
   q({
-    id: "09", p: [663, 688], d: 2, t: "2.2", topic: "Cross-Region snapshot copy",
+    id: "09", p: [663, 667, 688], d: 2, t: "2.2", topic: "Cross-Region snapshot copy",
     q: "A company encrypts its Amazon EBS volumes in eu-west-2 with KMS key A. For disaster recovery, snapshots must be copied to ap-southeast-2 every night and stay encrypted the whole time. Volumes must be created from them in ap-southeast-2 during a disaster. Which solution meets these requirements?",
     o: [
       "Copy each snapshot and have KMS re-encrypt it with a KMS key B in ap-southeast-2",
@@ -297,7 +297,7 @@ const questions: readonly PaperQuestion[] = [
     why: [
       "Right. Only clients with key access can decrypt, and each Region uses its local key.",
       "Encryption at rest is decrypted by the database, so administrators who query the table still see the values.",
-      "Parameter Store is for configuration and secrets, with limits of 10,000 or 100,000 parameters, not for patient records.",
+      "Parameter Store holds configuration and secrets for applications, not the patient records kept in an Aurora table.",
       "TLS only protects data on the network. Inside the database the column is readable.",
     ],
     tip: "Hide specific fields even from DB admins: client-side encryption (Encryption SDK) with a multi-Region key.",
@@ -386,7 +386,7 @@ const questions: readonly PaperQuestion[] = [
       "IAM cannot give the dev function only half of one parameter, so it could read prod values.",
       "Right. One call loads a whole path, IAM separates dev from prod, and versions are tracked.",
       "Secrets must never be stored in plaintext, and copying values by hand adds work.",
-      "Rotation functions for URLs are needless work, and Secrets Manager is mainly meant for RDS secrets.",
+      "Many separate secrets plus rotation for URLs that never change is extra work, and Secrets Manager is mainly meant for RDS.",
     ],
     tip: "Config per environment, read in one call: Parameter Store hierarchy with GetParametersByPath.",
   }),
@@ -519,7 +519,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Automated ACM certificate validation: DNS validation with a CNAME record.",
   }),
   q({
-    id: "25", p: [679, 680], d: 1, t: "1.3", topic: "Imported certificate expiry",
+    id: "25", p: [679, 680, 700], d: 1, t: "1.3", topic: "Imported certificate expiry",
     q: "A company bought a TLS certificate from a third-party authority and imported it into AWS Certificate Manager for its Application Load Balancer. Last year an expired certificate caused an outage. The team wants to be warned well before this imported certificate expires. Which two solutions meet this requirement? (Choose two.)",
     o: [
       "Rely on ACM to renew the certificate automatically 60 days before it expires",
@@ -618,7 +618,7 @@ const questions: readonly PaperQuestion[] = [
     simple: "KMS becomes the receptionist who passes every request to your private safe, so all the usual services can use it without knowing where the safe is.",
     detail: "CloudHSM integrates with AWS services through AWS KMS. You configure a KMS custom key store with CloudHSM, and services such as EBS, S3 and RDS use KMS encryption as usual while the keys live in the HSMs. Key usage is logged in CloudTrail.",
     why: [
-      "RDS instances and S3 buckets are managed by AWS. You cannot install client software on them.",
+      "EBS, S3 and RDS reach CloudHSM keys through KMS, not through client software installed on them.",
       "Keys would leave the hardware the company controls, and AWS managed keys are created by AWS, not imported.",
       "SSE-C is an S3 option, so EBS and RDS cannot use it.",
       "Right. The services keep their KMS integration, the keys stay in CloudHSM, and CloudTrail logs usage.",
@@ -817,7 +817,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Hide EC2 or Lambda backends: put CloudFront, API Gateway or ELB in front.",
   }),
   q({
-    id: "39", p: [698], d: 1, t: "1.2", topic: "Application layer defense",
+    id: "39", p: [693, 698], d: 1, t: "1.2", topic: "Application layer defense",
     q: "A news website runs on EC2 instances behind an Application Load Balancer. It is hit by floods of HTTP requests for its static article pages, much of it from anonymous proxies and from IP addresses with a bad reputation. Which two actions best protect the backend at the application layer? (Choose two.)",
     o: [
       "Serve the static pages from Amazon CloudFront so that its cache absorbs the load",

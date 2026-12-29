@@ -105,7 +105,7 @@ const questions: readonly PaperQuestion[] = [
     detail: "The AWS Well-Architected Tool is a free tool to review architectures against the six pillars of the framework. You select your workload, answer questions, review the answers against the pillars, and get advice with videos and documentation, a report and a results dashboard. Trusted Advisor instead analyzes the AWS account itself.",
     why: [
       "Trusted Advisor assesses the account at a high level; it does not walk through questions about one workload.",
-      "The Support API gives programmatic access to Trusted Advisor checks and needs a paid support plan.",
+      "The Support API only gives scripts access to Trusted Advisor account checks; it does not review a workload through questions.",
       "Right. It is free and built for reviewing a workload against the six pillars.",
       "The reference architecture pages are examples to learn from, not a review of the company's workload.",
     ],

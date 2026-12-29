@@ -339,7 +339,7 @@ const questions: readonly PaperQuestion[] = [
     why: [
       "A new instance starts with an empty memory, and the root volume may be lost on terminate.",
       "A stop keeps the data on EBS, not the RAM contents.",
-      "A reboot does not save the cache, and user data runs only on the first start.",
+      "Only hibernation keeps the RAM. After any other restart the OS boots and the cache must warm up again, and user data runs only on the first start.",
       "Right. The RAM state comes back, so the cache does not have to be rebuilt.",
     ],
     tip: "Keep RAM state and start fast: EC2 Hibernate.",
@@ -415,7 +415,7 @@ const questions: readonly PaperQuestion[] = [
     o: [
       "Terminate the instance, because the root EBS volume is always kept after a terminate",
       "Hibernate the instance, because only hibernation keeps the files on the root EBS volume",
-      "Reboot the instance, because a reboot frees the compute and keeps the disk until Monday",
+      "Move the instance to a cluster placement group, because idle instances there are not billed",
       "Stop the instance, because a stop keeps the data on the EBS volume for the next start",
     ],
     ok: "d",
@@ -425,7 +425,7 @@ const questions: readonly PaperQuestion[] = [
     why: [
       "A root volume set to be destroyed is lost on terminate.",
       "A stop also keeps the EBS data, and hibernation needs an encrypted root volume, which this instance does not have.",
-      "A reboot keeps the instance running, so compute is still used all weekend.",
+      "Placement groups only control how instances are placed on hardware. They do not stop the running compute.",
       "Right. A stop keeps the disk data and stops the running instance.",
     ],
     tip: "Keep the disk, not the RAM: stop. Keep RAM too: hibernate.",

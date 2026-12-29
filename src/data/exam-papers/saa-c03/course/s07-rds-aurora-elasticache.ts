@@ -5,7 +5,7 @@ const q = paperQ("course", "saa-c-rds-aurora-elasticache", "rds-aurora-elasticac
 /** Course based, section 07: RDS, Aurora & ElastiCache. Slide pages 161-193. */
 const questions: readonly PaperQuestion[] = [
   q({
-    id: "01", p: [162, 163], d: 3, t: "3.3", topic: "RDS vs DB on EC2",
+    id: "01", p: [162, 163, 170, 187], d: 3, t: "3.3", topic: "RDS vs DB on EC2",
     q: "A startup runs a MySQL database on a single Amazon EC2 instance that two developers patch by hand. They want AWS to handle provisioning and OS patching, they need to restore the database to any timestamp from recent days, and they want built-in monitoring dashboards. Nobody needs to log in to the server. Which solution meets these requirements with the LEAST operational overhead?",
     o: [
       "Keep MySQL on EC2, move the data to a larger EBS volume and write cron jobs for patching and backups",
@@ -26,7 +26,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Managed SQL with patching, backups and monitoring done by AWS, no OS login needed: Amazon RDS.",
   }),
   q({
-    id: "02", p: [164], d: 3, t: "3.3", topic: "RDS Storage Auto Scaling",
+    id: "02", p: [164, 165, 168], d: 3, t: "3.3", topic: "RDS Storage Auto Scaling",
     q: "A ticketing company runs Amazon RDS for PostgreSQL. Data growth is unpredictable: some months add a few gigabytes, while a big concert sale can add hundreds. Twice the database nearly ran out of space at night and an engineer had to grow the storage by hand. The company wants storage to grow on its own but never past a budget limit. What should a solutions architect do?",
     o: [
       "Turn on RDS Storage Auto Scaling and set the Maximum Storage Threshold to the budget limit",
@@ -68,7 +68,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Storage Auto Scaling triggers: under 10% free, for 5 minutes, and 6 hours since the last change.",
   }),
   q({
-    id: "04", p: [165, 166], d: 3, t: "3.3", topic: "Read replica for reporting",
+    id: "04", p: [165, 166, 168], d: 3, t: "3.3", topic: "Read replica for reporting",
     q: "An online shop runs its orders on Amazon RDS for MySQL. The finance team wants to run heavy analytics queries during business hours on data that is close to current. The production application must not slow down, and the analytics tool only reads data. Which solution meets these requirements?",
     o: [
       "Turn on Multi AZ and point the analytics tool at the standby instance in the other AZ",
@@ -89,7 +89,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Reporting or analytics reads that must not hurt production: RDS read replica.",
   }),
   q({
-    id: "05", p: [165], d: 3, t: "3.3", topic: "Replica consistency",
+    id: "05", p: [165, 168], d: 3, t: "3.3", topic: "Replica consistency",
     q: "A social app writes new comments to an Amazon RDS for PostgreSQL primary and reads every comment list from three read replicas. Users report that sometimes a comment they just posted does not appear when the page reloads, but it shows up a moment later. The team wants the author to always see their own new comment straight away. What explains the problem, and what should the team do?",
     o: [
       "Multi AZ replication is slowing the primary down, so the team should turn Multi AZ off",
@@ -104,7 +104,7 @@ const questions: readonly PaperQuestion[] = [
     why: [
       "Multi AZ uses synchronous replication to a standby that serves no reads. It does not cause stale reads on replicas.",
       "Replication to replicas is asynchronous in every placement, within an AZ, across AZs or across Regions.",
-      "Missing storage would cause write errors, not comments that appear a moment later.",
+      "Storage does not explain a comment that appears a moment later. The delay comes from ASYNC replication.",
       "Right. Asynchronous replication gives eventually consistent reads on the replicas.",
     ],
     tip: "RDS read replicas: ASYNC replication, eventually consistent reads.",
@@ -133,7 +133,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Read replicas need a connection string change and take SELECT only.",
   }),
   q({
-    id: "07", p: [167], d: 4, t: "4.3", topic: "Read replica network cost",
+    id: "07", p: [165, 167, 168], d: 4, t: "4.3", topic: "Read replica network cost",
     q: "A company's Amazon RDS for MySQL primary runs in us-east-1a, and all its users are in the United States. It needs one read replica for a reporting tool that also runs in us-east-1. The company wants to keep data transfer charges for replication as low as possible. Where should the read replica be created?",
     o: [
       "In another AZ of us-east-1, such as us-east-1b, because same Region replication has no fee",
@@ -154,7 +154,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "RDS read replica in the same Region: no cross AZ replication fee. Cross Region: you pay.",
   }),
   q({
-    id: "08", p: [168], d: 2, t: "2.2", topic: "RDS Multi AZ",
+    id: "08", p: [165, 168, 183], d: 2, t: "2.2", topic: "RDS Multi AZ",
     q: "A bank runs its payments database on Amazon RDS for SQL Server in a single AZ. The database must keep working if its AZ is lost or its storage fails. Failover must be automatic, and the application must not need any change to its connection settings during a failover. Which solution meets these requirements?",
     o: [
       "Create a read replica in another AZ and promote it with a script if the primary fails",
@@ -219,7 +219,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Single AZ to Multi AZ: just click modify, zero downtime.",
   }),
   q({
-    id: "11", p: [170], d: 3, t: "3.3", topic: "RDS Custom",
+    id: "11", p: [163, 170, 180], d: 3, t: "3.3", topic: "RDS Custom",
     q: "A manufacturer runs a vendor application on Oracle. The vendor requires a special OS level patch and some native database features that need changes to the operating system. The company wants AWS to still automate the setup and operation of the database, but the DBAs need full admin access to the OS and database. Which solution meets these requirements?",
     o: [
       "Amazon RDS for Oracle, with the DBAs applying the OS patch through SSH into the instance",
@@ -240,7 +240,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Managed Oracle or SQL Server but you need OS access: RDS Custom.",
   }),
   q({
-    id: "12", p: [170], d: 3, t: "3.3", topic: "RDS Custom customization",
+    id: "12", p: [170, 185], d: 3, t: "3.3", topic: "RDS Custom customization",
     q: "A company runs Amazon RDS Custom for SQL Server. A DBA must install a third party agent on the operating system of the database host. The company wants to avoid RDS automation interfering with the change and wants a safe way back if the change goes wrong. Which two steps should the DBA take before making the change? (Choose two.)",
     o: [
       "Turn on IAM database authentication so the DBA can log in to the operating system",
@@ -263,7 +263,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "RDS Custom changes: deactivate Automation Mode and snapshot first.",
   }),
   q({
-    id: "13", p: [171], d: 3, t: "3.3", topic: "Amazon Aurora",
+    id: "13", p: [170, 171, 187], d: 3, t: "3.3", topic: "Amazon Aurora",
     q: "A gaming company runs Amazon RDS for MySQL and needs much higher performance. Its existing MySQL drivers must keep working. Storage should grow on its own as data is added, replica lag must stay under 10 ms, and failover should be near instant. The company accepts a somewhat higher price for a more efficient database. Which solution meets these requirements?",
     o: [
       "Migrate to Amazon Aurora MySQL, which keeps the drivers and has auto growing storage",
@@ -305,7 +305,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Aurora: 6 copies across 3 AZ, 4 of 6 for writes, 3 of 6 for reads.",
   }),
   q({
-    id: "15", p: [172, 173], d: 3, t: "3.3", topic: "Aurora endpoints",
+    id: "15", p: [172, 173, 175, 176], d: 3, t: "3.3", topic: "Aurora endpoints",
     q: "A company runs an Amazon Aurora PostgreSQL cluster with one writer and four Aurora Replicas. The developers hard coded each instance's own endpoint into the application, and replicas added later get no traffic. The company wants reads spread over all replicas, including new ones, and writes always sent to the current master. What should the developers do?",
     o: [
       "Send all queries to the reader endpoint, which passes writes on to the master",
@@ -316,7 +316,7 @@ const questions: readonly PaperQuestion[] = [
     ok: "b",
     answer: "The writer endpoint always points to the master, and the reader endpoint load balances connections across the replicas.",
     simple: "There is one door marked \"Deliveries\" that always leads to the manager, and one door marked \"Visitors\" with a host who sends you to whichever desk is free.",
-    detail: "One Aurora instance takes writes (the master), and the master plus up to 15 replicas serve reads. The writer endpoint points to the master, even after a failover. The reader endpoint does connection load balancing across the replicas, including replicas added later.",
+    detail: "One Aurora instance takes writes (the master), and the master plus up to 15 replicas serve reads. The writer endpoint points to the master. The reader endpoint does connection load balancing across the replicas, including replicas added later.",
     why: [
       "Replicas serve reads. Writes must go to the master through the writer endpoint.",
       "Right. Writer endpoint for writes, reader endpoint for load balanced reads.",
@@ -363,7 +363,7 @@ const questions: readonly PaperQuestion[] = [
       "Right. Only the chosen large replicas receive the analytical queries.",
       "The reader endpoint spreads queries over all replicas, including the small ones the web app uses.",
       "Heavy analytics on the master would slow down the writes of the application.",
-      "There is one reader endpoint per cluster, and rotating would still hit the small replicas.",
+      "Rotating across all four replicas would still put analytics on the small web replicas.",
     ],
     tip: "Send a workload to specific Aurora replicas: custom endpoint.",
   }),
@@ -410,7 +410,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Aurora across Regions with RTO under 1 minute and under 1 second lag: Aurora Global Database.",
   }),
   q({
-    id: "20", p: [179], d: 3, t: "3.3", topic: "Aurora Machine Learning",
+    id: "20", p: [179, 193], d: 3, t: "3.3", topic: "Aurora Machine Learning",
     q: "A hotel group stores guest reviews in Amazon Aurora MySQL. Managers want a report that shows whether each review is positive or negative, produced with an ordinary SQL query. The development team has no machine learning experience and does not want to export data or build a model. Which solution meets these requirements?",
     o: [
       "Export the reviews to Amazon S3 every night and train a custom sentiment model on the data",
@@ -424,14 +424,14 @@ const questions: readonly PaperQuestion[] = [
     detail: "Aurora Machine Learning adds ML based predictions to applications through SQL, with a simple and secure integration with AWS ML services. Amazon Comprehend is the supported service for sentiment analysis, and Amazon SageMaker is used with any ML model. No ML experience is needed.",
     why: [
       "The team does not want to export data or build a model.",
-      "Training a SageMaker model needs the ML skills the team does not have.",
+      "Training its own SageMaker model is the model building the team wants to avoid.",
       "Sorted sets rank items by a score. They do not work out the sentiment of text.",
       "Right. Comprehend gives sentiment through a SQL query, with no ML experience needed.",
     ],
     tip: "ML predictions from SQL in Aurora: Aurora ML with SageMaker (any model) or Comprehend (sentiment).",
   }),
   q({
-    id: "21", p: [180], d: 3, t: "3.3", topic: "Babelfish for Aurora PostgreSQL",
+    id: "21", p: [180, 186], d: 3, t: "3.3", topic: "Babelfish for Aurora PostgreSQL",
     q: "A school software vendor wants to move its Microsoft SQL Server database to Amazon Aurora PostgreSQL. Its application sends T-SQL statements through the SQL Server client driver, and the vendor wants little or no code change. The schema and data will be moved with AWS SCT and AWS DMS. What should the vendor use so that the application keeps working after the move?",
     o: [
       "Babelfish for Aurora PostgreSQL, so the application keeps its SQL Server client driver",
@@ -473,7 +473,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "RDS automated backups: 1 to 35 days with PITR. Longer retention: manual snapshots.",
   }),
   q({
-    id: "23", p: [181], d: 4, t: "4.3", topic: "Stopped RDS cost",
+    id: "23", p: [164, 165, 181], d: 4, t: "4.3", topic: "Stopped RDS cost",
     q: "A training company uses a large Amazon RDS for SQL Server database only for a two week course held twice a year. Between courses the team stops the instance, but the monthly bill still shows charges for the database. The company wants to cut the cost of the months when the database is not used. What should a solutions architect recommend?",
     o: [
       "Keep the instance stopped and set automated backup retention to 0 to end all charges",
@@ -484,7 +484,7 @@ const questions: readonly PaperQuestion[] = [
     ok: "b",
     answer: "A stopped RDS database still pays for storage, so for long breaks you snapshot it and restore later.",
     simple: "If you leave your stuff in a rented storeroom you keep paying rent, so you pack it into a cheap box and give the room back.",
-    detail: "When an RDS database is stopped you still pay for its storage. If you plan to stop it for a long time, the slides advise taking a snapshot and restoring it when you need it again instead of keeping a stopped instance.",
+    detail: "When an RDS database is stopped you still pay for its storage. If you plan to stop it for a long time, take a snapshot and restore it when you need it again instead of keeping a stopped instance.",
     why: [
       "The stopped instance still has storage that is billed, even with backups turned off.",
       "Right. Snapshot and restore avoids paying for storage on a stopped instance.",
@@ -494,7 +494,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "RDS stopped for a long time still pays for storage: snapshot and restore instead.",
   }),
   q({
-    id: "24", p: [174, 183], d: 2, t: "2.2", topic: "Aurora Backtrack",
+    id: "24", p: [174, 181, 183, 184], d: 2, t: "2.2", topic: "Aurora Backtrack",
     q: "At 10:15 a faulty script deleted thousands of rows in an Amazon Aurora MySQL production cluster. It is now 10:35. The company wants to rewind the existing cluster to 10:14 as fast as possible, without restoring a backup, because a restore creates a new database and every application would need a new endpoint. What should the team use?",
     o: [
       "Point in time recovery from the automated backups, restored to 10:14",
@@ -515,8 +515,8 @@ const questions: readonly PaperQuestion[] = [
     tip: "Aurora rewind without backups: Backtrack. Any restore creates a new database.",
   }),
   q({
-    id: "25", p: [183], d: 3, t: "3.3", topic: "Restore MySQL into Aurora from S3",
-    q: "A company is moving a 2 TB on-premises MySQL database to Amazon Aurora MySQL. It wants to load the data from a physical backup file instead of copying rows over a live connection. Which approach matches the supported restore process for Aurora MySQL?",
+    id: "25", p: [172, 183, 185], d: 3, t: "3.3", topic: "Restore MySQL into Aurora from S3",
+    q: "A company is moving a 2 TB on-premises MySQL database to AWS. The DBAs want to load the data from a physical backup file of the on-premises database instead of copying rows over a live connection, and the migrated database must run on Amazon Aurora MySQL, not on RDS for MySQL. What should the DBAs do?",
     o: [
       "Back up the database with Percona XtraBackup, store the file in Amazon S3, and restore it into a new Aurora MySQL cluster",
       "Back up the database to Amazon S3 and restore the file into a new Amazon RDS for MySQL instance, then rename it as Aurora",
@@ -536,7 +536,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "On-premises MySQL into Aurora from a backup file: Percona XtraBackup to S3 to a new Aurora cluster.",
   }),
   q({
-    id: "26", p: [184], d: 4, t: "4.3", topic: "Aurora database cloning",
+    id: "26", p: [178, 184], d: 4, t: "4.3", topic: "Aurora database cloning",
     q: "A fintech company wants a fresh staging copy of its 4 TB production Amazon Aurora PostgreSQL cluster every Monday so that testers can run write heavy tests. The copy must be ready quickly, must not affect production, and should cost as little as possible in extra storage. Which solution meets these requirements?",
     o: [
       "Take a manual snapshot of production every Monday and restore it into a new cluster",
@@ -601,7 +601,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "RDS or Aurora without stored passwords: IAM authentication. Long audit log retention: CloudWatch Logs.",
   }),
   q({
-    id: "29", p: [186], d: 3, t: "3.3", topic: "Amazon RDS Proxy",
+    id: "29", p: [166, 168, 186, 187], d: 3, t: "3.3", topic: "Amazon RDS Proxy",
     q: "A company runs thousands of AWS Lambda functions in a VPC that each open a connection to Amazon RDS for PostgreSQL. During traffic peaks the database CPU and memory are overloaded by open connections and some functions time out. The company wants to fix this without changing most of the code and wants credentials stored in AWS Secrets Manager. Which solution meets these requirements?",
     o: [
       "Turn on Multi AZ so that the standby instance accepts half of the Lambda connections",
@@ -615,14 +615,14 @@ const questions: readonly PaperQuestion[] = [
     detail: "RDS Proxy is a fully managed, serverless and highly available database proxy. It lets apps pool and share connections, which reduces stress on CPU and RAM and cuts open connections and timeouts. Most apps need no code changes, and it can enforce IAM authentication with credentials stored in Secrets Manager. It is reached only from inside the VPC.",
     why: [
       "The Multi AZ standby serves no traffic and is not used for scaling.",
-      "Replicas serve reads only, and each one still faces too many open connections.",
+      "Replicas take SELECT statements only, and the connections would still not be pooled or shared.",
       "Right. Pooled connections, no code changes for most apps and Secrets Manager support.",
       "ElastiCache needs heavy code changes and does not pool database connections.",
     ],
     tip: "Many Lambda connections overloading RDS: RDS Proxy.",
   }),
   q({
-    id: "30", p: [187, 188], d: 3, t: "3.3", topic: "ElastiCache as DB cache",
+    id: "30", p: [170, 186, 187, 188], d: 3, t: "3.3", topic: "ElastiCache as DB cache",
     q: "An online bookstore's product pages run the same few SELECT queries on Amazon RDS for MySQL thousands of times per minute, and the database is under heavy load. The team is willing to change the application code and wants responses with much lower latency than the database gives. The cached data must not stay out of date for long. Which solution meets these requirements?",
     o: [
       "Add Amazon ElastiCache, read from it first, and on a miss read RDS and write the cache",
@@ -643,7 +643,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Read intensive repeated queries on RDS: ElastiCache, plus a cache invalidation strategy.",
   }),
   q({
-    id: "31", p: [189], d: 2, t: "2.1", topic: "ElastiCache session store",
+    id: "31", p: [166, 186, 189], d: 2, t: "2.1", topic: "ElastiCache session store",
     q: "A web application runs on several Amazon EC2 instances behind a load balancer and keeps user login sessions in each instance's memory. When a user's next request goes to a different instance, the user has to log in again. The company wants the application to be stateless so that any instance can serve any user. What should a solutions architect do?",
     o: [
       "Store the sessions on an RDS read replica so that every instance can look them up",
@@ -664,7 +664,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Users logged out when they hit another instance: store sessions in ElastiCache.",
   }),
   q({
-    id: "32", p: [190], d: 2, t: "2.2", topic: "Redis vs Memcached",
+    id: "32", p: [186, 190], d: 2, t: "2.2", topic: "Redis vs Memcached",
     q: "A payments company needs a managed in-memory cache for fraud scores. The cache must keep running if an AZ fails, with automatic failover, must keep its data after a node restart, and must support backup and restore. It also needs read replicas to scale reads. Which option meets these requirements?",
     o: [
       "ElastiCache for Memcached with several nodes that split the data between them",
@@ -685,7 +685,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Cache needs HA, replicas, persistence or backups: Redis, not Memcached.",
   }),
   q({
-    id: "33", p: [190], d: 3, t: "3.3", topic: "Memcached use case",
+    id: "33", p: [190, 193], d: 3, t: "3.3", topic: "Memcached use case",
     q: "A news portal caches rendered HTML fragments. Losing the cache is acceptable because the pages can be rebuilt, so the team needs no replication or persistence. The team wants a multi-threaded cache engine and wants the data partitioned across several nodes to spread the load. Which option best fits these requirements?",
     o: [
       "ElastiCache for Redis with Multi AZ, read replicas and AOF persistence turned on",
@@ -706,7 +706,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Simple sharded cache, multi-threaded, data loss acceptable: Memcached.",
   }),
   q({
-    id: "34", p: [191], d: 1, t: "1.3", topic: "ElastiCache security",
+    id: "34", p: [186, 191], d: 1, t: "1.3", topic: "ElastiCache security",
     q: "A company runs ElastiCache for Redis OSS version 6. Its security team requires that data be encrypted while moving between the app and the cache, that cached data be encrypted at rest with AWS KMS keys, and that every client present a password like token before it can run commands. Which three settings meet these requirements? (Choose three.)",
     o: [
       "Turn on encryption in transit with TLS",
@@ -752,7 +752,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Lazy loading can be stale. Write through means no stale data.",
   }),
   q({
-    id: "36", p: [193], d: 3, t: "3.3", topic: "Redis leaderboard",
+    id: "36", p: [165, 176, 190, 193], d: 3, t: "3.3", topic: "Redis leaderboard",
     q: "A mobile game has millions of players and needs a real-time leaderboard. Each new score must be ranked immediately and placed in the correct order, and each player must appear only once. Running ranking queries on the relational database has become slow because the computation is complex. Which solution meets these requirements?",
     o: [
       "Amazon ElastiCache for Redis, storing the scores in a Redis sorted set",

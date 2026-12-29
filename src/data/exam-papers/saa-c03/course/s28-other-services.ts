@@ -18,7 +18,7 @@ const questions: readonly PaperQuestion[] = [
     simple: "You hand the builder a drawing of the finished house, and the builder works out which wall goes up first.",
     detail: "In a CloudFormation template you declare what you want, such as a security group, EC2 instances, an S3 bucket and a load balancer, and CloudFormation creates them in the right order with the exact configuration. No resources are created manually, changes are reviewed through code, and you do not have to figure out ordering and orchestration.",
     why: [
-      "Runbooks run actions step by step, so the team still has to work out the order itself.",
+      "Automation runbooks are for maintenance tasks such as restarts, AMIs and snapshots, not a declarative description of an environment.",
       "Console work is exactly the manual creation the company wants to stop.",
       "Right. A declarative template, reviewed as code, with ordering handled by CloudFormation.",
       "Instance Scheduler only starts and stops instances on a schedule. It does not create environments.",
@@ -326,13 +326,13 @@ const questions: readonly PaperQuestion[] = [
     tip: "Hourly or resource level cost analysis, across accounts: Cost Explorer custom reports.",
   }),
   q({
-    id: "16", p: [850], d: 4, t: "4.2", topic: "Cost Anomaly Detection",
+    id: "16", p: [834, 850], d: 4, t: "4.2", topic: "Cost Anomaly Detection",
     q: "A startup was surprised by a large AWS bill after a test script left resources running for days. It wants AWS to learn its normal spending pattern and flag one-time spikes or steady increases, without anyone having to set thresholds. It also wants a root-cause analysis and a weekly summary sent through Amazon SNS. Which solution meets these requirements?",
     o: [
       "Use AWS Cost Explorer to forecast usage for the next 18 months each week",
       "Deploy Instance Scheduler on AWS so that idle resources are stopped at night",
       "Set up AWS Cost Anomaly Detection with a cost monitor and SNS summary alerts",
-      "Turn on CloudTrail Insights so that bursts of resource creation are reported",
+      "Estimate each stack's cost from its CloudFormation template before deploying",
     ],
     ok: "c",
     answer: "AWS Cost Anomaly Detection uses ML to learn spend patterns, detect unusual spend without thresholds, give root-cause analysis and alert through SNS.",
@@ -342,7 +342,7 @@ const questions: readonly PaperQuestion[] = [
       "A forecast predicts future usage. It does not alert on unusual spend or give a root cause.",
       "Stopping instances at night can save money, but it does not detect or explain cost spikes.",
       "Right. ML based detection, no thresholds, root-cause analysis and SNS summaries.",
-      "Insights looks at API activity, not at what the company is spending.",
+      "A template estimate is made before deployment, so it cannot spot resources that keep running for days.",
     ],
     tip: "Unusual spend detected by ML, no thresholds, root cause: Cost Anomaly Detection.",
   }),

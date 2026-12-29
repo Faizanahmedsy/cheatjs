@@ -20,13 +20,13 @@ const questions: readonly PaperQuestion[] = [
     why: [
       "SSE-S3 keys are handled, managed and owned by AWS, so the team gets neither key control nor the KMS audit of key use.",
       "Right. KMS keys give user control and an audit trail of key usage in CloudTrail, and the encryption still happens in S3.",
-      "With SSE-C the keys live outside AWS and every request must carry the key, which means key handling work in the applications.",
+      "With SSE-C the keys live outside AWS, so there is no KMS audit of key usage in CloudTrail, and every request must carry the key.",
       "Client-side encryption makes the applications encrypt and decrypt the data themselves, which the company wants to avoid.",
     ],
     tip: "Key control plus an audit of key usage in CloudTrail points to SSE-KMS.",
   }),
   q({
-    id: "02", p: [320, 322], d: 1, t: "1.3", topic: "SSE-C",
+    id: "02", p: [315, 317, 320, 322], d: 1, t: "1.3", topic: "SSE-C",
     q: "A defense contractor must keep all of its encryption keys in its own on-premises key system, and AWS must never store those keys. The contractor still wants Amazon S3 to do the encryption and decryption work on the server side, so that its applications do not need an encryption library. Which approach meets these requirements?",
     o: [
       "SSE-KMS with a customer managed KMS key that only the security team can manage",

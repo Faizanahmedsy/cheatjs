@@ -63,7 +63,7 @@ const questions: readonly PaperQuestion[] = [
       "Polly turns text into speech. It does not create transcripts from calls.",
       "Comprehend Medical works on clinical text, not raw audio, and these are bank calls.",
       "Right. One service transcribes the calls and redacts PII automatically.",
-      "Lex builds chatbots that recognize intents. It is not the service for transcribing recorded calls with redaction.",
+      "Lex uses speech recognition to build chatbots and call center bots, but PII redaction is a Transcribe feature.",
     ],
     tip: "Speech to text with PII removed: Transcribe with redaction.",
   }),

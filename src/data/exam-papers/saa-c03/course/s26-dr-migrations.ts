@@ -210,14 +210,14 @@ const questions: readonly PaperQuestion[] = [
     detail: "AWS Application Migration Service is the AWS evolution of CloudEndure Migration and replaces AWS Server Migration Service. It is a lift-and-shift (rehost) solution that converts physical, virtual and cloud servers to run natively on AWS. Data is continuously replicated to low-cost staging resources, and a cutover moves the servers to target EC2 instances with minimal downtime.",
     why: [
       "DRS is built for disaster recovery, not for a one-way migration project.",
-      "VM Import/Export works on virtual machines and has no continuous replication of live servers.",
+      "VM Import/Export works with VMs, so the physical servers are left out, while MGN replicates live servers.",
       "Discovery Service plans a migration. It does not move any servers.",
       "Right. Rehost with continuous replication and a short cutover.",
     ],
     tip: "Lift-and-shift (rehost) of live servers with minimal downtime: AWS Application Migration Service (MGN).",
   }),
   q({
-    id: "11", p: [794, 796, 797], d: 3, t: "3.3", topic: "DMS with SCT",
+    id: "11", p: [794, 796, 797, 799, 809], d: 3, t: "3.3", topic: "DMS with SCT",
     q: "A company is moving an on-premises Oracle database to Amazon RDS for MySQL. The source database must stay available to the business during the whole migration, and the cutover must happen with only a short pause. The database schema uses Oracle features that must be converted for MySQL. Which steps should the migration include? (Choose two.)",
     o: [
       "Use the mysqldump utility on the Oracle server to export the data into RDS for MySQL",
@@ -488,8 +488,8 @@ const questions: readonly PaperQuestion[] = [
     why: [
       "Right. Compliance mode cannot be changed by anyone after the grace time, including root.",
       "Governance mode can be changed by users with the right permissions, which a compromised admin might have.",
-      "An SCP can be changed by whoever controls the organization, so it is not a locked WORM state.",
-      "Permission boundaries can be edited by admins, so they are not a lock that nobody can change.",
+      "An SCP is a policy that can be edited later, not the WORM lock that even root cannot change.",
+      "A permission boundary is a policy that can be edited later, not a lock that nobody can change.",
     ],
     tip: "Backups nobody can delete, not even root: Vault Lock compliance mode. Some admins may change it: governance mode.",
   }),

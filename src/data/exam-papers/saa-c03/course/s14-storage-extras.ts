@@ -70,7 +70,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Snowball to Glacier always goes Snowball, then S3, then a lifecycle policy.",
   }),
   q({
-    id: "04", p: [361, 362], d: 2, t: "2.2", topic: "FSx for Windows",
+    id: "04", p: [361, 362, 379], d: 2, t: "2.2", topic: "FSx for Windows",
     q: "A company is moving a Windows-based ERP application and its file shares to AWS. The shares must use the SMB protocol with NTFS, integrate with Microsoft Active Directory for ACLs and user quotas, and keep working if one Availability Zone fails. Which storage service should a solutions architect choose?",
     o: [
       "Amazon FSx for Windows File Server deployed as a Multi-AZ file system",

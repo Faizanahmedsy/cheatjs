@@ -90,7 +90,7 @@ const questions: readonly PaperQuestion[] = [
   }),
   q({
     id: "05", p: [426, 428], d: 1, t: "1.1", topic: "ECS agent and instance profile",
-    q: "A company runs Amazon ECS with the EC2 launch type. It launched new EC2 instances from its own hardened AMI, but the instances never show up in the ECS cluster and no tasks are placed on them. The older instances in the cluster work normally. Which two actions will fix this? (Choose two.)",
+    q: "A company runs Amazon ECS with the EC2 launch type. It launched new EC2 instances from its own hardened AMI, but the instances never show up in the ECS cluster and no tasks are placed on them. The older instances in the cluster work normally. Which two things must each new instance have so that it registers in the cluster? (Choose two.)",
     o: [
       "Install and run the ECS agent on each of the new instances",
       "Attach an ECS task role that lets the instances join the cluster",
@@ -196,7 +196,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Classic Load Balancer plus Fargate is a trap: the CLB has no Fargate support.",
   }),
   q({
-    id: "10", p: [430, 431], d: 2, t: "2.2", topic: "ECS with EFS",
+    id: "10", p: [430, 431, 443], d: 2, t: "2.2", topic: "ECS with EFS",
     q: "A media company runs an ECS cluster that mixes the EC2 launch type and the Fargate launch type across three Availability Zones. All tasks must read and write the same working files, and the files must survive when tasks stop or an AZ is lost. The files are created by the tasks themselves. Which storage should the company use?",
     o: [
       "Mount an Amazon EFS file system onto the ECS tasks of both launch types",
@@ -232,7 +232,7 @@ const questions: readonly PaperQuestion[] = [
     why: [
       "S3 Files does not support the EC2 launch type.",
       "Right. Fargate supports S3 Files, and changes sync back to the bucket with no copy.",
-      "Copying into EFS is exactly what the group wants to avoid, and EFS does not sync changes to S3.",
+      "Copying the datasets into EFS is the extra copy that the group wants to avoid.",
       "This copies the data and also loses the automatic sync to the bucket.",
     ],
     tip: "Data already in S3, file access from containers: S3 Files, which is not for the EC2 launch type.",

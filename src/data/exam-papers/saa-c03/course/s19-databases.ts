@@ -276,7 +276,7 @@ const questions: readonly PaperQuestion[] = [
     why: [
       "Right. Serverless, on-demand capacity and flexible schemas for small documents.",
       "RDS uses a provisioned instance size, and a strong relational schema is harder to change weekly.",
-      "DocumentDB follows Aurora style cluster deployment, while DynamoDB is the serverless choice for serverless apps.",
+      "DocumentDB uses Aurora style cluster deployment, and DynamoDB is the database named for serverless apps with evolving schemas.",
       "Redshift is a data warehouse for analytics, not a backend for app requests.",
     ],
     tip: "Serverless app, small documents, evolving schema: DynamoDB.",
@@ -388,7 +388,7 @@ const questions: readonly PaperQuestion[] = [
   }),
   q({
     id: "19", p: [523, 533], d: 3, t: "3.3", topic: "Ledger and time series",
-    q: "A logistics company is designing two new systems. The first must keep a ledger that records the history of every change to shipment custody. The second must store temperature readings from refrigerated trucks every few seconds and analyze trends over time. Which two AWS databases match these two systems? (Choose two.)",
+    q: "A logistics company is designing two new systems. The first is a ledger of shipment custody records and needs a database of the ledger type. The second must store temperature readings from refrigerated trucks every few seconds and analyze trends over time. Which two AWS databases match these two systems? (Choose two.)",
     o: [
       "Amazon Neptune for the custody ledger",
       "Amazon Quantum Ledger Database for the custody ledger",
@@ -398,7 +398,7 @@ const questions: readonly PaperQuestion[] = [
     ],
     ok: "be",
     answer: "A ledger database is Amazon QLDB, and a time series database is Amazon Timestream.",
-    simple: "One is a notebook where you only add lines and keep the full history. The other is a chart that tracks numbers over time.",
+    simple: "One system is a ledger book, so it gets the ledger database. The other is a chart of numbers over time, so it gets the time series database.",
     detail: "The database types slide lists Amazon Quantum Ledger Database as the ledger database and Amazon Timestream as the time series database. Timestream is a serverless time series database with built-in time series analytics functions, which suits frequent sensor readings.",
     why: [
       "Neptune is a graph database for relationships, not a ledger.",

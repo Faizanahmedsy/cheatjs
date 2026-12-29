@@ -514,7 +514,7 @@ const questions: readonly PaperQuestion[] = [
     detail: "When you need fan out plus ordering plus deduplication, the course pattern is an SNS FIFO topic with SQS FIFO queues subscribed. SNS FIFO orders by message group ID and removes duplicates with a deduplication ID or content based deduplication. An SNS FIFO topic can only have SQS queues as subscribers.",
     why: [
       "Right. Each service gets its own ordered, deduplicated queue that it can work through later.",
-      "The pattern for fan out with ordering and deduplication needs a FIFO topic as well as FIFO queues.",
+      "A standard topic gives no FIFO ordering or deduplication, so the fan out pattern for both needs a FIFO topic as well as FIFO queues.",
       "An SNS FIFO topic can only have SQS standard or FIFO queues as subscribers.",
       "In one queue each message is processed by one consumer and deleted, so the services would split the changes.",
     ],

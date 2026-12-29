@@ -70,7 +70,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Elastic and highly available EC2: Auto Scaling group multi-AZ plus load balancer multi-AZ.",
   }),
   q({
-    id: "04", p: [128, 135], d: 2, t: "2.2", topic: "Health checks",
+    id: "04", p: [128, 135, 151], d: 2, t: "2.2", topic: "Health checks",
     q: "A company runs an API on EC2 instances behind an Application Load Balancer. The application listens on port 4567. Sometimes the process on an instance hangs and returns errors, but the load balancer keeps sending it requests. The developers added a /health route that returns HTTP 200 only when the application works. How should the load balancer be configured so it stops sending requests to a broken instance?",
     o: [
       "Enable sticky sessions with a short cookie duration so clients move away from the broken instance",
@@ -150,7 +150,7 @@ const questions: readonly PaperQuestion[] = [
     why: [
       "Right. The ALB speaks HTTP/2 and WebSocket and can do the HTTP to HTTPS redirect itself.",
       "The NLB works at layer 4. Redirecting HTTP requests to HTTPS is an ALB feature.",
-      "The CLB is the old generation, and redirects such as HTTP to HTTPS are listed as an ALB feature.",
+      "The CLB supports HTTP, HTTPS, TCP and SSL, but not WebSocket or HTTP/2, and redirects are an ALB feature.",
       "The GWLB works with IP packets for security appliances and does not understand HTTP.",
     ],
     tip: "HTTP/2, WebSocket, HTTP to HTTPS redirect: Application Load Balancer.",
@@ -240,7 +240,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Route on ?query=value or headers: ALB. IP target groups must use private IPs.",
   }),
   q({
-    id: "12", p: [135], d: 2, t: "2.1", topic: "ALB Lambda targets",
+    id: "12", p: [135, 140, 142], d: 2, t: "2.1", topic: "ALB Lambda targets",
     q: "A company already runs an Application Load Balancer in front of EC2 instances for its website. It now wants requests to the /reports path to be handled by an AWS Lambda function, without adding Amazon API Gateway or another load balancer. The developers ask how the function will receive each request. Which solution meets these requirements?",
     o: [
       "Add an NLB target group for the function. The NLB passes the raw TCP stream to it",
@@ -303,7 +303,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Partner needs to whitelist IPs: NLB with one static or Elastic IP per AZ.",
   }),
   q({
-    id: "15", p: [138, 140, 142], d: 3, t: "3.4", topic: "NLB in front of ALB",
+    id: "15", p: [137, 138, 140, 142], d: 3, t: "3.4", topic: "NLB in front of ALB",
     q: "A company's web application uses an Application Load Balancer with path based routing to several target groups. A large customer now requires fixed IP addresses for the application so it can be added to the customer's allow list. The company wants to keep the path based routing it already has. Which solution meets these requirements?",
     o: [
       "Attach an Elastic IP address to each node of the Application Load Balancer",
@@ -345,7 +345,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Third-party firewalls, IDS/IPS, deep packet inspection: Gateway Load Balancer (layer 3, GENEVE 6081).",
   }),
   q({
-    id: "17", p: [141, 142], d: 1, t: "1.2", topic: "GWLB targets and GENEVE",
+    id: "17", p: [140, 141, 142], d: 1, t: "1.2", topic: "GWLB targets and GENEVE",
     q: "A security team is deploying network virtual appliances behind a Gateway Load Balancer. Some appliances run on EC2 instances, and others are virtual machines that are reached through private IP addresses. The team must register the appliances and make sure they accept the traffic that the load balancer sends them. Which two actions should the team take? (Choose two.)",
     o: [
       "Register the virtual machines in a target group by using their public IP addresses",
@@ -496,12 +496,12 @@ const questions: readonly PaperQuestion[] = [
     tip: "Offload HTTPS from instances: HTTPS listener on the load balancer with an ACM certificate.",
   }),
   q({
-    id: "24", p: [148], d: 1, t: "1.3", topic: "Listener security policy",
+    id: "24", p: [148, 149], d: 1, t: "1.3", topic: "Listener security policy",
     q: "A logistics company terminates HTTPS on an Application Load Balancer. Older handheld scanners in its warehouses can use only an older version of SSL/TLS, and their connections now fail during the handshake. The company must keep these scanners working without replacing them, and their traffic must stay encrypted. What should a solutions architect do?",
     o: [
       "Add a second certificate to the HTTPS listener so the scanners can pick it with SNI",
       "Add an HTTP listener for the scanners and send everyone else to the HTTPS listener",
-      "Move the scanners to a Classic Load Balancer with a plain TCP listener on port 443",
+      "Move the scanners to a Classic Load Balancer and use SNI to give them an older cert",
       "Choose a security policy on the HTTPS listener that supports the older TLS versions",
     ],
     ok: "d",
@@ -511,7 +511,7 @@ const questions: readonly PaperQuestion[] = [
     why: [
       "SNI picks a certificate by hostname. It does not add support for older TLS versions.",
       "A plain HTTP listener would leave the scanner traffic unencrypted.",
-      "A plain TCP listener does not encrypt anything, and the CLB is the old generation.",
+      "The CLB does not support SNI, and SNI picks a certificate by hostname, not a TLS version.",
       "Right. A listener security policy can allow older SSL/TLS versions for legacy clients.",
     ],
     tip: "Legacy clients with old SSL/TLS: change the listener security policy.",
@@ -523,7 +523,7 @@ const questions: readonly PaperQuestion[] = [
       "For the web app, a Classic Load Balancer that holds one certificate per domain",
       "For the TCP service, a Gateway Load Balancer that presents each domain's certificate",
       "For the web app, an Application Load Balancer with several certificates and SNI",
-      "For the TCP service, a Classic Load Balancer with one TCP listener per domain name",
+      "For the TCP service, a Classic Load Balancer SSL listener holding all the certificates",
       "For the TCP service, a Network Load Balancer with a TLS listener, certificates and SNI",
     ],
     ok: "ce",
@@ -534,7 +534,7 @@ const questions: readonly PaperQuestion[] = [
       "A CLB supports only one SSL certificate and does not work with SNI.",
       "The GWLB is for third-party network appliances, not for serving certificates for domains.",
       "Right. The ALB supports multiple certificates on its listeners and uses SNI to choose.",
-      "A CLB still holds only one certificate, so several domains would need several CLBs.",
+      "A CLB supports only one SSL certificate, so several domains would need several CLBs.",
       "Right. The NLB supports TLS listeners with multiple certificates selected by SNI.",
     ],
     tip: "SNI works on ALB, NLB and CloudFront. Not on CLB (one certificate only).",
@@ -608,7 +608,7 @@ const questions: readonly PaperQuestion[] = [
   }),
   q({
     id: "29", p: [155], d: 1, t: "1.1", topic: "Launch templates",
-    q: "A company's Auto Scaling group launches EC2 instances that must read from an S3 bucket and must use a new security group. Engineers fixed the first instances by attaching an IAM role and the security group by hand, but every instance the group launches later is missing both. The company wants all future instances to be correct. What should a solutions architect do?",
+    q: "A company's Auto Scaling group launches EC2 instances that must read from an S3 bucket and must use a new security group. Engineers fixed the first instances by attaching an IAM role and the security group by hand, but every instance the group launches later is missing both. The company wants all future instances to be correct and does not want to depend on any deprecated feature. What should a solutions architect do?",
     o: [
       "Create a new launch configuration with the role and the security group and attach it",
       "Keep fixing each new instance by hand after the Auto Scaling group finishes launching",
@@ -620,7 +620,7 @@ const questions: readonly PaperQuestion[] = [
     simple: "Fix the recipe card, not each cake. Every new cake then comes out right.",
     detail: "An Auto Scaling group uses a launch template, which holds the AMI and instance type, EC2 user data, EBS volumes, security groups, SSH key pair, IAM role for the instances, network and subnet details and load balancer information. Older launch configurations are deprecated. Changes made by hand to running instances do not reach the new instances the group launches.",
     why: [
-      "Launch configurations are the older, deprecated option.",
+      "Launch configurations are deprecated, which the company wants to avoid.",
       "Manual fixes are missing on every new instance and add constant work.",
       "Right. The launch template defines the IAM role and security groups for every instance launched.",
       "The load balancer does not give IAM roles or security groups to its targets.",
@@ -628,7 +628,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "What each new ASG instance looks like (AMI, type, user data, SG, IAM role): launch template. Launch configurations are deprecated.",
   }),
   q({
-    id: "30", p: [157], d: 3, t: "3.2", topic: "Target tracking",
+    id: "30", p: [157, 158], d: 3, t: "3.2", topic: "Target tracking",
     q: "A company runs a stateless web tier in an Auto Scaling group. Load changes throughout the day with no fixed pattern. The team wants the simplest scaling setup that keeps the average CPU utilization of the group at around 40%, adding or removing instances as needed without managing separate alarm thresholds. Which scaling policy should the team use?",
     o: [
       "A scheduled scaling action that raises the minimum capacity at the busy times",
@@ -649,7 +649,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Keep a metric at around X%: target tracking.",
   }),
   q({
-    id: "31", p: [157], d: 3, t: "3.2", topic: "Scheduled scaling",
+    id: "31", p: [157, 159, 160], d: 3, t: "3.2", topic: "Scheduled scaling",
     q: "A ticketing company knows that traffic jumps every Friday at 5 pm when new concert tickets go on sale. Its target tracking policy reacts only after CPU rises, so the first minutes of each sale are slow. The company wants at least 10 instances running when the sale opens. Which solution meets this requirement?",
     o: [
       "A step scaling policy that adds 2 instances when the CPU alarm passes 70%",
@@ -670,7 +670,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Known time, known peak: scheduled scaling.",
   }),
   q({
-    id: "32", p: [158], d: 3, t: "3.2", topic: "Predictive scaling",
+    id: "32", p: [157, 158], d: 3, t: "3.2", topic: "Predictive scaling",
     q: "An online grocery company sees a daily load pattern that repeats, but its shape slowly changes from week to week. The team is tired of updating many scheduled scaling actions by hand. It wants the Auto Scaling group to forecast the load continuously and add capacity before the load arrives. Which scaling policy should the team use?",
     o: [
       "Predictive scaling, which forecasts load and schedules scaling ahead of time",
@@ -754,7 +754,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Slow instance start-up: ready-to-use AMI, which also allows a shorter cooldown.",
   }),
   q({
-    id: "36", p: [160], d: 3, t: "3.2", topic: "Scaling cooldown",
+    id: "36", p: [153, 156, 160], d: 3, t: "3.2", topic: "Scaling cooldown",
     q: "An Auto Scaling group uses a simple scaling policy with default settings. At 10:00 a CloudWatch alarm triggers a scale-out and two instances launch. At 10:03 the alarm fires again because load is still high, but no new instances launch until later. The team asks why the second alarm had no effect. What is the reason?",
     o: [
       "The default 300 second cooldown was still active, so the group ignored the action",

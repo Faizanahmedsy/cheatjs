@@ -18,7 +18,7 @@ const questions: readonly PaperQuestion[] = [
     simple: "One customer at the front of a single-file line cannot pay, so the manager walks them to a side desk and the line moves again.",
     detail: "With SQS FIFO and Lambda, a failing message is tried and retried, and because order must be kept it blocks the messages behind it. A dead-letter queue on the FIFO queue takes the message out after the retries, so processing continues and the bad message is kept for review.",
     why: [
-      "This throws away the queue design whose order the company relies on, and it is a much bigger change than needed.",
+      "This drops the FIFO queue that keeps the order, while the course fix for a blocking message is a DLQ on the queue.",
       "Right. The DLQ unblocks the queue and keeps the failing message.",
       "A longer retention keeps the bad message blocking the queue for even longer.",
       "A standard queue loses the strict order that the company must keep.",
@@ -467,7 +467,7 @@ const questions: readonly PaperQuestion[] = [
     simple: "Before the old guard leaves, they photocopy the logbook; the new guard at the other site prints it out on day one.",
     detail: "In the course pattern, the ASG terminate lifecycle hook takes an EBS snapshot with tags. When the replacement launches in the other AZ, the launch lifecycle hook creates an EBS volume from that snapshot and attaches it, and user data attaches the Elastic IP based on tag.",
     why: [
-      "The volume stays where it was. The course pattern moves the data to the new AZ through a snapshot.",
+      "The course pattern does not reattach the old volume; it moves the data to the new AZ through a snapshot.",
       "Instance store is linked to its EC2 instance, so the data does not move to a new instance.",
       "It is manual, and the data could be up to a week old.",
       "Right. The hooks save the latest data and restore it automatically on the new instance.",

@@ -5,7 +5,7 @@ const q = paperQ("course", "saa-c-ec2-basics", "ec2-basics");
 /** Course based, section 03: Amazon EC2 Basics. Slide pages 41-77. */
 const questions: readonly PaperQuestion[] = [
   q({
-    id: "01", p: [43, 44], d: 3, t: "3.2", topic: "EC2 User Data",
+    id: "01", p: [43, 44, 55], d: 3, t: "3.2", topic: "EC2 User Data",
     q: "A company launches new Amazon EC2 Linux instances for its web tier several times a week. Each new instance must install the latest updates, install a web server and download a few common files from the internet before it serves traffic. The operations team wants this to happen automatically at launch, without anyone logging in to the instance. Which solution meets these requirements?",
     o: [
       "Connect with EC2 Instance Connect after each launch and run a saved setup script",
@@ -70,7 +70,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Read names as class, generation, size: m5.2xlarge is class m, generation 5, size 2xlarge.",
   }),
   q({
-    id: "04", p: [47, 48, 50], d: 3, t: "3.2", topic: "Compute Optimized",
+    id: "04", p: [47, 48, 49, 50], d: 3, t: "3.2", topic: "Compute Optimized",
     q: "A media company is choosing EC2 instance families for several new workloads. It wants to place only the compute-intensive workloads that need high performance processors on Compute Optimized instances, and it will use other families for the rest. Which two workloads should run on Compute Optimized instances? (Choose two.)",
     o: [
       "A fleet of dedicated game servers for an online multiplayer game",
@@ -135,7 +135,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "High sequential read and write on local storage, data warehousing, distributed file systems: Storage Optimized.",
   }),
   q({
-    id: "07", p: [51], d: 3, t: "3.2", topic: "Comparing instance types",
+    id: "07", p: [51, 43], d: 3, t: "3.2", topic: "Comparing instance types",
     q: "A company is moving a scratch data processing tool to Amazon EC2. The tool needs at least 16 vCPUs and must write its temporary files to a local NVMe SSD disk on the host instead of to network storage. The team is comparing the instance types shown below. Which instance type meets these requirements?",
     code: `Instance      vCPU  Mem (GiB)  Storage            Network
 t2.xlarge        4     16      EBS-Only           Moderate
@@ -161,7 +161,7 @@ m5.8xlarge      32    128      EBS Only           10 Gbps`,
     tip: "In an instance table, EBS only means the storage is a network drive and there is no local disk.",
   }),
   q({
-    id: "08", p: [54, 55], d: 1, t: "1.2", topic: "Time out troubleshooting",
+    id: "08", p: [54, 55, 57], d: 1, t: "1.2", topic: "Time out troubleshooting",
     q: "A team launches a web application on an Amazon EC2 instance and confirms on the instance that the web server is running. Users who open the site from the internet see their browser wait for a long time and then report a time out. The web server logs show no incoming requests at all. What should the team do to fix the issue?",
     o: [
       "Restart the web server, because a time out means the application is not launched",
@@ -203,7 +203,7 @@ m5.8xlarge      32    128      EBS Only           10 Gbps`,
     tip: "Security group defaults: all inbound blocked, all outbound allowed.",
   }),
   q({
-    id: "10", p: [52, 56], d: 1, t: "1.2", topic: "Referencing security groups",
+    id: "10", p: [52, 53, 56], d: 1, t: "1.2", topic: "Referencing security groups",
     q: "A company runs a web tier of EC2 instances that are added and removed during the day, so their IP addresses keep changing. A backend tier must accept traffic on port 8080 only from the web tier instances. The security team wants the rule to keep working without manual updates when web instances change. What should be configured in the backend tier's security group?",
     o: [
       "An inbound rule on port 8080 that allows the current IP of each web instance",

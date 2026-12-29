@@ -26,7 +26,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Short tasks, unpredictable traffic, no servers to manage: think AWS Lambda.",
   }),
   q({
-    id: "02", p: [450, 456], d: 3, t: "3.2", topic: "Lambda memory and CPU",
+    id: "02", p: [450, 456, 457], d: 3, t: "3.2", topic: "Lambda memory and CPU",
     q: "An AWS Lambda function resizes large images. CloudWatch shows that each run uses only part of its configured memory, but the runs take a long time because the work is limited by CPU. The company wants each invocation to finish faster without changing the code. Which change should a solutions architect make?",
     o: [
       "Raise the memory setting of the function, because more RAM also gives the function more CPU and network",
@@ -47,7 +47,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Lambda has no separate CPU setting: raise memory to get more CPU and network.",
   }),
   q({
-    id: "03", p: [451], d: 3, t: "3.2", topic: "Lambda runtimes",
+    id: "03", p: [451, 465, 466], d: 3, t: "3.2", topic: "Lambda runtimes",
     q: "A development team writes all its services in Rust. The team wants to move a small event-driven service to AWS Lambda without rewriting it in another language. The service is triggered by events and finishes in a few seconds. Which approaches allow the team to run the Rust code on Lambda? (Choose two.)",
     o: [
       "Package any existing Docker image of the service unchanged and deploy it as a Lambda container image",
@@ -91,7 +91,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "New object in S3 must be processed at once: S3 event to Lambda.",
   }),
   q({
-    id: "05", p: [454, 449], d: 4, t: "4.2", topic: "Serverless CRON job",
+    id: "05", p: [454, 449, 466], d: 4, t: "4.2", topic: "Serverless CRON job",
     q: "A company runs an Amazon EC2 instance all day only to execute a cleanup script from a cron entry once every hour. The script finishes in about two minutes. The company wants to cut the cost of this task and stop managing the instance, while still running the script every hour. Which solution meets these requirements?",
     o: [
       "Keep the cron entry but move it to a smaller EC2 instance type that is cheaper to run all day",
@@ -196,7 +196,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Synchronous call over the concurrency limit gives 429; more capacity means a Service Quotas increase.",
   }),
   q({
-    id: "10", p: [458, 457], d: 2, t: "2.2", topic: "Reserved concurrency",
+    id: "10", p: [458, 457, 459], d: 2, t: "2.2", topic: "Reserved concurrency",
     q: "A company runs several AWS Lambda functions in one account and Region. A nightly import function sometimes receives a huge burst of events and uses almost all of the account concurrency. At those times the customer-facing API function, called through an Application Load Balancer, is throttled. The company does not want to request a higher account limit. What should a solutions architect do?",
     o: [
       "Turn on provisioned concurrency for the import function so that its burst starts faster and ends sooner",
@@ -479,7 +479,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "DynamoDB: flexible attributes, fixed primary key chosen at creation.",
   }),
   q({
-    id: "23", p: [477], d: 4, t: "4.3", topic: "DynamoDB capacity modes",
+    id: "23", p: [477, 478], d: 4, t: "4.3", topic: "DynamoDB capacity modes",
     q: "A startup is launching a new mobile game that stores player data in Amazon DynamoDB. Nobody can forecast the traffic, and marketing campaigns may cause steep, sudden spikes at any time. The small team does not want to plan read and write capacity or adjust it by hand. Which capacity setting should a solutions architect choose for the table?",
     o: [
       "Provisioned mode with a fixed number of RCUs and WCUs sized for the expected peak of the game",
@@ -500,7 +500,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Unpredictable traffic, steep spikes, no planning: DynamoDB on-demand mode.",
   }),
   q({
-    id: "24", p: [478, 479], d: 3, t: "3.3", topic: "DynamoDB Accelerator",
+    id: "24", p: [478, 479, 474, 482], d: 3, t: "3.3", topic: "DynamoDB Accelerator",
     q: "A flash-sale website reads the same few product items from an Amazon DynamoDB table thousands of times per second. Read congestion on these hot items slows the site, and the business wants microsecond read latency. The developers must keep using the existing DynamoDB API calls without new caching logic in the application. Which solution meets these requirements?",
     o: [
       "Put a DynamoDB Accelerator (DAX) cluster in front of the table and point the application at it",
@@ -542,7 +542,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Change stream with long retention and many consumers: Kinesis Data Streams, not DynamoDB Streams.",
   }),
   q({
-    id: "26", p: [482], d: 2, t: "2.2", topic: "DynamoDB Global Tables",
+    id: "26", p: [482, 484, 485], d: 2, t: "2.2", topic: "DynamoDB Global Tables",
     q: "A travel company has users in the United States and Australia. Its booking data is in an Amazon DynamoDB table in us-east-1. Users in both countries need low-latency reads and must be able to write bookings in their own Region at the same time. Which actions should a solutions architect take? (Choose two.)",
     o: [
       "Create a DynamoDB global table with replica tables in us-east-1 and ap-southeast-2",
@@ -649,7 +649,7 @@ const questions: readonly PaperQuestion[] = [
     tip: "Add API keys, throttling, caching or auth to an existing HTTP backend: API Gateway HTTP integration.",
   }),
   q({
-    id: "31", p: [489, 488], d: 3, t: "3.5", topic: "API Gateway to Kinesis",
+    id: "31", p: [489, 488, 490], d: 3, t: "3.5", topic: "API Gateway to Kinesis",
     q: "A company has thousands of sensors that can only send JSON over HTTPS requests. The records must end up as files in Amazon S3 for later analysis. The company wants a managed path with no servers and no custom code to write or maintain. Which architecture meets these requirements?",
     o: [
       "API Gateway with a Lambda integration that writes each record to DynamoDB, plus a daily export to S3",
