@@ -15,7 +15,7 @@ import { VISUAL_GROUPS, VISUAL_PAGES, VISUAL_SERIES } from "@/lib/visual-explain
  * build teaches search engines to ignore the field.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const main = ["/", "/visualizer", "/dsa", "/gen-ai", "/system-design", "/dsa-course", "/cs-core", "/ai-engineering/visual-lab", "/aws-saa-v2", "/aws-lab", "/aws-saa-practice", "/deep-dive", "/javascript", "/interview-quiz", "/interview-questions", "/dsa-questions", "/flashcards", "/explainers", ...new Set([...VISUAL_GROUPS.map((g) => g.slug), ...VISUAL_SERIES.filter((v) => !v.bonus).map((v) => v.page)].map((x) => `/explainers/${x}`)), "/app"];
+  const main = ["/", "/visualizer", "/dsa", "/gen-ai", "/system-design", "/dsa-course", "/cs-core", "/ai-engineering/visual-lab", "/aws-saa-v2", "/aws-lab", "/aws-saa-practice", "/deep-dive", "/javascript", "/interview-quiz", "/quiz-room", "/interview-questions", "/dsa-questions", "/flashcards", "/explainers", ...new Set([...VISUAL_GROUPS.map((g) => g.slug), ...VISUAL_SERIES.filter((v) => !v.bonus).map((v) => v.page)].map((x) => `/explainers/${x}`)), "/app"];
   const visuals = VISUAL_PAGES.map((v) => `/visual/${v}`);
   const articles = [
     ...AWS_TRACK.pages.filter((p) => p.slug !== "home").map((p) => `/aws-saa-v2/${p.slug}`),

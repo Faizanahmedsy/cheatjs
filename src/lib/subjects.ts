@@ -152,7 +152,10 @@ export const SUBJECTS: Subject[] = [
     emoji: "",
     blurb: "Pick a subject and practise interview questions, with a plain-words explanation for each.",
     accent: "from-rose-400/20 border-rose-400/40 text-rose-200",
-    tabs: [{ format: "quiz", label: "Quiz", href: "/interview-quiz", match: ["/interview-questions"] }],
+    tabs: [
+      { format: "quiz", label: "Quiz", href: "/interview-quiz", match: ["/interview-questions"] },
+      { format: "quiz", label: "Quiz room", href: "/quiz-room" },
+    ],
     video: { label: "Billu on YouTube", href: BILLU.youtube },
   },
 ];

@@ -8,6 +8,8 @@ import { type Data, mergeData, stable } from "./merge";
 export interface User {
   uid: string;
   email: string;
+  /** The name on the Google account. */
+  name?: string;
 }
 
 /** What the sync needs from a cloud. Firebase in the site, a plain object in the checks. */

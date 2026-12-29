@@ -12,7 +12,7 @@ export interface Account extends Cloud {
   deleteAccount(erase: (uid: string) => Promise<void>): Promise<void>;
 }
 
-const toUser = (u: FirebaseUser): User => ({ uid: u.uid, email: u.email ?? "your Google account" });
+const toUser = (u: FirebaseUser): User => ({ uid: u.uid, email: u.email ?? "your Google account", name: u.displayName ?? undefined });
 
 export function connect(): Account {
   const app = initializeApp(FIREBASE!);

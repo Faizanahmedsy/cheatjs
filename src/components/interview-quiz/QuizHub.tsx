@@ -121,6 +121,13 @@ export function QuizHub() {
         <div style={{ marginBottom: "1.4rem" }}>
           <InstantToggle on={instant} onChange={(v) => { setInstant(v); saveSetup({ ...loadSetup(), instant: v }); }} />
         </div>
+        <Link href="/quiz-room" className="iq-card" style={{ textAlign: "left", padding: "1rem 1.2rem", marginBottom: "1.8rem", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, color: "inherit", textDecoration: "none" }}>
+          <span>
+            <b style={{ fontFamily: "var(--iq-font-head)", fontSize: "1.3rem" }}>Quiz room</b>
+            <span style={{ display: "block", color: "var(--iq-muted)" }}>Invite friends, answer the same questions, then see who picked what.</span>
+          </span>
+          <span className="iq-btn iq-btn-primary" style={{ flex: "none" }}>Play together</span>
+        </Link>
         <section aria-labelledby="iq-mock-h" style={{ marginBottom: "1.8rem" }}>
           <h2 id="iq-mock-h" style={{ fontSize: "1.5rem" }}>Mock interview</h2>
           <p style={{ color: "var(--iq-muted)", margin: ".2rem 0 .8rem" }}>{MOCK_QUESTIONS} questions in {MOCK_SECONDS / 60} minutes, then {OPEN_PROMPTS} questions to answer aloud. At the end you get a report with your weak topics.</p>

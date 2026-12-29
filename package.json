@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev --turbopack -p 9002",
     "build:visuals": "node scripts/birdseye/build.mjs",
-    "build": "node scripts/birdseye/build.mjs && node scripts/check-public-text.mjs && tsx scripts/check-lab-flow.ts && tsx scripts/validate-quiz.ts && tsx scripts/validate-papers.ts && tsx scripts/validate-course.ts && tsx scripts/check-sync.ts && NODE_ENV=production next build",
+    "build": "node scripts/birdseye/build.mjs && node scripts/check-public-text.mjs && tsx scripts/check-lab-flow.ts && tsx scripts/validate-quiz.ts && tsx scripts/validate-papers.ts && tsx scripts/validate-course.ts && tsx scripts/check-sync.ts && tsx --test scripts/test-rooms.ts && NODE_ENV=production next build",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
@@ -14,7 +14,8 @@
     "validate:papers": "tsx scripts/validate-papers.ts",
     "validate:course": "tsx scripts/validate-course.ts",
     "test:quiz": "tsx --test scripts/test-quiz.ts",
-    "test:papers": "tsx --test scripts/test-papers.ts"
+    "test:papers": "tsx --test scripts/test-papers.ts",
+    "test:rooms": "tsx --test scripts/test-rooms.ts"
   },
   "dependencies": {
     "@fontsource/baloo-2": "^5.3.1",
@@ -46,6 +47,7 @@
     "jspdf": "^4.2.1",
     "lucide-react": "^0.475.0",
     "next": "15.5.31",
+    "peerjs": "1.5.5",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-markdown": "^10.1.0",

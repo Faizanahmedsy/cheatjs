@@ -1,0 +1,36 @@
+/* Quiz room. Uses the quiz's own look (quiz.css), this only adds what is new. */
+.rm-form, .rm-form > section { display: grid; gap: 1rem; }
+.rm-field { display: grid; gap: 0.3rem; }
+.rm-field input { width: 100%; min-height: 48px; padding: 0 1rem; border: 1px solid var(--iq-line); border-radius: 14px; background: var(--iq-soft); color: var(--iq-ink); font: inherit; font-size: 1rem; }
+.rm-ways { display: grid; gap: 1.4rem; }
+.rm-ways > * { display: grid; gap: 0.7rem; align-content: start; justify-items: start; }
+.rm-ways .rm-field { width: 100%; }
+@media (min-width: 640px) { .rm-ways { grid-template-columns: 1fr 1fr; } }
+.rm-note { padding: 0.7rem 0.9rem; border: 1px solid var(--iq-gold); border-radius: 14px; background: var(--iq-gold-bg); font-weight: 600; }
+.rm-invite { display: grid; gap: 0.6rem; }
+.rm-code { font-size: clamp(2rem, 9vw, 2.8rem); font-weight: 800; letter-spacing: 0.14em; line-height: 1.1; color: var(--iq-accent); }
+.rm-link { color: var(--iq-muted); font-size: 0.9rem; overflow-wrap: anywhere; user-select: all; }
+
+.rm-people { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.iq-card > .rm-people { margin-top: 0.8rem; }
+.rm-people li { display: inline-flex; align-items: center; gap: 0.45rem; max-width: 100%; min-height: 40px; padding: 0.25rem 0.8rem 0.25rem 0.3rem; border: 1px solid var(--iq-line); border-radius: 999px; background: var(--iq-card); font-weight: 600; font-size: 0.93rem; }
+.rm-people small, .rm-scores small { color: var(--iq-muted); font-weight: 500; }
+.rm-people li[data-on="false"] { opacity: 0.55; }
+.rm-people li[data-done="true"] { border-color: var(--iq-green); background: var(--iq-green-bg); }
+.rm-dot { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--iq-pick); color: var(--iq-accent); font-weight: 700; font-size: 0.85rem; }
+.rm-people li[data-done="true"] .rm-dot { background: var(--iq-green); color: var(--iq-on-mark); }
+.rm-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rm-people button { flex: none; width: 32px; height: 32px; margin-right: -0.6rem; border: 0; border-radius: 50%; background: none; color: var(--iq-muted); font-size: 1.2rem; line-height: 1; }
+.rm-people button:hover { background: var(--iq-soft); color: var(--iq-red); }
+
+.rm-who { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.45rem; }
+.rm-who > span[data-me] { padding: 0.1rem 0.6rem; border-radius: 999px; border: 1px solid currentColor; background: var(--iq-card); color: var(--iq-ink); font-size: 0.85rem; font-weight: 700; overflow-wrap: anywhere; }
+.rm-who > span[data-me="true"] { background: var(--iq-ink); color: var(--iq-paper); }
+.iq-opt[data-state="wrong"]:has(.rm-who)[aria-disabled="true"] { opacity: 1; }
+.rm-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.7rem 1rem; margin-top: 1rem; }
+.rm-foot > p { flex: 1 1 14rem; }
+
+.rm-scores { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: 0.5rem; }
+.rm-scores li { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 0.6rem; align-items: center; padding: 0.7rem 0.9rem; border: 1px solid var(--iq-line); border-radius: 14px; font-weight: 600; }
+.rm-scores li[data-top="true"] { border-color: var(--iq-gold); background: var(--iq-gold-bg); }
+.iq-tab[aria-checked="true"] { background: var(--iq-ink); color: var(--iq-paper); }
