@@ -5,10 +5,10 @@ import { JsonLd, lessonLd, pageMeta } from "@/lib/seo";
 
 /** The numbers in the page texts come from the papers themselves, so a new paper updates them. */
 export async function generateMetadata(): Promise<Metadata> {
-  const { groups, levels } = await saaC03();
-  const total = levels.reduce((n, l) => n + l.count, 0);
+  const { groups, levels, course } = await saaC03();
+  const total = levels.reduce((n, l) => n + l.count, 0) + (course?.sections.reduce((n, s) => n + s.count, 0) ?? 0);
   const full = levels.filter((l) => l.full);
-  const names = new Intl.ListFormat("en-GB").format(groups.map((g) => g.label));
+  const names = new Intl.ListFormat("en-GB").format([...groups, ...(course ? [course.group] : [])].map((g) => g.label));
   return pageMeta({
     title: "AWS SAA-C03 Practice Papers and Mock Exams",
     description: `${total} free AWS Solutions Architect Associate (SAA-C03) practice questions: ${names}, with ${full.length} full ${full[0].count}-question papers. Every answer explains the right option and each wrong one. No sign up.`,

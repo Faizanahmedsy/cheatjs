@@ -1,9 +1,9 @@
 /** Exam practice papers (AWS SAA-C03 first). Data only, no UI. */
 
 /** One id per paper. The browser keeps saved progress under this id, so never rename a published one. */
-export type Level = "easy" | "medium" | "hard" | "mock2" | "mock3" | "exam1" | "exam2" | "exam3" | "exam4" | "exam5" | "exam6";
+export type Level = "easy" | "medium" | "hard" | "mock2" | "mock3" | "exam1" | "exam2" | "exam3" | "exam4" | "exam5" | "exam6" | "course";
 /** The levels a visitor sees. One level holds one or more papers. */
-export type Group = "easy" | "medium" | "hard" | "exam";
+export type Group = "easy" | "medium" | "hard" | "exam" | "course";
 export type Domain = 1 | 2 | 3 | 4;
 
 export interface PaperOption {
@@ -25,6 +25,10 @@ export interface PaperQuestion {
   question: string;
   /** A policy, route table or setting shown in a monospace block under the question. */
   code?: string;
+  /** Course based only: the course section the question comes from. */
+  section?: string;
+  /** Course based only: the slide pages the question and its answer come from. */
+  pages?: readonly number[];
   /** 4 options for a single answer, 5 or more when more than one answer is right (like the real exam). */
   options: readonly PaperOption[];
   /** One id for a single answer, two or more for "choose two" questions. */
@@ -63,6 +67,15 @@ export interface PaperLevel {
   full?: boolean;
 }
 
+/** One course section as the page lists it: no questions, only its name and how many questions it has. */
+export interface CourseSectionInfo {
+  id: string;
+  /** Place in the course, from 1. */
+  n: number;
+  title: string;
+  count: number;
+}
+
 /** Everything the page needs before a paper is opened. The questions are not in here: each paper is its own download. */
 export interface Paper {
   id: string;
@@ -72,6 +85,11 @@ export interface Paper {
   domains: readonly { id: Domain; label: string; weight: number }[];
   groups: readonly PaperGroup[];
   levels: readonly PaperLevel[];
+  /**
+   * Course based level, kept apart from `groups` and `levels` because a quiz is made from the sections a visitor picks,
+   * not from one fixed paper. Only sections that have questions are listed. Missing when no section has any.
+   */
+  course?: { group: PaperGroup; sections: readonly CourseSectionInfo[] };
 }
 
 /** Downloads the questions of one paper. */
@@ -86,6 +104,8 @@ export interface Spec {
   q: string;
   /** Optional policy, route table or setting, shown under the question. */
   code?: string;
+  /** Course based only: slide pages of the course PDF this question is drawn from. */
+  p?: readonly number[];
   o: readonly string[];
   /** Right option ids, for example "b" or "bd". Ids follow the order of `o`: a, b, c ... */
   ok: string;
@@ -99,7 +119,7 @@ export interface Spec {
 
 const IDS = "abcdefgh";
 
-export function paperQ(level: Level, prefix: string) {
+export function paperQ(level: Level, prefix: string, section?: string) {
   return (s: Spec): PaperQuestion => {
     const options = s.o.map((text, i) => ({ id: IDS[i], text }));
     const reasons: Record<string, string> = {};
@@ -112,6 +132,7 @@ export function paperQ(level: Level, prefix: string) {
       topic: s.topic,
       question: s.q,
       ...(s.code ? { code: s.code } : {}),
+      ...(section ? { section, pages: s.p ?? [] } : {}),
       options,
       correct: s.ok.split(""),
       explanation: { answer: s.answer, simple: s.simple, detail: s.detail, options: reasons, tip: s.tip },

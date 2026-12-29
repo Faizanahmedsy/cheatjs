@@ -1,0 +1,158 @@
+import { paperQ, type PaperQuestion } from "../../types";
+
+const q = paperQ("course", "saa-c-whitepapers", "whitepapers");
+
+/** Course based, section 29: White Papers & Architectures. Slide pages 860-866. */
+const questions: readonly PaperQuestion[] = [
+  q({
+    id: "01", p: [862], d: 2, t: "2.2", topic: "Game days",
+    q: "An online retailer expects ten times its normal traffic during a yearly flash sale. Last year the site failed in the first hour because the system had only been tested with small loads in a test account. Leadership asks the architects to follow the general guiding principles of the AWS Well-Architected Framework before this year's sale. Which actions follow those principles? (Choose two.)",
+    o: [
+      "Size the servers once for the traffic the team expects and keep that fixed size for the whole year",
+      "Test the system at production scale instead of only with small loads in the test account",
+      "Freeze the current architecture so that no design change can add risk before the sale day",
+      "Make manual changes in production during the sale whenever a component starts to slow down",
+      "Run game days that simulate the flash sale traffic and improve the system from what they show",
+    ],
+    ok: "be",
+    answer: "Test systems at production scale and improve through game days that simulate flash sale days.",
+    simple: "A football team does not practice with three players and hope for the best; it plays full practice matches before the final.",
+    detail: "The Well-Architected Framework's general guiding principles include stopping guessing your capacity needs, testing systems at production scale, automating to make experimentation easier and allowing for evolutionary architectures. Architectures should be driven by data and improved through game days, such as simulating applications for flash sale days.",
+    why: [
+      "A fixed size based on expectations is guessing capacity, which the principles say to stop doing.",
+      "Right. Testing at production scale is one of the guiding principles.",
+      "The principles call for evolutionary architectures that change with the requirements, not frozen ones.",
+      "The principles favor automation over manual changes, which make experiments and fixes harder.",
+      "Right. Game days that simulate flash sale days are named in the guiding principles.",
+    ],
+    tip: "Well-Architected principles: stop guessing capacity, test at production scale, automate, evolve, use data, game days.",
+  }),
+  q({
+    id: "02", p: [862], d: 2, t: "2.1", topic: "Guiding principles",
+    q: "A startup sizes its infrastructure from the founders' guesses and redesigns nothing after launch, even though customer requirements now change every quarter. A new solutions architect wants the company to follow the general guiding principles of the AWS Well-Architected Framework. Which approach should the architect propose?",
+    o: [
+      "Buy enough capacity for the next three years at once so that capacity never has to be planned again",
+      "Keep the original design and add more servers by hand whenever the founders expect more users",
+      "Drive architecture decisions with measured data and let the design evolve as requirements change",
+      "Make design changes only after an outage proves that the current architecture can no longer cope",
+    ],
+    ok: "c",
+    answer: "The principles say to stop guessing capacity, drive architectures using data and allow evolutionary architectures.",
+    simple: "A good cook tastes the soup and adjusts it as guests' tastes change, instead of following one guessed recipe forever.",
+    detail: "Among the general guiding principles of the Well-Architected Framework are stopping guessing your capacity needs, allowing for evolutionary architectures that are designed based on changing requirements, and driving architectures using data. Automation makes this architectural experimentation easier.",
+    why: [
+      "Buying three years of capacity up front is still guessing the capacity needs.",
+      "Manual additions based on expectations are guesses, and the design never evolves.",
+      "Right. Data-driven decisions and an evolving design match the guiding principles.",
+      "Waiting for an outage is the opposite of designing for changing requirements and testing ahead.",
+    ],
+    tip: "Changing requirements and guessed capacity: data-driven, evolutionary architecture.",
+  }),
+  q({
+    id: "03", p: [863], d: 2, t: "2.1", topic: "Six pillars",
+    q: "A company's architecture review checklist covers Operational Excellence, Security, Reliability, Performance Efficiency and Cost Optimization. An auditor says the checklist does not yet cover every pillar of the AWS Well-Architected Framework. Which pillar should the company add so that the review covers all six?",
+    o: [
+      "Sustainability",
+      "Scalability",
+      "High Availability",
+      "Compliance",
+    ],
+    ok: "a",
+    answer: "The sixth pillar is Sustainability.",
+    simple: "A car check that tests brakes, lights, engine, tyres and price but forgets fuel use has skipped one item on the official list.",
+    detail: "The Well-Architected Framework has six pillars: Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization and Sustainability. The pillars are not things to balance or trade off against each other; they work together as a synergy.",
+    why: [
+      "Right. Sustainability is the sixth pillar of the framework.",
+      "Scalability is not one of the six pillars of the framework.",
+      "High availability is not one of the six pillars of the framework.",
+      "Compliance is not one of the six pillars of the framework.",
+    ],
+    tip: "Six pillars: Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, Sustainability.",
+  }),
+  q({
+    id: "04", p: [863], d: 2, t: "2.2", topic: "Pillars as synergy",
+    q: "During a design review, a team lead argues that every gain in the Reliability pillar must cost something in the Cost Optimization pillar, so the team should pick one pillar and accept weak results in the others. The company follows the AWS Well-Architected Framework. How should a solutions architect respond?",
+    o: [
+      "Agree, because the framework asks teams to rank the six pillars and drop the lowest ones",
+      "Agree, because the framework treats each pillar as a trade-off that is balanced per project",
+      "Disagree, because the framework applies only the Security pillar to production workloads",
+      "Disagree, because the framework sees the six pillars as a synergy, not as trade-offs",
+    ],
+    ok: "d",
+    answer: "In the Well-Architected Framework the pillars are not trade-offs to balance; they work together as a synergy.",
+    simple: "Good sleep, food and exercise are not rivals for your health; each one helps the others.",
+    detail: "The framework names six pillars: Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization and Sustainability. The course stresses that they are not something to balance or trade off, but a synergy where each pillar supports the others.",
+    why: [
+      "The framework does not ask teams to rank pillars and drop some; all six apply.",
+      "The framework says the pillars are not trade-offs to balance.",
+      "All six pillars apply to a workload, not only Security.",
+      "Right. The pillars are a synergy, so the team should work on all of them together.",
+    ],
+    tip: "Pillars are a synergy, not trade-offs.",
+  }),
+  q({
+    id: "05", p: [864, 865], d: 4, t: "4.2", topic: "Well-Architected Tool",
+    q: "A company wants to review one of its production workloads against AWS best practices. The architects want to answer a guided set of questions about the workload, see how the answers compare across the six pillars, and get a report with advice, videos and documentation. The company does not want to pay for the review tool. Which AWS offering meets these requirements?",
+    o: [
+      "AWS Trusted Advisor, which checks the account and gives recommendations in six categories",
+      "AWS Trusted Advisor through the AWS Support API with a Business Support plan",
+      "The AWS Well-Architected Tool, which reviews a workload's answers against the six pillars",
+      "The AWS Architecture Center, which lists reference architectures for real-world solutions",
+    ],
+    ok: "c",
+    answer: "The free AWS Well-Architected Tool reviews a workload through questions and gives a report against the six pillars.",
+    simple: "It is like a free health questionnaire from a doctor: you answer questions about your habits and get advice and a printed report.",
+    detail: "The AWS Well-Architected Tool is a free tool to review architectures against the six pillars of the framework. You select your workload, answer questions, review the answers against the pillars, and get advice with videos and documentation, a report and a results dashboard. Trusted Advisor instead analyzes the AWS account itself.",
+    why: [
+      "Trusted Advisor assesses the account at a high level; it does not walk through questions about one workload.",
+      "The Support API gives programmatic access to Trusted Advisor checks and needs a paid support plan.",
+      "Right. It is free and built for reviewing a workload against the six pillars.",
+      "The reference architecture pages are examples to learn from, not a review of the company's workload.",
+    ],
+    tip: "Review a workload by answering questions against the six pillars, for free: AWS Well-Architected Tool.",
+  }),
+  q({
+    id: "06", p: [865], d: 4, t: "4.2", topic: "Trusted Advisor",
+    q: "A company with several AWS accounts wants a quick, high-level assessment of each account. It wants recommendations about cost optimization, security, fault tolerance and how close it is to service limits. The security team does not allow any agents or software to be installed for this. Which AWS service meets these requirements?",
+    o: [
+      "AWS Trusted Advisor, which analyzes the accounts without any installation",
+      "The AWS Well-Architected Tool, which reviews each account with an installed agent",
+      "The AWS Well-Architected Tool, which scans the accounts for service limit issues",
+      "The AWS Architecture Center, which checks each account against reference designs",
+    ],
+    ok: "a",
+    answer: "Trusted Advisor gives a high-level account assessment in six categories with nothing to install.",
+    simple: "A building inspector walks through the house and gives a checklist of problems, without you installing anything.",
+    detail: "AWS Trusted Advisor needs no installation and gives a high-level assessment of an AWS account. It analyzes the account and gives recommendations in six categories: cost optimization, performance, security, fault tolerance, service limits and operational excellence. The Well-Architected Tool works through questions about a workload instead.",
+    why: [
+      "Right. No installation, and the recommendations cover exactly these categories.",
+      "The Well-Architected Tool reviews one workload through answered questions; it is not an agent based account scan.",
+      "Service limit checks are a Trusted Advisor category; the Well-Architected Tool works from answered questions.",
+      "Reference architectures are examples to study; they do not analyze an account.",
+    ],
+    tip: "Account-level checks for cost, security, fault tolerance and service limits, nothing to install: Trusted Advisor.",
+  }),
+  q({
+    id: "07", p: [865], d: 2, t: "2.2", topic: "Trusted Advisor checks",
+    q: "A company's operations team wants its own monitoring scripts to pull the results of the full set of AWS Trusted Advisor checks every day and store them in a dashboard. The company currently has only the Basic support plan. What must the company do to meet this requirement?",
+    o: [
+      "Install the Trusted Advisor agent on one EC2 instance and let the scripts read its local results",
+      "Upgrade to the Business or Enterprise Support plan and call the checks through the AWS Support API",
+      "Answer the workload questions in the Well-Architected Tool and export its report to the scripts",
+      "Keep the Basic support plan and read the full set of checks from the Trusted Advisor console",
+    ],
+    ok: "b",
+    answer: "The full set of checks and programmatic access through the AWS Support API need Business or Enterprise Support.",
+    simple: "The free gym pass lets you see some machines; the premium pass opens every machine and lets you book them from an app.",
+    detail: "Trusted Advisor needs no installation. With a Business or Enterprise Support plan, it provides the full set of checks and programmatic access to them through the AWS Support API. Scripts can then read the results and store them wherever the team needs.",
+    why: [
+      "Trusted Advisor needs nothing installed; there is no agent to put on an instance.",
+      "Right. These plans unlock the full checks and the AWS Support API for scripts.",
+      "The Well-Architected Tool reviews workloads through questions; it is not the Trusted Advisor check results.",
+      "The full set of checks is part of the Business and Enterprise Support plans, not the Basic plan.",
+    ],
+    tip: "Full Trusted Advisor checks or API access: Business or Enterprise Support plan.",
+  }),
+];
+
+export default questions;

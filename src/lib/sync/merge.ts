@@ -53,6 +53,8 @@ function wholeRecord([store, field, id]: string[]): Pick | null {
     if (field === "best") return (a, b) => (share(b) > share(a) ? b : a);
     if (field === "last") return later("at");
   }
+  // The course sections picked last: one choice, so the newer one wins whole.
+  if (store === PAPERS && id === undefined && field === "course") return later("at");
   return null;
 }
 
