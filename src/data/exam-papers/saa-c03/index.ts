@@ -1,4 +1,5 @@
-import type { Level, Paper, PaperFile, PaperGroup, PaperLevel } from "../types";
+import type { CourseSectionInfo, Level, Paper, PaperFile, PaperGroup, PaperLevel } from "../types";
+import { COURSE_SECTIONS } from "./course/sections";
 
 /**
  * Every paper on the site, one line per paper. Each import() becomes its own JS file, and the browser
@@ -29,6 +30,25 @@ const LEVELS: readonly (PaperGroup & { minutes: number; full?: boolean; papers: 
   { id: "exam", label: "Exam level", blurb: "Real exam level. Longer scenarios with several conditions at once.", minutes: 130, full: true, papers: ["exam1", "exam2", "exam3", "exam4", "exam5", "exam6"] },
 ];
 
+/** Course based: shown after Exam level. A quiz is made from the sections a visitor picks. */
+const COURSE: PaperGroup = { id: "course", label: "Course based", blurb: "Questions from each section of the course, in course order. Pick one section, several or all." };
+
+/** Minutes for the optional timer of a course based quiz: 2 per question, like the real exam (130 for 65). */
+export const courseMinutes = (count: number) => Math.ceil(count * 2);
+
+/** Section names as the page shows them. The course writes "Amazon EC2 \u2013 Basics"; the page has no dashes in its text. */
+const plainTitle = (t: string) => t.replace(/\s*[\u2013\u2014]\s*/g, " ");
+
+/** Every course section that has questions, in course order, with its question count. Server or script only. */
+async function courseSections(): Promise<CourseSectionInfo[]> {
+  const out: CourseSectionInfo[] = [];
+  for (const { id, n, title, file } of COURSE_SECTIONS) {
+    const { default: questions } = await file();
+    if (questions.length) out.push({ id, n, title: plainTitle(title), count: questions.length });
+  }
+  return out;
+}
+
 /**
  * What the page ships before a paper is opened: names, minutes, question counts and domains, but no questions.
  * It reads every paper to count it, so call it on the server or in a script, never in the browser.
@@ -44,6 +64,7 @@ export async function saaC03(): Promise<Paper> {
       levels.push({ id, group, label: papers.length > 1 ? `Paper ${i + 1}` : label, count: questions.length, minutes, full });
     }
   }
+  const sections = await courseSections();
   return {
     id: "saa-c03",
     title: "AWS Solutions Architect Associate practice papers",
@@ -57,5 +78,6 @@ export async function saaC03(): Promise<Paper> {
     ],
     groups: LEVELS.filter((g) => levels.some((l) => l.group === g.id)).map(({ id, label, blurb }) => ({ id, label, blurb })),
     levels,
+    ...(sections.length ? { course: { group: COURSE, sections } } : {}),
   };
 }

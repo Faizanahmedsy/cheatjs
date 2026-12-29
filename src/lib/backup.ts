@@ -60,7 +60,7 @@ function joinQuiz(a: Obj, b: Obj): Obj {
 
 function joinPapers(a: Obj, b: Obj): Obj {
   const share = (r: Obj) => (num(r.total) ? num(r.right) / num(r.total) : 0);
-  return { ...b, ...a, attempts: pick(obj(a.attempts), obj(b.attempts), later("startedAt")), best: pick(obj(a.best), obj(b.best), (x, y) => share(x) > share(y)), last: pick(obj(a.last), obj(b.last), later("at")) };
+  return { ...b, ...a, attempts: pick(obj(a.attempts), obj(b.attempts), later("startedAt")), best: pick(obj(a.best), obj(b.best), (x, y) => share(x) > share(y)), last: pick(obj(a.last), obj(b.last), later("at")), course: newer(a.course, b.course, "at") };
 }
 
 function joinMocks(a: unknown, b: unknown): unknown[] {

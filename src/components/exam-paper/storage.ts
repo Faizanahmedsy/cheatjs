@@ -25,6 +25,8 @@ export interface Attempt {
   /** Time spent before the latest resume, in ms (the clock pauses while the page is closed). */
   spentMs: number;
   finishedAt?: number;
+  /** Course based only: the ids of the course sections this attempt asks from, in course order. */
+  sections?: string[];
 }
 
 export interface Store {
@@ -32,6 +34,8 @@ export interface Store {
   best: Partial<Record<Level, { right: number; total: number; at: number }>>;
   last: Partial<Record<Level, { right: number; total: number; at: number }>>;
   options: { mode: Mode; timer: boolean };
+  /** Course based: the sections picked last time, and when. Records are kept under level "course" (no best). */
+  course?: { sections: string[]; at: number };
 }
 
 export const EMPTY: Store = { attempts: {}, best: {}, last: {}, options: { mode: "learn", timer: false } };
@@ -65,10 +69,12 @@ function shuffle<T>(a: T[]): T[] {
   return b;
 }
 
-export function newAttempt(level: Level, questions: readonly PaperQuestion[], mode: Mode, timer: boolean): Attempt {
+/** A new attempt with every question and every option shuffled. `sections` only for a course based quiz. */
+export function newAttempt(level: Level, questions: readonly PaperQuestion[], mode: Mode, timer: boolean, sections?: readonly string[]): Attempt {
   const optOrder: Record<string, string[]> = {};
   for (const q of questions) optOrder[q.id] = shuffle(q.options.map((o) => o.id));
-  return { level, mode, timer, order: shuffle(questions.map((q) => q.id)), optOrder, picked: {}, locked: [], flagged: [], idx: 0, startedAt: Date.now(), spentMs: 0 };
+  const a: Attempt = { level, mode, timer, order: shuffle(questions.map((q) => q.id)), optOrder, picked: {}, locked: [], flagged: [], idx: 0, startedAt: Date.now(), spentMs: 0 };
+  return sections ? { ...a, sections: [...sections] } : a;
 }
 
 /**
@@ -119,4 +125,18 @@ export function score(domains: Paper["domains"], questions: readonly PaperQuesti
     if (ok) d.right++;
   }
   return { right, total: a.order.length, perDomain };
+}
+
+/** Course based: right and total per section, for the given sections in the given order (sections with no question here are left out). */
+export function scoreBySection<S extends { id: string }>(sections: readonly S[], questions: readonly PaperQuestion[], a: Attempt) {
+  const byId = new Map(questions.map((q) => [q.id, q]));
+  const per = sections.map((s) => ({ ...s, right: 0, total: 0 }));
+  for (const id of a.order) {
+    const q = byId.get(id);
+    const s = q && per.find((x) => x.id === q.section);
+    if (!q || !s) continue;
+    s.total++;
+    if (isRight(q, a.picked[id])) s.right++;
+  }
+  return per.filter((s) => s.total > 0);
 }

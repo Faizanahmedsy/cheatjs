@@ -7,10 +7,11 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { useBackStep } from "@/hooks/use-back-step";
 import type { Level, Paper, PaperLevel, PaperQuestion } from "@/data/exam-papers/types";
 import { CatHeader } from "@/components/ui/CatArt";
-import { loadQuestions, loadedQuestions } from "@/lib/exam-papers/loader";
+import { courseMinutes } from "@/data/exam-papers/saa-c03";
+import { loadQuestions, loadedQuestions, loadSections, loadedSections } from "@/lib/exam-papers/loader";
 import { RichText } from "../interview-quiz/RichText";
 import { tokenize } from "../interview-quiz/highlight";
-import { EMPTY, isRight, load, newAttempt, resume, save, score, type Attempt, type Mode, type Store } from "./storage";
+import { EMPTY, isRight, load, newAttempt, resume, save, score, scoreBySection, type Attempt, type Mode, type Store } from "./storage";
 
 const LETTERS = "ABCDEFGH";
 const WORDS = ["", "one", "two", "three", "four"];
@@ -21,15 +22,71 @@ type Target = "run" | "result";
 type View =
   | { kind: "home" }
   /** The questions of this paper are on their way. `failures` counts downloads that did not arrive. */
-  | { kind: "opening"; level: Level; to: Target; fresh: boolean; failed: boolean; failures: number }
+  | { kind: "opening"; level: Level; to: Target; fresh: boolean; failed: boolean; failures: number; sections?: string[] }
   | { kind: Target; level: Level; questions: Questions };
-type Open = (level: Level, to: Target, fresh?: boolean) => void;
+/** `sections` only for a course based quiz: the sections of a new attempt. Without it the saved attempt's sections are used. */
+type Open = (level: Level, to: Target, fresh?: boolean, sections?: string[]) => void;
 
 /** "Easy", or "Hard, paper 2" when the level has more than one paper. */
 function nameOf(paper: Paper, id: Level) {
+  if (id === "course") return paper.course?.group.label ?? "Course based";
   const l = paper.levels.find((x) => x.id === id)!;
   const g = paper.groups.find((x) => x.id === l.group)!;
   return l.label === g.label ? g.label : `${g.label}, ${l.label.toLowerCase()}`;
+}
+
+/** The level of an attempt. A course based quiz has no fixed paper: its size and minutes follow the sections picked. */
+function levelOf(paper: Paper, a: Attempt): PaperLevel {
+  if (a.level !== "course") return paper.levels.find((l) => l.id === a.level)!;
+  return { id: "course", group: "course", label: nameOf(paper, "course"), count: a.order.length, minutes: courseMinutes(a.order.length) };
+}
+
+/** Course sections that still exist on the page, in course order. Drops ids from an older version of the course list. */
+function knownSections(paper: Paper, ids: readonly string[] | undefined) {
+  const want = new Set(ids ?? []);
+  return (paper.course?.sections ?? []).filter((s) => want.has(s.id));
+}
+
+/** "1-4, 7, 9": section numbers, with a run of three or more written as a range. */
+function runs(ns: readonly number[]) {
+  const out: string[] = [];
+  for (let i = 0; i < ns.length; ) {
+    let j = i;
+    while (j + 1 < ns.length && ns[j + 1] === ns[j] + 1) j++;
+    if (j - i >= 2) out.push(`${ns[i]}-${ns[j]}`);
+    else for (let k = i; k <= j; k++) out.push(String(ns[k]));
+    i = j + 1;
+  }
+  return out.join(", ");
+}
+
+/** "Section 3", "Sections 1-4, 7" or "All sections". */
+function sectionsLine(paper: Paper, ids: readonly string[] | undefined) {
+  const list = knownSections(paper, ids);
+  if (list.length && list.length === paper.course?.sections.length) return "All sections";
+  return `${list.length === 1 ? "Section" : "Sections"} ${runs(list.map((s) => s.n))}`;
+}
+
+/** "slide 125", "slides 125-126" or "slides 125, 130-131". */
+function slidesLine(pages: readonly number[] | undefined) {
+  const ps = [...new Set(pages ?? [])].sort((x, y) => x - y);
+  if (!ps.length) return "";
+  if (ps.length === 1) return `slide ${ps[0]}`;
+  const parts: string[] = [];
+  for (let i = 0; i < ps.length; ) {
+    let j = i;
+    while (j + 1 < ps.length && ps[j + 1] === ps[j] + 1) j++;
+    parts.push(i === j ? String(ps[i]) : `${ps[i]}-${ps[j]}`);
+    i = j + 1;
+  }
+  return `slides ${parts.join(", ")}`;
+}
+
+/** Under the explanation: "Topic · Task 1.2", or for a course question "Topic · Section 3: Amazon EC2 Basics · slides 41-42". */
+function whereOf(paper: Paper, q: PaperQuestion) {
+  if (!q.section) return `${q.topic} · Task ${q.task}`;
+  const s = paper.course?.sections.find((x) => x.id === q.section);
+  return [q.topic, s ? `Section ${s.n}: ${s.title}` : "", slidesLine(q.pages)].filter(Boolean).join(" · ");
 }
 
 function fmt(ms: number) {
@@ -55,7 +112,7 @@ function CodeBlock({ text }: { text: string }) {
 }
 
 /** The explanation for one question: why, every option, exam tip. Used after each answer and in the review. */
-function Explanation({ q, a, short }: { q: PaperQuestion; a: Attempt; short?: boolean }) {
+function Explanation({ paper, q, a, short }: { paper: Paper; q: PaperQuestion; a: Attempt; short?: boolean }) {
   const picked = a.picked[q.id] ?? [];
   const ok = isRight(q, picked);
   const rightLetters = a.optOrder[q.id].filter((id) => q.correct.includes(id)).map((id) => letterOf(a, q, id));
@@ -102,7 +159,7 @@ function Explanation({ q, a, short }: { q: PaperQuestion; a: Attempt; short?: bo
           <span className="xp-tip-label">Exam tip</span>
           <p><RichText text={e.tip} /></p>
         </div>
-        <p className="xp-where">{q.topic} · Task {q.task}</p>
+        <p className="xp-where">{whereOf(paper, q)}</p>
       </section>
     </div>
   );
@@ -123,6 +180,52 @@ function PaperRow({ name, children, alone, attempt, best, ready, open }: { name:
         {going ? `Continue, question ${attempt.idx + 1}` : done ? "See result" : "Start"}<span className="iq-sr">: {name}</span>
       </button>
     </div>
+  );
+}
+
+/** Course based: pick one section, several or all, then one quiz from all of them. The pick is remembered. */
+function CourseCard({ paper, store, setStore, open }: { paper: Paper; store: Store | null; setStore: (s: Store) => void; open: Open }) {
+  const { group, sections } = paper.course!;
+  const s = store ?? EMPTY;
+  const picked = knownSections(paper, s.course?.sections);
+  const on = new Set(picked.map((x) => x.id));
+  const count = picked.reduce((n, x) => n + x.count, 0);
+  const attempt = s.attempts.course;
+  const shown = !!attempt && knownSections(paper, attempt.sections).length > 0 && (!!attempt.finishedAt || attempt.idx + attempt.locked.length > 0);
+  const going = shown && !attempt.finishedAt;
+  const choose = (ids: Iterable<string>) => {
+    const want = new Set(ids);
+    setStore({ ...s, course: { sections: sections.filter((x) => want.has(x.id)).map((x) => x.id), at: Date.now() } });
+  };
+  const toggle = (id: string) => choose(on.has(id) ? [...on].filter((x) => x !== id) : [...on, id]);
+  return (
+    <section className="iq-card xp-level xp-course" aria-labelledby="xp-course" id="xp-course-card">
+      <h2 id="xp-course">{group.label}</h2>
+      <p className="xp-level-blurb">{group.blurb}</p>
+      {shown && (
+        <PaperRow name={group.label} alone={false} attempt={attempt} ready={!!store} open={(to, fresh) => open("course", to, fresh)}>
+          {sectionsLine(paper, attempt.sections)}
+        </PaperRow>
+      )}
+      <div className="xp-sec-tools">
+        <button type="button" className="xp-over" disabled={!store || picked.length === sections.length} onClick={() => choose(sections.map((x) => x.id))}>Select all</button>
+        <button type="button" className="xp-over" disabled={!store || !picked.length} onClick={() => choose([])}>Clear</button>
+      </div>
+      <div className="xp-secs" role="group" aria-labelledby="xp-course">
+        {sections.map((x) => (
+          <button key={x.id} type="button" role="checkbox" aria-checked={on.has(x.id)} className="xp-sec" disabled={!store} onClick={() => toggle(x.id)}>
+            <span className="xp-sec-box" aria-hidden="true">{on.has(x.id) ? "✔" : ""}</span>
+            <span className="xp-sec-name">{x.n}. {x.title}</span>
+            <span className="xp-sec-count"><span className="iq-sr">, </span>{x.count}<span className="iq-sr"> questions</span></span>
+          </button>
+        ))}
+      </div>
+      <div className="xp-sec-foot">
+        <button type="button" className={`iq-btn xp-start${going ? "" : " iq-btn-primary"}`} disabled={!store || !picked.length} onClick={() => open("course", "run", true, picked.map((x) => x.id))}>
+          {picked.length ? `Start, ${count} question${count === 1 ? "" : "s"}` : "Start"}
+        </button>
+      </div>
+    </section>
   );
 }
 
@@ -156,6 +259,7 @@ function Home({ paper, store, setStore, open }: { paper: Paper; store: Store | n
               </section>
             );
           })}
+          {paper.course && <CourseCard paper={paper} store={store} setStore={setStore} open={open} />}
         </div>
 
         <details className="xp-more">
@@ -219,7 +323,7 @@ function Opening({ name, failed, last, retry, leave }: { name: string; failed: b
 
 function Run({ paper, questions, attempt, update, finish, leave }: { paper: Paper; questions: Questions; attempt: Attempt; update: (a: Attempt) => void; finish: () => void; leave: () => void }) {
   const byId = useMemo(() => new Map(questions.map((q) => [q.id, q])), [questions]);
-  const level = paper.levels.find((l) => l.id === attempt.level)!;
+  const level = levelOf(paper, attempt);
   const q = byId.get(attempt.order[attempt.idx])!;
   const picked = attempt.picked[q.id] ?? [];
   const locked = attempt.locked.includes(q.id);
@@ -381,7 +485,7 @@ function Run({ paper, questions, attempt, update, finish, leave }: { paper: Pape
 
         {showAnswer && (
           <div ref={explRef} style={{ scrollMarginTop: "5rem" }}>
-            <article className="iq-card"><Explanation q={q} a={attempt} /></article>
+            <article className="iq-card"><Explanation paper={paper} q={q} a={attempt} /></article>
           </div>
         )}
 
@@ -421,7 +525,11 @@ function Run({ paper, questions, attempt, update, finish, leave }: { paper: Pape
 function Result({ paper, questions, attempt, best, again, leave }: { paper: Paper; questions: Questions; attempt: Attempt; best?: { right: number; total: number }; again: () => void; leave: () => void }) {
   const byId = useMemo(() => new Map(questions.map((q) => [q.id, q])), [questions]);
   const s = score(paper.domains, questions, attempt);
-  const level = paper.levels.find((l) => l.id === attempt.level)!;
+  const level = levelOf(paper, attempt);
+  /** Course based: the result per section picked, in course order. Every other level: per exam domain. */
+  const rows = level.group === "course"
+    ? scoreBySection(knownSections(paper, attempt.sections), questions, attempt).map((x) => ({ key: x.id, label: `${x.n}. ${x.title}`, right: x.right, total: x.total }))
+    : s.perDomain.map((d) => ({ key: String(d.id), label: d.label, right: d.right, total: d.total }));
   const pct = Math.round((s.right / s.total) * 100);
   const wrongIds = attempt.order.filter((id) => !isRight(byId.get(id)!, attempt.picked[id]));
   const [filter, setFilter] = useState<"wrong" | "flagged" | "all">(wrongIds.length ? "wrong" : "all");
@@ -443,8 +551,8 @@ function Result({ paper, questions, attempt, best, again, leave }: { paper: Pape
             </p>
           )}
           <div className="iq-grid" style={{ marginTop: "1rem" }}>
-            {s.perDomain.map((d) => (
-              <div key={d.id} className="xp-dom">
+            {rows.map((d) => (
+              <div key={d.key} className="xp-dom">
                 <span>{d.label}</span>
                 <span className="iq-meter" aria-hidden="true"><span style={{ width: `${d.total ? (d.right / d.total) * 100 : 0}%` }} /></span>
                 <b>{d.right}/{d.total}</b>
@@ -477,7 +585,7 @@ function Result({ paper, questions, attempt, best, again, leave }: { paper: Pape
                   </summary>
                   <div>
                     {q.code && <CodeBlock text={q.code} />}
-                    <Explanation q={q} a={attempt} />
+                    <Explanation paper={paper} q={q} a={attempt} />
                   </div>
                 </details>
               );
@@ -513,23 +621,27 @@ export function ExamPaper({ paper }: { paper: Paper }) {
     setStore({ ...s, attempts: { ...s.attempts, [level]: a } });
   };
 
-  const open = (level: Level, to: Target, fresh = false, failures = 0) => {
+  const open = (level: Level, to: Target, fresh = false, failures = 0, pick?: string[]) => {
     const mine = ++job.current;
+    // A course based quiz is the sections picked for a new one, or else the sections of the saved attempt.
+    const course = level === "course";
+    const sections = course ? knownSections(paper, pick ?? current().attempts.course?.sections).map((x) => x.id) : undefined;
+    if (sections && !sections.length) return leave();
     const show = (questions: Questions) => {
       const s = current();
       const saved = resume(s.attempts[level], questions);
       const again = fresh || !saved || (saved.finishedAt && to === "run");
-      const attempt = again ? newAttempt(level, questions, s.options.mode, s.options.timer) : saved;
+      const attempt = again ? newAttempt(level, questions, s.options.mode, s.options.timer, sections) : saved;
       setAttempt(level, attempt);
       setView({ kind: attempt.finishedAt ? "result" : "run", level, questions });
     };
     window.scrollTo({ top: 0 });
-    const ready = loadedQuestions(paper.id, level);
+    const ready = sections ? loadedSections(paper.id, sections) : loadedQuestions(paper.id, level);
     if (ready) return show(ready);
-    setView({ kind: "opening", level, to, fresh, failed: false, failures });
-    loadQuestions(paper.id, level).then(
+    setView({ kind: "opening", level, to, fresh, failed: false, failures, sections: pick });
+    (sections ? loadSections(paper.id, sections) : loadQuestions(paper.id, level)).then(
       (questions) => mine === job.current && show(questions),
-      () => mine === job.current && setView({ kind: "opening", level, to, fresh, failed: true, failures: failures + 1 }),
+      () => mine === job.current && setView({ kind: "opening", level, to, fresh, failed: true, failures: failures + 1, sections: pick }),
     );
   };
   const leave = () => {
@@ -549,28 +661,38 @@ export function ExamPaper({ paper }: { paper: Paper }) {
     return () => window.removeEventListener("billu-sync", reread);
   }, [paper.id]);
 
-  // Read the saved progress once, then follow a deep link: ?level=hard opens that paper straight away
+  // Read the saved progress once, then follow a deep link: ?level=hard opens that paper straight away.
+  // ?level=course continues the course based quiz in progress, or starts the sections picked last time;
+  // with neither saved it only scrolls to the Course based card.
   useEffect(() => {
     memory.current = load(paper.id);
     setStoreState(memory.current);
     const wanted = new URLSearchParams(window.location.search).get("level");
     const level = paper.levels.find((l) => l.id === wanted);
     if (level) open(level.id, "run");
+    else if (wanted === "course" && paper.course) {
+      const s = memory.current;
+      const going = s.attempts.course && !s.attempts.course.finishedAt && knownSections(paper, s.attempts.course.sections).length;
+      const picked = knownSections(paper, s.course?.sections).map((x) => x.id);
+      if (going) open("course", "run");
+      else if (picked.length) open("course", "run", true, 0, picked);
+      else requestAnimationFrame(() => document.getElementById("xp-course-card")?.scrollIntoView({ block: "start" }));
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paper.id]);
 
   if (view.kind === "opening") {
-    const { level, to, fresh, failures } = view;
+    const { level, to, fresh, failures, sections } = view;
     // After a site update the old file name is gone for good. Only a new page knows the new one, so the second try reloads.
     const last = failures > 1;
     const reload = () => window.location.assign(to === "run" ? `?level=${level}` : window.location.pathname);
-    return <Opening name={nameOf(paper, level)} failed={view.failed} last={last} retry={() => (last ? reload() : open(level, to, fresh, failures))} leave={leave} />;
+    return <Opening name={nameOf(paper, level)} failed={view.failed} last={last} retry={() => (last ? reload() : open(level, to, fresh, failures, sections))} leave={leave} />;
   }
   const attempt = view.kind === "home" ? undefined : store?.attempts[view.level];
-  if (view.kind === "home" || !store || !attempt) return <Home paper={paper} store={store} setStore={setStore} open={open} />;
+  if (view.kind === "home" || !store || !attempt) return <Home paper={paper} store={store} setStore={setStore} open={(level, to, fresh, sections) => open(level, to, fresh, 0, sections)} />;
 
   const { level, questions } = view;
-  if (view.kind === "result") return <Result paper={paper} questions={questions} attempt={attempt} best={store.best[level]} again={() => open(level, "run", true)} leave={leave} />;
+  if (view.kind === "result") return <Result paper={paper} questions={questions} attempt={attempt} best={level === "course" ? undefined : store.best[level]} again={() => open(level, "run", true)} leave={leave} />;
   return (
     <Run
       key={attempt.startedAt}
@@ -582,7 +704,7 @@ export function ExamPaper({ paper }: { paper: Paper }) {
       finish={() => {
         const s = current();
         const cur = s.attempts[level] ?? attempt;
-        const limit = paper.levels.find((l) => l.id === level)!.minutes * 60_000;
+        const limit = levelOf(paper, cur).minutes * 60_000;
         const done: Attempt = { ...cur, finishedAt: Date.now(), spentMs: cur.timer ? Math.min(cur.spentMs, limit) : cur.spentMs };
         const { right, total } = score(paper.domains, questions, done);
         const rec = { right, total, at: Date.now() };
@@ -591,7 +713,8 @@ export function ExamPaper({ paper }: { paper: Paper }) {
           ...s,
           attempts: { ...s.attempts, [level]: done },
           last: { ...s.last, [level]: rec },
-          best: { ...s.best, [level]: !prev || right > prev.right ? rec : prev },
+          // A best across different picks of course sections says little, so Course based keeps only its last result.
+          best: level === "course" ? s.best : { ...s.best, [level]: !prev || right > prev.right ? rec : prev },
         });
         setView({ kind: "result", level, questions });
         window.scrollTo({ top: 0 });
