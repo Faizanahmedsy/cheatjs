@@ -284,7 +284,7 @@ export function MockInterview({ track, role, onExit, onAgain }: { track: MockTra
         <h2 id="iq-rw" style={{ marginBottom: "0.7rem" }}>{wrong.length ? `Questions to review (${wrong.length})` : "Every question right"}</h2>
         {wrong.map(({ q }) => (
           <details key={q.id} className="iq-review">
-            <summary><RichText text={q.question} /></summary>
+            <summary><RichText text={q.question} clues={q.topic === "aws"} /></summary>
             {q.questionCode && <CodeSnippet example={q.questionCode} />}
             <p><b>You chose: </b>{picked[q.id] ? <RichText text={textOf(q, picked[q.id]) ?? ""} /> : "nothing"}</p>
             <p><b>Right answer: </b><RichText text={textOf(q, q.correctOptionId) ?? ""} /></p>

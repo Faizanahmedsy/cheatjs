@@ -401,7 +401,7 @@ export function QuizApp() {
                     )}
                   </div>
 
-                  <h2 id="iq-q" className="iq-question"><RichText text={q.question} /></h2>
+                  <h2 id="iq-q" className="iq-question"><RichText text={q.question} clues={q.topic === "aws" && current.status !== "open"} /></h2>
                   {q.questionCode && <CodeSnippet example={q.questionCode} />}
 
                   <div className="iq-options" role="radiogroup" aria-labelledby="iq-q">

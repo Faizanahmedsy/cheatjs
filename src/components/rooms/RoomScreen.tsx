@@ -78,7 +78,7 @@ function Question({ view, act }: { view: RoomView; act: Actions }) {
           <span className="iq-tag">{q.tag}</span>
           {q.choose > 1 && <span className="iq-tag">Choose {q.choose}</span>}
         </div>
-        <h2 id="rm-q" className="iq-question"><RichText text={q.text} /></h2>
+        <h2 id="rm-q" className="iq-question"><RichText text={q.text} clues={!!shown && q.tag.startsWith("AWS")} /></h2>
         {q.code && <CodeSnippet example={q.code} />}
         <div className="iq-options" role={q.choose > 1 ? "group" : "radiogroup"} aria-labelledby="rm-q">
           {q.options.map((o, i) => {

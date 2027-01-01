@@ -16,7 +16,7 @@ export function GET() {
 > Free visual lessons from Ustad Billu (a teacher cat who explains tech in simple Hindi) for DSA, system design, AI and ML, JavaScript, React, operating systems, computer networks, DBMS, OOP and AWS. Formerly called Cheat JS. Address: ${absolute("/")}
 
 ## Subjects
-${SUBJECTS.map((s) => `- [${s.label}](${absolute(s.tabs[0].href)}): ${s.blurb} Pages: ${s.tabs.map((t) => `[${t.label}](${absolute(t.href.split("?")[0])})`).join(", ")}`).join("\n")}
+${SUBJECTS.map((s) => `- [${s.label}](${absolute(s.tabs[0].href)}): ${s.blurb} Pages: ${s.tabs.map((t) => `[${t.label}](${t.href.startsWith("http") ? t.href : absolute(t.href.split("?")[0])})`).join(", ")}`).join("\n")}
 
 ## Visual chapters
 ${VISUAL_SERIES.map((v) => `- [${v.name}](${absolute(`/explainers/${v.page}`)}): ${v.chapters.map((c) => c.title).join("; ")}`).join("\n")}

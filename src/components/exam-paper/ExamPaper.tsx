@@ -441,7 +441,7 @@ function Run({ paper, questions, attempt, update, finish, leave }: { paper: Pape
               {attempt.flagged.includes(q.id) ? "Flagged" : "Flag"}
             </button>
           </div>
-          <h2 className="iq-question xp-question"><RichText text={q.question} /></h2>
+          <h2 className="iq-question xp-question"><RichText text={q.question} clues={showAnswer} /></h2>
           {q.code && <CodeBlock text={q.code} />}
           {need > 1 && !frozen && <p className="xp-need">Pick {WORDS[need]}. {picked.length} of {need} picked.</p>}
           <div className="iq-options xp-options" role={need === 1 ? "radiogroup" : "group"} aria-label="Options">
@@ -581,7 +581,7 @@ function Result({ paper, questions, attempt, best, again, leave }: { paper: Pape
                 <details key={id} className="iq-review xp-review">
                   <summary>
                     <span className="xp-dot" data-ok={ok} aria-hidden="true">{ok ? "✔" : "✘"}</span>
-                    <span className="xp-sumq"><b>{n}.</b> <RichText text={q.question} /></span>
+                    <span className="xp-sumq"><b>{n}.</b> <RichText text={q.question} clues /></span>
                   </summary>
                   <div>
                     {q.code && <CodeBlock text={q.code} />}

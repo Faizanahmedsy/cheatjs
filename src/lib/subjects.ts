@@ -96,6 +96,7 @@ export const SUBJECTS: Subject[] = [
     tabs: [
       { format: "visual", label: "Quick Visuals", href: "/explainers/aws" },
       { format: "visual", label: "In-Depth Visuals", href: "/aws-lab", match: ["/aws-lab/"] },
+      { format: "visual", label: "AWS Cloud City", href: "https://aws-saa-visual.vercel.app" },
       { format: "text", label: "SAA notes", href: "/aws-saa-v2", match: ["/aws-saa-v2/"] },
       { format: "quiz", label: "Practice papers", href: "/aws-saa-practice" },
       { format: "quiz", label: "Quiz", href: "/interview-quiz?topic=aws" },
