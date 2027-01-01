@@ -211,6 +211,16 @@ async function main() {
     if (isExam(level)) checkExamPaper(questions, level, report);
   }
 
+  // Hand picked clue words: every question of a live exam paper has them, copied exactly from its text.
+  for (const [level, file] of Object.entries(SAA_C03_FILES)) {
+    if (!isExam(level as Level)) continue;
+    const sheet = sheets.find((s) => s.level === level)!;
+    for (const q of (await file!()).default) {
+      if (!q.clues?.length) sheet.problems.push(`${q.id}: no clue phrases in clues.ts`);
+      for (const c of q.clues ?? []) if (!q.question.includes(c)) sheet.problems.push(`${q.id}: clue "${c}" is not in the question`);
+    }
+  }
+
   const live = sheets.filter((s) => s.live);
   const positions = countBy(live.flatMap((s) => s.questions).filter((q) => q.correct.length === 1), (q) => `${q.level}:${q.correct[0]}`);
   console.log(`SAA-C03 papers: ${live.reduce((n, s) => n + s.questions.length, 0)} live questions in ${live.length} papers.`);

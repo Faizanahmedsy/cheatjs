@@ -124,6 +124,7 @@ html[data-mode="light"] .iq {
 .iq-opt:hover:not([aria-disabled="true"]) { background: var(--iq-soft); }
 .iq-opt:active:not([aria-disabled="true"]) { transform: translateY(3px); }
 .iq-clue { background: #fbbf24; color: #18181b; border-radius: 4px; padding: 0 0.18em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.iq-clue .iq-ic { background: transparent; color: inherit; border-color: currentColor; }
 .iq-num { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--iq-line); border-radius: 50%; background: var(--iq-pick); color: var(--iq-accent); font-family: var(--iq-font-head); font-weight: 700; font-size: 0.95rem; }
 .iq-opt-text { flex: 1; min-width: 0; padding-top: 2px; }
 .iq-mark { flex: none; font-weight: 700; font-size: 0.82rem; padding-top: 4px; white-space: nowrap; }

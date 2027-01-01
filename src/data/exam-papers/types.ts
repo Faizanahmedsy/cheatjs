@@ -33,6 +33,8 @@ export interface PaperQuestion {
   options: readonly PaperOption[];
   /** One id for a single answer, two or more for "choose two" questions. */
   correct: readonly string[];
+  /** Phrases of `question` that decide the answer, picked by hand. Without them the site finds common exam phrases itself. */
+  clues?: readonly string[];
   explanation: {
     /** The answer in one or two lines. */
     answer: string;

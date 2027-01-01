@@ -68,3 +68,15 @@ export function clueRanges(text: string): [number, number][] {
   }
   return out;
 }
+
+/** The same, for phrases picked by hand: each one where it first appears, overlaps joined. */
+export function phraseRanges(text: string, phrases: readonly string[]): [number, number][] {
+  const found = phrases.map((p): [number, number] => [text.indexOf(p), text.indexOf(p) + p.length]).filter(([a]) => a >= 0);
+  const out: [number, number][] = [];
+  for (const [a, b] of found.sort((x, y) => x[0] - y[0])) {
+    const prev = out[out.length - 1];
+    if (prev && a <= prev[1]) prev[1] = Math.max(prev[1], b);
+    else out.push([a, b]);
+  }
+  return out;
+}
